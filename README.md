@@ -1,5 +1,5 @@
-﻿# RealTimeGIOS
-RealTimeGIOS
+﻿# Soltech_SpringMaven_RealTimeGIOS
+솔텍시스템-한국수자원공사 실시간 발전정보 시스템 기능개선 웹앱, eGovMaven, Websquare
 
 - pom.xml 에러, Tomcat 에러, 404 에러 등 에러 발생 시
   1. 상단 메뉴바 Project-Clean
