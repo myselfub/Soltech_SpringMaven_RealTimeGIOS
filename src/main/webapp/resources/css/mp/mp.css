@@ -1,0 +1,48 @@
+@CHARSET "UTF-8";
+
+.mp-box-main {
+	display: inline-block;
+	text-align: left;
+	width: 77rem;
+	margin-top: 1.9rem;
+}
+
+.mp-box-group {
+	display: inline-table;
+	overflow: hidden;
+	margin-left: 4%;
+	margin-top: 1.25rem;
+	width: 20%;
+}
+
+.mp-box-group:nth-child(-n + 4) {
+	margin-top: 0.5rem;
+}
+
+.mp-box-title {
+	margin-bottom: 0.2rem;
+	text-align: center;
+	display: inline-block;
+	font-weight: bolder;
+	font-size: 1.56rem;
+	background-color: #45BAF9;
+	/* width: 70%; */
+	width: 90%;
+	color: var(--default-white-color);
+	margin-left: 0.63rem;
+	border-radius: 0px 1.6rem;
+}
+
+.mp-box-list {
+	border-bottom: 0.1rem solid #D3D3D3;
+	line-height: 1.75rem;
+	float: right;
+	width: 96%;
+}
+
+.mp-box-images {
+	display: inline-block;
+	text-align: center;
+	margin-left: 0.6rem;
+	margin-top: 0.69rem;
+}

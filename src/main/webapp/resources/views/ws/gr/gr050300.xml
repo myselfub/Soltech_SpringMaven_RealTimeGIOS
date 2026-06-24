@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" id="mntnList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="gbn_code" dataType="text" />
+						<w2:column id="mntn_id" name="mntn_id" dataType="text" />
+						<w2:column id="mntn_name" name="mntn_name" dataType="text" />
+						<w2:column id="mntn_contents" name="mntn_contents" dataType="text" />
+						<w2:column id="fr_ymd" name="fr_ymd" dataType="text" />
+						<w2:column id="to_ymd" name="to_ymd" dataType="text" />
+						<w2:column id="dsp_yn" name="dsp_yn" dataType="text" />
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId(), 17, 9 * 2);
+					grdMntnList.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	/*
+	 ** 유지보수계획 관리 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subMntnList
+	 * @param {string} searchFromDate : 조회시작일자
+	 * @param {string} searchToDate : 조회종료일자
+	 * @param {string} searchMntnName : 유지보수명
+	 * @returns {}
+	 */
+	scwin.mk_subMntnList = function(searchFromDate, searchToDate,
+			searchMntnName) {
+		let submissionObj = {
+			id : "subMntnList",
+			target : "data:json,mntnList",
+			action : "/gr/gr050100?searchMntnName=" + searchMntnName
+				+ "&searchFromDate=" + searchFromDate
+				+ "&searchToDate=" + searchToDate
+				+ "&searchGbnCode=01",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (mntnList.getRowCount() > 0) {
+					btnExcel.setDisabled(false);
+				} else {
+					btnExcel.setDisabled(true);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		if (icaFromDate.getValue() > icaToDate.getValue()) {
+			alert("조회기간의 기점은 종료점보다 이전 시점이어야 합니다. 확인 바랍니다.");
+			return;
+		}
+
+		scwin.mk_subMntnList(icaFromDate.getValue(), icaToDate.getValue(), ibxMntnName.getValue());
+		$p.executeSubmission("subMntnList");
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		requires("uiplugin.popup");
+
+		var params = {
+			"gbnCode" : "01"
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "mntnRegist",
+			type : "window",
+			width : "800px",
+			height : "430px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "유지보수계획(시화조력)",
+			modal : true,
+			useIFrame : false,
+
+			dataObject : dataObj
+		};
+		WebSquare.util.openPopup("../gr/gr050101.xml", options);
+	};
+
+	scwin.btnExcel_onclick = function(e) {
+		var excelOptions = {};
+		excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_유지보수계획 관리(시화조력).xls";
+
+		excelOptions.removeColumns = "5"; //hidden column 삭제
+		grdMntnList.advancedExcelDownload(excelOptions);
+	};
+
+	scwin.grdMntnList_oncellclick = function(row, col, colId) {
+		requires("uiplugin.popup");
+
+		var params = {
+			"mntnId" : grdMntnList.getCellData(row, "mntn_id"),
+			"gbnCode" : "01"
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "mntnModify",
+			type : "window",
+			width : "800px",
+			height : "430px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "유지보수계획(시화조력)",
+			modal : true,
+			useIFrame : false,
+
+			dataObject : dataObj
+		};
+		WebSquare.util.openPopup("../gr/gr050101.xml", options);
+	};
+
+	closePopup = function(popupId) {
+		scwin.btnSearch_onclick();
+		WebSquare.util.closePopup(popupId);
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="조회일"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar footerDiv="false" id="icaFromDate" style="width:150px;height:25px;" renderDiv="true"
+							focusOnDateSelect="false" calendarValueType="year" rightAlign="false" renderType="component" setCurrentDate="true">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar footerDiv="false" id="icaToDate" style="width:150px;height:25px;" renderDiv="true"
+							focusOnDateSelect="false" calendarValueType="year" rightAlign="false" renderType="component" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="유지보수명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input adjustMaxLength="false" id="ibxMntnName" style="width:144px;height:25px;"></xf:input>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+							<xf:group class="icon-regist-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="등록"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box-border">
+				<xf:group>
+					<w2:gridView id="grdMntnList" autoFit="allColumn" dataList="data:mntnList" readOnly="true" scrollByColumn="false"
+						scrollByColumnAdaptive="false" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" ev:oncellclick="scwin.grdMntnList_oncellclick"
+						style="width:100%;height:400px;">
+						<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+						<w2:header>
+							<w2:row>
+								<w2:column blockSelect="false" displayMode="label" id="column1" inputType="text" removeBorderStyle="false" value="유지보수명"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column3" inputType="text" removeBorderStyle="false" value="유지보수 내용"
+									width="100">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column5" inputType="text" removeBorderStyle="false" value="시작일"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column7" inputType="text" removeBorderStyle="false" value="종료일"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column9" inputType="text" removeBorderStyle="false" value="표시여부"
+									width="40">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" hidden="true" id="column11" inputType="text" removeBorderStyle="false"
+									width="70">
+								</w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody>
+							<w2:row>
+								<w2:column blockSelect="false" displayMode="label" id="mntn_name" inputType="text" removeBorderStyle="false" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="mntn_contents" inputType="text" removeBorderStyle="false" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="fr_ymd" inputType="text" removeBorderStyle="false" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="to_ymd" inputType="text" removeBorderStyle="false" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="dsp_yn" inputType="text" removeBorderStyle="false" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="mntn_id" inputType="text" removeBorderStyle="false" width="70">
+								</w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

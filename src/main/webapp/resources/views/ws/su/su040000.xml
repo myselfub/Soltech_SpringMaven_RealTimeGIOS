@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="noticeList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="no" name="NO" dataType="text"></w2:column>
+						<w2:column id="title" name="제목" dataType="text"></w2:column>
+						<w2:column id="file_yn" name="첨부파일" dataType="text"></w2:column>
+						<w2:column id="usr_name" name="작성자" dataType="text"></w2:column>
+						<w2:column id="ins_date" name="등록일" dataType="text"></w2:column>
+						<w2:column id="notice_date" name="공지만료일" dataType="text"></w2:column>
+						<w2:column id="views" name="조회수" dataType="text"></w2:column>
+						<w2:column id="notice" name="공지사항" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap id="filter" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="condition" name="검색조건" dataType="text"></w2:key>
+						<w2:key id="keyword" name="입력값" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="paging" baseNode="map">
+					<w2:columnInfo>
+						<w2:column id="pageNo" name="페이지번호" dataType="text"></w2:column>
+						<w2:column id="totalCount" name="총게시물개수" dataType="text"></w2:column>
+						<w2:column id="pagePerPage" name="페이지항목수" dataType="text"></w2:column>
+						<w2:column id="rowPerPage" name="표시게시물수" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.cnt = 0;
+	scwin.onpageload = function() {
+		if (sessionStorage.getItem("usr_id") == "" || sessionStorage.getItem("usr_id") == undefined
+			|| sessionStorage.getItem("usr_id") == null) {
+			$("#" + $p.getFrameId() + "_btnRegist").addClass("display-none");
+		}
+
+		var size = common_js.getContentAbleSize($p.getFrameId());
+		grdNotice.setStyle("height", size.height - 3 - document.getElementById(pgNotice.id).offsetHeight + "px");
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId());
+					grdNotice.setStyle("height", size.height - 3
+						- document.getElementById(pgNotice.id).offsetHeight + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_resList = function(condition, keyword, pageNo) {
+		var submissionObj = {
+			id : "resList",
+			target : "data:json,noticeList",
+			action : "/su/su040000?condition=" + condition + "&keyword=" + keyword + "&pageNo=" + pageNo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				// 공지사항 게시물 색 변경
+				var list = noticeList.getAllJSON();
+				scwin.cnt = 0;
+				for (var i = 0; i < list.length; i++) {
+					if (list[i].notice == "공지") {
+						scwin.cnt++;
+					}
+				}
+				for (i = 0; i < scwin.cnt; i++) {
+					grdNotice.setRowBackgroundColor(i, "#F6FFFF");
+					grdNotice.setCellColor(i, 0, "#ff0000");
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_resCount = function(condition, keyword) {
+		var submissionObj = {
+			id : "resCount",
+			target : "data:json,paging",
+			action : "/su/su040000-count?condition=" + condition + "&keyword=" + keyword,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var count = paging.getAllJSON();
+				pgNotice.setCount(count[0].totalCount / count[0].rowPerPage + 1);
+				var pageNo = pgNotice.getSelectedIndex();
+				scwin.mk_resList(condition, keyword, pageNo);
+				$p.executeSubmission(resList);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		//mf_tac1_contents_SU040000_body.setSrc("/resources/views/ws/su/su040100.xml");
+		requires("uiplugin.popup");
+		var rowJSON = {
+			"no" : ""
+		};
+		var obj = {
+			"type" : "json",
+			"name" : "param",
+			"data" : rowJSON
+		};
+
+		var options = {
+			id : "noticeRegist",
+			type : "window",
+			width : "1200px",
+			height : "850px",
+			popupName : "공지사항 등록",
+			modal : true,
+			useIFrame : false,
+			dataObject : obj,
+		};
+		$p.openPopup("../su/su040100.xml", options);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_resCount(condition.getValue(), keyword.getValue());
+		$p.executeSubmission(resCount);
+	};
+
+	scwin.btnContacts_onclick = function(e) {
+		requires("uiplugin.popup");
+
+		var params = {
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "emergencyContacts",
+			type : "window",
+			width : "1200px",
+			height : "616px",
+			top : "180px",
+			left : "360px",
+
+			popupName : "비상연락망",
+			modal : true,
+			useIFrame : false,
+
+			dataObject : dataObj,
+		};
+
+		$w.openPopup("../su/su040200.xml", options);
+	};
+
+	scwin.grdNotice_oncellclick = function(row, col, colId) {
+//		var rowJSON = {
+//			"no" : grdNotice.getCellData(row, "no"),
+//		};
+//
+//		var obj = {
+//			"dataObject" : {
+//				"type" : "json",
+//				"name" : "param",
+//				"data" : rowJSON
+//			}
+//		};
+//
+//		mf_tac1_contents_SU040000_body.setSrc("/resources/views/ws/su/su040100.xml", obj);
+		requires("uiplugin.popup");
+
+		var rowJSON = {
+			"no" : grdNotice.getCellData(row, "no")
+		};
+
+		var obj = {
+			"type" : "json",
+			"name" : "param",
+			"data" : rowJSON
+		};
+
+		var options = {
+			id : "noticeEdit",
+			type : "window",
+			width : "1200px",
+			height : "850px",
+			popupName : "공지사항 수정",
+			modal : true,
+			useIFrame : false,
+			dataObject : obj,
+		};
+		$p.openPopup("../su/su040100.xml", options);
+	};
+
+	scwin.pgNotice_onchange = function(current, before) {
+		var pageNo = pgNotice.getSelectedIndex();
+		scwin.mk_resList(condition.getValue(), keyword.getValue(), pageNo);
+		$p.executeSubmission("resList");
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="search-box">
+			<xf:group tagname="dl">
+				<xf:group tagname="dt">
+					<xf:select1 id="condition" class="sbx" submenuSize="auto" disabledClass="w2selectbox_disabled" ref="data:filter.condition">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[검색조건]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[전체보기]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[제목]]></xf:label>
+								<xf:value><![CDATA[title]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[내용]]></xf:label>
+								<xf:value><![CDATA[content]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[작성자]]></xf:label>
+								<xf:value><![CDATA[usr_name]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+				<xf:group tagname="dt">
+					<xf:input id="keyword" class="ibx" ref="data:filter.keyword"></xf:input>
+					<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip" style="top:5px;left:0px;">?</xf:group>
+				</xf:group>
+				<xf:group class="btn-wrap float-r" tagname="dd">
+					<xf:group id="btnContacts" class="btn btn-border-100" tagname="button" ev:onclick="scwin.btnContacts_onclick">
+						<w2:span class="btn-text" label="비상연락망"></w2:span>
+					</xf:group>
+					<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+						<xf:group class="icon-search-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="조회"></w2:span>
+					</xf:group>
+					<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+						<xf:group class="icon-regist-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="등록"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box">
+			<w2:gridView id="grdNotice" class="width-100" readOnly="true" baseNode="vector" repeatNode="data/INFO" useShiftKey="true"
+				fixedColumnWithHidden="true" ref="data:userList" autoFit="allColumn" dataList="data:noticeList" autoFitMinWidth="true"
+				evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" ev:oncellclick="scwin.grdNotice_oncellclick">
+				<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header>
+					<w2:row>
+						<w2:column id="notice_h" inputType="text" value="공지사항" width="60" displayMode="label"></w2:column>
+						<w2:column id="no_h" inputType="text" value="NO" width="40" displayMode="label"></w2:column>
+						<w2:column id="title_h" inputType="text" value="제목" width="900" displayMode="label"></w2:column>
+						<w2:column id="file_yn_h" inputType="text" value="첨부파일" width="100" displayMode="label"></w2:column>
+						<w2:column id="usr_name_h" inputType="text" value="작성자" width="100" displayMode="label"></w2:column>
+						<w2:column id="ins_date_h" inputType="text" value="등록일" width="100" displayMode="label"></w2:column>
+						<w2:column id="notice_date_h" inputType="text" value="공지만료일" width="100" displayMode="label"></w2:column>
+						<w2:column id="views_h" inputType="text" value="조회수" width="100" displayMode="label"></w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody>
+					<w2:row>
+						<w2:column id="notice" width="100" inputType="text" displayMode="label"></w2:column>
+						<w2:column id="no" width="100" inputType="text" displayMode="label"></w2:column>
+						<w2:column id="title" inputType="text" width="800" displayMode="label" textAlign="left"></w2:column>
+						<w2:column id="file_yn" inputType="text" width="100" displayMode="label"></w2:column>
+						<w2:column id="usr_name" inputType="text" width="100" displayMode="label"></w2:column>
+						<w2:column id="ins_date" inputType="text" width="100" displayMode="label"></w2:column>
+						<w2:column id="notice_date" inputType="text" width="100" displayMode="label"></w2:column>
+						<w2:column id="views" inputType="text" width="100" displayMode="label"></w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+		</xf:group>
+		<w2:pageList id="pgNotice" displayButtonType="display" displayFormat="#" displaySearchbox="true"
+			pageSize="10" renderType="list" ev:onchange="scwin.pgNotice_onchange">
+		</w2:pageList>
+	</body>
+</html>

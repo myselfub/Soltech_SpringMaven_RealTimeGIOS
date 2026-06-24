@@ -1,0 +1,993 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/commons.css" type="text/css"?>
+<?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="list" repeatNode="map" id="gojangDetail" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="F_EQUIP_NO" name="F_EQUIP_NO" dataType="text"></w2:key>
+						<w2:key id="F_SITE_GBN" name="F_SITE_GBN" dataType="text"></w2:key>
+						<w2:key id="F_SITE_AREA" name="F_SITE_AREA" dataType="text"></w2:key>
+						<w2:key id="F_SITE_PLANT" name="F_SITE_PLANT" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_MAJOR_CATEGORY" name="F_EQUIP_MAJOR_CATEGORY" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_SUB_CATEGORY" name="F_EQUIP_SUB_CATEGORY" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_HOST" name="F_EQUIP_HOST" dataType="text"></w2:key>
+						<w2:key id="F_SEQ" name="F_SEQ" dataType="text"></w2:key>
+						<w2:key id="F_REQUESTOR" name="F_REQUESTOR" dataType="text"></w2:key>
+						<w2:key id="F_REQUEST_DATE" name="F_REQUEST_DATE" dataType="text"></w2:key>
+						<w2:key id="F_WORK_CATEGORY" name="F_WORK_CATEGORY" dataType="text"></w2:key>
+						<w2:key id="F_SUBJECT" name="F_SUBJECT" dataType="text"></w2:key>
+						<w2:key id="F_FAULT_STATE" name="F_FAULT_STATE" dataType="text"></w2:key>
+						<w2:key id="F_FAULT_CONTENTS" name="F_FAULT_CONTENTS" dataType="text"></w2:key>
+						<w2:key id="F_WORKER_NO" name="F_WORKER_NO" dataType="text"></w2:key>
+						<w2:key id="F_COMPLETE_DATE" name="F_COMPLETE_DATE" dataType="text"></w2:key>
+						<w2:key id="F_ACTION_RESULT" name="F_ACTION_RESULT" dataType="text"></w2:key>
+						<w2:key id="F_WORK_PHOTO" name="F_WORK_PHOTO" dataType="text"></w2:key>
+						<w2:key id="F_WORK_PHOTO_PATH" name="F_WORK_PHOTO_PATH" dataType="text"></w2:key>
+						<w2:key id="F_REPORT_FILE" name="F_REPORT_FILE" dataType="text"></w2:key>
+						<w2:key id="F_REPORT_FILE_PATH" name="F_REPORT_FILE_PATH" dataType="text"></w2:key>
+						<w2:key id="F_SPARE_NO_01" name="F_SPARE_NO_01" dataType="text"></w2:key>
+						<w2:key id="F_SPARE_NO_02" name="F_SPARE_NO_02" dataType="text"></w2:key>
+						<w2:key id="F_SPARE_NO_03" name="F_SPARE_NO_03" dataType="text"></w2:key>
+						<w2:key id="F_SPARE_NO_04" name="F_SPARE_NO_04" dataType="text"></w2:key>
+						<w2:key id="F_SPARE_NO_05" name="F_SPARE_NO_05" dataType="text"></w2:key>
+						<w2:key id="F_SPARE_NO_06" name="F_SPARE_NO_06" dataType="text"></w2:key>
+						<w2:key id="F_SPARE_NO_07" name="F_SPARE_NO_07" dataType="text"></w2:key>
+						<w2:key id="F_SPARE_NO_08" name="F_SPARE_NO_08" dataType="text"></w2:key>
+						<w2:key id="F_SPARE_NO_09" name="F_SPARE_NO_09" dataType="text"></w2:key>
+						<w2:key id="F_SPARE_NO_10" name="F_SPARE_NO_10" dataType="text"></w2:key>
+						<w2:key id="ISCHANGEDIMG" name="ISCHANGEDIMG" dataType="text"></w2:key>
+						<w2:key id="ISCHANGEDREPORT" name="ISCHANGEDREPORT" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subGojangInsert" ref="data:json,gojangDetail" action="/gr/gr040201" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.subGojangInsert_submitdone">
+			</xf:submission>
+			<xf:submission id="subGojangUpdate" ref="data:json,gojangDetail" action="/gr/gr040201" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submitdone="scwin.subGojangUpdate_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var grdYeabiCnt = 0;
+
+	var fSIteGbn = "";
+	var fSiteArea = "";
+	var fSitePlant = "";
+	var fMjCat = "";
+	var fSubCat = "";
+	var fHost = "";
+
+	let strImg = "";
+	let strReport = "";
+
+	scwin.onpageload = function() {
+		if (!sessionStorage || sessionStorage["roll_grp_id"] < "02" || sessionStorage["duty"] != "99") {
+			btnSave.remove();
+			sbxSiteGbn.setReadOnly(true);
+			sbxSiteArea.setReadOnly(true);
+			sbxSitePlant.setReadOnly(true);
+			sbxMjCat.setReadOnly(true);
+			sbxSubCat.setReadOnly(true);
+			sbxHost.setReadOnly(true);
+			ibxRequestor.setReadOnly(true);
+			icaRequestDate.setReadOnly(true);
+			ibxSubject.setReadOnly(true);
+			txaFaultContents.setReadOnly(true);
+			btnAdd.remove();
+			txaResult.setReadOnly(true);
+			sbxWorkerName.setReadOnly(true);
+			ibxWorkerName.setReadOnly(true);-
+			icaCompleteDate.setReadOnly(true);
+			btnResetImg.remove();
+			btnDeleteImg.remove();
+			btnResetReport.remove();
+			btnDeleteReport.remove();
+			updImg.setDisabled(true);
+			updReport.setDisabled(true);
+		}
+		//현장분류-(댐/보) 코드 조회
+		grComm.selectGbList("5", scwin.$w.getFrameId() + "_sbxSiteGbn");
+		sbxSiteGbn.setSelectedIndex(0);
+
+		//작업자 조회
+		grComm.initWorker(scwin.$w.getFrameId() + "_sbxWorkerName", "");
+
+		//현장분류-(댐/보) 하위 현장분류 및 장비분류 코드 조회 후 셋팅
+		grComm.changeGbCd("5", scwin.$w.getFrameId() + "_sbxSiteGbn",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePlant",
+			scwin.$w.getFrameId() + "_sbxMjCat",
+			scwin.$w.getFrameId() + "_sbxSubCat",
+			scwin.$w.getFrameId() + "_sbxHost", 1);
+		var equipNo = $p.getParameter("paramJson").equipNo;
+		var seq = $p.getParameter("paramJson").seq;
+
+		if (equipNo != null && equipNo != undefined && equipNo != "") {
+			scwin.mk_subGojangDetail(equipNo, seq);
+			$p.executeSubmission("subGojangDetail");
+		}
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	/*
+	 ** 데이터 검증 함수
+	 * 
+	 * @function scwin.validateRegistData
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.validateRegistData = function() {
+		if (updImg.getValue() != "") {
+			strUpdFile = updImg.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileExt = updFileName.split(".")[1].toString();
+
+			if (updFileExt.toLowerCase() != "jpg" && updFileExt.toLowerCase() != "gif"
+				&& updFileExt.toLowerCase() != "png" && updFileExt.toLowerCase() != "bmp") {
+				alert("보안 상 첨부파일은 이미지(jpg/gif/png/bmp) 관련 파일만 가능합니다.");
+				return;
+			}
+		}
+		if (updReport.getValue() != "") {
+			strUpdFile = updReport.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileExt = updFileName.split(".")[1].toString();
+
+			if (updFileExt.toLowerCase() != "hwp" && updFileExt.toLowerCase() != "png"
+				&& updFileExt.toLowerCase() != "xls" && updFileExt.toLowerCase() != "xlsx") {
+				alert("보안 상 첨부파일은 hwp/xls/xlsx 관련 파일만 가능합니다.");
+				return;
+			}
+		}
+		if (sbxSiteGbn.getValue() == "" || sbxSiteArea.getValue() == "" || sbxSitePlant.getValue() == "") {
+			alert("현장분류를 선택하세요.");
+			return;
+		}
+		if (sbxMjCat.getValue() == "" || sbxSubCat.getValue() == "" || sbxHost.getValue() == "") {
+			alert("장비분류를 선택하세요.");
+			return;
+		}
+		if (ibxRequestor.getValue() == "") {
+			alert("요청자를 입력하세요.");
+			return;
+		}
+		if (sbxFaultState.getValue() == "" || sbxWorkCat.getValue() == "") {
+			alert("고장상태 및 상태 분류를 선택하세요.");
+			return;
+		}
+		if (sbxWorkerName.getValue() == "" && ibxWorkerName.getValue() == "") {
+			alert("작업자를 선택하세요.");
+			return;
+		}
+
+		return true;
+	};
+
+	/*
+	 ** 고장 및 조치 현황 상세 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subGojangDetail
+	 * @param {string} equipNo : 장비번호
+	 * @param {string} seq : seq
+	 * @returns {}
+	 */
+	scwin.mk_subGojangDetail = function(equipNo, seq) {
+		let submissionObj = {
+			id : "subGojangDetail",
+			target : "data:json,gojangDetail",
+			action : "/gr/gr040201?searchEquipNo=" + equipNo + "&searchSeq=" + seq,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				fSiteGbn = e.responseJSON.gojangDetail.F_SITE_GBN;
+				fSiteArea = e.responseJSON.gojangDetail.F_SITE_AREA;
+				fSitePlant = e.responseJSON.gojangDetail.F_SITE_PLANT;
+				fMjCat = e.responseJSON.gojangDetail.F_EQUIP_MAJOR_CATEGORY;
+				fSubCat = e.responseJSON.gojangDetail.F_EQUIP_SUB_CATEGORY;
+				fHost = e.responseJSON.gojangDetail.F_EQUIP_HOST;
+
+				sbxSiteGbn.setValue(fSiteGbn);
+				sbxSiteArea.setValue(fSiteArea);
+				sbxSitePlant.setValue(fSitePlant);
+				sbxMjCat.setValue(fMjCat);
+				sbxSubCat.setValue(fSubCat);
+				sbxHost.setValue(fHost);
+
+				sbxWorkerName.setValue(e.responseJSON.gojangDetail.F_WORKER_NO);
+
+				if (sbxWorkerName.getSelectedIndex() == "") {
+					ibxWorkerName.setValue(e.responseJSON.gojangDetail.F_WORKER_NO);
+				}
+
+				for (var i = 1; i <= 10; i++) {
+					var startId = "F_SPARE_NO_0";
+					if (i == 10) {
+						startId = "F_SPARE_NO_";
+					}
+					if (gojangDetail.get(startId + i) != "") {
+						scwin.btnAdd_onclick();
+						$p.getComponentById(scwin.$w.getFrameId() + "_ibxYeabi"
+							+ (grdYeabiCnt - 1)).setValue(gojangDetail.get(startId + i));
+					} else {
+						continue;
+					}
+				}
+
+				if (gojangDetail.get("F_WORK_PHOTO") != "") {
+					$p.dynamicCreate("achDownImg", "anchor", {
+						style : "width: 100%; margin-top: 18px; font-size: 13px; overflow: visible;"
+					}, grpDownImg);
+					achDownImg.setHref("/gr/gr-file-down?fileName=" + gojangDetail.get("F_WORK_PHOTO"));
+					achDownImg.setValue(gojangDetail.get("F_WORK_PHOTO"));
+
+					$p.getComponentById("btnDeleteImg").setStyle("visibility", "visible");
+					$p.getComponentById("grpDownImg").setStyle("height", "auto");
+				}
+				if (gojangDetail.get("F_REPORT_FILE") != "") {
+					$p.dynamicCreate("achDownReport", "anchor", {
+						style : "width: 100%; margin-top: 18px; font-size: 13px; overflow: visible;"
+					}, grpDownReport);
+					achDownReport.setHref("/gr/gr-file-down?fileName="
+						+ gojangDetail.get("F_REPORT_FILE"));
+					achDownReport.setValue(gojangDetail.get("F_REPORT_FILE"));
+
+					$p.getComponentById("btnDeleteReport").setStyle("visibility", "visible");
+					$p.getComponentById("grpDownReport").setStyle("height", "auto");
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subGojangInsert_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subGojangInsert_submitdone = function(e) {
+		var result = e.responseJSON;
+		var opener = parent.opener || parent;
+
+		if (result.ok) {
+			alert("고장조치 및 긴급복구현황이 등록되었습니다.");
+			opener.closePopup("gojangRegist");
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subGojangUpdate_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subGojangUpdate_submitdone = function(e) {
+		var opener = parent.opener || parent;
+
+		alert("고장조치 및 긴급복구번호 : " + $p.getParameter("paramJson").equipNo
+			+ "-" + $p.getParameter("paramJson").seq + " 값이 변경되었습니다.");
+		opener.closePopup("gojangModify");
+	};
+
+	/*
+	 ** 파일 업로드 ondone 이벤트
+	 * 파일 업로드 후 부모창에서 받은 equipno 있을 경우 등록 / 없을 경우 수정submission 실행
+	 * 
+	 * @function scwin.updImg_ondone
+	 * @param {?} retXml
+	 * @returns {}
+	 */
+	scwin.updImg_ondone = function(retXml) {
+		strImg = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+
+		gojangDetail.set("F_WORK_PHOTO", strImg);
+		gojangDetail.set("F_WORK_PHOTO_PATH", updImg.getValue().toString());
+		gojangDetail.set("ISCHANGEDIMG", "Y");
+
+		gojangDetail.set("F_REPORT_FILE", strReport);
+		gojangDetail.set("F_REPORT_FILE_PATH", updReport.getValue().toString());
+
+		if (updReport.getValue() != "") {
+			return;
+		} else {
+			if ($p.getParameter("paramJson").equipNo == undefined) {
+				$p.executeSubmission("subGojangInsert");
+			} else {
+				$p.executeSubmission("subGojangUpdate");
+			}
+		}
+	};
+
+	/*
+	 ** 파일 업로드 ondone 이벤트
+	 * 파일 업로드 후 부모창에서 받은 equipno 있을 경우 등록 / 없을 경우 수정submission 실행
+	 * 
+	 * @function scwin.updReport_ondone
+	 * @param {?} retXml
+	 * @returns {}
+	 */
+	scwin.updReport_ondone = function(retXml) {
+		strReport = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+
+		gojangDetail.set("F_WORK_PHOTO", strImg);
+		gojangDetail.set("F_WORK_PHOTO_PATH", updImg.getValue().toString());
+
+		gojangDetail.set("F_REPORT_FILE", strReport);
+		gojangDetail.set("F_REPORT_FILE_PATH", updReport.getValue().toString());
+		gojangDetail.set("ISCHANGEDREPORT", "Y");
+
+		if ($p.getParameter("paramJson").equipNo == undefined) {
+			$p.executeSubmission("subGojangInsert");
+		} else {
+			$p.executeSubmission("subGojangUpdate");
+		}
+	};
+
+	/*
+	 ** 작업자 selectbox change 이벤트
+	 * 작업자 선택할 경우 작업자 inputbox disabled
+	 * 
+	 * @function scwin.sbxWorkerName_onchange
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxWorkerName_onchange = function() {
+		if (sbxWorkerName.getValue() == "") {
+			ibxWorkerName.setValue("");
+			ibxWorkerName.setDisabled(false);
+		} else {
+			ibxWorkerName.setValue("");
+			ibxWorkerName.setDisabled(true);
+		}
+	};
+
+	/*
+	 ** 장비목록추가 버튼 click 이벤트
+	 * 장비목록 팝업 오픈
+	 * 
+	 * @function scwin.btnOpenRegistPopup_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnOpenRegistPopup_onclick = function(e) {
+		requires("uiplugin.popup");
+
+		var params = {
+			"equipNo" : $p.getParameter("paramJson").equipNo
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "sulbiRegistPop",
+			type : "window",
+			width : "850px",
+			height : "590px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "장비목록",
+			modal : true,
+			useIFrame : false,
+
+			dataObject : dataObj
+		};
+		$w.openPopup("../gr/gr040102.xml", options);
+	};
+
+	/*
+	 ** 추가 버튼 click 이벤트
+	 * 예비품사용 form 추가(최대 10개)
+	 * 
+	 * @function scwin.btnAdd_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnAdd_onclick = function(e) {
+		if (grdYeabiCnt < 10) {
+			var insertIdx = grdYeabiCnt;
+			var grdYeabiId = "grpYeabi" + insertIdx;
+			var btnSearchYeabiId = "btnSearchYeabi" + insertIdx;
+			var btnDeleteId = "btnDeleteYeabi" + insertIdx;
+
+			for (var i = 0; i < 10; i++) {
+				if ($p.getComponentById(scwin.$w.getFrameId() + "_grpYeabi" + i) == null) {
+					insertIdx = i;
+					grdYeabiId = "grpYeabi" + insertIdx;
+					btnDeleteId = "btnDeleteYeabi" + insertIdx;
+					break;
+				}
+			}
+
+			$p.dynamicCreate(("grpYeabi" + insertIdx), "group", {
+				style : "width: 100%;margin-bottom: 5px;"
+			}, grpYeabi);
+
+			$p.dynamicCreate(("ibxYeabi" + insertIdx), "input", {
+				style : "width: 70%;margin-top: 5px;"
+			}, $p.getComponentById(grdYeabiId));
+			$p.dynamicCreate(("btnSearchYeabi" + insertIdx), "group", {
+				tagname : "button",
+				style : "width:15%;margin-top:5px;margin-left:5px;"
+			}, $p.getComponentById(grdYeabiId));
+			document.getElementById($p.getComponentById("btnSearchYeabi"
+				+ insertIdx).getID()).textContent = "예비품 찾기";
+			$p.getComponentById("btnSearchYeabi" + insertIdx).addClass("btn");
+			$p.dynamicCreate(("btnDeleteYeabi" + insertIdx), "group", {
+				tagname : "button",
+				style : "width:10%;margin-top:5px;margin-left:5px;",
+				value : "삭제"
+			}, $p.getComponentById(grdYeabiId));
+			document.getElementById($p.getComponentById("btnDeleteYeabi"
+				+ insertIdx).getID()).textContent = "삭제";
+			$p.getComponentById("btnDeleteYeabi" + insertIdx).addClass("btn");
+			$p.getComponentById(btnDeleteId).bind("onclick", function() {
+				grdYeabiCnt = grdYeabiCnt - 1;
+				var rmvGrdYeabiId = "grpYeabi" + insertIdx;
+				$p.getComponentById(grdYeabiId).remove();
+			});
+
+			$p.getComponentById(btnSearchYeabiId).bind("onclick", function() {
+				requires("uiplugin.popup");
+
+				var params = {
+					"yeabiIdx" : insertIdx
+				};
+
+				var dataObj = {
+					"type" : "json",
+					"name" : "paramJson",
+					"data" : params
+				};
+
+				var options = {
+					id : "yeabiListPop",
+					type : "window",
+					width : "800px",
+					height : "620px",
+
+					popupName : "예비품 현황",
+					modal : true,
+					useIFrame : false,
+
+					dataObject : dataObj
+				};
+				$w.openPopup("../gr/gr040202.xml", options);
+			});
+
+			grdYeabiCnt += 1;
+		} else {
+			alert("예비품 사용 갯수는 최대 10개까지 추가 가능합니다.");
+			return;
+		}
+	};
+
+	/*
+	 ** 저장 버튼 click 이벤트
+	 * 부모창에서 받은 equip 있을 경우 등록 submit 실행
+	 * 부모창에서 받은 equip 없을 경우 수정 submit 실행
+	 * 
+	 * @function scwin.btnSave_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSave_onclick = function(e) {
+		var equipNo = $p.getParameter("paramJson").equipNo;
+		var seq = $p.getParameter("paramJson").seq;
+
+		if (scwin.validateRegistData()) {
+			var insertYeabiIdx = 1;
+			gojangDetail.set("F_EQUIP_NO", (equipNo == undefined ? 0 : equipNo));
+			gojangDetail.set("F_SITE_GBN", sbxSiteGbn.getValue());
+			gojangDetail.set("F_SITE_AREA", sbxSiteArea.getValue());
+			gojangDetail.set("F_SITE_PLANT", sbxSitePlant.getValue());
+			gojangDetail.set("F_EQUIP_MAJOR_CATEGORY", sbxMjCat.getValue());
+			gojangDetail.set("F_EQUIP_SUB_CATEGORY", sbxSubCat.getValue());
+			gojangDetail.set("F_EQUIP_HOST", sbxHost.getValue());
+
+			if (sbxWorkerName.getValue() == "") {
+				gojangDetail.set("F_WORKER_NO", ibxWorkerName.getValue());
+			} else {
+				gojangDetail.set("F_WORKER_NO", sbxWorkerName.getValue());
+			}
+			for (var i = 0; i < 10; i++) {
+				if ($p.getComponentById("ibxYeabi" + i) != undefined
+					&& $p.getComponentById("ibxYeabi" + i).getValue() != "") {
+					if (insertYeabiIdx < 10) {
+						gojangDetail.set("F_SPARE_NO_0" + insertYeabiIdx,
+							$p.getComponentById("ibxYeabi" + i).getValue());
+						insertYeabiIdx += 1;
+					} else {
+						gojangDetail.set("F_SPARE_NO_10",
+							$p.getComponentById("ibxYeabi" + i).getValue());
+					}
+				} else {
+					continue;
+				}
+			}
+			if (equipNo == undefined) {
+				if (updImg.getValue() != "" || updReport.getValue() != "") {
+					if (updImg.getValue() != "") {
+						updImg.submit();
+					}
+					if (updReport.getValue() != "") {
+						updReport.submit();
+					}
+				} else {
+					$p.executeSubmission("subGojangInsert");
+				}
+			} else {
+				if (updImg.getValue() != "" || updReport.getValue() != "") {
+					if (updImg.getValue() != "") {
+						updImg.submit();
+					}
+					if (updReport.getValue() != "") {
+						updReport.submit();
+					}
+				} else {
+					if (updImg.getValue() == "") {
+						if ($p.getComponentById("achDownImg") == undefined) {
+						} else {
+							if ($p.getComponentById("achDownImg").getValue() == "") {
+								gojangDetail.set("ISCHANGEDIMG", "Y");
+								gojangDetail.set("F_WORK_PHOTO", "");
+								gojangDetail.set("F_WORK_PHOTO_PATH", "");
+							}
+						}
+					}
+					if (updReport.getValue() == "") {
+						if ($p.getComponentById("achDownReport") == undefined) {
+						} else {
+							if ($p.getComponentById("achDownReport").getValue() == "") {
+								gojangDetail.set("ISCHANGEDREPORT", "Y");
+								gojangDetail.set("F_REPORT_FILE", "");
+								gojangDetail.set("F_REPORT_FILE_PATH", "");
+							}
+						}
+					}
+					$p.executeSubmission("subGojangUpdate");
+				}
+			}
+		}
+	};
+
+	/*
+	 ** 초기화 버튼 click 이벤트
+	 * upload 파일 초기화
+	 * 
+	 * @function scwin.btnResetImg_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnResetImg_onclick = function(e) {
+		updImg.reset();
+	};
+
+	/*
+	 ** 초기화 버튼 click 이벤트
+	 * upload 파일 초기화
+	 * 
+	 * @function scwin.btnResetReport_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnResetReport_onclick = function(e) {
+		updReport.reset();
+	};
+
+	/*
+	 ** 파일 삭제 버튼 click 이벤트
+	 * 업로드 된 파일 명 초기화
+	 * 
+	 * @function scwin.btnDeleteImg_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnDeleteImg_onclick = function(e) {
+		$p.getComponentById("achDownImg").setValue("");
+		$p.getComponentById("grpDownImg").setStyle("height", "0");
+		$p.getComponentById("btnDeleteImg").setStyle("visibility", "hidden");
+	};
+
+	/*
+	 ** 파일 삭제 버튼 click 이벤트
+	 * 업로드 된 파일 명 초기화
+	 * 
+	 * @function scwin.btnDeleteReport_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnDeleteReport_onclick = function(e) {
+		$p.getComponentById("achDownReport").setValue("");
+		$p.getComponentById("grpDownReport").setStyle("height", "0");
+		$p.getComponentById("btnDeleteReport").setStyle("visibility", "hidden");
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	scwin.sbxSiteGbn_onviewchange = function(info) {
+		grComm.changeGbCd("5", scwin.$w.getFrameId() + "_sbxSiteGbn",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePlant",
+			scwin.$w.getFrameId() + "_sbxMjCat",
+			scwin.$w.getFrameId() + "_sbxSubCat",
+			scwin.$w.getFrameId() + "_sbxHost", 1);
+	};
+
+	scwin.sbxSiteArea_onviewchange = function(info) {
+		grComm.changeGbCd("5", scwin.$w.getFrameId() + "_sbxSiteGbn",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePlant",
+			scwin.$w.getFrameId() + "_sbxMjCat",
+			scwin.$w.getFrameId() + "_sbxSubCat",
+			scwin.$w.getFrameId() + "_sbxHost", 2);
+	};
+
+	scwin.sbxMjCat_onviewchange = function(info) {
+		grComm.changeGbCd("5", scwin.$w.getFrameId() + "_sbxSiteGbn",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePlant",
+			scwin.$w.getFrameId() + "_sbxMjCat",
+			scwin.$w.getFrameId() + "_sbxSubCat",
+			scwin.$w.getFrameId() + "_sbxHost", 4);
+	};
+
+	scwin.sbxSubCat_onviewchange = function(info) {
+		grComm.changeGbCd("5", scwin.$w.getFrameId() + "_sbxSiteGbn",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePlant",
+			scwin.$w.getFrameId() + "_sbxMjCat",
+			scwin.$w.getFrameId() + "_sbxSubCat",
+			scwin.$w.getFrameId() + "_sbxHost", 5);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="고장 및 조치 현황 관리"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btnBox search-box padding-b-5p">
+				<xf:group class="btn-wrap float-r">
+					<xf:group id="btnOpenRegistPopup" class="btn btn-border-100" tagname="button" ev:onclick="scwin.btnOpenRegistPopup_onclick">
+						<w2:span class="btn-text" label="장비목록추가"></w2:span>
+					</xf:group>
+				</xf:group>
+				<xf:input id="ibxStatus" class="ibx" adjustMaxLength="false" readOnly="true" style="width:0px;margin-left:10px;visibility:hidden;">
+				</xf:input>
+				<xf:input id="ibxAddCheck" class="ibx" adjustMaxLength="false" readOnly="true" style="width:0px;margin-left:10px;visibility:hidden;">
+				</xf:input>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group class="multi_th" tagname="col" style="width:8%;"></xf:group>
+						<xf:group tagname="col" style="width:42%;"></xf:group>
+						<xf:group class="multi_th" tagname="col" style="width:8%;"></xf:group>
+						<xf:group tagname="col" style="width:42%;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							현장분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxSiteGbn" class="sbx width-100" visibleRowNum="15" submenuSize="auto" disabled="false" direction="auto"
+								appearance="minimal" disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.sbxSiteGbn_onviewchange">
+								<xf:choices></xf:choices>
+							</xf:select1>
+							<xf:select1 id="sbxSiteArea" class="sbx width-100" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onviewchange="scwin.sbxSiteArea_onviewchange">
+								<xf:choices></xf:choices>
+							</xf:select1>
+							<xf:select1 id="sbxSitePlant" class="sbx width-100" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onviewchange="scwin.sbxSitePlant_onviewchange">
+								<xf:choices></xf:choices>
+							</xf:select1>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							장비분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxMjCat" class="sbx width-100" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onviewchange="scwin.sbxMjCat_onviewchange">
+								<xf:choices></xf:choices>
+							</xf:select1>
+							<xf:select1 id="sbxSubCat" class="sbx width-100" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onviewchange="scwin.sbxSubCat_onviewchange">
+								<xf:choices></xf:choices>
+							</xf:select1>
+							<xf:select1 id="sbxHost" class="sbx width-100" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" submenuSize="auto">
+								<xf:choices></xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							요청자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="ibxRequestor" class="ibx width-100" adjustMaxLength="false" ref="data:gojangDetail.F_REQUESTOR"></xf:input>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							요청일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:inputCalendar id="icaRequestDate" class="ica width-100" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+								calendarValueType="yearMonthDate" rightAlign="false" renderType="component" setCurrentDate="true" ref="data:gojangDetail.F_REQUEST_DATE">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							고장상태
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxFaultState" class="sbx width-100" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" submenuSize="auto" ref="data:gojangDetail.F_FAULT_STATE">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[선택]]></xf:label>
+										<xf:value><![CDATA[]]>
+										</xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[H/W고장]]></xf:label>
+										<xf:value><![CDATA[01]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[통신이상]]></xf:label>
+										<xf:value><![CDATA[02]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[기타 에러]]></xf:label>
+										<xf:value><![CDATA[03]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							작업분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxWorkCat" class="sbx width-100" visibleRowNum="15" submenuSize="auto" disabled="false" direction="auto"
+								appearance="minimal" disabledClass="w2selectbox_disabled" ref="data:gojangDetail.F_WORK_CATEGORY">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[선택]]></xf:label>
+										<xf:value><![CDATA[]]>
+										</xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[긴급출동(원격)]]></xf:label>
+										<xf:value><![CDATA[01]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[긴급출동(현장)]]></xf:label>
+										<xf:value><![CDATA[02]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[일과(원격)]]></xf:label>
+										<xf:value><![CDATA[03]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[일과(현장)]]></xf:label>
+										<xf:value><![CDATA[04]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							제목
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="ibxSubject" class="ibx width-100" adjustMaxLength="false" ref="data:gojangDetail.F_SUBJECT">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							고장내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:textarea id="txaFaultContents" class="width-100 height-100" ref="data:gojangDetail.F_FAULT_CONTENTS"></xf:textarea>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">예비품&amp;nbsp;사용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:group class="btn-wrap float-r">
+								<xf:group id="btnAdd" class="btn" tagname="button" ev:onclick="scwin.btnAdd_onclick">
+									<w2:span class="btn-text" label="추가"></w2:span>
+								</xf:group>
+							</xf:group>
+							<xf:group id="grpYeabi" style="margin-top:30px;">
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							조치결과
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:group class="btn-wrap float-r"></xf:group>
+							<xf:textarea id="txaResult" class="width-100 height-100" ref="data:gojangDetail.F_ACTION_RESULT"></xf:textarea>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							작업자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="sbxWorkerName" class="sbx width-45" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxWorkerName_onchange">
+								<xf:choices></xf:choices>
+							</xf:select1>
+							<xf:input id="ibxWorkerName" class="ibx w55per" adjustMaxLength="false" disabled="false"></xf:input>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							완료일
+							<w2:attributes></w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<w2:inputCalendar id="icaCompleteDate" class="ica width-100" calendarValueType="yearMonthDate" focusOnDateSelect="false"
+								footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" ref="data:gojangDetail.F_COMPLETE_DATE" setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							작업사진
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:group id="grdUploadImg" style="height:30px;">
+								<w2:upload id="updImg" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+									inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/gr0703" ev:ondone="scwin.updImg_ondone">
+								</w2:upload><!-- subDir="gr" -->
+							</xf:group>
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnResetImg" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetImg_onclick">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+								<xf:group id="btnDeleteImg" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDeleteImg_onclick">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							보고서
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:group id="grdUploadReport" style="height:30px;">
+								<w2:upload id="updReport" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+									inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/gr0703" ev:ondone="scwin.updReport_ondone">
+								</w2:upload><!-- subDir="gr" -->
+							</xf:group>
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnResetReport" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetReport_onclick">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+								<xf:group id="btnDeleteReport" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDeleteReport_onclick">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-grs">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

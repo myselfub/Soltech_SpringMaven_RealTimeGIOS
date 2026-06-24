@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/commons.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="sulbiDetail" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="F_EQUIP_NO" name="F_EQUIP_NO" dataType="text"></w2:key>
+						<w2:key id="F_STANDARD" name="F_STANDARD" dataType="text"></w2:key>
+						<w2:key id="F_COUNT" name="F_COUNT" dataType="text"></w2:key>
+						<w2:key id="F_COMPANY" name="F_COMPANY" dataType="text"></w2:key>
+						<w2:key id="F_MODEL" name="F_MODEL" dataType="text"></w2:key>
+						<w2:key id="F_OS_LICENSE" name="F_OS_LICENSE" dataType="text"></w2:key>
+						<w2:key id="F_OS" name="F_OS" dataType="text"></w2:key>
+						<w2:key id="F_SETUP_DATE" name="F_SETUP_DATE" dataType="text"></w2:key>
+						<w2:key id="F_SETUP_DATE_STR" name="F_SETUP_DATE_STR" dataType="text"></w2:key>
+						<w2:key id="F_CHANGE_DATE" name="F_CHANGE_DATE" dataType="text"></w2:key>
+						<w2:key id="F_CHANGE_DATE_STR" name="F_CHANGE_DATE_STR" dataType="text"></w2:key>
+						<w2:key id="F_INFRASTRUCTURE_YN" name="F_INFRASTRUCTURE_YN" dataType="text"></w2:key>
+						<w2:key id="F_DIAGNOSISL_YN" name="F_DIAGNOSISL_YN" dataType="text"></w2:key>
+						<w2:key id="F_SYSTEM_SN" name="F_SYSTEM_SN" dataType="text"></w2:key>
+						<w2:key id="F_IP" name="F_IP" dataType="text"></w2:key>
+						<w2:key id="F_SITE_GBN" name="F_SITE_GBN" dataType="text"></w2:key>
+						<w2:key id="F_SITE_AREA" name="F_SITE_AREA" dataType="text"></w2:key>
+						<w2:key id="F_SITE_PLANT" name="F_SITE_PLANT" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_MAJOR_CATEGORY" name="F_EQUIP_MAJOR_CATEGORY" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_SUB_CATEGORY" name="F_EQUIP_SUB_CATEGORY" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_HOST" name="F_EQUIP_HOST" dataType="text"></w2:key>
+						<w2:key id="F_SETUP_LOCATION" name="F_SETUP_LOCATION" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data></w2:data>
+				</w2:dataMap>
+				<w2:dataList id="gojangHistory" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_equip_no" name="f_equip_no" dataType="text" />
+						<w2:column id="f_seq" name="f_seq" dataType="text" />
+						<w2:column id="f_requestor" name="f_requestor" dataType="text" />
+						<w2:column id="f_subject" name="f_subject" dataType="text" />
+						<w2:column id="f_complete_date" name="f_complete_date" dataType="text" />
+						<w2:column id="f_worker_name" name="f_worker_no" dataType="text" />
+						<w2:column id="f_work_category" name="f_work_category" dataType="text" />
+						<w2:column id="f_fault_state" name="f_fault_state" dataType="text" />
+						<w2:column id="f_work_photo" name="f_work_photo" dataType="text" />
+						<w2:column id="f_report_file" name="f_report_file" dataType="text" />
+					</w2:columnInfo>
+					<w2:data use="true" />
+				</w2:dataList>
+				<w2:dataList id="ilboHistory" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_equip_no" name="f_equip_no" dataType="text" />
+						<w2:column id="f_seq" name="f_seq" dataType="text" />
+						<w2:column id="f_requestor" name="f_requestor" dataType="text" />
+						<w2:column id="f_subject" name="f_subject" dataType="text" />
+						<w2:column id="f_complete_date" name="f_complete_date" dataType="text" />
+						<w2:column id="f_work_date" name="f_work_date" dataType="text" />
+						<w2:column id="f_work_no" name="f_work_no" dataType="text" />
+						<w2:column id="f_worker_name" name="f_worker_no" dataType="text" />
+						<w2:column id="f_report_file" name="f_report_file" dataType="text" />
+					</w2:columnInfo>
+					<w2:data use="true" />
+				</w2:dataList>
+				<w2:dataList id="faqHistory" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="faq_num" name="faq_num" dataType="text" />
+						<w2:column id="faq_nm" name="게시글 제목" dataType="text" />
+						<w2:column id="req_nm" name="req_nm" dataType="text" />
+						<w2:column id="dday_gbn_nm" name="dday_gbn_nm" dataType="text" />
+						<w2:column id="faq_usr_id" name="게시글_요청자" dataType="text" />
+						<w2:column id="faq_dt" name="게시글_요청일시" dataType="text" />
+						<w2:column id="wrk_nm" name="작업자 명" dataType="text" />
+						<w2:column id="wrk_start_date" name="작업시작일자" dataType="text" />
+						<w2:column id="wrk_end_date" name="작업종료일자" dataType="text" />
+						<w2:column id="attch_yn" name="첨부파일여부" dataType="text" />
+						<w2:column id="wrk_fnl_gbn_nm" name="코드명" dataType="text" />
+						<w2:column id="faq_id" name="게시글 번호" dataType="text" />
+						<w2:column id="wrk_fnl_gbn_cd" name="최종상태구분" dataType="text" />
+					</w2:columnInfo>
+					<w2:data use="true" />
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	/* scwin.mk_subSulbiDetail = function(equipNo) {
+		let submissionObj = {
+			id : "subSulbiDetail",
+			target : "data:json,sulbiDetail",
+			action : "/gr/gr040101?searchEquipNo=" + equipNo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	}; */
+
+	scwin.onpageload = function() {
+		var equipNo = $p.getParameter("paramJson").equipNo;
+		/*
+		grComm.selectGbList("1", scwin.$w.getFrameId() + "_sbxSiteGb");
+		sbxSiteGb.setSelectedIndex(0);
+
+		grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGb", scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePwPlt", scwin.$w.getFrameId() + "_sbxEqpMjCat",
+			scwin.$w.getFrameId() + "_sbxEqpSbCat", scwin.$w.getFrameId() + "_sbxEqpHost", 1);
+
+		scwin.mk_subSulbiDetail(equipNo);
+		$p.executeSubmission("subSulbiDetail");
+		*/
+		scwin.mk_subHistory(equipNo);
+		$p.executeSubmission("subHistory");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_subHistory = function(equipNo) {
+		let submissionObj = {
+			id : "subHistory",
+			target : "data:json,gojangHistory,ilboHistory,faqHistory",
+			action : "/gr/gr040103?searchEquipNo=" + equipNo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.grdIlboList_oncellclick = function(row, col, colId) {
+		if ($p.getParameter("paramJson").isFromJageob) {
+			return;
+		}
+		requires("uiplugin.popup");
+
+		var params = {
+			"popupCheck" : "update",
+			"gbn" : grdIlboList.getCellData(row, 0),
+			"searchWorkNo" : grdIlboList.getCellData(row, 7),
+			"searchSeq" : grdIlboList.getCellData(row, 1)
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "ilboPopup",
+			type : "window",
+			width : "540px",
+			height : "620px",
+
+			popupName : "점검정비 이력",
+			modal : true,
+			useIFrame : false,
+
+			dataObject : dataObj
+		};
+
+		$p.openPopup("../gr/gr030200.xml", options);
+	};
+
+	scwin.grdGojangList_oncellclick = function(row, col, colId) {
+		var isFromJageob = $p.getParameter("paramJson").isFromJageob;
+		if (isFromJageob == "" || isFromJageob == undefined) {
+			isFromJageob = false;
+		} else {
+			isFromJageob = true;
+		}
+		if (isFromJageob) {
+			var opener = parent.opener || parent;
+			var params = {
+				seq : grdGojangList.getCellData(row, 1)
+			};
+			opener.closePopup2("gojangList", params);
+		} else {
+			requires("uiplugin.popup");
+
+			var params = {
+				equipNo : grdGojangList.getCellData(row, 0),
+				seq : grdGojangList.getCellData(row, 1)
+			};
+
+			var dataObj = {
+				"type" : "json",
+				"name" : "paramJson",
+				"data" : params
+			};
+
+			var options = {
+				id : "gojangPopup",
+				type : "window",
+				width : "540px",
+				height : "620px",
+
+				popupName : "고장조치 및 긴급복구",
+				modal : true,
+				useIFrame : false,
+
+				dataObject : dataObj
+			};
+
+			$p.openPopup("../gr/gr040201.xml", options);
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="기기이력 조회"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box-border">
+				<w2:span label="고장조치 및 긴급복구현황"></w2:span>
+				<w2:gridView id="grdGojangList" class="width-100" readOnly="true" autoFit="allColumn" autoFitMinWidth="" dataList="data:gojangHistory"
+					scrollByColumn="false" scrollByColumnAdaptive="false" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF"
+					ev:oncellclick="scwin.grdGojangList_oncellclick" style="height:150px;">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="column26" blockSelect="false" displayMode="label"
+								hidden="true">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column11" inputType="text" removeBorderStyle="false" value="번호"
+								width="70">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="column24" value="제목" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column13" inputType="text" removeBorderStyle="false" value="요청자"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column15" inputType="text" removeBorderStyle="false" value="고장상태"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column17" inputType="text" removeBorderStyle="false" value="작업분류"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column19" inputType="text" removeBorderStyle="false" value="완료일"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column21" inputType="text" removeBorderStyle="false" value="작업자"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column23" inputType="text" removeBorderStyle="false" value="첨부"
+								width="70">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="f_equip_no" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_seq" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="f_subject" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_requestor" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column id="f_fault_state" readOnly="false" blockSelect="false" displayMode="label" inputType="select"
+								removeBorderStyle="false" width="70">
+								<w2:choices>
+									<w2:item>
+										<w2:label><![CDATA[H/W고장]]></w2:label>
+										<w2:value><![CDATA[01]]></w2:value>
+									</w2:item>
+									<w2:item>
+										<w2:label><![CDATA[통신이상]]></w2:label>
+										<w2:value><![CDATA[02]]></w2:value>
+									</w2:item>
+									<w2:item>
+										<w2:label><![CDATA[기타 에러]]></w2:label>
+										<w2:value><![CDATA[03]]></w2:value>
+									</w2:item>
+								</w2:choices>
+							</w2:column>
+							<w2:column id="f_work_category" readOnly="false" blockSelect="false" displayMode="label" inputType="select"
+								removeBorderStyle="false" width="70">
+								<w2:choices>
+									<w2:item>
+										<w2:label><![CDATA[긴급출동(원격)]]></w2:label>
+										<w2:value><![CDATA[01]]></w2:value>
+									</w2:item>
+									<w2:item>
+										<w2:label><![CDATA[긴급출동(현장)]]></w2:label>
+										<w2:value><![CDATA[02]]></w2:value>
+									</w2:item>
+									<w2:item>
+										<w2:label><![CDATA[일과(원격)]]></w2:label>
+										<w2:value><![CDATA[03]]></w2:value>
+									</w2:item>
+									<w2:item>
+										<w2:label><![CDATA[일과(현장)]]></w2:label>
+										<w2:value><![CDATA[04]]></w2:value>
+									</w2:item>
+								</w2:choices>
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_complete_date" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_worker_name" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_report_file" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+			<xf:group class="contents-box-border">
+				<w2:span label="점검정비 이력"></w2:span>
+				<w2:gridView id="grdIlboList" class="width-100" readOnly="true" autoFit="allColumn" dataList="data:ilboHistory"
+					scrollByColumn="false" scrollByColumnAdaptive="false" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF"
+					ev:oncellclick="scwin.grdIlboList_oncellclick" style="height:150px;">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="column24" blockSelect="false" displayMode="label"
+								hidden="true">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column11" inputType="text" removeBorderStyle="false" value="번호"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column13" inputType="text" removeBorderStyle="false" value="제목"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column15" inputType="text" removeBorderStyle="false" value="요청자"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column17" inputType="text" removeBorderStyle="false" value="작업일"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column19" inputType="text" removeBorderStyle="false" value="완료일"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column21" inputType="text" removeBorderStyle="false" value="작업자"
+								width="70">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="column25" value="작업자번호" blockSelect="false"
+								displayMode="label" hidden="true">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column23" inputType="text" removeBorderStyle="false" value="첨부"
+								width="70">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="f_equip_no" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_seq" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_subject" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_requestor" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_work_date" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_complete_date" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_worker_name" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="f_work_no" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_report_file" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+			<xf:group class="contents-box-border">
+				<w2:span label="기술요청 이력"></w2:span>
+				<w2:gridView id="grdFaqList" class="width-100" readOnly="true" autoFit="allColumn" dataList="data:faqHistory"
+					scrollByColumn="false" scrollByColumnAdaptive="false" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" ev:oncellclick="scwin.grdFaqList_oncellclick"
+					style="height:150px;">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="h_faq_num" inputType="text" width="70" value="번호" blockSelect="false" displayMode="label" removeBorderStyle="false">
+							</w2:column>
+							<w2:column id="h_faq_nm" inputType="text" width="70" value="제목" blockSelect="false" displayMode="label" removeBorderStyle="false">
+							</w2:column>
+							<w2:column id="h_req_nm" inputType="text" width="70" value="요청 분류" blockSelect="false" displayMode="label"
+								removeBorderStyle="false" hidden="true">
+							</w2:column>
+							<w2:column id="h_dday_gbn_nm" inputType="text" width="70" value="처리기간" blockSelect="false" displayMode="label"
+								removeBorderStyle="false" hidden="true">
+							</w2:column>
+							<w2:column id="h_faq_usr_id" inputType="text" width="70" value="요청자" blockSelect="false" displayMode="label"
+								removeBorderStyle="false">
+							</w2:column>
+							<w2:column id="h_faq_dt" inputType="text" width="70" value="요청일시" blockSelect="false" displayMode="label"
+								removeBorderStyle="false">
+							</w2:column>
+							<w2:column id="h_wrk_nm" inputType="text" width="70" value="작업자" blockSelect="false" displayMode="label" removeBorderStyle="false">
+							</w2:column>
+							<w2:column id="h_wrk_start_date" inputType="text" width="70" value="시작[예정]일" blockSelect="false" displayMode="label"
+								removeBorderStyle="false">
+							</w2:column>
+							<w2:column id="h_wrk_end_date" inputType="text" width="70" value="완료일" blockSelect="false" displayMode="label"
+								removeBorderStyle="false">
+							</w2:column>
+							<w2:column id="h_attch_yn" inputType="text" width="70" value="요청 첨부" blockSelect="false" displayMode="label"
+								removeBorderStyle="false" hidden="true">
+							</w2:column>
+							<w2:column id="h_wrk_fnl_gbn_nm" inputType="text" width="70" value="처리상태" blockSelect="false" displayMode="label"
+								removeBorderStyle="false">
+							</w2:column>
+							<w2:column id="h_faq_id" inputType="text" width="70" value="" blockSelect="false" displayMode="label" removeBorderStyle="false"
+								hidden="true">
+							</w2:column>
+							<w2:column id="h_wrk_fnl_gbn_cd" inputType="text" width="70" value="" blockSelect="false" displayMode="label"
+								removeBorderStyle="false" hidden="true">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="faq_num" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="faq_nm" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="req_nm" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label"
+								hidden="true">
+							</w2:column>
+							<w2:column id="dday_gbn_nm" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label"
+								hidden="true">
+							</w2:column>
+							<w2:column id="faq_usr_id" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="faq_dt" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="wrk_nm" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="wrk_start_date" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="wrk_end_date" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="attch_yn" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label"
+								hidden="true">
+							</w2:column>
+							<w2:column id="wrk_fnl_gbn_nm" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="faq_id" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label"
+								hidden="true">
+							</w2:column>
+							<w2:column id="wrk_fnl_gbn_cd" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label"
+								hidden="true">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<recordSheet>
+	<excel>
+		<template>http://[LOCALIP]:8080</template>
+	</excel>
+</recordSheet>

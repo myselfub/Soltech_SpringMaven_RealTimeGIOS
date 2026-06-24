@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" id="eventList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="no" name="NO"></w2:column>
+						<w2:column dataType="text" id="date_last" name="일시"></w2:column>
+						<w2:column dataType="text" id="msg" name="메시지"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="map" id="paging">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="pageNo" name="페이지번호"></w2:column>
+						<w2:column dataType="text" id="totalCount" name="총게시물개수"></w2:column>
+						<w2:column dataType="text" id="pagePerPage" name="페이지항목수"></w2:column>
+						<w2:column dataType="text" id="rowPerPage" name="표시게시물수"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var radGbnVal;
+	var fromVal;
+	var toVal;
+	var msgVal;
+
+	scwin.onpageload = function() {
+		radGbn.click(0);
+		var size = common_js.getContentAbleSize($p.getFrameId());
+		grdEvent.setStyle("height", size.height - 3 - document.getElementById(pgEvent.id).offsetHeight - 50 + "px");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_searchEventList = function(radGbn, from, to, msg, pageNo) {
+		var submissionObj = {
+			id : "searchEventList",
+			target : "data:json,eventList",
+			action : "/al/al020200?searchFrom=" + from + "&searchTo=" + to
+				+ "&radGbn=" + radGbn + "&msg=" + msg + "&pageNo=" + pageNo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_resCount = function(radGbn, from, to, msg) {
+		var submissionObj = {
+			id : "resCount",
+			target : "data:json,paging",
+			action : "/al/alEventCount?searchFrom=" + from + "&searchTo=" + to
+				+ "&radGbn=" + radGbn + "&msg=" + msg,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var count = paging.getAllJSON();
+				pgEvent.setCount(Math.ceil(count[0].totalCount / count[0].rowPerPage));
+				var pageNo = pgEvent.getSelectedIndex();
+				scwin.mk_searchEventList(radGbnVal, fromVal, toVal, msgVal,
+						pageNo);
+				$p.executeSubmission("searchEventList");
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		radGbnVal = radGbn.getValue();
+		fromVal = searchFrom.getFormattedValue();
+		toVal = searchTo.getFormattedValue();
+		msgVal = msg.getValue();
+		scwin.mk_resCount(radGbnVal, fromVal, toVal, msgVal);
+		$p.executeSubmission("resCount");
+	};
+
+	scwin.pgEvent_onchange = function(current, before) {
+		var pageNo = pgEvent.getSelectedIndex();
+		scwin.mk_searchEventList(radGbnVal, fromVal, toVal, msgVal, pageNo);
+		$p.executeSubmission("searchEventList");
+	};
+
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="search-box">
+			<xf:group tagname="dl">
+				<xf:group class="width-15" tagname="dt">
+					<w2:span label="구분"></w2:span>
+				</xf:group>
+				<xf:group class="width-75" tagname="dd">
+					<xf:select1 id="radGbn" class="width-100 height-100" appearance="full" renderType="radiogroup" rows="1" selectedIndex="-1">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[9개댐]]></xf:label>
+								<xf:value><![CDATA[09]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[16개보/중소규모댐]]></xf:label>
+								<xf:value><![CDATA[04]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+			</xf:group>
+			<xf:group tagname="dl">
+				<xf:group class="width-15" tagname="dt">
+					<w2:span label="조회일"></w2:span>
+				</xf:group>
+				<xf:group class="width-75" tagname="dd">
+					<w2:inputCalendar id="searchFrom" class="ica width-45" calendarValueType="yearMonthDate" focusOnDateSelect="false"
+						footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+					</w2:inputCalendar>
+					<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+					<w2:inputCalendar id="searchTo" class="ica width-45" calendarValueType="yearMonthDate" focusOnDateSelect="false"
+						footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+					</w2:inputCalendar>
+				</xf:group>
+			</xf:group>
+			<xf:group tagname="dl">
+				<xf:group class="width-15" tagname="dt">
+					<w2:span label="메세지"></w2:span>
+				</xf:group>
+				<xf:group class="width-55" tagname="dd">
+					<xf:input id="msg" class="ibx" adjustMaxLength="false"></xf:input>
+				</xf:group>
+				<xf:group class="btn-wrap float-r" tagname="dd">
+					<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+						<xf:group class="icon-search-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="조회"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box">
+			<w2:gridView id="grdEvent" class="width-100" readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false" dataList="data:eventList"
+				autoFit="allColumn" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF">
+				<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header>
+					<w2:row>
+						<w2:column id="h_no" value="NO" inputType="text" width="50" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="h_date_last" value="일시" inputType="text" width="150" removeBorderStyle="false" blockSelect="false"
+							displayMode="label">
+						</w2:column>
+						<w2:column id="h_msg" value="메시지" inputType="text" width="300" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody>
+					<w2:row>
+						<w2:column id="no" inputType="text" width="50" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="date_last" inputType="text" width="150" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="msg" inputType="text" width="300" removeBorderStyle="false" blockSelect="false" displayMode="label"
+							textAlign="left">
+						</w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+		</xf:group>
+		<w2:pageList id="pgEvent" pageSize="10" displayButtonType="display" displayFormat="#" displaySearchbox="true"
+			ev:onchange="scwin.pgEvent_onchange" renderType="list">
+		</w2:pageList>
+	</body>
+</html>

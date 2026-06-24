@@ -1,0 +1,39 @@
+@CHARSET "UTF-8";
+
+#table-main {
+	table-layout: fixed;
+	width: 100%;
+	height: 85vh;
+}
+
+#table-main th, #table-main td:not([class^="w2selectbox_"]), #tagListTable td, #tagListTable td,
+	#table-tagAttr th, #table-tagAttr td {
+	border: 0px solid #000000;
+}
+
+#taginfo th, #taginfo td {
+	padding: 0px 0px 8px 0px;
+}
+
+#sub-title {
+	margin-top: 10px;
+	margin-bottom: 0px;
+}
+
+.jsgrid-pager {
+	padding: 0.3em 0;
+	font-size: 75%;
+	text-align: center;
+}
+
+.jsgrid-header-cell {
+	padding: 0.4rem 0.4rem;
+}
+
+.jsgrid-header-cell {
+	padding: 0.4rem 0.4rem;
+}
+
+.jsgrid-cell {
+	padding: 0.45rem 0.45rem;
+}

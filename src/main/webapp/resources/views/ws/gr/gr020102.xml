@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="swDetail" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="SW_CLASS" name="SW_CLASS" dataType="text"></w2:key>
+						<w2:key id="SW_NAME" name="SW_NAME" dataType="text"></w2:key>
+						<w2:key id="PURCHASE_DATE" name="PURCHASE_DATE" dataType="text"></w2:key>
+						<w2:key id="INSTALL_DATE" name="INSTALL_DATE" dataType="text"></w2:key>
+						<w2:key id="GBN_CODE" name="GBN_CODE" dataType="text"></w2:key>
+						<w2:key id="PLANT_CODE_CHAR" name="PLANT_CODE_CHAR" dataType="text"></w2:key>
+						<w2:key id="INSTALL_SYSTEM" name="INSTALL_SYSTEM" dataType="text"></w2:key>
+						<w2:key id="INSTALL_QUANTITY" name="INSTALL_QUANTITY" dataType="text"></w2:key>
+						<w2:key id="LICENSE_TYPE" name="LICENSE_TYPE" dataType="text"></w2:key>
+						<w2:key id="LICENSE_KEY" name="LICENSE_KEY" dataType="text"></w2:key>
+						<w2:key id="LICENSE_TERM" name="LICENSE_TERM" dataType="text"></w2:key>
+						<w2:key id="INS_DATE" name="INS_DATE" dataType="text"></w2:key>
+						<w2:key id="UPD_DATE" name="UPD_DATE" dataType="text"></w2:key>
+						<w2:key id="NOTE" name="NOTE" dataType="text"></w2:key>
+						<w2:key id="SW_ID" name="SW_ID" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data></w2:data>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subSwModify" ref="data:json,swDetail" action="/gr/gr020100" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submitdone="scwin.subSwModify_submitdone">
+			</xf:submission>
+			<xf:submission id="subSwDelete" action="/gr/gr020100" encoding="UTF-8" ev:submitdone="scwin.subSwDelete_submitdone"
+				mediatype="application/json" method="delete" mode="asynchronous" processMsg="삭제 중입니다." ref="data:json,swDetail">
+			</xf:submission>
+		</xf:model>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+
+	/*
+	 ** 소프트웨어 상세 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subSwDetail
+	 * @param {string} swId : 소프트웨어ID
+	 * @returns {}
+	 */
+	scwin.mk_subSwDetail = function(swId) {
+		let submissionObj = {
+			id : "subSwDetail",
+			target : "data:json,swDetail",
+			action : "/gr/gr020100/detail?swId=" + swId,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.onpageload = function() {
+		grComm.initGbnCode("G070000", scwin.$w.getFrameId() + "_sbxGnrCd");
+		grComm.initPlantCode("G070000", scwin.$w.getFrameId() + "_sbxWpCd");
+
+		sbxGnrCd.setSelectedIndex(0);
+		sbxWpCd.setSelectedIndex(0);
+
+		var swId = $p.getParameter("paramJson").swId;
+		swDetail.set("SW_ID", swId);
+		scwin.mk_subSwDetail(swId);
+
+		$p.executeSubmission("subSwDetail");
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	/*
+	 ** 데이터 검증 함수
+	 * 
+	 * @function scwin.validateRegistData
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.validateRegistData = function(e) {
+		if (iptSwGb.getValue() == "") {
+			alert("소프트웨어구분을 입력하세요.");
+			iptSwGb.focus();
+			return;
+		}
+		if (iptSwNm.getValue() == "") {
+			alert("소프트웨어명을 입력하세요.");
+			iptSwNm.focus();
+			return;
+		}
+		if (iptInstSys.getValue() == "") {
+			alert("설치 시스템을 입력하세요.");
+			iptInstSys.focus();
+			return;
+		}
+		if (iptInstCnt.getValue() == "") {
+			alert("설치 수량을 입력하세요.");
+			iptInstCnt.focus();
+			return;
+		}
+		if (iptLcsKeyType.getValue() == "") {
+			alert("라이센스 키 타입을 입력하세요.");
+			iptLcsKeyType.focus();
+			return;
+		}
+		return true;
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subSwModify_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subSwModify_submitdone = function(e) {
+		var opener = parent.opener || parent;
+
+		alert("저장되었습니다.");
+		opener.closePopup("swModify");
+	};
+
+	/*
+	 ** 발전구분 selectbox change 이벤트
+	 * 사업장 selectbox 아이템 변경
+	 * 
+	 * @function
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxGnrCd_onchange = function() {
+		var gbn_code = sbxGnrCd.getValue();
+		var plant_code_char = $p.getComponentById("sbxWpCd");
+
+		sbxWpCd.removeAll(true);
+
+		grComm.initGbnCodeDetail("G070000", gbn_code, scwin.$w.getFrameId() + "_sbxWpCd");
+		sbxWpCd.setSelectedIndex(0);
+	};
+
+	/*
+	 ** 저장 버튼 click 이벤트
+	 * 수정 submit 실행
+	 * 
+	 * @function scwin.btnSave_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSave_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			$p.executeSubmission("subSwModify");
+		}
+	};
+
+	/*
+	 ** 삭제 버튼 click 이벤트
+	 * 삭제 submit 실행
+	 * 
+	 * @function scwin.btnDelete_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnDelete_onclick = function(e) {
+		if (confirm("해당 정보를 삭제하시겠습니까?")) {
+			var delPrompt = prompt('삭제를 원하시면 "delete"를 입력해 주시기 바랍니다.',"");
+			if ("delete" == delPrompt) {
+				$p.executeSubmission("subSwDelete");
+			}
+		}
+	};
+
+	/*
+	 ** 취소 버튼 click 이벤트
+	 * 팝업창 닫기
+	 * 
+	 * @function scwin.btnCancel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	scwin.subSwDelete_submitdone = function(e) {
+		var opener = parent.opener || parent;
+
+		alert("삭제되었습니다.");
+		opener.closePopup("swModify");
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="소프트웨어 수정"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group>
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" class="single_th" style="width:25%;"></xf:group>
+						<xf:group tagname="col" style="width:75%;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							소프트웨어구분
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="iptSwGb" class="ibx" adjustMaxLength="false" ref="data:swDetail.SW_CLASS" style="width:100%;">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							소프트웨어명
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="iptSwNm" class="ibx" adjustMaxLength="false" ref="data:swDetail.SW_NAME" style="width:100%;">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr" style=";">
+						<xf:group class="w2tb_th" tagname="th">
+							구입일자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<w2:inputCalendar id="dtPurchase" class="ica" calendarValueType="yearMonthDate" displayFormat="yyyy/MM/dd"
+								focusOnDateSelect="false" footerDiv="false" ref="data:swDetail.PURCHASE_DATE" renderDiv="true" renderType="component" rightAlign="false"
+								style="width:100%;">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							설치일자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<w2:inputCalendar id="dtInstall" class="ica" calendarValueType="yearMonthDate" displayFormat="yyyy/MM/dd"
+								focusOnDateSelect="false" footerDiv="false" ref="data:swDetail.INSTALL_DATE" renderDiv="true" renderType="component" rightAlign="false"
+								style="width:100%;">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">설치&amp;nbsp;위치
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="sbxGnrCd" class="sbx margin-r-5p" chooseOption="false" submenuSize="auto" visibleRowNum="25" allOption="false"
+								disabled="false" direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" ref="data:swDetail.GBN_CODE"
+								ev:onchange="scwin.sbxGnrCd_onchange" style="width:49%;">
+							</xf:select1>
+							<xf:select1 id="sbxWpCd" class="sbx" allOption="false" appearance="minimal" chooseOption="false" direction="auto"
+								disabled="false" disabledClass="w2selectbox_disabled" submenuSize="auto" visibleRowNum="25" ref="data:swDetail.PLANT_CODE_CHAR"
+								style="width:49%;">
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">설치&amp;nbsp;시스템
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="iptInstSys" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:swDetail.INSTALL_SYSTEM"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">설치&amp;nbsp;수량
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="iptInstCnt" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:swDetail.INSTALL_QUANTITY"
+								dataType="number"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">라이센스&amp;nbsp;키&amp;nbsp;타입
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="iptLcsKeyType" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:swDetail.LICENSE_TYPE"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">라이센스&amp;nbsp;키
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="iptLcsKey" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:swDetail.LICENSE_KEY"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">라이센스&amp;nbsp;기간
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="iptLcsDt" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:swDetail.LICENSE_TERM"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							생성일자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="iptInsDt" class="ibx" adjustMaxLength="false" ref="data:swDetail.INS_DATE" style="width:100%;" disabled="true">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							수정일자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="iptUptDt" class="ibx" adjustMaxLength="false" ref="data:swDetail.UPD_DATE" style="width:100%;" disabled="true"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr" style="height:150px;">
+						<xf:group class="w2tb_th" tagname="th">업그레이드&amp;nbsp;내역
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:textarea id="taNote" ref="data:swDetail.NOTE" style="width:100%;height:100%;"></xf:textarea>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-gr">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+					<xf:group class="icon-delete-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="삭제"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,1259 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/su/su03.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="faqDetail" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="FAQ_ID" name="FAQ_ID" dataType="text"></w2:key>
+						<w2:key id="DDAY_GBN_CD" name="DDAY_GBN_CD" dataType="text"></w2:key>
+						<w2:key id="FAQ_CNTS" name="FAQ_CNTS" dataType="text"></w2:key>
+						<w2:key id="FAQ_DT" name="FAQ_DT" dataType="text"></w2:key>
+						<w2:key id="DUE_DT" name="완료 예정일" dataType="text"></w2:key>
+						<w2:key id="FAQ_NM" name="FAQ_NM" dataType="text"></w2:key>
+						<w2:key id="FAQ_USR_ID" name="FAQ_USR_ID" dataType="text"></w2:key>
+						<w2:key id="FAQ_USR_NO" name="FAQ_USR_NO" dataType="text"></w2:key>
+						<w2:key id="REQ_ATTCH_NM" name="REQ_ATTCH_NM" dataType="text"></w2:key>
+						<w2:key id="REQ_ATTCH_PTH_NM" name="REQ_ATTCH_PTH_NM" dataType="text"></w2:key>
+						<w2:key id="RST_ATTCH_NM" name="RST_ATTCH_NM" dataType="text"></w2:key>
+						<w2:key id="RST_ATTCH_PTH_NM" name="RST_ATTCH_PTH_NM" dataType="text"></w2:key>
+						<w2:key id="RSLT_CNTS" name="RSLT_CNTS" dataType="text"></w2:key>
+						<w2:key id="WRK_DT" name="WRK_DT" dataType="text"></w2:key>
+						<w2:key id="WRK_FNL_GBN_CD" name="WRK_FNL_GBN_CD" dataType="text"></w2:key>
+						<w2:key id="WRK_FNL_GBN_NM" name="WRK_FNL_GBN_NM" dataType="text"></w2:key>
+						<w2:key id="WRK_NM" name="WRK_NM" dataType="text"></w2:key>
+						<w2:key id="MJR_REQ_CL_CODE" name="MJR_REQ_CL_CODE" dataType="text"></w2:key>
+						<w2:key id="MJR_REQ_CODE_ID" name="MJR_REQ_CODE_ID" dataType="text"></w2:key>
+						<w2:key id="MDL_REQ_CL_CODE" name="MDL_REQ_CL_CODE" dataType="text"></w2:key>
+						<w2:key id="MDL_REQ_CODE_ID" name="MDL_REQ_CODE_ID" dataType="text"></w2:key>
+						<w2:key id="MNR_REQ_CL_CODE" name="MNR_REQ_CL_CODE" dataType="text"></w2:key>
+						<w2:key id="MNR_REQ_CODE_ID" name="MNR_REQ_CODE_ID" dataType="text"></w2:key>
+						<w2:key id="MJR_EQP_CL_CODE" name="MJR_EQP_CL_CODE" dataType="text"></w2:key>
+						<w2:key id="MJR_EQP_CODE_ID" name="MJR_EQP_CODE_ID" dataType="text"></w2:key>
+						<w2:key id="MDL_EQP_CL_CODE" name="MDL_EQP_CL_CODE" dataType="text"></w2:key>
+						<w2:key id="MDL_EQP_CODE_ID" name="MDL_EQP_CODE_ID" dataType="text"></w2:key>
+						<w2:key id="MNR_EQP_CL_CODE" name="MNR_EQP_CL_CODE" dataType="text"></w2:key>
+						<w2:key id="MNR_EQP_CODE_ID" name="MNR_EQP_CODE_ID" dataType="text"></w2:key>
+						<w2:key id="DEFAULT_CODE_NM" name="DEFAULT_CODE_NM" dataType="text"></w2:key>
+						<w2:key id="INS_ID" name="INS_ID" dataType="text"></w2:key>
+						<w2:key id="UPD_ID" name="UPD_ID" dataType="text"></w2:key>
+						<w2:key id="ISCHANGEDREQFILE" name="ISCHANGEDREQFILE" dataType="text"></w2:key>
+						<w2:key id="ISCHANGEDRSTFILE" name="ISCHANGEDRSTFILE" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data></w2:data>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subInsertFaq" ref="data:json,faqDetail" action="/su/su030001" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.subInsertFaq_submitdone" ev:submiterror="scwin.subInsertFaq_submiterror"
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="subDeleteFaq" ref="data:json,faqDetail" action="/su/su030001" method="delete" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submitdone="scwin.subDeleteFaq_submitdone" ev:submiterror="scwin.subDeleteFaq_submiterror"
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="subUpdateState" ref="data:json,faqDetail" action="/su/su030001-state" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submitdone="scwin.subUpdateState_submitdone" ev:submiterror="scwin.subUpdateState_submiterror"
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="subUpdateFaq" ref="data:json,faqDetail" action="/su/su030001" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submitdone="scwin.subUpdateFaq_submitdone" ev:submiterror="scwin.subUpdateFaq_submiterror"
+				abortTrigger="">
+			</xf:submission>
+			<xf:submission id="subInsertFaqConfirm" ref="data:json,faqDetail" action="/su/su030001-confirm" method="post"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.subInsertFaqConfirm_submitdone"
+				ev:submiterror="scwin.subInsertFaqConfirm_submiterror">
+			</xf:submission>
+		</xf:model>
+		<!-- <script src="/resources/js/ckeditor5/build/ckeditor.js"></script> -->
+		<script src="/resources/js/ckeditor/ckeditor.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var initCd = true;
+	var usrId = sessionStorage.usr_id;
+	var empNo = sessionStorage.emp_no;
+	var faqAdminAuth = "N";
+	var faqWorkerAuth = "";
+	var disableReq = false;
+	var disablePrcs = false;
+	var popupState = "";
+	var dueDt = "";
+
+	var strToday = "";
+	var strYear = "";
+	var strMonth = "";
+	var strDate = "";
+
+	var strReqFile = "";
+	var strRstFile = "";
+	var strReqFilePath = "";
+	var strRstFilePath = "";
+
+	var reqFileIn = false;
+	var rstFileIn = false;
+
+	scwin.onpageload = function() {
+		var faqId = $p.getParameter("paramJson").faqId;
+		var wrkFnlGbnCode = $p.getParameter("paramJson").wrkFnlGbnCode;
+		var faqUsrId = $p.getParameter("paramJson").faqUsrId;
+		faqAdminAuth = $p.getParameter("paramJson").faqAdminAuth;
+		faqWorkerAuth = $p.getParameter("paramJson").faqWorkerAuth;
+
+		scwin.setTitle(faqId, wrkFnlGbnCode, faqUsrId, faqAdminAuth);
+		scwin.setCustomStyle(faqId, wrkFnlGbnCode, faqUsrId, faqAdminAuth);
+
+		//---------- textarea 설정 START------------------
+		CKEDITOR.basePath = "/resources/js/ckeditor/";
+		CKEDITOR.replace($p.getFrameId() + "_txaContent",{
+			customConfig : "/resources/js/ckeditor/config.js",
+			height: 400,
+			//width:850,
+			enterMode : CKEDITOR.ENTER_P, // 엔터키를 <p> 로 적용함.
+			shiftEnterMode : CKEDITOR.ENTER_BR, // 쉬프트 + 엔터를<br> 로 적용함.
+			toolbarCanCollapse : true,
+			removePlugins : "elementspath", // DOM 출력하지 않음
+			resize_enabled : false
+		});
+
+		CKEDITOR.replace($p.getFrameId() + "_txaResult",{
+			customConfig : "/resources/js/ckeditor/config.js",
+			height: 400,
+			//width:850,
+			enterMode : CKEDITOR.ENTER_P, // 엔터키를 <p> 로 적용함.
+			shiftEnterMode : CKEDITOR.ENTER_BR, // 쉬프트 + 엔터를<br> 로 적용함.
+			toolbarCanCollapse : true,
+			removePlugins : "elementspath", // DOM 출력하지 않음
+			resize_enabled : false
+		});
+		/*
+		const contentEditor1 = new CKSource.EditorWatchdog();
+		window.contentEditor1 = contentEditor1;
+		contentEditor1.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+					writer.setAttribute("contenteditable", (disableReq ? "false" : "true"), editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		contentEditor1.setDestructor(editor => {
+			return editor.destroy();
+		});
+		contentEditor1.on("error", handleError);
+
+		contentEditor1.create(document.getElementById($p.getFrameId() + "_txaContent"), {
+			licensecontentEditorextraPlugins: ["Enter"],
+			removePlugins: ["Markdown"]
+		}).catch(handleError);
+
+		const contentEditor2 = new CKSource.EditorWatchdog();
+		window.contentEditor2 = contentEditor2;
+		contentEditor2.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+					writer.setAttribute("contenteditable", (disablePrcs ? "false" : "true"), editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		contentEditor2.setDestructor(editor => {
+			return editor.destroy();
+		});
+		contentEditor2.on("error", handleError);
+
+		contentEditor2.create(document.getElementById($p.getFrameId() + "_txaResult"), {
+			licensecontentEditorextraPlugins: ["Enter"],
+			removePlugins: ["Markdown"]
+		}).catch(handleError);
+
+		function handleError(error) {
+			console.error(error);
+		}
+		*/
+		//----------- textarea 설정 END-------------------
+		setTimeout(function() {
+			scwin.initSuCdSub("K10000", "sbxMjrReqClCode");
+			initCd = false;
+			scwin.initSuCdSub("M10000", "sbxMjrEqpClCode");
+			scwin.setChooseOption(0);
+
+			if (faqId != "" && faqId != undefined && faqId != null) {
+				scwin.mk_subFaqDetail(faqId);
+				faqDetail.set("FAQ_ID", faqId);
+				$p.executeSubmission("subFaqDetail");
+				popupState = "update";
+			} else {
+				ibxWrkFnlGbnCode.setValue("작업요청 등록");
+				ibxRequestor.setValue(usrId);
+				popupState = "insert";
+				//radDdayGbnCode.setSelectedIndex(2);
+				radDdayGbnCode.click(2);
+			}
+
+			strToday = icaWkDt.getValue();
+			strYear = strToday.substr(0, 4);
+			strMonth = strToday.substr(4, 2);
+			strDate = strToday.substr(6, 2);
+
+			var selector = document.querySelectorAll(".w2radio_label");
+			for (emt of selector) {
+				emt.style.fontSize = "12px";
+			}
+		}, 500);
+	};
+
+	scwin.setWorkState = function(stateCode) {
+		if (faqAdminAuth == "Y") {
+			if (stateCode == "00") {
+				$p.getComponentById("tbxInspector").setLabel("감독관 확인");
+				$p.getComponentById("btnInspector").removeClass("display-none");
+			}
+			if (stateCode == "01") {
+				$p.getComponentById("tbxStart").setLabel("작업 시작");
+				$p.getComponentById("btnStart").removeClass("display-none");
+			}
+			if (stateCode == "01" || stateCode == "02" || stateCode == "06") {
+				$p.getComponentById("tbxComplete").setLabel("완료 처리");
+				$p.getComponentById("tbxDelay").setLabel("보류 처리");
+				$p.getComponentById("tbxNone").setLabel("불가 처리");
+				$p.getComponentById("btnComplete").removeClass("display-none");
+				$p.getComponentById("btnDelay").removeClass("display-none");
+				$p.getComponentById("btnNone").removeClass("display-none");
+			}
+			if (stateCode == "04") {
+				$p.getComponentById("tbxStart").setLabel("작업 시작");
+				$p.getComponentById("tbxNone").setLabel("불가 처리");
+				$p.getComponentById("btnStart").removeClass("display-none");
+				$p.getComponentById("btnNone").removeClass("display-none");
+			}
+			if (stateCode == "03") {
+				$p.getComponentById("grpState").addClass("display-none");
+			}
+		} else {
+			if (stateCode == "06" && sessionStorage.usr_id == $p.getParameter("paramJson").faqUsrId) {
+				$p.getComponentById("tbxComplete").setLabel("완료 처리");
+				$p.getComponentById("tbxDelay").setLabel("보류 처리");
+				$p.getComponentById("btnComplete").removeClass("display-none");
+				$p.getComponentById("btnDelay").removeClass("display-none");
+			} else {
+				$p.getComponentById("grpState").addClass("display-none");
+			}
+		}
+	};
+
+	/*
+	 ** 기술지원 요청 상세 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subFaqDetail
+	 * @param {string} faqId : faq번호
+	 * @returns {}
+	 */
+	scwin.mk_subFaqDetail = function(faqId) {
+		let submissionObj = {
+			id : "subFaqDetail",
+			target : "data:json,faqDetail",
+			action : "/su/su030001?searchFaqId=" + faqId,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var faqData = e.responseJSON.faqDetail;
+
+				sbxMjrReqClCode.setValue(faqData.MJR_REQ_CODE_ID);
+				sbxMdlReqClCode.setValue(faqData.MDL_REQ_CODE_ID);
+				sbxMnrReqClCode.setValue(faqData.MNR_REQ_CODE_ID);
+				sbxMjrEqpClCode.setValue(faqData.MJR_EQP_CODE_ID);
+				sbxMdlEqpClCode.setValue(faqData.MDL_EQP_CODE_ID);
+				sbxMnrEqpClCode.setValue(faqData.MNR_EQP_CODE_ID);
+				if (sbxMnrEqpClCode.getValue() == "9") {
+					ibxMnrEqpClCode.setValue(faqData.MNR_EQP_CODE_ID);
+				}
+
+				if (faqData.FAQ_CNTS) {
+					//var contentEditor1Text = common_js.ckEditorTextChange(faqData.FAQ_CNTS, "html");
+					//contentEditor1.editor.setData(contentEditor1Text);
+
+					//ckEditor5//contentEditor1.editor.setData(faqData.FAQ_CNTS);
+					CKEDITOR.instances.mf_txaContent.setData(faqData.FAQ_CNTS.replaceAll("  ", "&nbsp; "));
+				}
+				if (faqData.RSLT_CNTS) {
+					//var contentEditor2Text = common_js.ckEditorTextChange(faqData.RSLT_CNTS, "html");
+					//contentEditor2.editor.setData(contentEditor2Text);
+
+					//ckEditor5//contentEditor2.editor.setData(faqData.RSLT_CNTS);
+					CKEDITOR.instances.mf_txaResult.setData(faqData.RSLT_CNTS.replaceAll("  ", "&nbsp; "));
+				}
+				if (faqData.WRK_FNL_GBN_CD) {
+					scwin.setWorkState(faqData.WRK_FNL_GBN_CD);
+				}
+				if (faqData.WRK_FNL_GBN_CD == "01") {
+					btnConfirm.addClass("display-none");
+				} else {
+					if (faqWorkerAuth == "PM" || faqWorkerAuth == "PL") {
+						btnConfirm.removeClass("display-none");
+					}
+				}
+
+				if (faqData.REQ_ATTCH_NM) {
+					$p.dynamicCreate("achDownReqFile", "anchor", {
+						style : "width:100%;margin-top:18px;font-size:13px;overflow:visible;"
+					}, grpDownReqFile);
+					var filePath = faqData.REQ_ATTCH_PTH_NM.split("\\");
+					if (filePath[1] == "fakepath") {
+						achDownReqFile.setHref("/su/su-file-down?fileName=" + faqData.REQ_ATTCH_NM);
+					} else {
+						filePath = faqData.REQ_ATTCH_PTH_NM.split("/");
+						achDownReqFile.setHref("/su/su-file-down?fileName=" + filePath[filePath.length-1]);
+					}
+					achDownReqFile.setValue(faqData.REQ_ATTCH_NM);
+
+					$p.getComponentById("grpDownReqFile").setStyle("height", "auto");
+				}
+				if (faqData.RST_ATTCH_NM) {
+					$p.dynamicCreate("achDownRstFile", "anchor", {
+						style : "width:100%;margin-top:18px;font-size:13px;overflow:visible;"
+					}, grpDownRstFile);
+					achDownRstFile.setHref("/su/su-file-down?fileName=" + faqData.RST_ATTCH_NM);
+					achDownRstFile.setValue(faqData.RST_ATTCH_NM);
+
+					//$p.getComponentById("grpDownImg1").setStyle("height", "auto");
+					$p.getComponentById("grpDownRstFile").setStyle("height", "auto");
+				}
+
+				//if (faqData.DUE_DT) {
+				//	dueDt = faqData.WRK_DT.replaceAll("-", "");
+				//}
+				dueDt = icaReqDate.getValue().replaceAll("-", "");
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 기술지원 요청 파일 삭제 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subFaqFileDelete
+	 * @param {string} target : req혹은 rst 선택
+	 * @returns {}
+	 */
+	scwin.mk_subFaqFileDelete = function(target) {
+		var targetName = "";
+		if (target == "req") {
+			if (!faqDetail.get("REQ_ATTCH_PTH_NM")) {
+				return;
+			}
+			targetName = "요청";
+			faqDetail.set("RST_ATTCH_NM", "");
+			faqDetail.set("RST_ATTCH_PTH_NM", "");
+		} else {
+			if (!faqDetail.get("RST_ATTCH_PTH_NM")) {
+				return;
+			}
+			targetName = "결과";
+			faqDetail.set("REQ_ATTCH_NM", "");
+			faqDetail.set("REQ_ATTCH_PTH_NM", "");
+		}
+		if (!confirm(targetName + " 파일을 삭제하시겠습니까?")) {
+			return;
+		}
+		let submissionObj = {
+			id : "subFaqFileDelete",
+			ref : "data:json,faqDetail",
+			action : "/su/su030001-file-delete",
+			method : "put",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var result = e.responseJSON;
+				if (result.ok) {
+					if (target == "req") {
+						updReqFile.reset();
+						if (achDownReqFile) {
+							achDownReqFile.setValue("");
+						}
+					} else {
+						updRstFile.reset();
+						if (achDownRstFile) {
+							achDownRstFile.setValue("");
+						}
+					}
+				} else {
+					alert(result.msg);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("subFaqFileDelete");
+	};
+
+	/*
+	 ** selectbox 선택 label 변경
+	 * 
+	 * @function scwin.setChooseOption
+	 * @param {string} gbnType
+	 * @returns {}
+	 */
+	scwin.setChooseOption = function(gbnType) {
+		if (gbnType < 1) {
+			scwin.$w.getComponentById("sbxMjrReqClCode").changeChooseOption("", "댐/보");
+		}
+		if (gbnType < 2) {
+			scwin.$w.getComponentById("sbxMdlReqClCode").changeChooseOption("", "본사/권역");
+		}
+		if (gbnType < 3) {
+			scwin.$w.getComponentById("sbxMnrReqClCode").changeChooseOption("", "발전소");
+		}
+		if (gbnType < 4) {
+			scwin.$w.getComponentById("sbxMjrEqpClCode").changeChooseOption("", "대분류");
+		}
+		if (gbnType < 5) {
+			scwin.$w.getComponentById("sbxMdlEqpClCode").changeChooseOption("", "소분류");
+		}
+		if (gbnType < 6) {
+			scwin.$w.getComponentById("sbxMnrEqpClCode").changeChooseOption("", "설비");
+		}
+	};
+
+	/*
+	 ** 상단 title label 변경
+	 * 
+	 * @function scwin.setTitle
+	 * @param {string} faqId
+	 * @param {string} wrkFnlGbnCode
+	 * @param {string} faqUsrId
+	 * @param {string} faqAdminAuth
+	 * @returns {}
+	 */
+	scwin.setTitle = function(faqId, wrkFnlGbnCode, faqUsrId, faqAdminAuth) {
+		if (faqId == "" || faqId == undefined || faqId == null) {
+			spnTitle.setLabel("기술지원 요청 등록");
+			btnDeleteReqFile.removeClass("display-none");
+		} else if (faqAdminAuth == "Y"
+			&& (wrkFnlGbnCode == "01" || wrkFnlGbnCode == "02" || wrkFnlGbnCode == "04")) {
+			spnTitle.setLabel("기술지원 요청 작업상태 변경");
+			btnDeleteRstFile.removeClass("display-none");
+		} else if (faqUsrId == usrId && wrkFnlGbnCode == "01") {
+			spnTitle.setLabel("기술지원 요청 수정");
+			btnDeleteReqFile.removeClass("display-none");
+		} else {
+			spnTitle.setLabel("기술지원 요청 상세");
+		}
+	};
+
+	scwin.setCustomStyle = function(faqId, wrkFnlGbnCode, faqUsrId, faqAdminAuth) {
+		// 요청 내용 disabled
+		if (faqId == "" || faqId == undefined || faqId == null) {
+			disableReq = false;
+		} else if (faqUsrId == usrId && wrkFnlGbnCode == "01") {
+			disableReq = false;
+		} else if (faqAdminAuth == "Y") {
+			disableReq = false;
+		} else {
+			disableReq = true;
+		}
+
+		// 처리 결과 disabled
+		if (faqAdminAuth == "Y" && (wrkFnlGbnCode == "00" || wrkFnlGbnCode == "01" || wrkFnlGbnCode == "02" || wrkFnlGbnCode == "04" || wrkFnlGbnCode == "06")) {
+			disablePrcs = false;
+		} else {
+			disablePrcs = true;
+		}
+
+		scwin.setCompDisalbed(disableReq, disablePrcs);
+	};
+
+	scwin.setCompDisalbed = function(disabled1, disabled2) {
+		sbxMjrReqClCode.setDisabled(disabled1);
+		sbxMdlReqClCode.setDisabled(disabled1);
+		sbxMnrReqClCode.setDisabled(disabled1);
+		sbxMjrEqpClCode.setDisabled(disabled1);
+		sbxMdlEqpClCode.setDisabled(disabled1);
+		sbxMnrEqpClCode.setDisabled(disabled1);
+		ibxMnrEqpClCode.setDisabled(disabled1);
+		radDdayGbnCode.setDisabled(disabled1);
+		ibxTitle.setDisabled(disabled1);
+		updReqFile.setDisabled(disabled1);
+
+		if (disabled1) {
+			$p.getComponentById("btnSave").addClass("display-none");
+			$p.getComponentById("btnDelete").addClass("display-none");
+			$p.getComponentById("btnConfirm").addClass("display-none");
+		}
+
+		ibxWorker.setDisabled(disabled2);
+		icaWkDt.setDisabled(disabled2);
+		updRstFile.setDisabled(disabled2);
+
+		if (disabled2) {
+			$p.getComponentById("icaWkDt").setStyle("width", "100%");
+			$p.getComponentById("achToday").setValue("");
+			$p.getComponentById("achAft1Week").setValue("");
+			$p.getComponentById("achAft2Week").setValue("");
+			$p.getComponentById("achToday").addClass("display-none");
+			$p.getComponentById("achAft1Week").addClass("display-none");
+			$p.getComponentById("achAft2Week").addClass("display-none");
+		}
+	};
+
+	scwin.initSuCdSub = function(clCode, componentId) {
+		if (clCode) {
+			$.ajax({
+				url : "/su/su-code-list",
+				type : "GET",
+				data : {
+					searchClCode : clCode,
+				},
+				dataType : "json",
+				async : false,
+			}).done(function(data) {
+				testCd = data.suCodeList;
+				scwin.$w.getComponentById(componentId).removeAll();
+				scwin.$w.getComponentById(componentId).changeChooseOption("", "선택");
+				for (var i in data.suCodeList) {
+					scwin.$w.getComponentById(componentId).addItem(data.suCodeList[i].code_id,
+						data.suCodeList[i].code_nm);
+				}
+			});
+		}
+	};
+
+	scwin.validateData = function() {
+		if (sbxMjrReqClCode.getValue() == "") {
+			alert("요청분류 [댐/보] 항목을 선택해주세요.");
+			return;
+		}
+		if (sbxMdlReqClCode.getValue() == "") {
+			alert("요청분류 [본사/권역] 항목을 선택해주세요.");
+			return;
+		}
+		if (sbxMnrReqClCode.getValue() == "") {
+			alert("요청분류 [발전소] 항목을 선택해주세요.");
+			return;
+		}
+		if (ibxTitle.getValue() == "") {
+			alert("제목을 입력해주세요.");
+			return;
+		}
+
+		//if (contentEditor1.editor.getData() == "") {
+		if (CKEDITOR.instances.mf_txaContent.getData() == "") {
+			alert("요청내용을 입력해주세요");
+			return;
+		}
+
+		/*
+		if (contentEditor1.editor.getData() == "") {
+			alert("장비분류 직접입력 선택시, 입력항목을 넣어주세요.");
+			return;
+		}
+		*/
+		return true;
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.sbxMjrReqClCode_onchange = function() {
+		scwin.initSuCdSub(sbxMjrReqClCode.getValue(), "sbxMdlReqClCode");
+		if (!initCd) {
+			scwin.setChooseOption(1);
+		}
+	};
+
+	scwin.sbxMdlReqClCode_onchange = function() {
+		scwin.initSuCdSub(sbxMdlReqClCode.getValue(), "sbxMnrReqClCode");
+		scwin.setChooseOption(2);
+	};
+
+	scwin.sbxMjrEqpClCode_onchange = function() {
+		scwin.initSuCdSub(sbxMjrEqpClCode.getValue(), "sbxMdlEqpClCode");
+		scwin.setChooseOption(3);
+	};
+
+	scwin.sbxMdlEqpClCode_onchange = function() {
+		scwin.initSuCdSub(sbxMdlEqpClCode.getValue(), "sbxMnrEqpClCode");
+		if (sbxMdlEqpClCode.getValue() != "") {
+			sbxMnrEqpClCode.addItem("9", "직접입력", sbxMnrEqpClCode.getItemCount(), true);
+		}
+		scwin.setChooseOption(4);
+	};
+
+	scwin.btnSave_onclick = function(e) {
+		if (scwin.validateData()) {
+			faqDetail.set("MJR_REQ_CODE_ID", sbxMjrReqClCode.getValue());
+			faqDetail.set("MDL_REQ_CODE_ID", sbxMdlReqClCode.getValue());
+			faqDetail.set("MDL_REQ_CL_CODE", sbxMdlReqClCode.getValue());
+			faqDetail.set("MNR_REQ_CODE_ID", sbxMnrReqClCode.getValue());
+			faqDetail.set("MNR_REQ_CL_CODE", sbxMnrReqClCode.getValue());
+			faqDetail.set("MJR_EQP_CODE_ID", sbxMjrEqpClCode.getValue());
+			faqDetail.set("MDL_EQP_CODE_ID", sbxMdlEqpClCode.getValue());
+			faqDetail.set("MNR_EQP_CODE_ID", sbxMnrEqpClCode.getValue());
+			//ckEditor5//var txaContentData = contentEditor1.editor.getData();
+			var txaContentData = CKEDITOR.instances.mf_txaContent.getData().replaceAll("&nbsp;"," ");
+
+			//var txaResultData = contentEditor2.editor.getData();
+			var txaResultData = CKEDITOR.instances.mf_txaResult.getData().replaceAll("&nbsp;"," ");
+			faqDetail.set("FAQ_CNTS", txaContentData);
+			faqDetail.set("RSLT_CNTS", txaResultData);
+			if (popupState == "insert") {
+				faqDetail.set("INS_ID", ibxRequestor.getValue());
+				if (confirm("저장하시겠습니까?")) {
+					if (updReqFile.getValue() != "" || updRstFile.getValue() != "") {
+						if (updReqFile.getValue() != "") {
+							strReqFilePath = updReqFile.getValue();
+							updReqFile.submit();
+						} else {
+							reqFileIn = true;
+						}
+						if (updRstFile.getValue() != "") {
+							strRstFilePath = updRstFile.getValue();
+							updRstFile.submit();
+						} else {
+							rstFileIn = true;
+						}
+					} else {
+						$p.executeSubmission("subInsertFaq");
+					}
+				}
+			} else if (popupState == "update") {
+				faqDetail.set("UPD_ID", usrId);
+				if (confirm("저장하시겠습니까?")) {
+					if (updReqFile.getValue() != "" || updRstFile.getValue() != "") {
+						if (updReqFile.getValue() != "") {
+							strReqFilePath = updReqFile.getValue();
+							updReqFile.submit();
+						} else {
+							reqFileIn = true;
+						}
+						if (updRstFile.getValue() != "") {
+							strRstFilePath = updRstFile.getValue();
+							updRstFile.submit();
+						} else {
+							rstFileIn = true;
+						}
+					} else {
+						$p.executeSubmission("subUpdateFaq");
+					}
+				}
+			}
+		}
+	};
+
+	scwin.btnConfirm_onclick = function(e) {
+		if (scwin.validateData()) {
+			faqDetail.set("MJR_REQ_CODE_ID", sbxMjrReqClCode.getValue());
+			faqDetail.set("MDL_REQ_CODE_ID", sbxMdlReqClCode.getValue());
+			faqDetail.set("MDL_REQ_CL_CODE", sbxMdlReqClCode.getValue());
+			faqDetail.set("MNR_REQ_CODE_ID", sbxMnrReqClCode.getValue());
+			faqDetail.set("MNR_REQ_CL_CODE", sbxMnrReqClCode.getValue());
+			faqDetail.set("MJR_EQP_CODE_ID", sbxMjrEqpClCode.getValue());
+			faqDetail.set("MDL_EQP_CODE_ID", sbxMdlEqpClCode.getValue());
+			faqDetail.set("MNR_EQP_CODE_ID", sbxMnrEqpClCode.getValue());
+			//ckEditor5//var txaContentData = contentEditor1.editor.getData();
+			//var txaResultData = contentEditor2.editor.getData();
+			//var txaResultData = CKEDITOR.instances.mf_txaResult.getData().replaceAll("&nbsp;"," ");;
+			faqDetail.set("UPD_ID", usrId);
+			if (confirm("완료처리 요청을 하시겠습니까?")) {
+				if (updReqFile.getValue() != "" || updRstFile.getValue() != "") {
+					if (updReqFile.getValue() != "") {
+						strReqFilePath = updReqFile.getValue();
+						updReqFile.submit();
+					} else {
+						reqFileIn = true;
+					}
+					if (updRstFile.getValue() != "") {
+						strRstFilePath = updRstFile.getValue();
+						updRstFile.submit();
+					} else {
+						rstFileIn = true;
+					}
+				} else {
+					$p.executeSubmission("subInsertFaqConfirm");
+				}
+			}
+		}
+	};
+
+	scwin.sbxMnrEqpClCode_onchange = function() {
+		if (sbxMnrEqpClCode.getValue() == "9") {
+			ibxMnrEqpClCode.setValue("");
+			$p.getComponentById("ibxMnrEqpClCode").removeClass("display-none");
+		} else {
+			$p.getComponentById("ibxMnrEqpClCode").addClass("display-none");
+		}
+	};
+
+	scwin.subInsertFaq_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert(result.msg);
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.subInsertFaqConfirm_submitdone = function(e) {
+		var result = e.responseJSON;
+
+		if (result.ok) {
+			alert("기술지원 완료처리 요청 메일이 발송되었습니다.");
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	scwin.subInsertFaq_submiterror = function(e) {
+		alert("통신오류가 발생하였습니다.");
+	};
+
+	scwin.subInsertFaqConfirm_submiterror = function(e) {
+		alert("통신오류가 발생하였습니다.");
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		if (confirm("삭제하시겠습니까")) {
+			var delPrompt = prompt('삭제를 원하시면 "delete"를 입력해 주시기 바랍니다.',"");
+			if ("delete" == delPrompt) {
+				$p.executeSubmission("subDeleteFaq");
+			}
+		}
+	};
+
+	scwin.subDeleteFaq_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert("기술지원 요청이 삭제되었습니다.");
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.subDeleteFaq_submiterror = function(e) {
+		alert("통신오류가 발생하였습니다.");
+	};
+
+	scwin.updateState = function(typeCd) {
+		var strMsg = "";
+		switch (typeCd) {
+		case "01":
+			strMsg = "[접수대기]로";
+			break;
+		case "02":
+			strMsg = "[작업시작]으로";
+			break;
+		case "03":
+			strMsg = "[작업완료]로";
+			break;
+		case "04":
+			strMsg = "[작업보류]로";
+			break;
+		case "05":
+			strMsg = "[작업불가]로";
+			break;
+		default:
+			break;
+		}
+
+		if (confirm(strMsg + " 하시겠습니까")) {
+			//var txaResultData = contentEditor2.editor.getData();
+			var txaResultData = CKEDITOR.instances.mf_txaResult.getData().replaceAll("&nbsp;"," ");;
+			faqDetail.set("RSLT_CNTS", txaResultData);
+			faqDetail.set("RST_ATTCH_NM", "");
+			faqDetail.set("RST_ATTCH_PTH_NM", updRstFile.getValue());
+			faqDetail.set("WRK_FNL_GBN_CD", typeCd);
+			//strRstFilePath = updRstFile.getValue();
+			//updRstFile.submit();
+			$p.executeSubmission("subUpdateState");
+		}
+	};
+
+	scwin.subUpdateState_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert("기술지원 요청 상태가 수정되었습니다.");
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.subUpdateState_submiterror = function(e) {
+		alert("통신오류가 발생하였습니다.");
+	};
+
+	scwin.subUpdateFaq_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert("기술지원 요청이 수정되었습니다.");
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.subUpdateFaq_submiterror = function(e) {
+		alert("통신오류가 발생하였습니다.");
+	};
+
+	scwin.btnDeleteReqFile_onclick = function() {
+		scwin.mk_subFaqFileDelete("req");
+	};
+
+	scwin.btnDeleteRstFile_onclick = function() {
+		scwin.mk_subFaqFileDelete("rst");
+	};
+
+	scwin.updReqFile_ondone = function(retXml) {
+		strReqFile = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		faqDetail.set("ISCHANGEDREQFILE", "Y");
+		faqDetail.set("REQ_ATTCH_NM", strReqFile);
+		faqDetail.set("REQ_ATTCH_PTH_NM", strReqFilePath);
+		reqFileIn = true;
+		if (reqFileIn == true && rstFileIn == true) {
+			if (popupState == "insert") {
+				$p.executeSubmission("subInsertFaq");
+			} else if (popupState == "update") {
+				$p.executeSubmission("subUpdateFaq");
+			}
+		} else {
+			return;
+		}
+	};
+
+	scwin.updRstFile_ondone = function(retXml) {
+		strRstFile = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		faqDetail.set("ISCHANGEDRSTFILE", "Y");
+		faqDetail.set("RST_ATTCH_NM", strRstFile);
+		faqDetail.set("RST_ATTCH_PTH_NM", strRstFilePath);
+		rstFileIn = true;
+		if (reqFileIn == true && rstFileIn == true) {
+			if (popupState == "insert") {
+				$p.executeSubmission("subInsertFaq");
+			} else if (popupState == "update") {
+				$p.executeSubmission("subUpdateFaq");
+			}
+		} else {
+			return;
+		}
+	};
+
+	scwin.achToday_onclick = function() {
+		icaWkDt.setValue(strToday);
+	};
+
+	scwin.achAft1Week_onclick = function() {
+		var objCurDate = new Date(strYear, Number(strMonth) - 1, Number(strDate) + 7);
+		var strTempDate = objCurDate.getFullYear()
+			+ ("0" + (objCurDate.getMonth() + 1)).slice(-2)
+			+ ("0" + objCurDate.getDate()).slice(-2);
+		icaWkDt.setValue(strTempDate);
+	};
+
+	scwin.achAft2Week_onclick = function() {
+		var objCurDate = new Date(strYear, Number(strMonth) - 1, Number(strDate) + 14);
+		var strTempDate = objCurDate.getFullYear()
+			+ ("0" + (objCurDate.getMonth() + 1)).slice(-2)
+			+ ("0" + objCurDate.getDate()).slice(-2);
+		icaWkDt.setValue(strTempDate);
+	};
+
+	scwin.btnInspector_onclick = function() {
+		scwin.updateState("01");
+	};
+
+	scwin.btnStart_onclick = function() {
+		scwin.updateState("02");
+	};
+
+	scwin.btnComplete_onclick = function() {
+		scwin.updateState("03");
+	};
+
+	scwin.btnDelay_onclick = function() {
+		scwin.updateState("04");
+	};
+
+	scwin.btnNone_onclick = function() {
+		scwin.updateState("05");
+	};
+
+	// 처리 기한 클릭 이벤트
+	scwin.radDdayGbnCode_onviewchange = function(info) {
+		var offset = 0;
+		if (info.value == "00") {
+			icaDueDate.setReadOnly(false);
+		} else {
+			icaDueDate.setReadOnly(true);
+			if (info.value == "01") {
+				offset = 7;
+			}
+			if (info.value == "02") {
+				offset = 14;
+			}
+			if (info.value == "03") {
+				offset = 30;
+			}
+			if (info.value == "04") {
+				offset = 90;
+			}
+			if (info.value == "05") {
+				offset = 180;
+			}
+		}
+
+		if (!dueDt) {
+			var wrkDt = icaReqDate.getValue();
+			icaDueDate.setValue(common_js.addDay(wrkDt, offset));
+		} else {
+			icaDueDate.setValue(common_js.addDay(dueDt, offset));
+		}
+	};
+
+	// 기타 -> 예정일 설정 이벤트
+	scwin.icaDueDate_onviewchange = function(info) {
+		var faqDt = icaReqDate.getValue();
+		if (info.newValue >= faqDt) {
+			icaDueDate.setValue(info.newValue);
+		} else {
+			alert("예정일을 요청일 이전으로 설정할 수 없습니다.");
+			icaDueDate.setValue(info.oldValue);
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="기술지원 요청" id="spnTitle"></w2:span>
+				</xf:group>
+			</xf:group>
+			<w2:span label="(*)는 기술지원요청 등록 시 필수 항목입니다."></w2:span>
+			<xf:group id="grpState" style="margin:0.5rem 0 0.5rem 0;">
+				<xf:group id="btnInspector" class="btn btn-border-100 display-none" tagname="button" ev:onclick="scwin.btnInspector_onclick">
+					<w2:span id="tbxInspector" class="btn-text"></w2:span>
+				</xf:group>
+				<xf:group id="btnStart" class="btn btn-border-100 display-none" tagname="button" ev:onclick="scwin.btnStart_onclick">
+					<w2:span id="tbxStart" class="btn-text"></w2:span>
+				</xf:group>
+				<xf:group id="btnComplete" class="btn btn-border-100 display-none" tagname="button" ev:onclick="scwin.btnComplete_onclick">
+					<w2:span id="tbxComplete" class="btn-text"></w2:span>
+				</xf:group>
+				<xf:group id="btnDelay" class="btn btn-border-100 display-none" tagname="button" ev:onclick="scwin.btnDelay_onclick">
+					<w2:span id="tbxDelay" class="btn-text"></w2:span>
+				</xf:group>
+				<xf:group id="btnNone" class="btn btn-border-100 display-none" tagname="button" ev:onclick="scwin.btnNone_onclick">
+					<w2:span id="tbxNone" class="btn-text"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group>
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:15%;"></xf:group>
+						<xf:group tagname="col" style="width:35%"></xf:group>
+						<xf:group tagname="col" style="width:15%;"></xf:group>
+						<xf:group tagname="col" style="width:35%"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">*요청&amp;nbsp;분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:select1 id="sbxMjrReqClCode" class="sbx width-100" chooseOption="false" submenuSize="auto" allOption="false" disabled="false"
+								direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxMjrReqClCode_onchange">
+							</xf:select1>
+							<xf:select1 id="sbxMdlReqClCode" class="sbx width-100" allOption="false" appearance="minimal" chooseOption="false"
+								direction="auto" disabled="false" disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxMdlReqClCode_onchange">
+							</xf:select1>
+							<xf:select1 id="sbxMnrReqClCode" class="sbx width-100" allOption="false" appearance="minimal" chooseOption="false"
+								direction="auto" disabled="false" disabledClass="w2selectbox_disabled" submenuSize="auto">
+							</xf:select1>
+						</xf:group>
+						<xf:group tagname="th" class="w2tb_th">
+							장비분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:select1 id="sbxMjrEqpClCode" class="sbx width-100" allOption="false" appearance="minimal" chooseOption="false"
+								direction="auto" disabled="false" disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxMjrEqpClCode_onchange">
+							</xf:select1>
+							<xf:select1 id="sbxMdlEqpClCode" class="sbx width-100" allOption="false" appearance="minimal" chooseOption="false"
+								direction="auto" disabled="false" disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxMdlEqpClCode_onchange">
+							</xf:select1>
+							<xf:select1 id="sbxMnrEqpClCode" class="sbx width-100" allOption="false" appearance="minimal" chooseOption="false"
+								direction="auto" disabled="false" disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxMnrEqpClCode_onchange">
+							</xf:select1>
+							<xf:input id="ibxMnrEqpClCode" class="ibx width-100" disabled="false" ref="data:faqDetail.DEFAULT_CODE_NM">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							요청자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="ibxRequestor" class="width-100" disabled="true" ref="data:faqDetail.FAQ_USR_ID">
+							</xf:input>
+						</xf:group>
+						<xf:group tagname="th" class="w2tb_th">작업&amp;nbsp;상태<w2:attributes></w2:attributes></xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+
+							<xf:input id="ibxWrkFnlGbnCode" class="ibx width-100" disabled="true"
+								ref="data:faqDetail.WRK_FNL_GBN_NM">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">처리&amp;nbsp;기한
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+								<w2:rowspan>2</w2:rowspan>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:rowspan>2</w2:rowspan>
+							</w2:attributes>
+							<xf:select1 id="radDdayGbnCode" class="sbx" renderType="radiogroup" appearance="full"
+								ref="data:faqDetail.DDAY_GBN_CD" ev:onviewchange="scwin.radDdayGbnCode_onviewchange">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[1주일 이내]]></xf:label>
+										<xf:value><![CDATA[01]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[2주일 이내]]></xf:label>
+										<xf:value><![CDATA[02]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[1개월 이내]]></xf:label>
+										<xf:value><![CDATA[03]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[3개월 이내]]></xf:label>
+										<xf:value><![CDATA[04]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[6개월 이내]]></xf:label>
+										<xf:value><![CDATA[05]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[기타]]></xf:label>
+										<xf:value><![CDATA[00]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+						<xf:group tagname="th" class="w2tb_th">요청일<w2:attributes></w2:attributes></xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<w2:inputCalendar id="icaReqDate" class="ica width-100"
+								calendarValueType="yearMonthDate" renderType="component" setCurrentDate="true"
+								ref="data:faqDetail.FAQ_DT" readOnly="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">예정일<w2:attributes></w2:attributes></xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<w2:inputCalendar id="icaDueDate" class="ica width-100"
+								calendarValueType="yearMonthDate" renderType="component"
+								ref="data:faqDetail.DUE_DT" readOnly="true" ev:onviewchange="scwin.icaDueDate_onviewchange" setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							*제목
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="ibxTitle" class="width-100" ref="data:faqDetail.FAQ_NM">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr" style="height:300px;">
+						<xf:group tagname="th" class="w2tb_th">*요청&amp;nbsp;내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:group id="txaContent" class="task-content"></xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">요청&amp;nbsp;파일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>2</w2:rowspan>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>2</w2:rowspan>
+							</w2:attributes>
+							<xf:group id="grdUploadReqFile" style="height:40px;">
+								<w2:upload id="updReqFile" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+									inputStyle="vertical-align:middle;word-wrap:break-word" subDir="su/g1503" ev:ondone="scwin.updReqFile_ondone">
+								</w2:upload><!-- subDir="su" -->
+							</xf:group>
+							<xf:group id="grpDownReqFile" style="overflow:visible;height:auto;"></xf:group>
+							<xf:group id="btnDeleteReqFile" class="btn btn-delete-on display-none" tagname="button" ev:onclick="scwin.btnDeleteReqFile_onclick">
+								<xf:group class="icon-delete-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="삭제"></w2:span>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr"></xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							작업자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:input id="ibxWorker" class="ibx width-100" disabled="false" ref="data:faqDetail.WRK_NM"></xf:input>
+						</xf:group>
+						<xf:group tagname="th" class="w2tb_th">
+							작업일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:inputCalendar id="icaWkDt" class="ica width-100" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+								renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" ref="data:faqDetail.WRK_DT"
+								ev:onchange="scwin.icaWkDt_onchange">
+							</w2:inputCalendar>
+							<w2:anchor id="achToday" outerDiv="false" style="width:100px;height:25px;margin-left:5px;" ev:onclick="scwin.achToday_onclick">
+								<xf:label><![CDATA[오늘]]></xf:label>
+							</w2:anchor>
+							<w2:anchor id="achAft1Week" outerDiv="false" style="width:100px;height:25px;margin-left:5px;" ev:onclick="scwin.achAft1Week_onclick">
+								<xf:label><![CDATA[7일]]></xf:label>
+							</w2:anchor>
+							<w2:anchor id="achAft2Week" outerDiv="false" style="width:100px;height:25px;margin-left:5px;" ev:onclick="scwin.achAft2Week_onclick">
+								<xf:label><![CDATA[2주]]></xf:label>
+							</w2:anchor>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">처리&amp;nbsp;결과
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:group id="txaResult" class="task-content"></xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">결과&amp;nbsp;파일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:group id="grdUploadRstFile" style="height:40px;">
+								<w2:upload id="updRstFile" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+									inputStyle="vertical-align:middle;word-wrap:break-word" subDir="su/g1503" ev:ondone="scwin.updRstFile_ondone">
+								</w2:upload>
+							</xf:group>
+							<xf:group id="grpDownRstFile" style="overflow:visible;height:auto;"></xf:group>
+							<xf:group id="btnDeleteRstFile" class="btn btn-delete-on display-none" tagname="button" ev:onclick="scwin.btnDeleteRstFile_onclick">
+								<xf:group class="icon-delete-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="삭제"></w2:span>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap-bottom">
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+				<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+					<xf:group class="icon-delete-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="삭제"></w2:span>
+				</xf:group>
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnConfirm" class="btn btn-confirm-on btn-border-100 float-r display-none" tagname="button" ev:onclick="scwin.btnConfirm_onclick">
+					<xf:group class="icon-confirm-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="완료처리요청"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

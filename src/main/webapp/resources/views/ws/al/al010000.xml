@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="armList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="no" name="NUM" dataType="text"></w2:column>
+						<w2:column id="date_last" name="일시" dataType="text"></w2:column>
+						<w2:column id="tag_no" name="태그명" dataType="text"></w2:column>
+						<w2:column id="state" name="상태" dataType="text"></w2:column>
+						<w2:column id="msg" name="메세지" dataType="text"></w2:column>
+						<w2:column id="value" name="값" dataType="text"></w2:column>
+						<w2:column id="priority" name="우선순위" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="armList2" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="rnk" dataType="text" name="순위"></w2:column>
+						<w2:column id="act_cnt" dataType="text" name="동작"></w2:column>
+						<w2:column id="dam_gb" dataType="text" name="발전소"></w2:column>
+						<w2:column id="tag_no" dataType="text" name="태그명"></w2:column>
+						<w2:column id="state" dataType="text" name="상태"></w2:column>
+						<w2:column id="value" dataType="text" name="측정값"></w2:column>
+						<w2:column id="a_egudesc" dataType="text" name="단위"></w2:column>
+						<w2:column id="msg" dataType="text" name="DESCRIPTION"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		var now = common_js.parseDate($p.getCurrentServerDate("yyyyMMdd"), "yyyyMMdd");
+		scwin.endTime = common_js.parseDateFormat(now, "yyyy-MM-dd");
+		scwin.strTime = common_js.parseDateFormat(new Date(now.setDate(now.getDate() - 7)), "yyyy-MM-dd");
+		strDate.setLabel("(" + scwin.strTime);
+		endDate.setLabel(scwin.endTime + ")");
+		scwin.observeClassName();
+		scwin.mk_searchArmList();
+		$p.executeSubmission("searchArmList");
+		scwin.mk_searchArmList2();
+		$p.executeSubmission("searchArmList2");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId());
+					grdAlarm.setStyle("height", size.height + "px");
+					grdAlarm2.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_searchArmList = function() {
+		var submissionObj = {
+			id : "searchArmList",
+			target : "data:json,armList",
+			action : "/al/al010000",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_searchArmList2 = function() {
+		var submissionObj = {
+			id : "searchArmList2",
+			target : "data:json,armList2",
+			action : "/al/al010001?searchFrom=" + scwin.strTime + "&searchTo=" + scwin.endTime,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload" class="text-center">
+		<xf:group class="contents-box width-48 display-inline-block">
+			<xf:group class="content-top text-left">
+				<w2:span class="title-top" label="최근 발생 알람"></w2:span>
+			</xf:group>
+			<w2:gridView id="grdAlarm" class="width-100" readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false" dataList="data:armList"
+				rowNumHeaderValue="NO" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" rowNumVisible="true" autoFit="allColumn">
+				<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header>
+					<w2:row>
+						<w2:column id="h_date_last" inputType="text" value="일시" width="140" removeBorderStyle="false" blockSelect="false"
+							displayMode="label">
+						</w2:column>
+						<w2:column id="h_tag_no" inputType="text" value="TAG명" width="160" removeBorderStyle="false" blockSelect="false"
+							displayMode="label">
+						</w2:column>
+						<w2:column id="h_state" inputType="text" value="상태" width="60" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="h_msg" inputType="text" value="메시지" width="380" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="h_value" inputType="text" value="값" width="100" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="h_priority" inputType="text" value="순위" width="60" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody>
+					<w2:row>
+						<w2:column id="date_last" inputType="text" width="140" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="tag_no" inputType="text" width="160" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="state" inputType="text" width="60" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="msg" inputType="text" width="380" removeBorderStyle="false" blockSelect="false" displayMode="label"
+							textAlign="left">
+						</w2:column>
+						<w2:column id="value" inputType="text" width="100" removeBorderStyle="false" blockSelect="false" displayMode="label"
+							textAlign="right">
+						</w2:column>
+						<w2:column id="priority" inputType="text" width="60" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+		</xf:group>
+		<xf:group class="contents-box width-48 display-inline-block">
+			<xf:group class="content-top text-left">
+				<w2:span class="title-top" label="알람발생 TOP 30&amp;ensp;"></w2:span>
+				<w2:span id="strDate"></w2:span>
+				<w2:span label="&amp;nbsp;~&amp;nbsp;"></w2:span>
+				<w2:span id="endDate"></w2:span>
+			</xf:group>
+			<w2:gridView id="grdAlarm2" class="width-100" readOnly="true" autoFit="allColumn" dataList="data:armList2"
+				evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" rowNumHeaderValue="순위" rowNumVisible="true" scrollByColumn="false"
+				scrollByColumnAdaptive="false">
+				<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header>
+					<w2:row>
+						<w2:column id="h_act_cnt" value="발생횟수" inputType="text" width="50" rowSpan="2" blockSelect="false" displayMode="label"
+							removeBorderStyle="false">
+						</w2:column>
+						<w2:column id="h_dam_gb" value="발전소" inputType="text" width="50" rowSpan="2" blockSelect="false" displayMode="label"
+							removeBorderStyle="false">
+						</w2:column>
+						<w2:column id="h_tag_no" value="TAG명" inputType="text" width="120" rowSpan="2" blockSelect="false" displayMode="label"
+							removeBorderStyle="false">
+						</w2:column>
+						<w2:column id="h_state" value="상태" inputType="text" width="50" rowSpan="2" blockSelect="false" displayMode="label"
+							removeBorderStyle="false">
+						</w2:column>
+						<w2:column id="h_a_egudesc" value="단위" inputType="text" width="70" rowSpan="2" blockSelect="false" displayMode="label"
+							removeBorderStyle="false">
+						</w2:column>
+						<w2:column id="h_msg" value="DESCRIPTION" inputType="text" width="255" rowSpan="2" blockSelect="false" displayMode="label"
+							removeBorderStyle="false">
+						</w2:column>
+					</w2:row>
+					<w2:row>
+					</w2:row>
+				</w2:header>
+				<w2:gBody>
+					<w2:row>
+						<w2:column id="act_cnt" inputType="text" width="50" blockSelect="false" displayMode="label" removeBorderStyle="false">
+						</w2:column>
+						<w2:column id="dam_gb" inputType="text" width="50" blockSelect="false" displayMode="label" removeBorderStyle="false">
+						</w2:column>
+						<w2:column id="tag_no" inputType="text" width="120" blockSelect="false" displayMode="label" removeBorderStyle="false">
+						</w2:column>
+						<w2:column id="state" inputType="text" width="50" blockSelect="false" displayMode="label" removeBorderStyle="false">
+						</w2:column>
+						<w2:column id="a_egudesc" inputType="text" width="70" blockSelect="false" displayMode="label" removeBorderStyle="false">
+						</w2:column>
+						<w2:column id="msg" inputType="text" width="255" textAlign="left" blockSelect="false" displayMode="label" removeBorderStyle="false">
+						</w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+		</xf:group>
+	</body>
+</html>

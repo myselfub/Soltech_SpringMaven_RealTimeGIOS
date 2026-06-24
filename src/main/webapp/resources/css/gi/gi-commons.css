@@ -1,0 +1,92 @@
+@CHARSET "UTF-8";
+
+:root {
+	--grd-dynamic-font: 0.82rem;
+	--grd-dynamic-height: calc(var(--default-box-height) - 3px);
+}
+
+.contents-box .w2grid[id^="grdDynamic_"]:not(:last-child) {
+	margin-bottom: 5px;
+}
+
+.w2group[id^="grdDynamic_"].small-grid {
+	display: inline-block;
+	margin-right: 0.5rem;
+	vertical-align: top;
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault thead.gridHeaderTableDefault 
+	tr th.gridHeaderTDDefault div.gi0104_inner_table {
+	display: inline;
+	line-height: 1.65rem;
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault thead.gridHeaderTableDefault 
+	tr th.gridHeaderTDDefault div.gi0104_inner_table span {
+	background: var(--default-black-color);
+	color: var(--default-white-color);
+	border-right: 0.1rem solid var(--default-white-color);
+	border-spacing: 0;
+	padding: 0.1rem 0.5rem 0.1rem 0.5rem;
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault tbody tr td.gridBodyDefault {
+	font-size: var(--grd-dynamic-font);
+	height: var(--grd-dynamic-height);
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault tr th.gridHeaderTDDefault,
+	.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault tbody tr td.grid-row-header {
+	font-size: var(--grd-dynamic-font);
+	height: var(--grd-dynamic-height);
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault thead.gridHeaderTableDefault 
+	tr th.gridHeaderTDDefault.backslash {
+	background:
+		url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" style="background-color:%23F4F7FC;"><line x1="0" y1="0" x2="100%" y2="100%" stroke="%23D0D0D0" /></svg>');
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault tbody tr td div.gi0104_inner_table {
+	display: inline;
+	line-height: 1.55rem;
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault tbody tr td div.gi0104_inner_table span {
+	background: var(--default-white-color);
+	color: var(--default-black-color);
+	border: 0.1rem solid var(--default-black-color);
+	border-spacing: 0;
+	padding: 0rem 0.52rem 0rem 0.52rem;
+	font-weight: bold;
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault tbody tr td div.gi0104_inner_table span.gi0104_plan {
+	background: #ABC9EA;
+	color: var(--default-black-color);
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault tbody tr td div.gi0104_inner_table span.gi0104_hogi {
+	background: #CFCFCF;
+	color: var(--default-black-color);
+}
+
+/*
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault {
+	border: 2px solid #4F89C8;
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault tbody tr td.grid-row-header:last-child {
+	border-right: 3px double var(--default-black-color);
+}
+
+.w2grid[id^="grdDynamic_"] table.gridHeaderTableDefault tbody tr:first-child td {
+	border-top: 3px double var(--default-black-color);
+}
+*/
+
+div.w2grid[id^="grdDynamic_"].gi-grid-tr-color table.gridHeaderTableDefault tbody tr:first-child td:not(:first-child),
+	div.w2grid[id^="grdDynamic_"].gi-grid-tr-color table.gridHeaderTableDefault tbody tr:nth-child(n + 10):nth-child(-n + 17) td:not(:first-child),
+	div.w2grid[id^="grdDynamic_"].gi-grid-tr-color table.gridHeaderTableDefault tbody tr:nth-child(n + 26):nth-child(-n + 29) td:not(:first-child) {
+	background: #EFEFEF;
+}

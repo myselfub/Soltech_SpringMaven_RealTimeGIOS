@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.su.su07.mapper.Su07Mapper">
+	<sql id="su07Gb">
+		SELECT YMD, PLANT_CHAR, '여수로' AS SPILLWAY
+			, GATE_NO_1, GATE_NO_2, GATE_NO_3
+			, GATE_NO_4, GATE_NO_5, GATE_NO_6
+			, GATE_NO_7, GATE_NO_8, GATE_NO_9
+			, GATE_NO_10, GATE_NO_11, GATE_NO_12
+			, GATE_NO_13, GATE_NO_14, GATE_NO_15
+			, RWL, TDQTY, SPDQTY, NVL(OTLTDQTY, 0) AS OTLTDQTY, DAMBSARF
+		FROM
+		(
+			SELECT F_DATE AS YMD, PLANT_NAME AS PLANT_CHAR
+				, GATE_NO_1, GATE_NO_2, GATE_NO_3
+				, GATE_NO_4, GATE_NO_5, GATE_NO_6
+				, GATE_NO_7, GATE_NO_8, GATE_NO_9
+				, GATE_NO_10, GATE_NO_11, GATE_NO_12
+				, GATE_NO_13, GATE_NO_14, GATE_NO_15
+				, HDAPS_CODE, F_DAM
+		FROM 
+		(
+			SELECT F_DATE, F_DAM
+				, GATE_NO_1/100 AS GATE_NO_1 <!-- CM -> M -->
+				, GATE_NO_2/100 AS GATE_NO_2
+				, GATE_NO_3/100 AS GATE_NO_3
+				, GATE_NO_4/100 AS GATE_NO_4
+				, GATE_NO_5/100 AS GATE_NO_5
+				, GATE_NO_6/100 AS GATE_NO_6
+				, GATE_NO_7/100 AS GATE_NO_7
+				, GATE_NO_8/100 AS GATE_NO_8
+				, GATE_NO_9/100 AS GATE_NO_9
+				, GATE_NO_10/100 AS GATE_NO_10
+				, GATE_NO_11/100 AS GATE_NO_11
+				, GATE_NO_12/100 AS GATE_NO_12
+				, GATE_NO_13/100 AS GATE_NO_13
+				, GATE_NO_14/100 AS GATE_NO_14
+				, GATE_NO_15/100 AS GATE_NO_15
+			FROM 
+			(
+				SELECT
+					*
+				FROM
+					SGIOS_F.T_RAW_TABLE
+				WHERE
+					F_DATE BETWEEN TO_DATE(#{searchFrom},'YYYYMMDD') AND TO_DATE(#{searchTo} || '235959','YYYYMMDDHH24MISS')
+					AND F_ITEM IN ('0101530111','0101530211','0102530111','0102530211','0103530111',
+									'0103530211','','','','',
+									'','','','','')
+					)
+					PIVOT (SUM(F_VALUE) FOR F_ITEM IN
+						('0101530111' "GATE_NO_1", '0101530211' "GATE_NO_2", '0102530111' "GATE_NO_3",'0102530211' "GATE_NO_4", '0103530111' "GATE_NO_5",
+						'0103530211' "GATE_NO_6", '' "GATE_NO_7", '' "GATE_NO_8", '' "GATE_NO_9", '' "GATE_NO_10",
+						'' "GATE_NO_11", '' "GATE_NO_12", '' "GATE_NO_13", '' "GATE_NO_14", '' "GATE_NO_15")
+					)
+					) A LEFT JOIN LIST_DAM B ON(A.F_DAM = B.PLANT_CODE)	
+				) A LEFT JOIN 
+				(
+					SELECT CASE WHEN SUBSTR(OBSDT,9,4) = '2400' THEN TO_DATE(SUBSTR(OBSDT,1,8), 'YYYYMMDD') + 1 ELSE TO_DATE(OBSDT, 'YYYYMMDDHH24MISS') END AS OBSDT
+						, DAMCD, RWL, TDQTY,SPDQTY,OTLTDQTY,DAMBSARF FROM DTB1MDIF@HDAPS_OA
+					WHERE OBSDT BETWEEN #{searchFrom} || '000000' AND #{searchTo} || '240000'
+				) B ON(B.OBSDT = A.YMD AND A.HDAPS_CODE = B.DAMCD)
+				WHERE A.F_DAM = 'GB'
+	</sql>
+
+	<sql id="su07Bh">
+		SELECT YMD, PLANT_CHAR, '여수로' AS SPILLWAY
+			, GATE_NO_1, GATE_NO_2, GATE_NO_3
+			, GATE_NO_4, GATE_NO_5, GATE_NO_6
+			, GATE_NO_7, GATE_NO_8, GATE_NO_9
+			, GATE_NO_10, GATE_NO_11, GATE_NO_12
+			, GATE_NO_13, GATE_NO_14, GATE_NO_15
+			, RWL, TDQTY, SPDQTY, NVL(OTLTDQTY, 0) AS OTLTDQTY, DAMBSARF
+		FROM
+		(
+			SELECT F_DATE AS YMD, PLANT_NAME AS PLANT_CHAR
+				, GATE_NO_1, GATE_NO_2, GATE_NO_3
+				, GATE_NO_4, GATE_NO_5, GATE_NO_6
+				, GATE_NO_7, GATE_NO_8, GATE_NO_9
+				, GATE_NO_10, GATE_NO_11, GATE_NO_12
+				, GATE_NO_13, GATE_NO_14, GATE_NO_15
+				, HDAPS_CODE, F_DAM
+		FROM 
+		(
+			SELECT F_DATE, F_DAM
+				, GATE_NO_1/100 AS GATE_NO_1 <!-- CM -> M -->
+				, GATE_NO_2/100 AS GATE_NO_2
+				, GATE_NO_3/100 AS GATE_NO_3
+				, GATE_NO_4/100 AS GATE_NO_4
+				, GATE_NO_5/100 AS GATE_NO_5
+				, GATE_NO_6/100 AS GATE_NO_6
+				, GATE_NO_7/100 AS GATE_NO_7
+				, GATE_NO_8/100 AS GATE_NO_8
+				, GATE_NO_9/100 AS GATE_NO_9
+				, GATE_NO_10/100 AS GATE_NO_10
+				, GATE_NO_11/100 AS GATE_NO_11
+				, GATE_NO_12/100 AS GATE_NO_12
+				, GATE_NO_13/100 AS GATE_NO_13
+				, GATE_NO_14/100 AS GATE_NO_14
+				, GATE_NO_15/100 AS GATE_NO_15
+			FROM 
+			(
+				SELECT
+					*
+				FROM
+					SGIOS_F.T_RAW_TABLE
+				WHERE
+					F_DATE BETWEEN TO_DATE(#{searchFrom},'YYYYMMDD') AND TO_DATE(#{searchTo} || '235959','YYYYMMDDHH24MISS')
+					AND F_ITEM IN ('0101530411','0102530411','','','',
+									'','','','','',
+									'','','','','')
+					)
+					PIVOT (SUM(F_VALUE) FOR F_ITEM IN
+						('0101530411' "GATE_NO_1", '0102530411' "GATE_NO_2", '' "GATE_NO_3",'' "GATE_NO_4", '' "GATE_NO_5",
+						'' "GATE_NO_6", '' "GATE_NO_7", '' "GATE_NO_8", '' "GATE_NO_9", '' "GATE_NO_10",
+						'' "GATE_NO_11", '' "GATE_NO_12", '' "GATE_NO_13", '' "GATE_NO_14", '' "GATE_NO_15")
+					)
+					) A LEFT JOIN LIST_DAM B ON(A.F_DAM = B.PLANT_CODE)	
+				) A LEFT JOIN 
+				(
+					SELECT CASE WHEN SUBSTR(OBSDT,9,4) = '2400' THEN TO_DATE(SUBSTR(OBSDT,1,8), 'YYYYMMDD') + 1 ELSE TO_DATE(OBSDT, 'YYYYMMDDHH24MISS') END AS OBSDT
+						, DAMCD, RWL, TDQTY,SPDQTY,OTLTDQTY,DAMBSARF FROM DTB1MDIF@HDAPS_OA
+					WHERE OBSDT BETWEEN #{searchFrom} || '000000' AND #{searchTo} || '240000'
+				) B ON(B.OBSDT = A.YMD AND A.HDAPS_CODE = B.DAMCD)
+				WHERE A.F_DAM = 'BH'
+	</sql>
+
+	<sql id="su07SgGw">
+		SELECT YMD, PLANT_CHAR, '여수로' AS SPILLWAY
+			, GATE_NO_1, GATE_NO_2, GATE_NO_3
+			, GATE_NO_4, GATE_NO_5, GATE_NO_6
+			, GATE_NO_7, GATE_NO_8, GATE_NO_9
+			, GATE_NO_10, GATE_NO_11, GATE_NO_12
+			, GATE_NO_13, GATE_NO_14, GATE_NO_15
+			, RWL, TDQTY, SPDQTY, NVL(OTLTDQTY, 0) AS OTLTDQTY, DAMBSARF
+		FROM
+		(
+			SELECT F_DATE AS YMD, PLANT_NAME AS PLANT_CHAR
+				, GATE_NO_1, GATE_NO_2, GATE_NO_3
+				, GATE_NO_4, GATE_NO_5, GATE_NO_6
+				, GATE_NO_7, GATE_NO_8, GATE_NO_9
+				, GATE_NO_10, GATE_NO_11, GATE_NO_12
+				, GATE_NO_13, GATE_NO_14, GATE_NO_15
+				, HDAPS_CODE, F_DAM
+		FROM 
+		(
+			SELECT F_DATE, F_DAM
+				, GATE_NO_1/100 AS GATE_NO_1 <!-- CM -> M -->
+				, GATE_NO_2/100 AS GATE_NO_2
+				, GATE_NO_3/100 AS GATE_NO_3
+				, GATE_NO_4/100 AS GATE_NO_4
+				, GATE_NO_5/100 AS GATE_NO_5
+				, GATE_NO_6/100 AS GATE_NO_6
+				, GATE_NO_7/100 AS GATE_NO_7
+				, GATE_NO_8/100 AS GATE_NO_8
+				, GATE_NO_9/100 AS GATE_NO_9
+				, GATE_NO_10/100 AS GATE_NO_10
+				, GATE_NO_11/100 AS GATE_NO_11
+				, GATE_NO_12/100 AS GATE_NO_12
+				, GATE_NO_13/100 AS GATE_NO_13
+				, GATE_NO_14/100 AS GATE_NO_14
+				, GATE_NO_15/100 AS GATE_NO_15
+			FROM 
+			(
+				SELECT
+					*
+				FROM
+					SGIOS_F.T_RAW_TABLE
+				WHERE
+					F_DATE BETWEEN TO_DATE(#{searchFrom},'YYYYMMDD') AND TO_DATE(#{searchTo} || '235959','YYYYMMDDHH24MISS')
+					AND F_ITEM IN ('0101530111','0102530111','0103530111','0104530111','0105530111',
+									'0106530111','0107530111','0108530111','0109530111','0110530111',
+									'0111530111','0112530111','0113530111','0114530111','0115530111')
+					)
+					PIVOT (SUM(F_VALUE) FOR F_ITEM IN
+						('0101530111' "GATE_NO_1", '0102530111' "GATE_NO_2", '0103530111' "GATE_NO_3",'0104530111' "GATE_NO_4", '0105530111' "GATE_NO_5",
+						'0106530111' "GATE_NO_6", '0107530111' "GATE_NO_7", '0108530111' "GATE_NO_8", '0109530111' "GATE_NO_9", '0110530111' "GATE_NO_10",
+						'0111530111' "GATE_NO_11", '0112530111' "GATE_NO_12", '0113530111' "GATE_NO_13", '0114530111' "GATE_NO_14", '0115530111' "GATE_NO_15")
+					)
+					) A LEFT JOIN LIST_DAM B ON(A.F_DAM = B.PLANT_CODE)	
+				) A LEFT JOIN 
+				(
+					SELECT CASE WHEN SUBSTR(OBSDT,9,4) = '2400' THEN TO_DATE(SUBSTR(OBSDT,1,8), 'YYYYMMDD') + 1 ELSE TO_DATE(OBSDT, 'YYYYMMDDHH24MISS') END AS OBSDT
+						, DAMCD, RWL, TDQTY,SPDQTY,OTLTDQTY,DAMBSARF FROM DTB1MDIF@HDAPS_OA
+					WHERE OBSDT BETWEEN #{searchFrom} || '000000' AND #{searchTo} || '240000'
+				) B ON(B.OBSDT = A.YMD AND A.HDAPS_CODE = B.DAMCD)
+				<if test = 'searchDam != ""'>
+				WHERE A.F_DAM = #{searchDam}
+				</if>
+				<if test = 'searchDam == ""'>
+				WHERE A.F_DAM = 'SG' OR A.F_DAM = 'GW' 
+				</if>
+		<if test = 'searchDam == "" or searchDam == "SG"'>
+		UNION
+		SELECT YMD, PLANT_CHAR, '보조여수로' AS SPILLWAY
+			, GATE_NO_1, GATE_NO_2, GATE_NO_3
+			, GATE_NO_4, GATE_NO_5, GATE_NO_6
+			, GATE_NO_7, GATE_NO_8, GATE_NO_9
+			, GATE_NO_10, GATE_NO_11, GATE_NO_12
+			, GATE_NO_13, GATE_NO_14, GATE_NO_15
+			, RWL, TDQTY, SPDQTY, NVL(OTLTDQTY, 0) AS OTLTDQTY, DAMBSARF
+		FROM
+		(
+			SELECT F_DATE AS YMD, PLANT_NAME AS PLANT_CHAR
+				, GATE_NO_1, GATE_NO_2, GATE_NO_3
+				, GATE_NO_4, GATE_NO_5, GATE_NO_6
+				, GATE_NO_7, GATE_NO_8, GATE_NO_9
+				, GATE_NO_10, GATE_NO_11, GATE_NO_12
+				, GATE_NO_13, GATE_NO_14, GATE_NO_15
+				, HDAPS_CODE, F_DAM
+		FROM 
+		(
+			SELECT F_DATE, F_DAM
+				, GATE_NO_1/100 AS GATE_NO_1 <!-- CM -> M -->
+				, GATE_NO_2/100 AS GATE_NO_2
+				, GATE_NO_3/100 AS GATE_NO_3
+				, GATE_NO_4/100 AS GATE_NO_4
+				, GATE_NO_5/100 AS GATE_NO_5
+				, GATE_NO_6/100 AS GATE_NO_6
+				, GATE_NO_7/100 AS GATE_NO_7
+				, GATE_NO_8/100 AS GATE_NO_8
+				, GATE_NO_9/100 AS GATE_NO_9
+				, GATE_NO_10/100 AS GATE_NO_10
+				, GATE_NO_11/100 AS GATE_NO_11
+				, GATE_NO_12/100 AS GATE_NO_12
+				, GATE_NO_13/100 AS GATE_NO_13
+				, GATE_NO_14/100 AS GATE_NO_14
+				, GATE_NO_15/100 AS GATE_NO_15
+			FROM 
+			(
+				SELECT
+					*
+				FROM
+					SGIOS_F.T_RAW_TABLE
+				WHERE
+					F_DATE BETWEEN TO_DATE(#{searchFrom},'YYYYMMDD') AND TO_DATE(#{searchTo} || '235959','YYYYMMDDHH24MISS')
+					AND F_ITEM IN ('0116530111','0117530111','0118530111','','',
+									'','','','','',
+									'','','','','')
+					)
+					PIVOT (SUM(F_VALUE) FOR F_ITEM IN
+						('0116530111' "GATE_NO_1", '0117530111' "GATE_NO_2", '0118530111' "GATE_NO_3",'' "GATE_NO_4", '' "GATE_NO_5",
+						'' "GATE_NO_6", '' "GATE_NO_7", '' "GATE_NO_8", '' "GATE_NO_9", '' "GATE_NO_10",
+						'' "GATE_NO_11", '' "GATE_NO_12", '' "GATE_NO_13", '' "GATE_NO_14", '' "GATE_NO_15")
+					)
+					) A LEFT JOIN LIST_DAM B ON(A.F_DAM = B.PLANT_CODE)	
+				) A LEFT JOIN 
+				(
+					SELECT CASE WHEN SUBSTR(OBSDT,9,4) = '2400' THEN TO_DATE(SUBSTR(OBSDT,1,8), 'YYYYMMDD') + 1 ELSE TO_DATE(OBSDT, 'YYYYMMDDHH24MISS') END AS OBSDT
+						, DAMCD, RWL, TDQTY,SPDQTY,OTLTDQTY,DAMBSARF FROM DTB1MDIF@HDAPS_OA
+					WHERE OBSDT BETWEEN #{searchFrom} || '000000' AND #{searchTo} || '240000'
+				) B ON(B.OBSDT = A.YMD AND A.HDAPS_CODE = B.DAMCD)
+				WHERE A.F_DAM = 'SG'
+		</if>
+	</sql>
+
+	<sql id="su07Sd">
+		SELECT YMD, PLANT_CHAR, '여수로' AS SPILLWAY
+			, GATE_NO_1, GATE_NO_2, GATE_NO_3
+			, GATE_NO_4, GATE_NO_5, GATE_NO_6
+			, GATE_NO_7, GATE_NO_8, GATE_NO_9
+			, GATE_NO_10, GATE_NO_11, GATE_NO_12
+			, GATE_NO_13, GATE_NO_14, GATE_NO_15
+			, RWL, TDQTY, SPDQTY, NVL(OTLTDQTY, 0) AS OTLTDQTY, DAMBSARF
+		FROM
+		(
+			SELECT F_DATE AS YMD, PLANT_NAME AS PLANT_CHAR
+				, GATE_NO_1, GATE_NO_2, GATE_NO_3
+				, GATE_NO_4, GATE_NO_5, GATE_NO_6
+				, GATE_NO_7, GATE_NO_8, GATE_NO_9
+				, GATE_NO_10, GATE_NO_11, GATE_NO_12
+				, GATE_NO_13, GATE_NO_14, GATE_NO_15
+				, HDAPS_CODE, F_DAM
+		FROM 
+		(
+			SELECT F_DATE, F_DAM
+				, GATE_NO_1/100 AS GATE_NO_1 <!-- CM -> M -->
+				, GATE_NO_2/100 AS GATE_NO_2
+				, GATE_NO_3/100 AS GATE_NO_3
+				, GATE_NO_4/100 AS GATE_NO_4
+				, GATE_NO_5/100 AS GATE_NO_5
+				, GATE_NO_6/100 AS GATE_NO_6
+				, GATE_NO_7/100 AS GATE_NO_7
+				, GATE_NO_8/100 AS GATE_NO_8
+				, GATE_NO_9/100 AS GATE_NO_9
+				, GATE_NO_10/100 AS GATE_NO_10
+				, GATE_NO_11/100 AS GATE_NO_11
+				, GATE_NO_12/100 AS GATE_NO_12
+				, GATE_NO_13/100 AS GATE_NO_13
+				, GATE_NO_14/100 AS GATE_NO_14
+				, GATE_NO_15/100 AS GATE_NO_15
+			FROM 
+			(
+				SELECT
+					*
+				FROM
+					SGIOS_F.T_RAW_TABLE
+				WHERE
+					F_DATE BETWEEN TO_DATE(#{searchFrom},'YYYYMMDD') AND TO_DATE(#{searchTo} || '235959','YYYYMMDDHH24MISS')
+					AND F_ITEM IN ('0181130004','0181130008','','','',
+									'','','','','',
+									'','','','','')
+					)
+					PIVOT (SUM(F_VALUE) FOR F_ITEM IN
+						('0181130004' "GATE_NO_1", '0181130008' "GATE_NO_2", '' "GATE_NO_3",'' "GATE_NO_4", '' "GATE_NO_5",
+						'' "GATE_NO_6", '' "GATE_NO_7", '' "GATE_NO_8", '' "GATE_NO_9", '' "GATE_NO_10",
+						'' "GATE_NO_11", '' "GATE_NO_12", '' "GATE_NO_13", '' "GATE_NO_14", '' "GATE_NO_15")
+					)
+					) A LEFT JOIN LIST_DAM B ON(A.F_DAM = B.PLANT_CODE)	
+				) A LEFT JOIN 
+				(
+					SELECT CASE WHEN SUBSTR(OBSDT,9,4) = '2400' THEN TO_DATE(SUBSTR(OBSDT,1,8), 'YYYYMMDD') + 1 ELSE TO_DATE(OBSDT, 'YYYYMMDDHH24MISS') END AS OBSDT
+						, DAMCD, RWL, TDQTY,SPDQTY,OTLTDQTY,DAMBSARF FROM DTB1MDIF@HDAPS_OA
+					WHERE OBSDT BETWEEN #{searchFrom} || '000000' AND #{searchTo} || '240000'
+				) B ON(B.OBSDT = A.YMD AND A.HDAPS_CODE = B.DAMCD)
+				WHERE A.F_DAM = 'SD'
+	</sql>
+
+	<sql id="su07Yu">
+		SELECT YMD, PLANT_CHAR, '여수로' AS SPILLWAY
+			, GATE_NO_1, GATE_NO_2, GATE_NO_3
+			, GATE_NO_4, GATE_NO_5, GATE_NO_6
+			, GATE_NO_7, GATE_NO_8, GATE_NO_9
+			, GATE_NO_10, GATE_NO_11, GATE_NO_12
+			, GATE_NO_13, GATE_NO_14, GATE_NO_15
+			, RWL, TDQTY, SPDQTY, NVL(OTLTDQTY, 0) AS OTLTDQTY, DAMBSARF
+		FROM
+		(
+			SELECT F_DATE AS YMD, PLANT_NAME AS PLANT_CHAR
+				, GATE_NO_1, GATE_NO_2, GATE_NO_3
+				, GATE_NO_4, GATE_NO_5, GATE_NO_6
+				, GATE_NO_7, GATE_NO_8, GATE_NO_9
+				, GATE_NO_10, GATE_NO_11, GATE_NO_12
+				, GATE_NO_13, GATE_NO_14, GATE_NO_15
+				, HDAPS_CODE, F_DAM
+		FROM 
+		(
+			SELECT F_DATE, F_DAM
+				, GATE_NO_1/100 AS GATE_NO_1 <!-- CM -> M -->
+				, GATE_NO_2/100 AS GATE_NO_2
+				, GATE_NO_3/100 AS GATE_NO_3
+				, GATE_NO_4/100 AS GATE_NO_4
+				, GATE_NO_5/100 AS GATE_NO_5
+				, GATE_NO_6/100 AS GATE_NO_6
+				, GATE_NO_7/100 AS GATE_NO_7
+				, GATE_NO_8/100 AS GATE_NO_8
+				, GATE_NO_9/100 AS GATE_NO_9
+				, GATE_NO_10/100 AS GATE_NO_10
+				, GATE_NO_11/100 AS GATE_NO_11
+				, GATE_NO_12/100 AS GATE_NO_12
+				, GATE_NO_13/100 AS GATE_NO_13
+				, GATE_NO_14/100 AS GATE_NO_14
+				, GATE_NO_15/100 AS GATE_NO_15
+			FROM 
+			(
+				SELECT
+					*
+				FROM
+					SGIOS_F.T_RAW_TABLE
+				WHERE
+					F_DATE BETWEEN TO_DATE(#{searchFrom},'YYYYMMDD') AND TO_DATE(#{searchTo} || '235959','YYYYMMDDHH24MISS')
+					AND F_ITEM IN ('0184120001','0184120002','0184120003','0184120004','0184120005',
+									'','','','','',
+									'','','','','')
+					)
+					PIVOT (SUM(F_VALUE) FOR F_ITEM IN
+						('0184120001' "GATE_NO_1", '0184120002' "GATE_NO_2", '0184120003' "GATE_NO_3",'0184120004' "GATE_NO_4", '0184120005' "GATE_NO_5",
+						'' "GATE_NO_6", '' "GATE_NO_7", '' "GATE_NO_8", '' "GATE_NO_9", '' "GATE_NO_10",
+						'' "GATE_NO_11", '' "GATE_NO_12", '' "GATE_NO_13", '' "GATE_NO_14", '' "GATE_NO_15")
+					)
+					) A LEFT JOIN LIST_DAM B ON(A.F_DAM = B.PLANT_CODE)	
+				) A LEFT JOIN 
+				(
+					SELECT CASE WHEN SUBSTR(OBSDT,9,4) = '2400' THEN TO_DATE(SUBSTR(OBSDT,1,8), 'YYYYMMDD') + 1 ELSE TO_DATE(OBSDT, 'YYYYMMDDHH24MISS') END AS OBSDT
+						, DAMCD, RWL, TDQTY,SPDQTY,OTLTDQTY,DAMBSARF FROM DTB1MDIF@HDAPS_OA
+					WHERE OBSDT BETWEEN #{searchFrom} || '000000' AND #{searchTo} || '240000'
+				) B ON(B.OBSDT = A.YMD AND A.HDAPS_CODE = B.DAMCD)
+				WHERE A.F_DAM = 'YU'
+	</sql>
+
+	<sql id="su07Hs">
+		SELECT YMD, PLANT_CHAR, '여수로' AS SPILLWAY
+			, GATE_NO_1, GATE_NO_2, GATE_NO_3
+			, GATE_NO_4, GATE_NO_5, GATE_NO_6
+			, GATE_NO_7, GATE_NO_8, GATE_NO_9
+			, GATE_NO_10, GATE_NO_11, GATE_NO_12
+			, GATE_NO_13, GATE_NO_14, GATE_NO_15
+			, RWL, TDQTY, SPDQTY, NVL(OTLTDQTY, 0) AS OTLTDQTY, DAMBSARF
+		FROM
+		(
+			SELECT F_DATE AS YMD, PLANT_NAME AS PLANT_CHAR
+				, GATE_NO_1, GATE_NO_2, GATE_NO_3
+				, GATE_NO_4, GATE_NO_5, GATE_NO_6
+				, GATE_NO_7, GATE_NO_8, GATE_NO_9
+				, GATE_NO_10, GATE_NO_11, GATE_NO_12
+				, GATE_NO_13, GATE_NO_14, GATE_NO_15
+				, HDAPS_CODE, F_DAM
+		FROM 
+		(
+			SELECT F_DATE, F_DAM
+				, GATE_NO_1/100 AS GATE_NO_1 <!-- CM -> M -->
+				, GATE_NO_2/100 AS GATE_NO_2
+				, GATE_NO_3/100 AS GATE_NO_3
+				, GATE_NO_4/100 AS GATE_NO_4
+				, GATE_NO_5/100 AS GATE_NO_5
+				, GATE_NO_6/100 AS GATE_NO_6
+				, GATE_NO_7/100 AS GATE_NO_7
+				, GATE_NO_8/100 AS GATE_NO_8
+				, GATE_NO_9/100 AS GATE_NO_9
+				, GATE_NO_10/100 AS GATE_NO_10
+				, GATE_NO_11/100 AS GATE_NO_11
+				, GATE_NO_12/100 AS GATE_NO_12
+				, GATE_NO_13/100 AS GATE_NO_13
+				, GATE_NO_14/100 AS GATE_NO_14
+				, GATE_NO_15/100 AS GATE_NO_15
+			FROM 
+			(
+				SELECT
+					*
+				FROM
+					SGIOS_F.T_RAW_TABLE
+				WHERE
+					F_DATE BETWEEN TO_DATE(#{searchFrom},'YYYYMMDD') AND TO_DATE(#{searchTo} || '235959','YYYYMMDDHH24MISS')
+					AND F_ITEM IN ('0181530101','0182530101','','','',
+									'','','','','',
+									'','','','','')
+					)
+					PIVOT (SUM(F_VALUE) FOR F_ITEM IN
+						('0181530101' "GATE_NO_1", '0182530101' "GATE_NO_2", '' "GATE_NO_3",'' "GATE_NO_4", '' "GATE_NO_5",
+						'' "GATE_NO_6", '' "GATE_NO_7", '' "GATE_NO_8", '' "GATE_NO_9", '' "GATE_NO_10",
+						'' "GATE_NO_11", '' "GATE_NO_12", '' "GATE_NO_13", '' "GATE_NO_14", '' "GATE_NO_15")
+					)
+					) A LEFT JOIN LIST_DAM B ON(A.F_DAM = B.PLANT_CODE)	
+				) A LEFT JOIN 
+				(
+					SELECT CASE WHEN SUBSTR(OBSDT,9,4) = '2400' THEN TO_DATE(SUBSTR(OBSDT,1,8), 'YYYYMMDD') + 1 ELSE TO_DATE(OBSDT, 'YYYYMMDDHH24MISS') END AS OBSDT
+						, DAMCD, RWL, TDQTY,SPDQTY,OTLTDQTY,DAMBSARF FROM DTB1MDIF@HDAPS_OA
+					WHERE OBSDT BETWEEN #{searchFrom} || '000000' AND #{searchTo} || '240000'
+				) B ON(B.OBSDT = A.YMD AND A.HDAPS_CODE = B.DAMCD)
+				WHERE A.F_DAM = 'HS'
+	</sql>
+
+	<select id="selectDamList" resultType="su07DTO" parameterType="su07DTO">
+		SELECT
+			DISTINCT plant_code,
+			plant_code_char,
+			plant_name
+		FROM
+			RGIOS.t_gbn_code
+		WHERE
+			gbn_code = #{radGbn}
+		ORDER BY
+			plant_code
+	</select>
+
+	<select id="select" resultType="su07DTO" parameterType="su07DTO">
+		WITH LIST_DAM AS
+		(
+			SELECT PLANT_CODE,PLANT_NAME,HDAPS_CODE FROM GDMS.TM_PLANT_HDAPS
+			WHERE PLANT_SNAME = '(1수력)' OR PLANT_CODE = 'NK'
+		)
+		SELECT YMD, PLANT_CHAR, '여수로' AS SPILLWAY
+		, GATE_NO_1, GATE_NO_2, GATE_NO_3
+		, GATE_NO_4, GATE_NO_5, GATE_NO_6
+		, RWL, TDQTY, SPDQTY, NVL(OTLTDQTY, 0) AS OTLTDQTY, DAMBSARF
+		FROM
+		(
+			SELECT F_DATE AS YMD, PLANT_NAME AS PLANT_CHAR
+			, GATE_NO_1, GATE_NO_2, GATE_NO_3
+			, GATE_NO_4, GATE_NO_5, GATE_NO_6
+			, HDAPS_CODE, F_DAM
+			FROM 
+			(
+				SELECT F_DATE, F_DAM
+				, GATE_NO_1/100 AS GATE_NO_1 <!-- CM -> M -->
+				, GATE_NO_2/100 AS GATE_NO_2
+				, GATE_NO_3/100 AS GATE_NO_3
+				, GATE_NO_4/100 AS GATE_NO_4
+				, GATE_NO_5/100 AS GATE_NO_5
+				, GATE_NO_6/100 AS GATE_NO_6
+				FROM 
+				( 
+					SELECT * 
+					FROM SGIOS.T_RAW_TABLE
+					WHERE F_DATE BETWEEN TO_DATE(#{searchFrom},'YYYYMMDD') AND TO_DATE(#{searchTo} || '235959','YYYYMMDDHH24MISS')
+					AND F_ITEM IN ('0101530111','0102530111','0103530111','0104530111','0105530111','0106530111')
+				) PIVOT (SUM(F_VALUE) FOR F_ITEM IN ('0101530111' "GATE_NO_1",'0102530111' "GATE_NO_2",'0103530111' "GATE_NO_3",'0104530111' "GATE_NO_4",'0105530111' "GATE_NO_5",'0106530111' "GATE_NO_6"))
+				
+			) A LEFT JOIN LIST_DAM B ON(A.F_DAM = B.PLANT_CODE)	
+		) A LEFT JOIN 
+		(
+			SELECT CASE WHEN SUBSTR(OBSDT,9,4) = '2400' THEN TO_DATE(SUBSTR(OBSDT,1,8), 'YYYYMMDD') + 1 ELSE TO_DATE(OBSDT, 'YYYYMMDDHH24MISS') END AS OBSDT
+				, DAMCD, RWL, TDQTY,SPDQTY,OTLTDQTY,DAMBSARF FROM DTB1MDIF@HDAPS_OA
+			WHERE OBSDT BETWEEN #{searchFrom} || '000000' AND #{searchTo} || '240000'
+		) B ON(B.OBSDT = A.YMD AND A.HDAPS_CODE = B.DAMCD)
+		<if test = 'searchDam != ""'>
+		WHERE A.F_DAM = #{searchDam}
+		</if>
+	</select>
+	
+	<select id="selectSo" resultType="su07DTO" parameterType="su07DTO">
+		WITH LIST_DAM AS
+		(
+			SELECT
+				PLANT_CODE,
+				PLANT_NAME,
+				PLANT_SNAME,
+				HDAPS_CODE
+			FROM
+				gdms.tm_plant_hdaps
+			WHERE
+				PLANT_SNAME = '본댐'
+		)
+		<if test = 'searchDam == "" or searchDam == "GB"'>
+			<include refid="su07Gb" />
+		</if>
+		<if test = 'searchDam == ""'>
+			UNION
+		</if>
+		<if test = 'searchDam == "" or searchDam == "BH"'>
+			<include refid="su07Bh" />
+		</if>
+		<if test = 'searchDam == ""'>
+			UNION
+		</if>
+		<if test = 'searchDam == "" or searchDam == "SG" or searchDam == "GW"'>
+			<include refid="su07SgGw" />
+		</if>
+		<if test = 'searchDam == ""'>
+			UNION
+		</if>
+		<if test = 'searchDam == "" or searchDam == "SD"'>
+			<include refid="su07Sd" />
+		</if>
+		<if test = 'searchDam == ""'>
+			UNION
+		</if>
+		<if test = 'searchDam == "" or searchDam == "YU"'>
+			<include refid="su07Yu" />
+		</if>
+		<if test = 'searchDam == ""'>
+			UNION
+		</if>
+		<if test = 'searchDam == "" or searchDam == "HS"'>
+			<include refid="su07Hs" />
+		</if>
+	</select>
+	
+	<select id="select-bakup" resultType="su07DTO" parameterType="su07DTO">
+		WITH LIST_DAM AS
+		(
+		SELECT
+				PLANT_CODE,
+				PLANT_NAME,
+				HDAPS_CODE
+		FROM
+				GDMS.TM_PLANT_HDAPS
+		WHERE
+				PLANT_SNAME = '(1수력)' OR PLANT_CODE = 'NK'
+		)
+		
+		SELECT
+			YMD,					<!-- 날짜 -->
+			PLANT_CHAR,				<!-- 댐 -->
+			SPILLWAY,				<!-- 여수로 -->
+			WATER_GATE,				<!-- 수문 -->
+			TO_NUMBER(OPENING)/100 AS OPENING,	<!-- 개도 -->
+			RWL AS low_water,		<!-- 저수위 -->
+			TDQTY AS tot_amt,		<!-- 총방류량 -->
+			SPDQTY AS amt,			<!-- 수문방류 -->
+			OTLTDQTY AS emg_amt,	<!-- 비상방류량 -->
+			DAMBSARF				<!-- 시간 평균 우량 -->
+		FROM
+		(
+			SELECT F_DATE AS YMD, PLANT_NAME AS PLANT_CHAR, HDAPS_CODE, '여수로' AS SPILLWAY, SUBSTR(F_ITEM,4,1) AS WATER_GATE, F_DAM, F_VALUE AS OPENING 
+			FROM 
+			(
+				SELECT F_DATE, F_DAM, F_ITEM, F_VALUE
+				FROM SGIOS.T_RAW_TABLE 
+				WHERE F_DATE BETWEEN TO_DATE(#{searchFrom},'YYYYMMDD') AND TO_DATE(#{searchTo} || '235959','YYYYMMDDHH24MISS')
+				AND F_ITEM IN ('0101530111','0102530111','0103530111','0104530111','0105530111','0106530111') 
+			) A LEFT JOIN LIST_DAM B ON(A.F_DAM = B.PLANT_CODE)
+		) A LEFT JOIN 
+		(
+			SELECT CASE WHEN SUBSTR(OBSDT,9,4) = '2400' THEN TO_DATE(SUBSTR(OBSDT,1,8), 'YYYYMMDD') + 1 ELSE TO_DATE(OBSDT, 'YYYYMMDDHH24MISS') END AS OBSDT
+				, DAMCD, RWL, TDQTY,SPDQTY,OTLTDQTY,DAMBSARF FROM DTB1MDIF@HDAPS_OA
+			WHERE OBSDT BETWEEN #{searchFrom} || '000000' AND #{searchTo} || '240000'
+		) B ON(B.OBSDT = A.YMD AND A.HDAPS_CODE = B.DAMCD)
+		<!-- WHERE A.F_DAM = 'SY' -->
+	</select>
+
+	<insert id="insert" parameterType="su07DTO">
+		INSERT INTO
+			RGIOS.t_gios_gate_list
+			(ymd, plant_char, spillway, water_gate, low_water, opening, amt, emg_amt, tot_amt)
+			VALUES(
+				#{ymd},
+				#{plant_char},
+				#{spillway},
+				#{water_gate},
+				#{low_water},
+				#{opening},
+				#{amt},
+				#{emg_amt},
+				#{tot_amt}
+			)
+	</insert>
+</mapper>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.sy.sy01.mapper.Sy01Mapper">
+
+	<select id="selectSy01DataList" parameterType="sy01DTO" resultType="sy01DTO">
+		SELECT
+			usr_id, usr_nm, usr_pw, emp_no, soc_no, dept, corp_phone,
+			home_phone, mobile_phone, inline_phone, inline_phone,
+			last_use_date, email, work_grp_id, last_login_time, del_yn, isactive,
+			usr_pw_date, usr_pw_lock, cre_usr, cre_date, dsc_usr, dsc_date,
+			upd_date, faq_alarm_yn, notice_alarm_yn, ilbo_alarm_yn, commute_alarm_yn,
+			(CASE
+				WHEN duty = '00' THEN '공통'
+				WHEN duty = '09' THEN '9개 댐'
+				WHEN duty = '04' THEN '16개 보'
+				WHEN duty = '06' THEN '중소규모 댐'
+				WHEN duty = '01' THEN '시화'
+				WHEN duty = '99' THEN '본사'
+				END) AS duty,
+			(CASE
+				WHEN ROLL_GRP_ID = '01' THEN '일반'
+				WHEN ROLL_GRP_ID = '02'	THEN '운영자'
+				WHEN ROLL_GRP_ID = '03'	THEN '관리자'
+			END) AS ROLL_GRP_ID
+		FROM
+			RGIOS.t_gios_user
+		WHERE
+			1 = 1
+			AND usr_nm LIKE replace(replace(#{searchName}, '*', '%'), '?', '_')
+			AND emp_no LIKE replace(replace(#{searchId}, '*', '%'), '?', '_')
+			<choose>
+				<when test='searchDuty != null and "%" == searchDuty'>
+				AND (duty LIKE #{searchDuty} OR duty IS NULL)
+				</when>
+				<otherwise>
+				AND duty LIKE #{searchDuty}
+				</otherwise>
+			</choose>
+			AND del_yn LIKE #{searchDel}
+			AND faq_alarm_yn LIKE #{searchArm}
+	</select>
+
+	<select id="selectBoxList" resultType="gbncodeDTO">
+		SELECT 
+			DISTINCT gbn_code_no, gbn_code, gbn_name 
+		FROM 
+			RGIOS.t_gbn_code 
+		ORDER BY
+			gbn_code_no
+	</select>
+
+	<insert id="insertSy01" parameterType="sy01DTO">
+		INSERT INTO
+			RGIOS.t_gios_user
+			(usr_id, usr_nm, usr_pw, emp_no, duty, roll_grp_id, inline_phone,
+			mobile_phone, email, del_yn, faq_alarm_yn, notice_alarm_yn, ilbo_alarm_yn, commute_alarm_yn,
+			usr_pw_date)
+			VALUES(
+				<!-- #{usr_id}, -->
+				#{usr_nm},
+				#{usr_nm},
+				#{usr_pw},
+				#{emp_no},
+				#{duty},
+				#{roll_grp_id},
+				#{inline_phone},
+				#{mobile_phone},
+				#{email},
+				#{del_yn},
+				#{faq_alarm_yn},
+				#{notice_alarm_yn},
+				#{ilbo_alarm_yn},
+				#{commute_alarm_yn},
+				TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+			 )
+	</insert>
+
+	<update id="updateSy01" parameterType="sy01DTO">
+		UPDATE
+			RGIOS.t_gios_user
+		SET
+			usr_nm = #{usr_nm},
+			<if test='usr_pw != null and "" != usr_pw'>
+			usr_pw = #{usr_pw},
+			usr_pw_date = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS'),
+			</if>
+			<!-- emp_no = #{emp_no}, -->
+			duty = #{duty},
+			roll_grp_id = #{roll_grp_id},
+			inline_phone = #{inline_phone},
+			mobile_phone = #{mobile_phone},
+			email = #{email},
+			del_yn = #{del_yn},
+			faq_alarm_yn = #{faq_alarm_yn},
+			notice_alarm_yn = #{notice_alarm_yn},
+			ilbo_alarm_yn = #{ilbo_alarm_yn},
+			commute_alarm_yn = #{commute_alarm_yn}
+		WHERE
+			emp_no = #{emp_no}
+	</update>
+
+	<update id="updateSyPw" parameterType="sy01DTO">
+		UPDATE
+			RGIOS.t_gios_user
+		SET
+			usr_pw = #{usr_pw},
+			usr_pw_date = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+		WHERE
+			emp_no = #{usr_id}
+	</update>
+
+	<delete id="deleteSy01" parameterType="sy01DTO">
+		<!-- 
+		DELETE 
+			RGIOS.t_gios_user
+		WHERE
+			emp_no = #{emp_no}
+		-->
+		UPDATE
+			RGIOS.t_gios_user
+		SET
+			del_yn = 'Y'
+		WHERE
+			emp_no = #{emp_no}
+	</delete>
+
+	<select id="checkDuplicateSy01" parameterType="sy01DTO" resultType="int">
+		SELECT
+			COUNT(emp_no)
+		FROM
+			RGIOS.t_gios_user
+		WHERE
+			emp_no = #{emp_no}
+	</select>
+
+</mapper>

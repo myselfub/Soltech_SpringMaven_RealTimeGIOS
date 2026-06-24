@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.sy.sy03.mapper.Sy03Mapper">
+
+	<select id="selectSy03List" parameterType="sy03DTO" resultType="sy03DTO">
+		SELECT
+			num, ins_date, user_id, login_ip, browser, device, uri, http_method, method_name,
+			req_data, console_log
+		FROM (
+			SELECT
+				ROWNUM AS num, ins_date, user_id, login_ip, browser, device, uri, http_method, method_name,
+				req_data, console_log
+			FROM (
+				SELECT
+					ins_date, user_id, login_ip, browser, device, uri, http_method, method_name,
+					req_data, console_log
+				FROM
+					RGIOS.t_gios_user_log
+				WHERE
+					ins_date BETWEEN TO_DATE(#{search_From} || '0000', 'YYYYMMDDHH24MISS')
+					AND TO_DATE(#{search_To} || '0000', 'YYYYMMDDHH24MISS')
+				<if test="search_Id != ''">
+					AND user_id LIKE replace(replace(#{search_Id}, '*', '%'), '?', '_')
+				</if>
+				ORDER BY
+					ins_date desc
+				)
+			)
+		WHERE
+			num &lt;= #{pageNo} * #{rowPerPage} AND num > (#{pageNo} - 1) * #{rowPerPage}
+			<!-- AND uri IN (SELECT DISTINCT url FROM RGIOS.t_gios_menu) -->
+	</select>
+
+	<select id="selectSyListAll" parameterType="sy03DTO" resultType="sy03DTO">
+		SELECT
+			num AS e_num, ins_date AS e_ins_date, user_id AS e_user_id, login_ip AS e_login_ip, browser AS e_browser, device AS e_device,
+			uri AS e_uri, http_method AS e_http_method, method_name AS e_method_name,
+			req_data AS e_req_data, console_log AS e_console_log
+		FROM (
+			SELECT
+				ROWNUM num, ins_date, user_id, login_ip, browser, device, uri, http_method, method_name,
+				req_data, console_log
+			FROM (
+				SELECT
+					ins_date, user_id, login_ip, browser, device, uri, http_method, method_name,
+					req_data, console_log
+				FROM
+					RGIOS.t_gios_user_log
+				WHERE
+					ins_date BETWEEN TO_DATE(#{search_From} || '0000', 'YYYYMMDDHH24MISS')
+					AND TO_DATE(#{search_To} || '0000', 'YYYYMMDDHH24MISS')
+				<if test="search_Id != ''">
+					AND user_id LIKE replace(replace(#{search_Id}, '*', '%'), '?', '_')
+				</if>
+					<!-- AND uri IN (SELECT DISTINCT url FROM RGIOS.t_gios_menu) -->
+				ORDER BY
+					ins_date DESC
+				)
+			)
+	</select>
+
+	<select id="selectSyCount" parameterType="sy03DTO" resultType="sy03DTO">
+		SELECT
+			count(*) AS totalCount,
+			#{rowPerPage} AS rowPerPage,
+			#{pagePerPage} AS pagePerPage
+		FROM
+			RGIOS.t_gios_user_log
+		WHERE
+			ins_date BETWEEN TO_DATE(#{search_From} || '0000', 'YYYYMMDDHH24MISS')
+				AND TO_DATE(#{search_To} || '0000', 'YYYYMMDDHH24MISS')
+			<if test="search_Id != ''">
+				AND user_id LIKE replace(replace(#{search_Id}, '*', '%'), '?', '_')
+			</if>
+	</select>
+
+	<select id="selectSy03MenuList" parameterType="String" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, url, view_name, menu_lvl, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			UPPER(upp_menu_id) = 'SY' || #{gbnNplant} || '00'
+		ORDER BY
+			url
+	</select>
+
+</mapper>

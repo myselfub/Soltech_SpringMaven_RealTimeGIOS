@@ -1,0 +1,351 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="subList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="메뉴ID" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="메뉴명" dataType="text"></w2:column>
+						<w2:column id="menu_desc" name="메뉴상세" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="메뉴레벨" dataType="text"></w2:column>
+						<w2:column id="upp_menu_id" name="상위메뉴" dataType="text"></w2:column>
+						<w2:column id="url" name="메뉴URL" dataType="text"></w2:column>
+						<w2:column id="view_name" name="View 파일 이름" dataType="text"></w2:column>
+						<w2:column id="roll_code" name="메뉴 권한코드" dataType="text"></w2:column>
+						<w2:column id="srt_no" name="메뉴 순서" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="메뉴 표시 여부" dataType="text"></w2:column>
+						<w2:column id="isLast" name="마지막 여부" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.isRunSubMenu = false;
+	scwin.timerchecker = true;
+	scwin.setTime;
+
+	scwin.onpageload = function() {
+		var menuId = menuId ? menuId : "MS02";
+		scwin.mk_sbmSubMenu(menuId);
+		$p.executeSubmission("getSubList");
+		scwin.dspUserName();
+
+		if (sessionStorage.usr_id) {
+			scwin.mk_getTimer();
+		}
+
+		scwin.rtDbAlarm();
+		scwin.alaram = setInterval(scwin.rtDbAlarm, 1000 * 60 * 1);
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_sbmSubMenu = function(menuId1, tabID) {
+		scwin.isRunSubMenu = true;
+		var submissionObj = {
+			id : "getSubList",
+			target : "data:json,subList",
+			action : "/sub-menu?menuId=" + menuId1,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitHandler : function(e) {
+			},
+			submitDoneHandler : function(e) {
+				scwin.fn_setSub("subList");
+				scwin.subMenuClick();
+				scwin.subMenuSelected(tabID);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.fn_setSub = function(dataListId) {
+		var menuList = $p.getComponentById(dataListId).getAllJSON();
+		$(".menu-sub-1depth").empty();
+		$(".menu-sub-2depth").empty();
+		for (i = 0; i < menuList.length; i++) {
+			var subMenu = menuList[i];
+			if (subMenu.dsp_yn == "Y") {
+				var html = "";
+				if (subMenu.menu_lvl == "1") {
+					html += '<dt data-menu-id="'
+						+ subMenu.menu_id.substr(0, 4).toUpperCase()
+						+ '">&#9632;&nbsp;'
+						+ subMenu.menu_name
+						+ "</dt>";
+					$(".menu-sub-1depth").append(html);
+				} else if (subMenu.menu_lvl == "2") {
+					var menuDescSplit = subMenu.menu_desc.split("-");
+					menuDescSplit[0] = menuDescSplit[0].substr(menuDescSplit[0].indexOf("lvl") + "lvl".length);
+					for (idx in menuDescSplit) {
+						menuDescSplit[idx] = menuDescSplit[idx].trim();
+					}
+					if (subMenu.isLast == "Y") {
+						/*
+						html += '<dt data-menu-id="'
+							+ subMenu.menu_id.substr(0, 4).toUpperCase()
+							+ '">&#9632;&nbsp;'
+							+ subMenu.menu_name
+							+ "</dt>";
+						*/
+						html += '<dt data-menu-id="'
+							+ subMenu.menu_id.substr(0, 4).toUpperCase()
+							+ '">&#9632;&nbsp;';
+						for (idx in menuDescSplit) {
+							html += menuDescSplit[idx];
+							if (idx != menuDescSplit.length - 1) {
+								html += "&ensp;&gt;&ensp;";
+							}
+						}
+						html += "</dt>";
+					} else {
+						html += '<dt data-menu-id="'
+							+ subMenu.menu_id.substr(0, 4).toUpperCase()
+							+ '">&#9632;&nbsp;';
+						for (idx in menuDescSplit) {
+							html += menuDescSplit[idx];
+							if (idx != menuDescSplit.length - 1) {
+								html += "&ensp;&gt;&ensp;";
+							}
+						}
+						html += "</dt>";
+					}
+					$(".menu-sub-1depth").append(html);
+				} else if (subMenu.menu_lvl == "3") {
+					var html = "";
+					html += '<li><a id="' + subMenu.menu_id + '" name="'
+						+ subMenu.menu_name + '" href="' + subMenu.url
+						+ '" data-view="' + subMenu.view_name
+						+ '" data-desc="' + subMenu.menu_desc
+						+ '" data-isLast="' + subMenu.isLast + '">'
+						+ subMenu.menu_name + '</a></li>';
+					$(".menu-sub-2depth").append(html);
+				}
+			}
+		}
+		scwin.isRunSubMenu = false;
+	};
+
+	scwin.subMenuClick = function() {
+		$("ul.menu-sub-2depth > li > a").click(function(e) {
+			e.preventDefault();
+			e.stopPropagation();
+			/*
+			$p.main().scwin.fn_addTabContent(
+				$(this).attr("href").split("/")[3].toUpperCase(),
+				$(this).attr("name"),
+				$(this).attr("data-desc"), $(this).attr("href"),
+				$(this).attr("data-view"), true);
+			*/
+			$p.parent().wfTopMenu.getWindow().scwin.mk_sbmFirstChild($(this), true);
+			$p.parent().wfTopMenu.getWindow().$p.executeSubmission("sbmFirstChild");
+		});
+	};
+
+	scwin.subMenuSelected = function(tabID) {
+		$("ul.menu-sub-2depth > li > a").each(function(e) {
+			if ($(this).attr("id") == tabID || tabID == "undefined") {
+				$(this).parent("li").siblings().removeClass("sub-menu-select");
+				$(this).parent("li").addClass("sub-menu-select");
+			}
+		});
+	};
+
+	scwin.dspUserName = function() {
+		if (sessionStorage.usr_id) {
+			menuSubWelcome.setValue("<strong>" + sessionStorage.usr_id + "</strong> 님 환영합니다.");
+		}
+	};
+
+	scwin.mk_getTimer = function() {
+		//MenuController
+		var submissionObj = {
+			id : "getTimer",
+			target : "data:json,subList",
+			action : "/get-timer",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			submitHandler : function(e) {
+			},
+			submitDoneHandler : function(e) {
+				scwin.setTime = e.responseJSON.Time;
+				scwin.fncClearTime();
+				document.body.addEventListener('mousemove', (event) => {
+					scwin.fncClearTime();
+				});
+				$(function() {
+					setInterval(function () {
+						if (scwin.timerchecker)	scwin.initTimer();
+					}, 1000);
+				});
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("getTimer");
+	};
+
+	scwin.fncClearTime = function() {
+		//globalVariable.timer = 1800;
+		globalVariable.timer = scwin.setTime;
+	}
+
+	scwin.Lpad = function(str, len) {
+		str = str + "";
+		while (str.length < len) {
+			str = "0" + str;
+		}
+		return str;
+	}
+
+	scwin.initTimer = function() {
+		var timer = document.getElementById("timer");
+
+		var rMin = parseInt(globalVariable.timer / 60);
+		//rMin = rMin % 60;
+
+		var rSec = globalVariable.timer % 60;
+
+		if (globalVariable.timer > 0) {
+			if (rMin >= 60) {
+				var rHour = parseInt(rMin / 60);
+				rMin = rMin % 60;
+				menuSubTimer.setValue(rHour + "시간 " + scwin.Lpad(rMin, 2) + "분 " + scwin.Lpad(rSec, 2) + "초 ");
+			} else {
+				menuSubTimer.setValue(scwin.Lpad(rMin, 2) + "분 " + scwin.Lpad(rSec, 2) + "초 ");
+			}
+			globalVariable.timer--;
+		} else {
+			/*
+			if ($w.getPopupWindowList().length) {
+				for (var idx = 0; idx < $w.getPopupWindowList().length; idx++) {
+					$w.getPopupWindowList()[idx].close();
+				}
+			}
+			*/
+			if ($w.getPopupWindowList()[0]) {
+				$w.getPopupWindowList()[0].close();
+			}
+			scwin.timerchecker = false;
+			clearInterval(scwin.alaram);
+			sessionStorage.clear();
+			location.href = "/logout";
+			alert("자동로그아웃안내");
+		}
+	}
+
+	scwin.rtDbAlarm = function() {
+		var path = commonSettings.getContextPath() + "/rt/rt-db-alarm";
+		$.ajax({
+			url: path,
+			async: false,
+			type: 'POST',
+			traditional : true,
+			data: "",
+			contentType : "application/json; charset=UTF-8",
+			dataType:"json",
+			success: function(res) {
+				var msg = "";
+				var title = "";
+				var manager = "";
+				if (res.FLAG.alarm == 1) {
+					//msg += "* DB오류가 발생했습니다. 담당자에게 꼭 연락해주세요. * 담당자 : [USER_NAME] ([PHONE])";
+					title = "!!!DB오류가 발생했습니다!!!";
+					msg = "해당 팝업을 확인하시면 담당자에게 꼭 연락해주세요";
+					manager = "담당자 : [USER_NAME] ([PHONE])";
+					manager += "<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[USER_NAME] ([PHONE])"
+
+					document.getElementById(alarmTitle.id).innerHTML = title;
+					document.getElementById(alarmMsg.id).innerHTML = msg;
+					document.getElementById(alarmManager.id).innerHTML = manager;
+
+					alarmPopup.setStyle("display", "block");
+				} else {
+					alarmPopup.setStyle("display", "none");
+				}
+				//menuSubRtDbAlarm.setValue(alarmMsg);
+			},
+			error: function(res) {
+				var msg = "";
+				var title = "";
+				var manager = "";
+				//menuSubRtDbAlarm.setValue("* 통신에러가 발생했습니다. 새로고침 후에도 담당자에게 꼭 연락해주세요. * 담당자 : [USER_NAME] ([PHONE])");
+				//msg += "* DB오류가 발생했습니다. 담당자에게 꼭 연락해주세요. * 담당자 : [USER_NAME] ([PHONE])";
+				title = "세션 만료 / 통신장애 발생";
+				msg += "새로고침후에도 팝업이 사라지지 않으면";
+				msg += "<br>담당자에게 꼭 연락해주세요";
+				manager = "담당자 : [USER_NAME] ([PHONE])";
+				manager += "<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[USER_NAME] ([PHONE])"
+
+				document.getElementById(alarmTitle.id).innerHTML = title;
+				document.getElementById(alarmMsg.id).innerHTML = msg;
+				document.getElementById(alarmManager.id).innerHTML = manager;
+
+				alarmPopup.setStyle("display", "block");
+			}
+		});
+	}
+
+	scwin.btnCancel_onclick = function() {
+		alarmPopup.setStyle("display", "none");
+	}
+
+	mouseOverViewTooltip = function() {
+		questionTooltip.setStyle("display", "block");
+		questionTooltip.setPosition(this.getPosition("left") - 28, this.getPosition("top") + 125,"absolute");
+	}
+
+	mouseOutViewTooltip = function() {
+		questionTooltip.setStyle("display", "none");
+	}]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="menu-sub-1depth"></xf:group>
+		<xf:group class="menu-sub-2depth" tagname="ul"></xf:group>
+		<w2:span id="menuSubRtDbAlarm" class="sub-menu-alarm"></w2:span>
+		<w2:span id="menuSubWelcome" class="sub-menu-welcome float-r"></w2:span>
+		<w2:span id="menuSubTimer" class="sub-menu-welcome float-r"></w2:span>
+		<!-- 임시 알람 팝업 -->
+		<xf:group id="alarmPopup" style="display:none;position:absolute;width:500px;height:250px;left:37%;background-color:#FFFFFF;z-index:60;border:1px solid;border-radius:15px;">
+			<xf:group id="alarmTitle" style="margin-top:5%;text-align: center;font-size:30px;">!!!DB오류가 발생했습니다!!!</xf:group>
+			<xf:group id="alarmMsg" style="margin-top:3%;margin-left:5%;font-size:20px;">해당 팝업을 확인하시면 담당자에게 꼭 연락해주세요</xf:group>
+			<xf:group id="alarmManager" style="margin-left:5%;font-size:20px;">담당자 : [USER_NAME] ([PHONE]), [USER_NAME] ([PHONE])</xf:group>
+			<xf:group id="btnCancel" class="btn" tagname="button" ev:onclick="scwin.btnCancel_onclick" style="position:absolute;right:5%;bottom:5%;">
+				<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+				<w2:span class="btn-text" label="닫기"></w2:span>
+			</xf:group>
+		</xf:group>
+		<!-- 검색 방법 툴팁 -->
+		<xf:group id="questionTooltip" class="questionTooltip">
+			<xf:group class="title">검색 방법</xf:group>
+			<xf:group class="content">- 1. 정확한 검색어로 조회<br/>- 2. 글자 수를 정하지 않은 검색 '*'<br/>- 3. 글자 수를 정해둔 검색 '?'</xf:group>
+			<hr/>
+			<xf:group class="content" style="font-size:20px;">&lt; 예시 &gt;</xf:group>
+			<xf:group class="content">- 'GIOS' 검색 시<br/>- 1. (예: 'GIOS')<br/>- 2. (예: 'GI*' / '*OS' / 'G*S' / '*IO*' 등)<br/>- 3. (예: 'GIO?' / '?IOS' / 'G?O?' / 'G??S' 등)</xf:group>
+			<!-- 'G*' : G로 시작하는 조건찾기 -->
+			<!-- '*S' : S로 끝나는 조건찾기 -->
+			<!-- '*IO*' : IO가 포함된 값 조건찾기 -->
+			<!-- 'GIO?' : GIO로 시작하는 글자가 네 개인 조건찾기 -->
+		</xf:group>
+	</body>
+</html>

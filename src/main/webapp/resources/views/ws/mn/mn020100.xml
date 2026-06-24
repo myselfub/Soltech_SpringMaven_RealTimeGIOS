@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="reqData" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="mn_no" name="매뉴얼 아이디" dataType="text"></w2:key>
+						<w2:key id="mn_version" name="버전" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap id="menualRegist" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="mn_no" name="매뉴얼 아이디" dataType="text"></w2:key>
+						<w2:key id="mn_title" name="매뉴얼 제목" dataType="text"></w2:key>
+						<w2:key id="mn_desc" name="매뉴얼 설명" dataType="text"></w2:key>
+						<w2:key id="mn_content" name="매뉴얼 내용" dataType="text"></w2:key>
+						<w2:key id="ins_usr_id" name="최초작성자" dataType="text"></w2:key>
+						<w2:key id="ins_date" name="최초작성일" dataType="text"></w2:key>
+						<w2:key id="upd_usr_id" name="작성자" dataType="text"></w2:key>
+						<w2:key id="upd_date" name="작성일" dataType="text"></w2:key>
+						<w2:key id="mn_version" name="버전" dataType="text"></w2:key>
+						<w2:key id="flg_delete" name="삭제여부" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="selectMenual" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="mn_no" name="매뉴얼 아이디" dataType="text"></w2:column>
+						<w2:column id="mn_title" name="매뉴얼 제목" dataType="text"></w2:column>
+						<w2:column id="mn_desc" name="매뉴얼 설명" dataType="text"></w2:column>
+						<w2:column id="mn_content" name="매뉴얼 내용" dataType="text"></w2:column>
+						<w2:column id="ins_usr_id" name="최초작성자" dataType="text"></w2:column>
+						<w2:column id="ins_date" name="최초작성일" dataType="text"></w2:column>
+						<w2:column id="upd_usr_id" name="작성자" dataType="text"></w2:column>
+						<w2:column id="upd_date" name="작성일" dataType="text"></w2:column>
+						<w2:column id="mn_version" name="버전" dataType="text"></w2:column>
+						<w2:column id="flg_delete" name="삭제여부" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="versionList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="mn_no" name="매뉴얼 아이디" dataType="text"></w2:column>
+						<w2:column id="mn_version" name="버전" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="bookMarkList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="bookmark_name" name="매뉴얼 북마크(링크) 이름" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbmMenualRegist" ref="data:json,menualRegist" target="data:json,reqData" action="/mn/mn020100" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.sbmMenualRegist_submitdone">
+			</xf:submission>
+			<xf:submission id="sbmMenualModify" ref="data:json,menualRegist" action="/mn/mn020100" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.sbmMenualModify_submitdone">
+			</xf:submission>
+			<xf:submission id="sbmMenualDelete" ref="data:json,reqData" action="/mn/mn020100/delete" method="delete" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submitdone="scwin.sbmMenualDelete_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script src="/resources/js/ckeditor5/build/ckeditor.js"></script>
+		<script src="/resources/js/ckeditor/ckeditor.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	let contentEditor;
+	scwin.popupCheck = "";
+	const url = location.href;
+	const MAX_BYTE = 3 * 1024 * 1024 * 1024; // 3221225472(3GB)
+	scwin.verserChangeEvent = false;
+
+	scwin.onpageload = function() {
+		CKEDITOR.basePath = '/resources/js/ckeditor/';
+		//CKEDITOR.plugins.basePath = CKEDITOR.plugins.basePath + '/resources/js/ckeditor/';
+		CKEDITOR.replace($p.getFrameId() + '_editMenual',{
+			customConfig:'/resources/js/ckeditor/config.js',
+			height: 645,
+			//width:850,
+			//filebrowserUploadUrl:'/requestupload',
+			enterMode : CKEDITOR.ENTER_P , // 엔터키를 <br> 로 적용함.
+			shiftEnterMode : CKEDITOR.ENTER_P , // 쉬프트 + 엔터를 <p> 로 적용함.
+			toolbarCanCollapse : true ,
+			removePlugins : "elementspath", // DOM 출력하지 않음
+			resize_enabled : false
+		});
+/*
+		contentEditor = new CKSource.EditorWatchdog();
+		//window.contentEditor = contentEditor;
+		contentEditor.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		contentEditor.setDestructor(editor => {
+			return editor.destroy();
+		});
+		contentEditor.on("error", handleError);
+		contentEditor.create(document.getElementById($p.getFrameId() + "_txaMenualContents"), {
+			licensecontentEditorextraPlugins: ["Enter"],
+			removePlugins: ["Markdown"],
+		}).catch(handleError);
+
+		function handleError(error) {
+			console.error(error);
+		}
+*/
+		scwin.popupCheck = $p.getParameter("paramJson").popupCheck;
+
+		if (scwin.popupCheck == "update") {
+			const mn_no = $p.getParameter("paramJson").mn_no;
+			const mn_title = $p.getParameter("paramJson").mn_title;
+			const mn_desc = $p.getParameter("paramJson").mn_desc;
+			const mn_content = $p.getParameter("paramJson").mn_content;
+			const ins_usr_id = $p.getParameter("paramJson").ins_usr_id;
+			const ins_date = $p.getParameter("paramJson").ins_date;
+			const upd_usr_id = $p.getParameter("paramJson").upd_usr_id;
+			const upd_date = $p.getParameter("paramJson").upd_date;
+			const mn_version = $p.getParameter("paramJson").mn_version;
+			const flg_delete = $p.getParameter("paramJson").flg_delete;
+
+			iptNo.setValue(mn_no);
+			iptTitle.setValue(mn_title);
+			txaDesc.setValue(mn_desc);
+			//document.getElementById($p.getFrameId() + "_txaMenualContents").innerHTML = common_js.ckEditorTextChange(mn_content, "html");
+			//document.getElementById($p.getFrameId() + "_txaMenualContents").innerHTML = mn_content;
+			CKEDITOR.instances[$p.getFrameId() + "_editMenual"].setData(mn_content);
+			tbxInsId.setValue(upd_usr_id);
+			iptIns_user.setValue(ins_usr_id);
+			iptIns_date.setValue(ins_date);
+			iptUpd_date.setValue(upd_date);
+			iptVersion.setValue(mn_version);
+			iptFlg_delete.setValue(flg_delete);
+
+			scwin.mk_sbmMenualVersionList(mn_no);
+			$p.executeSubmission("sbmMenualVersionList");
+		} else if (scwin.popupCheck == "insert") {
+			var delArr = document.getElementsByClassName("ins_del");
+			for (var i = 0; i < delArr.length; i++) {
+				delArr[i].style.display = "none";
+			}
+		}
+		//common_js.ckEditorObserve($p.getFrameId() + "_txaMenualContents", scwin.setBookMark);
+		common_js.ckEditorResetTimeoutAddEvent(
+		$p.getFrameId() + "_editMenual", "keyup", scwin.setBookMark);
+		common_js.ckEditorResetTimeoutAddEvent($p.getFrameId() + "_editMenual", "mouseout", scwin.setBookMark);
+	};
+
+	scwin.setBookMark = function(e) {
+		var hrefList = CKEDITOR.instances[$p.getFrameId() + "_editMenual"].document["$"].querySelectorAll(".cke_editable p a[href]");
+		var rootUrl = location.origin + location.pathname;
+		var parseUrl = rootUrl.substr(0, rootUrl.lastIndexOf("/") + 1);
+		var bookMarkArr = [];
+		hrefList.forEach(item => {
+			var hrefAttr = decodeURI(item.href.replace(location.href, ""));
+			hrefAttr = decodeURI(hrefAttr.replace(parseUrl, ""));
+			if (hrefAttr.startsWith("#")) {
+				hrefAttr = hrefAttr.substr(1, hrefAttr.length);
+				item.id = hrefAttr;
+				item.text = hrefAttr;
+				var bookMarkObj = {};
+				bookMarkObj["bookmark_name"] = hrefAttr;
+				bookMarkArr.push(bookMarkObj);
+			}
+		});
+		bookMarkList.setJSON(bookMarkArr);
+	};
+
+	scwin.onpageunload = function() {
+		scwin.observer.disconnect();
+	};
+
+	scwin.mk_sbmMenualVersionList = function(mn_no) {
+		let submissionObj = {
+			id : "sbmMenualVersionList",
+			target : "data:json,versionList",
+			action : "/mn/mn020100/version?mn_no=" + mn_no,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var firstVer = versionList.getAllJSON()[0] ? versionList.getAllJSON()[0]["mn_version"] : null;
+				if (scwin.verserChangeEvent) {
+					if (firstVer) {
+						scwin.mk_searchMenual(iptNo.getValue(), firstVer);
+						$p.executeSubmission("searchMenual");
+					} else {
+						$w.closePopup();
+					}
+					scwin.verserChangeEvent = false;
+				}
+				versionBox.setNodeSet("data:versionList", "mn_version", "mn_version");
+				versionBox.setValue(iptVersion.getValue());
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_searchMenual = function(mn_no, mn_version) {
+		var submissionObj = {
+			id : "searchMenual",
+			target : "data:json,selectMenual",
+			action : "/mn/mn020100?mn_no=" + mn_no + "&mn_version=" + mn_version,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.sbmSelectMenual_submitdone(e.responseJSON.selectMenual[0]);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.validateRegistData = function() {
+		if (iptTitle.getValue() == null || iptTitle.getValue() == "") {
+			alert("제목을 입력하세요.");
+			return;
+		}
+		if (txaDesc.getValue() == null || txaDesc.getValue() == "") {
+			if (!confirm("매뉴얼 설명이 공백이어도 괜찮습니까?")) {
+				return;
+			}
+		}
+
+		//let contents = document.getElementById($p.getFrameId() + "_txaMenualContents").innerHTML;
+		let contents = CKEDITOR.instances[$p.getFrameId() + "_editMenual"].getData();
+		const contentsByteLen = scwin.getByte(contents);
+		if (contentsByteLen > (MAX_BYTE)) { // 3GB
+			alert("글 내용이 최대길이를 초과하였습니다.");
+			return;
+		}
+
+		return true;
+	};
+
+	scwin.getByte = function(str) {
+		const contents = str;
+		let str_character;
+		let int_char_count = 0;
+		let int_contents_length = contents.length;
+
+		for (k = 0; k < int_contents_length; k++) {
+			str_character = contents.charAt(k);
+			if (escape(str_character).length > 4) {
+				int_char_count += 2;
+			} else {
+				int_char_count++;
+			}
+		}
+
+		return int_char_count;
+	};
+
+	scwin.getStringFromByte = function(str, length) {
+		const contents = str;
+		let str_character;
+		let int_char_count = 0;
+		let int_contents_length = contents.length;
+		let returnValue = "";
+
+		for (k = 0; k < int_contents_length; k++) {
+			str_character = contents.charAt(k);
+			if (escape(str_character).length > 4) {
+				int_char_count += 2;
+			} else {
+				int_char_count++;
+			}
+
+			if (int_char_count > length) {
+				break;
+			}
+			returnValue += str_character;
+		}
+		return returnValue;
+	};
+
+/* //ckEditor5
+	scwin.setBookMark = function() {
+		var hrefList = document.querySelectorAll("#" + $p.getFrameId() + "_txaMenualContents p a[href]");
+		var rootUrl = location.origin + location.pathname;
+		var parseUrl = rootUrl.substr(0, rootUrl.lastIndexOf("/") + 1);
+		var bookMarkArr = [];
+		hrefList.forEach(item => {
+			var hrefAttr = decodeURI(item.href.replace(location.href, ""));
+			hrefAttr = decodeURI(hrefAttr.replace(parseUrl, ""));
+			if (hrefAttr.startsWith("#")) {
+				hrefAttr = hrefAttr.substr(1, hrefAttr.length);
+				item.id = hrefAttr;
+				var bookMarkObj = {};
+				bookMarkObj["bookmark_name"] = hrefAttr;
+				bookMarkArr.push(bookMarkObj);
+			}
+		});
+		bookMarkList.setJSON(bookMarkArr);
+	};
+*/
+	scwin.sbmMenualRegist_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert(result.msg);
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			scwin.verserChangeEvent = true;
+			if (scwin.popupCheck == "insert") {
+				var mn_no = reqData.getJSON()["mn_no"];
+				$p.getParameter("paramJson").mn_no = mn_no;
+				iptNo.setValue(mn_no);
+				scwin.mk_sbmMenualVersionList(mn_no);
+				$p.executeSubmission("sbmMenualVersionList");
+			} else {
+				var mn_no = iptNo.getValue();
+				scwin.mk_sbmMenualVersionList(mn_no);
+				$p.executeSubmission("sbmMenualVersionList");
+			}
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.sbmMenualModify_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert(result.msg);
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			scwin.verserChangeEvent = true;
+			var mn_no = iptNo.getValue();
+			scwin.mk_sbmMenualVersionList(mn_no);
+			$p.executeSubmission("sbmMenualVersionList");
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.sbmMenualDelete_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert("버전이 삭제되었습니다.");
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			scwin.verserChangeEvent = true;
+			var mn_no = iptNo.getValue();
+			scwin.mk_sbmMenualVersionList(mn_no);
+			$p.executeSubmission("sbmMenualVersionList");
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.sbmSelectMenual_submitdone = function(resObj) {
+		const mn_no = resObj.mn_no;
+		const mn_title = resObj.mn_title;
+		const mn_desc = resObj.mn_desc;
+		const mn_content = resObj.mn_content == null ? "" : resObj.mn_content;
+		const ins_usr_id = resObj.ins_usr_id;
+		const ins_date = resObj.ins_date;
+		const upd_usr_id = resObj.upd_usr_id;
+		const upd_date = resObj.upd_date;
+		const mn_version = resObj.mn_version;
+		const flg_delete = resObj.flg_delete;
+
+		menualRegist.set("mn_no", mn_no);
+		menualRegist.set("mn_title", mn_title);
+		menualRegist.set("mn_desc", mn_desc);
+		menualRegist.set("mn_content", mn_content);
+		menualRegist.set("ins_usr_id", ins_usr_id);
+		menualRegist.set("ins_date", ins_date);
+		menualRegist.set("upd_usr_id", upd_usr_id);
+		menualRegist.set("upd_date", upd_date);
+		menualRegist.set("mn_version", mn_version);
+		menualRegist.set("flg_delete", flg_delete);
+
+		iptNo.setValue(mn_no);
+		iptTitle.setValue(mn_title);
+		txaDesc.setValue(mn_desc);
+		//contentEditor._elementOrData.ckeditorInstance.setData(common_js.ckEditorTextChange(mn_content, "html"));
+		//contentEditor._elementOrData.ckeditorInstance.setData(mn_content);
+		CKEDITOR.instances[$p.getFrameId() + "_editMenual"].setData(mn_content);
+		tbxInsId.setValue(upd_usr_id);
+		iptIns_user.setValue(ins_usr_id);
+		iptIns_date.setValue(ins_date);
+		iptUpd_date.setValue(upd_date);
+		iptVersion.setValue(mn_version);
+		iptFlg_delete.setValue(flg_delete);
+		var delArr = document.getElementsByClassName("ins_del");
+		for (var insDel of delArr) {
+			insDel.style.display = "";
+		}
+	};
+
+	scwin.btnSave_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			//let contents = document.getElementById($p.getFrameId() + "_txaMenualContents").innerHTML;
+			//contents = common_js.ckEditorTextChange(contents, "html");
+			let contents = CKEDITOR.instances[$p.getFrameId() + "_editMenual"].getData();
+
+			let contentsByteLen = scwin.getByte(contents);
+			let mn_content = "";
+			if (contentsByteLen > MAX_BYTE) {
+				/*
+				mn_content_1 = scwin.getStringFromByte(contents, MAX_BYTE);
+				mn_content_2 = contents.substr(mn_content_1.length, contents.length);
+
+				contents = mn_content_2;
+				contentsByteLen = scwin.getByte(mn_content_2);
+				if (contentsByteLen > MAX_BYTE) {
+					mn_content_2 = scwin.getStringFromByte(contents, MAX_BYTE);
+					mn_content_3 = contents.substr(mn_content_2.length, contents.length);
+				}
+
+				menualRegist.set("mn_content_1", mn_content_1);
+				menualRegist.set("mn_content_2", mn_content_2);
+				menualRegist.set("mn_content_3", mn_content_3);
+				*/
+				alert("글 내용이 최대길이를 초과하였습니다.");
+			} else {
+				//menualRegist.set("mn_content", common_js.ckEditorTextChange(contents, "4data"));
+				menualRegist.set("mn_content", contents.replaceAll("  ", "&nbsp; "));
+			}
+
+			if (menualRegist.get("mn_desc") == "") {
+				menualRegist.set("mn_desc", " ");
+			}
+
+			$p.executeSubmission("sbmMenualRegist");
+		}
+	};
+
+	scwin.btnModify_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			//let contents = document.getElementById($p.getFrameId() + "_txaMenualContents").innerHTML;
+			//contents = common_js.ckEditorTextChange(contents, "html");
+			let contents = CKEDITOR.instances[$p.getFrameId() + "_editMenual"].getData();
+
+			let contentsByteLen = scwin.getByte(contents);
+			let mn_content = "";
+			if (contentsByteLen > MAX_BYTE) {
+				alert("글 내용이 최대길이를 초과하였습니다.");
+			} else {
+				//menualRegist.set("mn_content", common_js.ckEditorTextChange(contents, "4data"));
+				menualRegist.set("mn_content", contents.replaceAll("  ", "&nbsp; "));
+			}
+
+			$p.executeSubmission("sbmMenualModify");
+		}
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		if (confirm("현재 버전을 삭제하시겠습니까?")) {
+			reqData.set("mn_no", Number(iptNo.getValue()));
+			reqData.set("mn_version", iptVersion.getValue());
+			$p.executeSubmission("sbmMenualDelete");
+		}
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	scwin.versionBox_onchange = function(info) {
+		if (confirm("해당 버전을 불러오시겠습니까?")) {
+			scwin.mk_searchMenual(iptNo.getValue(), info.newValue);
+			$p.executeSubmission("searchMenual");
+		} else {
+			iptVersion.setValue(info.oldValue);
+		}
+	};
+
+	scwin.grdBookMark_oncellclick = function(row, col, colId) {
+		CKEDITOR.instances["mf_editMenual"].document["$"].scrollingElement.scrollTop = 0; // 스크롤 초기화
+		var goScroll = CKEDITOR.instances["mf_editMenual"].document["$"].querySelectorAll(".cke_editable p a[href]")[row].getBoundingClientRect().top; // 얘의 높이를 찾아서
+		CKEDITOR.instances["mf_editMenual"].document["$"].scrollingElement.scrollTop = goScroll; // 해당위치로 이동
+
+		//var bookMarkName = bookMarkList.getAllJSON()[row][colId];
+		//location.href = encodeURI(url + "#" + bookMarkName);
+		//history.pushState(null, null, url);
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="매뉴얼 작성"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:11%;"></xf:group>
+						<xf:group tagname="col" style="width:3%;"></xf:group>
+						<xf:group tagname="col" style="width:55%"></xf:group>
+						<xf:group tagname="col" style="width:8%"></xf:group>
+						<xf:group tagname="col" style="width:23%"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							번호
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+								<w2:colspan>2</w2:colspan>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:textbox id="tbxMnNo" class="width-100" ref="data:menualRegist.mn_no"></w2:textbox>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							버전
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="versionBox" class="sbx width-100" appearance="minimal" chooseOption="" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ev:onviewchange="scwin.versionBox_onchange" ref="data:menualRegist.mn_version" submenuSize="auto"
+								visibleRowNum="25">
+								<xf:choices>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							제목
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+								<w2:colspan>2</w2:colspan>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="iptTitle" class="ibx width-100" adjustMaxLength="false" ref="data:menualRegist.mn_title" maxlength="250">
+							</xf:input>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							매뉴얼 설명
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+								<w2:rowspan>2</w2:rowspan>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:textarea id="txaDesc" class="ibx width-100 height-100" adjustMaxLength="false" ref="data:menualRegist.mn_desc"
+								maxlength="300">
+							</xf:textarea>
+							<w2:attributes>
+								<w2:rowspan>2</w2:rowspan>
+							</w2:attributes>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							작성자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+								<w2:colspan>2</w2:colspan>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:textbox id="tbxInsId" class="width-100" ref="data:menualRegist.upd_usr_id"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th" style="padding:0">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+							<w2:gridView id="grdBookMark" class="width-100 height-100" readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false"
+								noResultMessageClass="no-result-message" noResultMessageStyle="display:block;" noResultMessage="링크(단축키Ctrl+K)의 URL을 #으로 시작하게 삽입하면 목차에 등록됩니다."
+								dataList="data:bookMarkList" autoFit="allColumn" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" ev:oncellclick="scwin.grdBookMark_oncellclick">
+								<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+								<w2:header>
+									<w2:row>
+										<w2:column id="bookmark_name_h" inputType="text" value="목차" width="100" blockSelect="false" removeBorderStyle="false" displayMode="label">
+										</w2:column>
+									</w2:row>
+								</w2:header>
+								<w2:gBody>
+									<w2:row>
+										<w2:column id="bookmark_name" inputType="text" blockSelect="false" displayMode="label" removeBorderStyle="false" textAlign="left">
+										</w2:column>
+									</w2:row>
+								</w2:gBody>
+							</w2:gridView>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+							</w2:attributes>
+							<!-- <xf:group id="txaMenualContents" style="height:43rem;"></xf:group> -->
+							<xf:textarea id="editMenual" name="contents" style="cursor:default;resize:none;height:43rem;"></xf:textarea>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							작성일자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+								<w2:colspan>2</w2:colspan>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+							</w2:attributes>
+							<w2:textbox id="tbxInsDate" class="width-100" ref="data:menualRegist.ins_date"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							수정일자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+								<w2:colspan>2</w2:colspan>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+							</w2:attributes>
+							<w2:textbox id="tbxUpdDate" class="width-100" ref="data:menualRegist.upd_date"></w2:textbox>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-auto">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="버전저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnModify" class="btn btn-modify-on ins_del" tagname="button" ev:onclick="scwin.btnModify_onclick">
+					<xf:group class="icon-modify-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="수정"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+				<xf:group id="btnDelete" class="btn btn-delete-on ins_del" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+					<xf:group class="icon-delete-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="버전삭제"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group style="display:none;">
+				<xf:input id="iptNo" adjustMaxLength="false" ref="data:menualRegist.mn_no" style="visibility:hidden;"></xf:input>
+				<xf:input id="iptIns_user" adjustMaxLength="false" ref="data:menualRegist.ins_usr_id" style="visibility:hidden;"></xf:input>
+				<xf:input id="iptIns_date" adjustMaxLength="false" ref="data:menualRegist.ins_date" style="visibility:hidden;"></xf:input>
+				<xf:input id="iptUpd_date" adjustMaxLength="false" ref="data:menualRegist.upd_date" style="visibility:hidden;"></xf:input>
+				<xf:input id="iptVersion" adjustMaxLength="false" ref="data:menualRegist.mn_version" style="visibility:hidden;"></xf:input>
+				<xf:input id="iptFlg_delete" adjustMaxLength="false" ref="data:menualRegist.flg_delete" style="visibility:hidden;"></xf:input>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="list" repeatNode="map" id="cmLineRegist" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="line_inst_code" name="회선구분" dataType="text"></w2:key>
+						<w2:key id="gbn_code" name="발전구분" dataType="text"></w2:key>
+						<w2:key id="plant_code_char" name="사업장" dataType="text"></w2:key>
+						<w2:key id="section_from" name="구간1" dataType="text"></w2:key>
+						<w2:key id="section_to" name="구간2" dataType="text"></w2:key>
+						<w2:key id="customer_id" name="고객명" dataType="text"></w2:key>
+						<w2:key id="subscribe_id" name="청약/납입자번호" dataType="text"></w2:key>
+						<w2:key id="line_no" name="회선/고객번호" dataType="text"></w2:key>
+						<w2:key id="line_speed" name="회선속도" dataType="text"></w2:key>
+						<w2:key id="rate_system" name="요금제" dataType="text"></w2:key>
+						<w2:key id="base_rate" name="기본료" dataType="text"></w2:key>
+						<w2:key id="service_name" name="서비스명" dataType="text"></w2:key>
+						<w2:key id="an_service" name="서비스제공사" dataType="text"></w2:key>
+						<w2:key id="trouble_contacted" name="고장연락처" dataType="text"></w2:key>
+						<w2:key id="note" name="비고" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data></w2:data>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subCmLineRegist" ref="data:json,cmLineRegist" action="/gr/gr010100" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="조회 중입니다." ev:submitdone="scwin.subCmLineRegist_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		grComm.initPlantCode("G070101", scwin.$w.getFrameId() + "_sbxLineCd");
+		grComm.initGbnCode("G070000", scwin.$w.getFrameId() + "_sbxGnrCd");
+		grComm.initPlantCode("G070000", scwin.$w.getFrameId() + "_sbxWpCd");
+
+		sbxLineCd.setSelectedIndex(0);
+		sbxGnrCd.setSelectedIndex(0);
+		sbxWpCd.setSelectedIndex(0);
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	/*
+	 ** 등록 submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subCmLineRegist_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subCmLineRegist_submitdone = function(e) {
+		var opener = parent.opener || parent;
+		var result = e.responseJSON;
+
+		if (result.ok) {
+			alert(result.msg);
+			opener.closePopup("cmLineRegist");
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	/*
+	 ** 발전구분 selectbox change 이벤트
+	 * 사업장 selectbox 아이템 변경
+	 * 
+	 * @function scwin.sbxGnrCd_onchange
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxGnrCd_onchange = function() {
+		var gbn_code = sbxGnrCd.getValue();
+		var plant_code_char = $p.getComponentById("sbxWpCd");
+
+		sbxWpCd.removeAll(true);
+
+		grComm.initGbnCodeDetail("G070000", gbn_code, scwin.$w.getFrameId() + "_sbxWpCd");
+		sbxWpCd.setSelectedIndex(0);
+	};
+
+	/*
+	 ** 저장 버튼 click 이벤트
+	 * 등록 submit 실행
+	 * 
+	 * @function scwin.btnSave_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSave_onclick = function(e) {
+		$p.executeSubmission("subCmLineRegist");
+	};
+
+	/*
+	 ** 취소 버튼 click 이벤트
+	 * 팝업창 닫기
+	 * 
+	 * @function scwin.btnCancel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="통신회선 등록"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group>
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group class="single_th" tagname="col" style="width:25%;"></xf:group>
+						<xf:group tagname="col" style="width:75%;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">회선&amp;nbsp;구분
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:select1 id="sbxLineCd" class="sbx" chooseOption="false" submenuSize="auto" allOption="false" disabled="false"
+								direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" visibleRowNum="25" ref="data:cmLineRegist.line_inst_code"
+								renderType="" style="width:100%;">
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">발전&amp;nbsp;구분
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:select1 id="sbxGnrCd" class="sbx" allOption="false" appearance="minimal" chooseOption="false" direction="auto"
+								disabled="false" disabledClass="w2selectbox_disabled" submenuSize="auto" visibleRowNum="25" ref="data:cmLineRegist.gbn_code"
+								ev:onchange="scwin.sbxGnrCd_onchange" style="width:100%;">
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							사업장
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:select1 id="sbxWpCd" class="sbx" allOption="false" appearance="minimal" chooseOption="false" direction="auto"
+								disabled="false" disabledClass="w2selectbox_disabled" submenuSize="auto" visibleRowNum="25" ref="data:cmLineRegist.plant_code_char"
+								style="width:100%;">
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr" style="">
+						<xf:group tagname="th" class="w2tb_th">구간(From&amp;nbsp;-&amp;nbsp;To)
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" userData3="" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="section_from" class="ibx" adjustMaxLength="false" style="width:45%;" ref="data:cmLineRegist.section_from"></xf:input>
+							<w2:span label="&amp;ensp;~&amp;ensp;" style="width:10%;"></w2:span>
+							<xf:input id="section_to" class="ibx" adjustMaxLength="false" style="width:45%;" ref="data:cmLineRegist.section_to"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							고객명
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" userData3="" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="customer_id" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:cmLineRegist.customer_id"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr" style="">
+						<xf:group tagname="th" class="w2tb_th">청약ID&amp;nbsp;/&amp;nbsp;납입자번호
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" userData3="" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:cmLineRegist.subscribe_id"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr" style="">
+						<xf:group tagname="th" class="w2tb_th">회선번호&amp;nbsp;/&amp;nbsp;고객번호
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" userData3="" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:cmLineRegist.line_no"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							회선속도
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" userData3="" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:cmLineRegist.line_speed"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							요금제
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" userData3="" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:cmLineRegist.rate_system"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							기본료
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" userData3="" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input adjustMaxLength="false" style="width:100%;height:25px;" ref="data:cmLineRegist.base_rate"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							서비스명
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" userData3="" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:cmLineRegist.service_name"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr" style="">
+						<xf:group tagname="th" class="w2tb_th">서비스&amp;nbsp;제공사
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" userData3="" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:cmLineRegist.an_service"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">고장&amp;nbsp;연락처
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" userData3="" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:cmLineRegist.trouble_contacted"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr" style="height:150px;">
+						<xf:group tagname="th" class="w2tb_th">
+							비고
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td" userData3="">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:textarea style="width:100%;height:100%;" ref="data:cmLineRegist.note"></xf:textarea>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-gr">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

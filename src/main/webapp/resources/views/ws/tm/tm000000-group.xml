@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="groups" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="root" name="root" dataType="text"></w2:column>
+						<w2:column id="group_name" name="그룹이름" dataType="text"></w2:column>
+						<w2:column id="schemaName" name="스케마종류" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="tags" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="root" name="root" dataType="text"></w2:column>
+						<w2:column id="group_name" name="그룹이름" dataType="text"></w2:column>
+						<w2:column id="pen_index" name="펜 인덱스" dataType="text"></w2:column>
+						<w2:column id="tagname" name="태그명" dataType="text"></w2:column>
+						<w2:column id="description" name="설명" dataType="text"></w2:column>
+						<w2:column id="range_high" name="상한값" dataType="text"></w2:column>
+						<w2:column id="range_low" name="하한값" dataType="text"></w2:column>
+						<w2:column id="unit" name="단위" dataType="text"></w2:column>
+						<w2:column id="pen_color" name="펜 색상" dataType="text"></w2:column>
+						<w2:column id="pen_width" name="펜 너비" dataType="text"></w2:column>
+						<w2:column id="cal_type" name="연산자" dataType="text"></w2:column>
+						<w2:column id="cal_value" name="연산값" dataType="text"></w2:column>
+						<w2:column id="nodename" name="노드명" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="groupTags" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="root" name="root" dataType="text"></w2:column>
+						<w2:column id="group_name" name="그룹이름" dataType="text"></w2:column>
+						<w2:column id="pen_index" name="펜 인덱스" dataType="text"></w2:column>
+						<w2:column id="tagname" name="태그명" dataType="text"></w2:column>
+						<w2:column id="description" name="설명" dataType="text"></w2:column>
+						<w2:column id="range_high" name="상한값" dataType="text"></w2:column>
+						<w2:column id="range_low" name="하한값" dataType="text"></w2:column>
+						<w2:column id="unit" name="단위" dataType="text"></w2:column>
+						<w2:column id="pen_color" name="펜 색상" dataType="text"></w2:column>
+						<w2:column id="pen_width" name="펜 너비" dataType="text"></w2:column>
+						<w2:column id="cal_type" name="연산자" dataType="text"></w2:column>
+						<w2:column id="cal_value" name="연산값" dataType="text"></w2:column>
+						<w2:column id="nodename" name="노드명" dataType="text"></w2:column>
+						<w2:column id="schemaName" name="스케마종류" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.createTblRow();
+		scwin.mk_sbmSbxRoot($p.getParameter("paramJson")["url"]);
+		scwin.mk_sbmSbxGroupTag($p.getParameter("paramJson")["url"],
+			$p.getParameter("paramJson")["root"],
+			$p.getParameter("paramJson")["group"]);
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	/*
+	 ** 그룹 조회 Submission
+	 * 그룹 SelectBox 변경
+	 * 
+	 * @function
+	 * @param {url: TM URL}
+	 * @returns {}
+	 */
+	scwin.mk_sbmSbxRoot = function(url) {
+		url += "-group-root";
+		var submissionObj = {
+			id : "sbmSbxRoot",
+			target : "data:json,groups",
+			action : url,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var roots = groups.getAllJSON();
+				roots.forEach(item => {
+					sbxRoot.addItem(item["root"], item["root"]);
+				});
+				sbxSchema.setValue(roots[0]["schemaName"]);
+				sbxRoot.setValue($p.getParameter("paramJson")["root"]);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmSbxRoot");
+	};
+
+	/*
+	 ** 그룹 수정 Group 데이터 조회 Submission
+	 * 그룹 SelectBox 변경
+	 * 
+	 * @function
+	 * @param {url: TM URL, root : ROOT 값, group : GROUP 값}
+	 * @returns {}
+	 */
+	scwin.mk_sbmSbxGroupTag = function(url, root, group) {
+		url += "-group-group?";
+		url += "root=" + encodeURIComponent(root);
+		url += "&group=" + encodeURIComponent(group);
+		var submissionObj = {
+			id : "sbmGroupTag",
+			target : "data:json,groupTags",
+			action : url,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.radGbnModify();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGroupTag");
+	};
+
+	/*
+	 ** 그룹 수정 Group 데이터 삽입 및 수정 Submission
+	 * 그룹 삽입 및 수정
+	 * 
+	 * @function
+	 * @param {url: TM URL}
+	 * @returns {}
+	 */
+	scwin.mk_sbmGroupUpsert = function(url) {
+		groupTags.removeAll();
+		var maxRowIndex = document.getElementById(tblGroups.getID()).rows.length - 1;
+		var rowIndexArr = [];
+		for (var i = 0; i < maxRowIndex; i++) {
+			if ($p.getComponentById("ibxTagName_" + i).getValue().trim()
+				&& $p.getComponentById("ibxDesc_" + i).getValue().trim()) {
+				if (!$p.getComponentById("ibxNodeName_" + i).getValue().trim()) {
+					alert("노드명은 필수 항목입니다.");
+					return;
+				} else if (!$p.getComponentById("ibxIndex_" + i).getValue().trim()) {
+					alert("인덱스는을 필수 항목입니다.");
+					return;
+				}
+				rowIndexArr.push(i);
+			}
+		}
+		var dataArr = [];
+		for (var rowIndex of rowIndexArr) {
+			var data = {};
+			data["root"] = sbxRoot.getValue();
+			data["group_name"] = ibxGroup.getValue();
+			data["pen_index"] = $p.getComponentById("ibxIndex_" + rowIndex).getValue();
+			data["tagname"] = $p.getComponentById("ibxTagName_" + rowIndex).getValue();
+			data["description"] = $p.getComponentById("ibxDesc_" + rowIndex).getValue();
+			data["range_high"] = $p.getComponentById("ibxHigh_" + rowIndex).getValue();
+			data["range_low"] = $p.getComponentById("ibxLow_" + rowIndex).getValue();
+			data["unit"] = $p.getComponentById("ibxUnit_" + rowIndex).getValue();
+			var color = $p.getComponentById("ibxColor_" + rowIndex).getValue();
+			color = color.replaceAll("#", "")
+			color = parseInt(color, 16)
+			data["pen_color"] = color;
+			data["pen_width"] = "1";
+			data["cal_type"] = "1";
+			data["cal_value"] = "1";
+			data["nodename"] = $p.getComponentById("ibxNodeName_" + rowIndex).getValue();
+			data["schemaName"] = sbxSchema.getValue();
+			dataArr.push(data);
+		}
+		groupTags.setJSON(dataArr);
+		var submissionObj = {
+			id : "sbmGroupUpsert",
+			ref : "data:json,groupTags",
+			action : url + "-group-group",
+			method : "post",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var opener = parent.opener || parent;
+				var frame = $p.getParameter("paramJson")["parent"].split("_").slice(1).join("_");
+				opener.$p.main()[frame].scope.scwin.m_grpList = new Map();
+				opener.$p.main()[frame].scope.$p.executeSubmission("sbmTagGroups");
+				alert("저장되었습니다.");
+				$w.closePopup();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGroupUpsert");
+	};
+
+	/*
+	 ** 그룹 수정 Group 삭제 Submission
+	 * 그룹 삭제
+	 * 
+	 * @function
+	 * @param {url: TM URL}
+	 * @returns {}
+	 */
+	scwin.mk_sbmGroupDelete = function(url) {
+		groups.removeAll();
+		var data = {};
+		data["root"] = sbxRoot.getValue();
+		data["group_name"] = ibxGroup.getValue();
+		data["schemaName"] = sbxSchema.getValue();
+		groups.setJSON([data]);
+		var submissionObj = {
+			id : "sbmGroupDelete",
+			ref : "data:json,groups",
+			action : url + "-group-group",
+			method : "delete",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				alert("삭제되었습니다.");
+				$w.closePopup();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGroupDelete");
+	};
+
+	/*
+	 ** 그룹 수정 Tag 데이터 조회 Submission
+	 * GridView Binding
+	 * 
+	 * @function
+	 * @param {url: TM URL}
+	 * @returns {}
+	 */
+	scwin.mk_sbmGrdTag = function(url) {
+		url += "-group-tag";
+		url += "?type=" + radType.getValue();
+		url += ibxTagName.getValue().trim() ? "&tag=" + ibxTagName.getValue() : "";
+		url += ibxDesc.getValue().trim() ? "&desc=" + ibxDesc.getValue() : "";
+		var submissionObj = {
+			id : "sbmGrdTag",
+			target : "data:json,tags",
+			action : url,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGrdTag");
+	};
+
+	scwin.createTblRow = function() {
+		var table = document.getElementById(tblGroups.getID());
+		var rowLength = 8;
+		var colLength = 9;
+		for (var i = 0; i < rowLength; i++) {
+			var trId = tblGroups.getOriginalID() + "_tr_" + i;
+			$p.dynamicCreate(trId, "group", {
+					tagname : "tr"
+				}, document.querySelector("#" + tblGroups.getID() + " tbody"));
+
+			for (var j = 0; j < colLength; j++) {
+				var tdId = trId + "_td_" + j;
+				$p.dynamicCreate(tdId, "group", {
+						tagname : "td"
+					}, $p.getComponentById(trId));
+				$p.getComponentById(tdId).addClass("w2tb_td text-center");
+			}
+
+			$p.dynamicCreate("ibxIndex_" + i, "input",
+				{}, $p.getComponentById(trId + "_td_0"));
+			$p.getComponentById("ibxIndex_" + i).addClass("ibx width-100 text-center");
+
+			$p.dynamicCreate("ibxTagName_" + i, "input",
+				{}, $p.getComponentById(trId + "_td_1"));
+			$p.getComponentById("ibxTagName_" + i).addClass("ibx width-100 text-center");
+
+			$p.dynamicCreate("ibxDesc_" + i, "input",
+				{}, $p.getComponentById(trId + "_td_2"));
+			$p.getComponentById("ibxDesc_" + i).addClass("ibx width-100");
+
+			$p.dynamicCreate("ibxHigh_" + i, "input",
+				{}, $p.getComponentById(trId + "_td_3"));
+			$p.getComponentById("ibxHigh_" + i).addClass("ibx width-100 text-right");
+
+			$p.dynamicCreate("ibxLow_" + i, "input",
+				{}, $p.getComponentById(trId + "_td_4"));
+			$p.getComponentById("ibxLow_" + i).addClass("ibx width-100 text-right");
+
+			$p.dynamicCreate("ibxUnit_" + i, "input",
+				{}, $p.getComponentById(trId + "_td_5"));
+			$p.getComponentById("ibxUnit_" + i).addClass("ibx width-100 text-center");
+
+			$p.dynamicCreate("ibxColor_" + i, "input",
+				{type : "color"}, $p.getComponentById(trId + "_td_6"));
+			$p.getComponentById("ibxColor_" + i).addClass("ibx width-100 text-center");
+			$p.getComponentById("ibxColor_" + i).setValue(common_js.decToHexColor());
+
+			$p.dynamicCreate("ibxNodeName_" + i, "input",
+				{}, $p.getComponentById(trId + "_td_7"));
+			$p.getComponentById("ibxNodeName_" + i).addClass("ibx width-100 text-center");
+
+			$p.dynamicCreate("btnGrpDelete" + i, "group", {
+				tagname : "button"
+				}, $p.getComponentById(trId + "_td_8"));
+			$p.getComponentById("btnGrpDelete" + i).addClass("btn btn-close-on width-80");
+			$p.getComponentById("btnGrpDelete" + i).bind("onclick", scwin.btnGrpDelete_onclick);
+		}
+	};
+
+	scwin.radGbnModify = function() {
+		sbxRoot.setValue($p.getParameter("paramJson")["root"]);
+		sbxRoot.setDisabled(true);
+		ibxGroup.setValue($p.getParameter("paramJson")["group"]);
+		btnDelete.setDisabled(false);
+		btnDelete.removeClass("btn-delete-off");
+		var tags = groupTags.getAllJSON();
+		for (var idx in tags) {
+			$p.getComponentById("ibxIndex_" + idx).setValue(tags[idx]["pen_index"]);
+			$p.getComponentById("ibxTagName_" + idx).setValue(tags[idx]["tagname"]);
+			$p.getComponentById("ibxDesc_" + idx).setValue(tags[idx]["description"]);
+			$p.getComponentById("ibxHigh_" + idx).setValue(tags[idx]["range_high"]);
+			$p.getComponentById("ibxLow_" + idx).setValue(tags[idx]["range_low"]);
+			$p.getComponentById("ibxUnit_" + idx).setValue(tags[idx]["unit"]);
+			var colorNum = parseInt(tags[idx]["pen_color"]);
+			var colorStr = common_js.decToHexColor(colorNum);
+			$p.getComponentById("ibxColor_" + idx).setValue(colorStr);
+			$p.getComponentById("ibxNodeName_" + idx).setValue(tags[idx]["nodename"]);
+		}
+	};
+
+	/*
+	 ** 조회 버튼 click 이벤트
+	 * GridView 데이터 조회
+	 * 
+	 * @function scwin.btnSearch_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_sbmGrdTag($p.getParameter("paramJson")["url"]);
+	};
+
+	/*
+	 ** 저장 버튼 click 이벤트
+	 * 수정 submit 실행
+	 * 
+	 * @function scwin.btnSave_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSave_onclick = function(e) {
+		scwin.mk_sbmGroupUpsert($p.getParameter("paramJson")["url"]);
+	};
+
+	/*
+	 ** 삭제 버튼 click 이벤트
+	 * 해당 그룹 삭제
+	 * 
+	 * @function scwin.btnDelete_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnDelete_onclick = function(e) {
+		scwin.mk_sbmGroupDelete($p.getParameter("paramJson")["url"]);
+	};
+
+	/*
+	 ** 취소 버튼 click 이벤트
+	 * 팝업창 닫기
+	 * 
+	 * @function scwin.btnCancel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	/*
+	 ** Row 삭제 버튼 click 이벤트
+	 * Row 삭제
+	 * 
+	 * @function scwin.btnCancel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnGrpDelete_onclick = function(e) {
+		var id = e.target.id;
+		var reg = /[^0-9]/g;
+		var rowIndex = id.replace(reg, "");
+		$p.getComponentById("ibxIndex_" + rowIndex).setValue("");
+		$p.getComponentById("ibxTagName_" + rowIndex).setValue("");
+		$p.getComponentById("ibxDesc_" + rowIndex).setValue("");
+		$p.getComponentById("ibxHigh_" + rowIndex).setValue("");
+		$p.getComponentById("ibxLow_" + rowIndex).setValue("");
+		$p.getComponentById("ibxUnit_" + rowIndex).setValue("");
+		$p.getComponentById("ibxColor_" + rowIndex).setValue(common_js.decToHexColor());
+		$p.getComponentById("ibxNodeName_" + rowIndex).setValue("");
+	};
+
+	/*
+	 ** 등록, 수정 라디오 change 이벤트
+	 * 그룹, 그룹명 변경
+	 * 
+	 * @function scwin.btnCancel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.radGbn_onchange = function() {
+		if (radGbn.getValue() == "0") {
+			sbxRoot.setDisabled(false);
+			ibxGroup.setValue("");
+			btnDelete.setDisabled(true);
+			btnDelete.addClass("btn-delete-off");
+			var maxRowIndex = document.getElementById(tblGroups.getID()).rows.length - 1;
+			for (var idx = 0; idx < maxRowIndex; idx++) {
+				$p.getComponentById("ibxIndex_" + idx).setValue("");
+				$p.getComponentById("ibxTagName_" + idx).setValue("");
+				$p.getComponentById("ibxDesc_" + idx).setValue("");
+				$p.getComponentById("ibxHigh_" + idx).setValue("");
+				$p.getComponentById("ibxLow_" + idx).setValue("");
+				$p.getComponentById("ibxUnit_" + idx).setValue("");
+				$p.getComponentById("ibxColor_" + idx).setValue(common_js.decToHexColor());
+				$p.getComponentById("ibxNodeName_" + idx).setValue("");
+			}
+		} else {
+			scwin.radGbnModify();
+		}
+	};
+
+	/*
+	 ** Root change 이벤트
+	 * SchemaName 변경
+	 * 
+	 * @function scwin.btnCancel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.sbxRoot_onchange = function() {
+		var roots = groups.getAllJSON();
+		var find = roots.find(obj => obj["root"] ==
+			sbxRoot.getValue());
+		sbxSchema.setValue(find["schemaName"]);
+	};
+
+	scwin.grdTagList_oncelldblclick = function(row, col, colId) {
+		var rowData = grdTagList.getRowData(row);
+		var maxRowIndex = document.getElementById(tblGroups.getID()).rows.length - 1;
+		var rowIndex = -1;
+		for (var i = 0; i < maxRowIndex; i++) {
+			if (!$p.getComponentById("ibxTagName_" + i).getValue().trim()
+				&& !$p.getComponentById("ibxDesc_" + i).getValue().trim()) {
+				rowIndex = i;
+				break;
+			}
+		}
+		var indexEmts = document.querySelectorAll('[id^="' + $p.getFrameId() + '_ibxIndex"]');
+		var indexList = [];
+		for (var emt of indexEmts) {
+			indexList.push(emt.value);
+		}
+		var maxIndex = Math.max(...indexList);
+		if (rowIndex > -1) {
+			$p.getComponentById("ibxIndex_" + rowIndex).setValue(maxIndex + 1);
+			$p.getComponentById("ibxTagName_" + rowIndex).setValue(rowData[0]);
+			$p.getComponentById("ibxDesc_" + rowIndex).setValue(rowData[1]);
+			$p.getComponentById("ibxHigh_" + rowIndex).setValue(rowData[2]);
+			$p.getComponentById("ibxLow_" + rowIndex).setValue(rowData[3]);
+			$p.getComponentById("ibxUnit_" + rowIndex).setValue(rowData[4]);
+			$p.getComponentById("ibxNodeName_" + rowIndex).setValue(rowData[5]);
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="트랜드 그룹 설정"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="search-box">
+				<xf:select1 id="radGbn" class="rad" renderType="radiogroup" selectedIndex="1" appearance="full" ev:onchange="scwin.radGbn_onchange">
+					<xf:choices>
+						<xf:item>
+							<xf:label><![CDATA[등록]]></xf:label>
+							<xf:value><![CDATA[0]]></xf:value>
+						</xf:item>
+						<xf:item>
+							<xf:label><![CDATA[수정]]></xf:label>
+							<xf:value><![CDATA[1]]></xf:value>
+						</xf:item>
+					</xf:choices>
+				</xf:select1>
+				<xf:group class="btn-wrap float-r margin-r-gr">
+					<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+						<xf:group class="icon-save-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="저장"></w2:span>
+					</xf:group>
+					<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+						<xf:group class="icon-delete-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="삭제"></w2:span>
+					</xf:group>
+					<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+						<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="취소"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="TAG 종류"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="radType" class="rad" renderType="radiogroup" selectedIndex="0" appearance="full">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[AI]]></xf:label>
+									<xf:value><![CDATA[AI]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[AO]]></xf:label>
+									<xf:value><![CDATA[AO]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[DI]]></xf:label>
+									<xf:value><![CDATA[DI]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[DO]]></xf:label>
+									<xf:value><![CDATA[DO]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[CA]]></xf:label>
+									<xf:value><![CDATA[CA]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="TAG명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxTagName" class="ibx" adjustMaxLength="false"></xf:input>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="DESCRIPTION"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxDesc" class="ibx" adjustMaxLength="false"></xf:input>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<w2:gridView id="grdTagList" class="width-100" scrollByColumn="false" defaultCellHeight="20" scrollByColumnAdaptive="false"
+					dataList="data:tags" readOnly="true" autoFit="allColumn" style="height:25rem" ev:oncelldblclick="scwin.grdTagList_oncelldblclick">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="h_tagname" inputType="text" value="TAGNAME" width="17" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="h_description" inputType="text" value="DESCRIPTION" width="34" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="h_range_high" inputType="text" value="RANGE_HIGH" width="12" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="h_range_low" inputType="text" value="RANGE_LOW" width="12" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="h_unit" inputType="text" value="ENG_UNIT" width="12" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="h_nodename" inputType="text" value="NODENAME" width="13" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="tagname" inputType="text" width="17" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="description" inputType="text" width="34" textAlign="left" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="range_high" inputType="text" width="12" textAlign="right" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="range_low" inputType="text" width="12" textAlign="right" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="unit" inputType="text" width="12" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="nodename" inputType="text" width="13" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group class="width-10" tagname="dt">
+						<w2:span label="그룹"></w2:span>
+					</xf:group>
+					<xf:group class="width-35" tagname="dd">
+						<xf:input id="sbxSchema" class="ibx display-none" adjustMaxLength="false" disabled="true" />
+						<xf:select1 id="sbxRoot" class="sbx width-65" submenuSize="auto" disabled="false" direction="auto" appearance="minimal"
+							disabledClass="w2selectbox_disabled" visibleRowNum="25" ev:onchange="scwin.sbxRoot_onchange">
+						</xf:select1>
+					</xf:group>
+					<xf:group class="width-10" tagname="dt">
+						<w2:span label="그룹명"></w2:span>
+					</xf:group>
+					<xf:group class="width-35" tagname="dd">
+						<xf:input id="ibxGroup" class="ibx width-65" adjustMaxLength="false" />
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group id="tblGroups" class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:6%"></xf:group>
+						<xf:group tagname="col" style="width:18%"></xf:group>
+						<xf:group tagname="col" style="width:25%"></xf:group>
+						<xf:group tagname="col" style="width:10%"></xf:group>
+						<xf:group tagname="col" style="width:10%"></xf:group>
+						<xf:group tagname="col" style="width:8%"></xf:group>
+						<xf:group tagname="col" style="width:8%"></xf:group>
+						<xf:group tagname="col" style="width:10.5%"></xf:group>
+						<xf:group tagname="col" style="width:4.5%"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							Index
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							Tag Name
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							Description
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							Range High
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							Range Low
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							Unit
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							Color
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							Node Name
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

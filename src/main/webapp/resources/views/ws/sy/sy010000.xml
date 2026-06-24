@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="userList" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="usr_nm" name="사용자명" dataType="text"></w2:column>
+						<w2:column id="usr_id" name="사용자ID" dataType="text"></w2:column>
+						<w2:column id="emp_no" name="사번" dataType="text"></w2:column>
+						<w2:column id="duty" name="근무지" dataType="text"></w2:column>
+						<w2:column id="roll_grp_id" name="업무권한" dataType="text"></w2:column>
+						<w2:column id="inline_phone" name="사내전화" dataType="text"></w2:column>
+						<w2:column id="mobile_phone" name="핸드폰" dataType="text"></w2:column>
+						<w2:column id="email" name="이메일" dataType="text"></w2:column>
+						<w2:column id="last_login_time" name="최종 로그인" dataType="text"></w2:column>
+						<w2:column id="del_yn" name="삭제여부" dataType="text"></w2:column>
+						<w2:column id="faq_alarm_yn" name="기술요청알림여부" dataType="text"></w2:column>
+						<w2:column id="notice_alarm_yn" name="공지사항알림여부" dataType="text"></w2:column>
+						<w2:column id="ilbo_alarm_yn" name="일보승인알림여부" dataType="text"></w2:column>
+						<w2:column id="commute_alarm_yn" name="근태승인알림여부" dataType="text"></w2:column>
+						<w2:column id="chk" name="체크박스" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="sbList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="gbn_code_no" name="구분 순서" dataType="text"></w2:column>
+						<w2:column id="gbn_code" name="구분 코드" dataType="text"></w2:column>
+						<w2:column id="gbn_name" name="구분 이름" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbmChkDelete" ref="data:json,userList" action="/sy/syChkDelete" method="delete" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submitdone="scwin.sbmChkDelete_submitdone">
+			</xf:submission>
+			<xf:submission id="sbmSelectDuty" target="data:json,sbList" action="/sy/sbDuty" method="get" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="조회 중입니다." ev:submitdone="scwin.sbmSelectDuty_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.observeClassName();
+		$p.executeSubmission("sbmSelectDuty");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	$w.onbeforeunload = function() {
+		$p.executeSubmission("sbmUserList");
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId());
+					grdUser.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_sbmUserList = function(searchName, searchId, searchDuty,
+			searchDel, searchArm) {
+		var submissionObj = {
+			id : "sbmUserList",
+			target : "data:json,userList",
+			action : "/sy/sy010000?searchName=" + searchName
+				+ "&searchId=" + searchId + "&searchDuty=" + searchDuty
+				+ "&searchDel=" + searchDel + "&searchArm=" + searchArm,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.sbmChkDelete_submitdone = function(e) {
+		alert("삭제되었습니다.");
+		scwin.mk_sbmUserList(searchName.getValue(), searchId.getValue(),
+			dutyBox.getValue(), delBox.getValue(), arm.getValue());
+		$p.executeSubmission("sbmUserList");
+	};
+
+	scwin.sbmSelectDuty_submitdone = function(e) {
+		dutyBox.setNodeSet("data:sbList", "gbn_name", "gbn_code");
+		dutyBox.addItem("", "전체", 0);
+		dutyBox.setSelectedIndex(0);
+		scwin.mk_sbmUserList(searchName.getValue(), searchId.getValue(),
+			dutyBox.getValue(), delBox.getValue(), arm.getValue());
+		$p.executeSubmission("sbmUserList");
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_sbmUserList(searchName.getValue(), searchId.getValue(),
+			dutyBox.getValue(), delBox.getValue(), arm.getValue());
+		$p.executeSubmission("sbmUserList");
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		var options = {
+			id : "User Regist",
+			type : "window",
+			width : "540px",
+			height : "600px",
+
+			popupName : "사용자 등록",
+			modal : true,
+			useIFrame : false,
+		};
+		$w.openPopup("../sy/sy010100.xml", options);
+	};
+
+	scwin.btnExcel_onclick = function(e) {
+		var excelOptions = {};
+		excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_사용자목록.xls";
+		excelOptions.removeColumns = "13"; //chk 삭제
+
+		grdUser.advancedExcelDownload(excelOptions);
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		$p.executeSubmission("sbmChkDelete");
+	};
+
+	scwin.grdUser_oncellclick = function(row, col, colId) {
+		requires("uiplugin.popup");
+
+		if (col != 13) {
+			var params = {
+				"id" : grdUser.getCellData(row, "usr_id"),
+				"name" : grdUser.getCellData(row, "usr_nm"),
+				"empNo" : grdUser.getCellData(row, "emp_no"),
+				"duty" : grdUser.getCellData(row, "duty"),
+				"roll" : grdUser.getCellData(row, "roll_grp_id"),
+				"inline" : grdUser.getCellData(row, "inline_phone"),
+				"mobile" : grdUser.getCellData(row, "mobile_phone"),
+				"email" : grdUser.getCellData(row, "email"),
+				"del" : grdUser.getCellData(row, "del_yn"),
+				"faqAlarm" : grdUser.getCellData(row, "faq_alarm_yn"),
+				"notcAlarm" : grdUser.getCellData(row, "notice_alarm_yn"),
+				"ilboAlarm" : grdUser.getCellData(row, "ilbo_alarm_yn"),
+				"cmtAlarm" : grdUser.getCellData(row, "commute_alarm_yn")
+			};
+			var dataObj = {
+				"type" : "json",
+				"name" : "paramJson",
+				"data" : params
+			};
+
+			var options = {
+				id : "userLineModify",
+				type : "window",
+				width : "540px",
+				height : "600px",
+				popupName : "사용자 수정",
+				modal : true,
+				useIFrame : false,
+				dataObject : dataObj,
+			};
+			$p.openPopup("../sy/sy010200.xml", options);
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="사번"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="searchId" class="ibx" ref="data:filter.searchId"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="사용자명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="searchName" class="ibx" ref="data:filter.searchName"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="근무지"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="dutyBox" class="sbx w140p" submenuSize="auto" visibleRowNum="25">
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="삭제여부"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="delBox" class="sbx w90p" submenuSize="auto" visibleRowNum="25">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[Y]]></xf:label>
+									<xf:value><![CDATA[Y]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[N]]></xf:label>
+									<xf:value><![CDATA[N]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group class="display-none" tagname="dt">
+						<w2:span label="지원요청 알림여부"></w2:span>
+					</xf:group>
+					<xf:group class="display-none" tagname="dd">
+						<xf:select1 id="arm" class="sbx" submenuSize="auto" visibleRowNum="25">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[Y]]></xf:label>
+									<xf:value><![CDATA[Y]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[N]]></xf:label>
+									<xf:value><![CDATA[N]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+							<xf:group class="icon-regist-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="등록"></w2:span>
+						</xf:group>
+						<!-- 2022.07.11 이승주 부장님 요청으로 삭제버튼 삭제
+							<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+							<xf:group class="icon-delete-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="삭제"></w2:span>
+							</xf:group> -->
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<w2:gridView id="grdUser" class="width-100" readOnly="true" baseNode="vector" repeatNode="data/INFO" useShiftKey="true"
+					fixedColumnWithHidden="true" ref="data:userList" dataList="data:userList" rowNumVisible="true" rowNumHeaderValue="번호" autoFit="allColumn"
+					evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" ev:oncellclick="scwin.grdUser_oncellclick">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="emp_no_h" value="사번" width="65" inputType="text" rowSpan="2">
+							</w2:column>
+							<w2:column id="usr_nm_h" value="사용자명" width="75" inputType="text" rowSpan="2">
+							</w2:column>
+							<w2:column id="usr_id_h" value="사용자ID" width="75" inputType="text" rowSpan="2" hidden="true">
+							</w2:column>
+							<w2:column id="duty_h" value="근무지" width="75" inputType="text" rowSpan="2">
+							</w2:column>
+							<w2:column id="roll_grp_id_h" value="업무권한" width="65" inputType="text" rowSpan="2">
+							</w2:column>
+							<w2:column id="inline_phone_h" value="사내전화" width="105" inputType="text" rowSpan="2">
+							</w2:column>
+							<w2:column id="mobile_phone_h" value="핸드폰" width="105" inputType="text" rowSpan="2">
+							</w2:column>
+							<w2:column id="email_h" value="이메일" width="105" inputType="text" rowSpan="2">
+							</w2:column>
+							<w2:column id="last_login_time_h" value="최종 로그인" width="105" inputType="text" rowSpan="2">
+							</w2:column>
+							<w2:column id="del_yn_h" value="삭제여부" width="45" inputType="text" rowSpan="2">
+							</w2:column>
+							<w2:column id="chk_alarm" value="알림 수신 설정" inputType="text" colSpan="4">
+							</w2:column>
+							<w2:column id="chk_h" value="삭제 체크" width="1" inputType="text" rowSpan="2" hidden="true">
+							</w2:column>
+						</w2:row>
+						<w2:row>
+							<w2:column id="faq_alarm_yn_h" value="기술지원" width="45" inputType="text">
+							</w2:column>
+							<w2:column id="notice_alarm_yn_h" value="공지사항" width="45" inputType="text">
+							</w2:column>
+							<w2:column id="ilbo_alarm_yn_h" value="일보승인" width="45" inputType="text">
+							</w2:column>
+							<w2:column id="commute_alarm_yn_h" value="근태승인" width="45" inputType="text">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="emp_no" inputType="text" headers="grdUser_emp_no_h">
+							</w2:column>
+							<w2:column id="usr_nm" inputType="text" headers="grdUser_usr_name_h">
+							</w2:column>
+							<w2:column id="usr_id" inputType="text" headers="grdUser_usr_id_h">
+							</w2:column>
+							<w2:column id="duty" inputType="text" headers="grdUser_duty_h">
+							</w2:column>
+							<w2:column id="roll_grp_id" inputType="text" headers="grdUser_roll_grp_id_h">
+							</w2:column>
+							<w2:column id="inline_phone" inputType="text" headers="grdUser_inline_phone_h">
+							</w2:column>
+							<w2:column id="mobile_phone" inputType="text" headers="grdUser_mobile_phone_h">
+							</w2:column>
+							<w2:column id="email" inputType="text" headers="grdUser_email_h">
+							</w2:column>
+							<w2:column id="last_login_time" inputType="text" headers="last_login_time_h">
+							</w2:column>
+							<w2:column id="del_yn" inputType="text" headers="grdUser_del_yn_h">
+							</w2:column>
+							<w2:column id="faq_alarm_yn" readOnly="false" inputType="text" headers="grdUser_faq_alarm_yn_h">
+							</w2:column>
+							<w2:column id="notice_alarm_yn" readOnly="false" inputType="text" headers="grdUser_notice_alarm_yn_h">
+							</w2:column>
+							<w2:column id="ilbo_alarm_yn" readOnly="false" inputType="text" headers="grdUser_ilbo_alarm_yn_h">
+							</w2:column>
+							<w2:column id="commute_alarm_yn" readOnly="false" inputType="text" headers="grdUser_commute_alarm_yn_h">
+							</w2:column>
+							<w2:column id="chk" readOnly="false" inputType="checkbox" headers="grdUser_chk_h" value="false">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

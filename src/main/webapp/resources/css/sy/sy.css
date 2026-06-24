@@ -1,0 +1,77 @@
+@CHARSET "UTF-8";
+
+.log-table td {
+	text-align: center;
+	border: 1px solid #D0D0D0;
+	word-break: break-all;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+	height: 24px;
+}
+
+.log-table-tr td {
+	text-overflow: initial;
+	white-space: normal;
+	overflow: initial;
+	font-size: 1.5rem;
+}
+
+.log-table td:nth-child(1) {
+	background: rgb(229, 239, 247) !important;
+}
+
+.log-table tr:nth-child(2n+1) {
+	background: #F8F8F8;
+}
+
+.grid-top-style {
+	border-top: 1px solid #4F89C8 !important;
+	background: #F4F7FC !important;
+	border: 1px solid #D0D0D0;
+}
+
+/* ========== Sy04 ========== */
+/*
+.icon-search-on>svg {
+	fill: #FF7F27;
+	width: 18px;
+	height: 15px;
+	float: left;
+	margin-top: 4px;
+	margin-left: 8px;
+}
+*/
+
+div[id*="SY04"][id$="_body"] .stats-box {
+	width: 34vw;
+	height: 80vh;
+	margin-right: 15px;
+}
+
+div[id*="SY04"][id$="_body"] .stats-box:last-child {
+	margin-right: 0px;
+}
+
+div[id*="SY04"][id$="_body"] .chart {
+	width: 100% !important;
+	height: 23rem !important;
+}
+
+div[id*="SY04"][id$="_body"] .doughnutChart {
+	width: 26rem !important;
+	height: 23rem !important;
+	margin: auto;
+}
+
+div[id*="SY04"][id$="_body"] .gridview {
+	width: 100% !important;
+	height: 24rem !important;
+	margin-top: 1rem;
+}
+
+div[id*="SY04"][id$="_body"] .gridviewHalf {
+	width: 100% !important;
+	height: 12rem !important;
+	margin-top: 1rem;
+}

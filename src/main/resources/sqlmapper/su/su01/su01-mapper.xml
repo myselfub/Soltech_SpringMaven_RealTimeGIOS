@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.su.su01.mapper.Su01Mapper">
+	<select id="setNowTime" resultType="su01DTO">
+		SELECT
+			TO_CHAR (SYSDATE, 'YYYY') || '년' || CHR (32) ||
+			TO_CHAR (SYSDATE, 'MM') || '월' || CHR (32) ||
+			TO_CHAR (SYSDATE, 'DD') || '일' || CHR (32) ||
+			TO_CHAR (SYSDATE, 'HH24') || '시' || CHR (32) ||
+			TO_CHAR (SYSDATE, 'MI') || '분' || CHR (32) ||
+			<![CDATA[
+			'<span>' || '현재' || '</span>' AS NOWTIME
+			]]>
+		FROM
+			dual
+	</select>
+
+	<select id="getArm" parameterType="su01DTO" resultType="su01DTO">
+		SELECT
+			noti_cd,
+			DECODE (noti_cd,
+				'ST_AL', '알림 기능',
+				'ST_10', '기동 10분전 알림',
+				'ST_30', '기동 30분전 알림',
+				'ED_10', '중지 10분전 알림',
+				'ED_30', '중지 30분전 알림') AS noti_nm,
+			noti_yn
+		FROM
+			RGIOS.t_gios_arlim
+		WHERE
+			upd_usr = #{upd_usr}
+			AND del_yn = 'N'
+	</select>
+
+	<update id="setArm" parameterType="su01DTO">
+		MERGE INTO RGIOS.T_GIOS_ARLIM X USING (
+			SELECT
+				#{st_id}		AS noti_cd,
+				<if test="st_id == 'ST_10'">
+				#{st_10_yn}		AS noti_yn,
+				</if>
+				<if test="st_id == 'ST_30'">
+				#{st_30_yn}		AS noti_yn,
+				</if>
+				<if test="st_id == 'ST_AL'">
+				#{st_al_yn}		AS noti_yn,
+				</if>
+				'N'				AS del_yn,
+				#{upd_usr}		AS upd_usr,
+				sysdate			AS upd_dte
+			FROM
+				dual
+		) Y
+		ON (
+			X.noti_cd = Y.noti_cd
+			AND X.upd_usr = Y.upd_usr
+		)
+		WHEN MATCHED THEN
+			UPDATE SET
+				X.noti_yn = Y.noti_yn,
+				X.del_yn = X.del_yn,
+				X.upd_dte = Y.upd_dte
+		WHEN NOT MATCHED THEN
+			INSERT (
+				noti_cd,
+				noti_yn,
+				del_yn,
+				upd_usr,
+				upd_dte
+			) VALUES (
+				Y.noti_cd,
+				Y.noti_yn,
+				Y.del_yn,
+				Y.upd_usr,
+				Y.upd_dte
+			)
+	</update>
+
+	<select id="getGridData" resultType="su01DTO">
+	<![CDATA[
+		WITH VW_DAM_CODE AS (
+				SELECT '21' AS dam_cd1, 'SY' AS dam_cd2, '소양강댐' AS dam_nm, 1 AS sort_key FROM DUAL UNION ALL
+				SELECT '22' AS dam_cd1, 'CJ' AS dam_cd2, '충주댐'	AS dam_nm, 2 AS sort_key FROM DUAL UNION ALL
+				SELECT '23' AS dam_cd1, 'AD' AS dam_cd2, '안동댐'	AS dam_nm, 3 AS sort_key FROM DUAL UNION ALL
+				SELECT '25' AS dam_cd1, 'HC' AS dam_cd2, '합천댐'	AS dam_nm, 4 AS sort_key FROM DUAL UNION ALL
+				SELECT '24' AS dam_cd1, 'IH' AS dam_cd2, '임하댐'	AS dam_nm, 5 AS sort_key FROM DUAL UNION ALL
+				SELECT '26' AS dam_cd1, 'NK' AS dam_cd2, '남강댐'	AS dam_nm, 6 AS sort_key FROM DUAL UNION ALL
+				SELECT '27' AS dam_cd1, 'DC' AS dam_cd2, '대청댐'	AS dam_nm, 7 AS sort_key FROM DUAL UNION ALL
+				SELECT '28' AS dam_cd1, 'YD' AS dam_cd2, '용담댐'	AS dam_nm, 8 AS sort_key FROM DUAL UNION ALL
+				SELECT '29' AS dam_cd1, 'JA' AS dam_cd2, '주암댐'	AS dam_nm, 9 AS sort_key FROM DUAL
+		),
+		VM_GEN_CODE AS (
+			SELECT 'NK' AS f_dam, '0181220101' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'NK' AS f_dam, '0182220101' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'IH' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'IH' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'DC' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'DC' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'SY' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'SY' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'AD' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'AD' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'YD' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'YD' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'JA' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'JA' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'CJ' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'CJ' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'CJ' AS f_dam, '0183220102' AS f_gen_item, '0183770106' AS f_time_item, '3' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'CJ' AS f_dam, '0184220102' AS f_gen_item, '0184770106' AS f_time_item, '4' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'HC' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'HC' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL
+		),
+		VW_DAM_WP AS (
+			SELECT
+				dam, ymd,
+				wp_01, wp_02, wp_03, wp_04, wp_05, wp_06, wp_07, wp_08, wp_09, wp_10,
+				wp_11, wp_12, wp_13, wp_14, wp_15, wp_16, wp_17, wp_18, wp_19, wp_20,
+				wp_21, wp_22, wp_23, wp_24, use
+			FROM
+				EXWGIOS.t_gen_plan_ems
+			WHERE
+				1 = 1
+				AND ymd = TO_CHAR(SYSDATE, 'YYYYMMDD')
+		),
+		VW_DAM_GEN AS (
+			SELECT
+				TO_CHAR(SYSDATE,'YYYYMMDD') AS st_ymd,
+				NVL(TO_CHAR(N.f_date, 'HH24'), '00') AS st_hh,
+				M.f_dam,
+				M.f_hogi,
+				M.f_gen_item,
+				ROUND(TO_NUMBER(N.f_value), 6) / 1000 AS f_value
+			FROM
+				VM_GEN_CODE M
+			LEFT OUTER JOIN
+				SGIOS.t_raw_table n
+			ON
+				M.f_dam = N.f_dam
+				AND M.f_gen_item = N.f_item
+				AND N.f_date BETWEEN TO_DATE(TO_CHAR(SYSDATE, 'YYYYMMDD'))
+					AND TO_DATE(TO_CHAR(SYSDATE, 'YYYYMMDD')) + .99999
+			WHERE
+				1 = 1
+		),
+		VW_HOGI_TIME AS (
+			SELECT
+				T0.f_dam, T0.f_time_item, T0.f_hogi, T1.st_ymd,
+				TO_CHAR(MIN(T1.start_time), 'HH24:MI') AS s_hour,
+				TO_CHAR(MIN(NVL(T2.end_time, SYSDATE)) ,'HH24:MI') AS e_hour,
+				TO_CHAR(MIN(T1.start_time), 'HH24') AS s_thour,
+				LPAD(ROUND(TO_CHAR(MIN(T1.start_time), 'MI'), - 1), 2, '0') AS s_tmm,
+				CASE
+					WHEN LPAD(ROUND(TO_CHAR(MIN(T2.end_time), 'MI'), - 1), 2, '0') = '00'
+					THEN TO_CHAR(TO_DATE(TO_CHAR(MIN(T2.end_time), 'HH24'), 'HH24') - (1 / 24 / 60), 'HH24')
+					WHEN MIN(T2.end_time) IS NULL
+					THEN TO_CHAR(SYSDATE, 'HH24')
+					ELSE TO_CHAR(MIN(T2.end_time) ,'HH24')
+				END AS e_thour,
+				CASE
+					WHEN LPAD(ROUND(TO_CHAR(MIN(T2.end_time), 'MI'), - 1), 2, '0') = '00'
+					THEN '60'
+					WHEN MIN(T2.end_time) IS NULL
+					THEN TO_CHAR(SYSDATE, 'MI')
+					ELSE LPAD(ROUND(TO_CHAR(MIN(T2.end_time), 'MI'), - 1), 2, '0')
+				END AS e_tmm
+			FROM
+				VM_GEN_CODE T0
+			LEFT OUTER JOIN (
+				SELECT
+					f_dam, f_time_item, f_hogi, st_ymd,
+					TO_DATE(st_hh || st_mm, 'HH24:MI') AS start_time
+				FROM (
+					SELECT
+						TO_CHAR(SYSDATE, 'YYYYMMDD') AS st_ymd,
+						NVL(TO_CHAR(N.f_date, 'HH24'), '00') AS st_hh,
+						NVL(TO_CHAR(N.f_date, 'MI'), '00') AS st_mm,
+						M.f_dam,
+						M.f_hogi,
+						M.f_time_item
+					FROM
+						VM_GEN_CODE M
+					JOIN
+						SGIOS.t_raw_table N
+					ON
+						M.f_dam = N.f_dam
+						AND M.f_time_item = N.f_item
+						AND N.f_date BETWEEN TO_DATE(TO_CHAR(SYSDATE, 'YYYYMMDD'))
+							AND TO_DATE(TO_CHAR(SYSDATE, 'YYYYMMDD')) + .99999
+						AND N.f_value = '1'
+				)
+			) T1
+			ON
+				T0.f_dam = T1.f_dam
+				AND T0.f_time_item = T1.f_time_item
+			LEFT OUTER JOIN (
+				SELECT
+					f_dam, f_time_item, f_hogi, st_ymd,
+					TO_DATE(st_hh || st_mm, 'HH24:MI') AS end_time
+				FROM (
+					SELECT
+						TO_CHAR(SYSDATE, 'YYYYMMDD') AS st_ymd,
+						NVL(TO_CHAR(N.f_date, 'HH24'), '00') AS st_hh,
+						NVL(TO_CHAR(N.f_date, 'MI'), '00') AS st_mm,
+						M.f_dam,
+						M.f_hogi,
+						M.f_time_item
+					FROM
+						VM_GEN_CODE M
+					JOIN
+						SGIOS.t_raw_table N
+					ON
+						M.f_dam = N.f_dam
+						AND M.f_time_item = N.f_item
+						AND N.f_date BETWEEN TO_DATE(TO_CHAR(SYSDATE,'YYYYMMDD'))
+							AND TO_DATE(TO_CHAR(SYSDATE,'YYYYMMDD'))+.99999
+						AND N.f_value = '0'
+						)
+				) T2
+				ON
+					T0.f_dam = T2.f_dam
+					AND T0.f_time_item = T2.f_time_item
+					AND T1.start_time < T2.end_time
+				WHERE
+					1 = 1
+				GROUP BY
+					T0.f_dam, T0.f_time_item, T0.f_hogi, T1.st_ymd, T1.start_time
+				ORDER BY
+					T0.f_dam, T0.f_hogi, T1.start_time
+		),
+		VW_DAM_TIME AS (
+			SELECT
+				f_dam, f_time_item, f_hogi,
+				LPAD(FLOOR(((MAX(sum_hour) * 60) + MAX(sum_min)) / 60), 2, '0') AS sum_hour,
+				LPAD(FLOOR(MOD((MAX(sum_hour) * 60) + MAX(sum_min), 60)), 2, '0') AS sum_min
+			FROM (
+				SELECT
+					f_dam, f_time_item, f_hogi, s_hour, e_hour, diff_hour, diff_min,
+					SUM(diff_hour) OVER(PARTITION BY f_dam, f_hogi) AS sum_hour,
+					SUM(diff_min) OVER(PARTITION BY f_dam, f_hogi) AS sum_min
+				FROM (
+					SELECT
+						f_dam, f_time_item, f_hogi, s_hour, e_hour,
+						DECODE(dt_start + 1, dt_end, 24, FLOOR(MOD(ABS(dt_start - dt_end), 1) * 24)) AS diff_hour,
+						DECODE(dt_start + 1, dt_end, 00, FLOOR(ROUND(MOD(MOD(ABS(dt_start - dt_end), 1) * 24, 1) * 60))) AS diff_min
+					FROM (
+						SELECT
+							f_dam, f_time_item, f_hogi, s_hour,
+							DECODE(s_hour, NULL, NULL, e_hour) AS e_hour,
+							TO_DATE(st_ymd || s_hour, 'YYYYMMDDHH24:MI') AS dt_start,
+							DECODE(DECODE(e_hour,'23:59','24:00',e_hour),
+								'24:00', TO_DATE(st_ymd) + 1,
+								CASE
+									WHEN s_hour IS NULL
+									THEN NULL
+									ELSE TO_DATE(NVL(st_ymd, TO_CHAR(SYSDATE, 'YYYYMMDD')) || e_hour, 'YYYYMMDDHH24:MI')
+								END
+							) AS dt_end
+						FROM
+							VW_HOGI_TIME
+					)
+				)
+			)
+			GROUP BY
+				f_dam, f_time_item, f_hogi
+			ORDER BY
+				f_dam, f_hogi
+		)
+		SELECT
+			T1.dam_cd1, T1.dam_cd2, T1.dam_nm,
+			'계 획' AS hogi_gbn,
+			DECODE(wp_01,0,0,1)+DECODE(wp_02,0,0,1)+DECODE(wp_03,0,0,1)+DECODE(wp_04,0,0,1)+DECODE(wp_05,0,0,1)
+			+DECODE(wp_06,0,0,1)+DECODE(wp_07,0,0,1)+DECODE(wp_08,0,0,1)+DECODE(wp_09,0,0,1)+DECODE(wp_10,0,0,1)
+			+DECODE(wp_11,0,0,1)+DECODE(wp_12,0,0,1)+DECODE(wp_13,0,0,1)+DECODE(wp_14,0,0,1)+DECODE(wp_15,0,0,1)
+			+DECODE(wp_16,0,0,1)+DECODE(wp_17,0,0,1)+DECODE(wp_18,0,0,1)+DECODE(wp_19,0,0,1)+DECODE(wp_20,0,0,1)
+			+DECODE(wp_21,0,0,1)+DECODE(wp_22,0,0,1)+DECODE(wp_23,0,0,1)+DECODE(wp_24,0,0,1)||'시간' AS sum_gen
+			, DECODE(wp_01,0,NULL,TO_NUMBER(wp_01)) AS hh_01, DECODE(wp_02,0,NULL,TO_NUMBER(wp_02)) AS hh_02, DECODE(wp_03,0,NULL,TO_NUMBER(wp_03)) AS hh_03
+			, DECODE(wp_04,0,NULL,TO_NUMBER(wp_04)) AS hh_04, DECODE(wp_05,0,NULL,TO_NUMBER(wp_05)) AS hh_05, DECODE(wp_06,0,NULL,TO_NUMBER(wp_06)) AS hh_06
+			, DECODE(wp_07,0,NULL,TO_NUMBER(wp_07)) AS hh_07, DECODE(wp_08,0,NULL,TO_NUMBER(wp_08)) AS hh_08, DECODE(wp_09,0,NULL,TO_NUMBER(wp_09)) AS hh_09
+			, DECODE(wp_10,0,NULL,TO_NUMBER(wp_10)) AS hh_10, DECODE(wp_11,0,NULL,TO_NUMBER(wp_11)) AS hh_11, DECODE(wp_11,0,NULL,TO_NUMBER(wp_12)) AS hh_12
+			, DECODE(wp_13,0,NULL,TO_NUMBER(wp_13)) AS hh_13, DECODE(wp_14,0,NULL,TO_NUMBER(wp_14)) AS hh_14, DECODE(wp_15,0,NULL,TO_NUMBER(wp_15)) AS hh_15
+			, DECODE(wp_16,0,NULL,TO_NUMBER(wp_16)) AS hh_16, DECODE(wp_17,0,NULL,TO_NUMBER(wp_17)) AS hh_17, DECODE(wp_18,0,NULL,TO_NUMBER(wp_18)) AS hh_18
+			, DECODE(wp_19,0,NULL,TO_NUMBER(wp_19)) AS hh_19, DECODE(wp_20,0,NULL,TO_NUMBER(wp_20)) AS hh_20, DECODE(wp_21,0,NULL,TO_NUMBER(wp_21)) AS hh_21
+			, DECODE(wp_22,0,NULL,TO_NUMBER(wp_22)) AS hh_22, DECODE(wp_23,0,NULL,TO_NUMBER(wp_23)) AS hh_23, DECODE(wp_24,0,NULL,TO_NUMBER(wp_24)) AS hh_24
+			, FN_SET_FM(NVL(wp_01,0)+NVL(wp_02,0)+NVL(wp_03,0)+NVL(wp_04,0)+NVL(wp_05,0)+NVL(wp_06,0)+NVL(wp_07,0)+NVL(wp_08,0)
+					+NVL(wp_09,0)+NVL(wp_10,0)+NVL(wp_11,0)+NVL(wp_12,0)+NVL(wp_13,0)+NVL(wp_14,0)+NVL(wp_15,0)+NVL(wp_16,0)
+					+NVL(wp_17,0)+NVL(wp_18,0)+NVL(wp_19,0)+NVL(wp_20,0)+NVL(wp_21,0)+NVL(wp_22,0)+NVL(wp_23,0)+NVL(wp_24,0),0) AS hh_sum
+			, T1.sort_key AS sort_key1
+			, 1			AS sort_key2
+		FROM
+			VW_DAM_CODE T1
+		LEFT OUTER JOIN
+			VW_DAM_WP T2
+		ON
+			T1.dam_cd1 = T2.dam
+		WHERE
+			1 = 1
+		UNION ALL
+		SELECT
+			T1.dam_cd1, T1.dam_cd2
+			, MAX(T2.f_hogi)||'호기' AS dam_nm
+			, '실 적' AS hogi_gbn
+			, CASE WHEN SUM(f_value) IS NULL OR SUM(f_value) = '0.0'
+				THEN '00시간 00분'
+				ELSE MAX(T3.sum_hour)||'시간'||CHR(32)||MAX(T3.sum_min)||'분' END AS sum_gen
+			, CASE WHEN MAX(DECODE(st_hh,'01',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'01',f_value)),1) END AS hh_01
+			, CASE WHEN MAX(DECODE(st_hh,'02',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'02',f_value)),1) END AS hh_02
+			, CASE WHEN MAX(DECODE(st_hh,'03',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'03',f_value)),1) END AS hh_03
+			, CASE WHEN MAX(DECODE(st_hh,'04',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'04',f_value)),1) END AS hh_04
+			, CASE WHEN MAX(DECODE(st_hh,'05',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'05',f_value)),1) END AS hh_05
+			, CASE WHEN MAX(DECODE(st_hh,'06',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'06',f_value)),1) END AS hh_06
+			, CASE WHEN MAX(DECODE(st_hh,'07',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'07',f_value)),1) END AS hh_07
+			, CASE WHEN MAX(DECODE(st_hh,'08',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'08',f_value)),1) END AS hh_08
+			, CASE WHEN MAX(DECODE(st_hh,'09',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'09',f_value)),1) END AS hh_09
+			, CASE WHEN MAX(DECODE(st_hh,'10',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'10',f_value)),1) END AS hh_10
+			, CASE WHEN MAX(DECODE(st_hh,'11',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'11',f_value)),1) END AS hh_11
+			, CASE WHEN MAX(DECODE(st_hh,'12',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'12',f_value)),1) END AS hh_12
+			, CASE WHEN MAX(DECODE(st_hh,'13',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'13',f_value)),1) END AS hh_13
+			, CASE WHEN MAX(DECODE(st_hh,'14',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'14',f_value)),1) END AS hh_14
+			, CASE WHEN MAX(DECODE(st_hh,'15',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'15',f_value)),1) END AS hh_15
+			, CASE WHEN MAX(DECODE(st_hh,'16',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'16',f_value)),1) END AS hh_16
+			, CASE WHEN MAX(DECODE(st_hh,'17',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'17',f_value)),1) END AS hh_17
+			, CASE WHEN MAX(DECODE(st_hh,'18',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'18',f_value)),1) END AS hh_18
+			, CASE WHEN MAX(DECODE(st_hh,'19',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'19',f_value)),1) END AS hh_19
+			, CASE WHEN MAX(DECODE(st_hh,'20',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'20',f_value)),1) END AS hh_20
+			, CASE WHEN MAX(DECODE(st_hh,'21',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'21',f_value)),1) END AS hh_21
+			, CASE WHEN MAX(DECODE(st_hh,'22',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'22',f_value)),1) END AS hh_22
+			, CASE WHEN MAX(DECODE(st_hh,'23',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'23',f_value)),1) END AS hh_23
+			, CASE WHEN MAX(DECODE(st_hh,'24',f_value)) IS NOT NULL THEN FN_SET_FM(MAX(DECODE(st_hh,'24',f_value)),1) END AS hh_24
+			, FN_SET_FM(SUM(f_value),1)																	AS hh_sum
+			, MAX(T1.sort_key) AS sort_key1
+			, 2				AS sort_key2
+		FROM
+			VW_DAM_CODE T1
+		JOIN
+			VW_DAM_GEN T2
+		ON
+			T1.dam_cd2 = T2.f_dam
+		JOIN
+			VW_DAM_TIME T3
+		ON
+			T2.f_dam = T3.f_dam
+			AND T2.f_hogi = T3.f_hogi
+		WHERE
+			1 = 1
+			AND T2.st_ymd = TO_CHAR(SYSDATE, 'YYYYMMDD')
+			AND T2.st_hh BETWEEN '00' AND TO_CHAR(SYSDATE, 'HH24')
+		GROUP BY
+			T1.dam_cd1, T1.dam_cd2, T2.f_gen_item
+		UNION ALL
+		SELECT
+			T1.dam_cd1, T1.dam_cd2
+			, ' ' AS dam_nm
+			, '소 계' AS hogi_gbn
+			, NULL AS sum_gen
+			, CASE WHEN MAX(DECODE(st_hh,'01',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'01',f_value)),1) END AS hh_01
+			, CASE WHEN MAX(DECODE(st_hh,'02',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'02',f_value)),1) END AS hh_02
+			, CASE WHEN MAX(DECODE(st_hh,'03',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'03',f_value)),1) END AS hh_03
+			, CASE WHEN MAX(DECODE(st_hh,'04',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'04',f_value)),1) END AS hh_04
+			, CASE WHEN MAX(DECODE(st_hh,'05',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'05',f_value)),1) END AS hh_05
+			, CASE WHEN MAX(DECODE(st_hh,'06',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'06',f_value)),1) END AS hh_06
+			, CASE WHEN MAX(DECODE(st_hh,'07',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'07',f_value)),1) END AS hh_07
+			, CASE WHEN MAX(DECODE(st_hh,'08',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'08',f_value)),1) END AS hh_08
+			, CASE WHEN MAX(DECODE(st_hh,'09',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'09',f_value)),1) END AS hh_09
+			, CASE WHEN MAX(DECODE(st_hh,'10',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'10',f_value)),1) END AS hh_10
+			, CASE WHEN MAX(DECODE(st_hh,'11',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'11',f_value)),1) END AS hh_11
+			, CASE WHEN MAX(DECODE(st_hh,'12',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'12',f_value)),1) END AS hh_12
+			, CASE WHEN MAX(DECODE(st_hh,'13',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'13',f_value)),1) END AS hh_13
+			, CASE WHEN MAX(DECODE(st_hh,'14',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'14',f_value)),1) END AS hh_14
+			, CASE WHEN MAX(DECODE(st_hh,'15',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'15',f_value)),1) END AS hh_15
+			, CASE WHEN MAX(DECODE(st_hh,'16',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'16',f_value)),1) END AS hh_16
+			, CASE WHEN MAX(DECODE(st_hh,'17',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'17',f_value)),1) END AS hh_17
+			, CASE WHEN MAX(DECODE(st_hh,'18',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'18',f_value)),1) END AS hh_18
+			, CASE WHEN MAX(DECODE(st_hh,'19',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'19',f_value)),1) END AS hh_19
+			, CASE WHEN MAX(DECODE(st_hh,'20',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'20',f_value)),1) END AS hh_20
+			, CASE WHEN MAX(DECODE(st_hh,'21',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'21',f_value)),1) END AS hh_21
+			, CASE WHEN MAX(DECODE(st_hh,'22',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'22',f_value)),1) END AS hh_22
+			, CASE WHEN MAX(DECODE(st_hh,'23',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'23',f_value)),1) END AS hh_23
+			, CASE WHEN MAX(DECODE(st_hh,'24',f_value)) IS NOT NULL THEN FN_SET_FM(SUM(DECODE(st_hh,'24',f_value)),1) END AS hh_24
+			, FN_SET_FM(SUM(f_value),1)																	AS hh_sum
+			, MAX(T1.sort_key) AS sort_key1
+			, 3				AS sort_key2
+		FROM
+			VW_DAM_CODE T1
+		JOIN
+			VW_DAM_GEN T2
+		ON
+			T1.dam_cd2 = T2.f_dam
+		WHERE
+			1 = 1
+			AND T2.st_ymd = TO_CHAR(SYSDATE, 'YYYYMMDD')
+			AND T2.st_hh BETWEEN '00' AND TO_CHAR(SYSDATE, 'HH24')
+		GROUP BY
+			T1.dam_cd1, T1.dam_cd2
+		/*
+		UNION ALL
+		SELECT
+			dam_cd1, dam_cd2, dam_nm
+			, f_hogi AS hogi_gbn
+			, '발전시간' AS sum_gen
+			, MAX(hh_01) AS hh_01, MAX(hh_02) AS hh_02, MAX(hh_03) AS hh_03, MAX(hh_04) AS hh_04, MAX(hh_05) AS hh_05
+			, MAX(hh_06) AS hh_06, MAX(hh_07) AS hh_07, MAX(hh_08) AS hh_08, MAX(hh_09) AS hh_09, MAX(hh_10) AS hh_10
+			, MAX(hh_11) AS hh_11, MAX(hh_12) AS hh_12, MAX(hh_13) AS hh_13, MAX(hh_14) AS hh_14, MAX(hh_15) AS hh_15
+			, MAX(hh_16) AS hh_16, MAX(hh_17) AS hh_17, MAX(hh_18) AS hh_18, MAX(hh_19) AS hh_19, MAX(hh_20) AS hh_20
+			, MAX(hh_21) AS hh_21, MAX(hh_22) AS hh_22, MAX(hh_23) AS hh_23, MAX(hh_24) AS hh_24, NULL	AS hh_sum
+			, MAX(sort_key) AS sort_key1
+			, 4				AS sort_key2
+		FROM (
+				SELECT T0.dam_cd1, T1.f_dam AS dam_cd2, MAX(T0.dam_nm) AS dam_nm, T1.f_hogi, MAX(T0.sort_key) AS sort_key
+					, MAX(DECODE(T1.st_hh,'00',e_tmm)													) AS hh_01
+					, MAX(DECODE(T1.st_hh,'01',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_02
+					, MAX(DECODE(T1.st_hh,'02',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_03
+					, MAX(DECODE(T1.st_hh,'03',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_04
+					, MAX(DECODE(T1.st_hh,'04',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_05
+					, MAX(DECODE(T1.st_hh,'05',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_06
+					, MAX(DECODE(T1.st_hh,'06',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_07
+					, MAX(DECODE(T1.st_hh,'07',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_08
+					, MAX(DECODE(T1.st_hh,'08',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_09
+					, MAX(DECODE(T1.st_hh,'09',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_10
+					, MAX(DECODE(T1.st_hh,'10',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_11
+					, MAX(DECODE(T1.st_hh,'11',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_12
+					, MAX(DECODE(T1.st_hh,'12',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_13
+					, MAX(DECODE(T1.st_hh,'13',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_14
+					, MAX(DECODE(T1.st_hh,'14',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_15
+					, MAX(DECODE(T1.st_hh,'15',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_16
+					, MAX(DECODE(T1.st_hh,'16',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_17
+					, MAX(DECODE(T1.st_hh,'17',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_18
+					, MAX(DECODE(T1.st_hh,'18',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_19
+					, MAX(DECODE(T1.st_hh,'19',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_20
+					, MAX(DECODE(T1.st_hh,'20',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_21
+					, MAX(DECODE(T1.st_hh,'21',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_22
+					, MAX(DECODE(T1.st_hh,'22',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_23
+					, MAX(DECODE(T1.st_hh,'23',(CASE WHEN T1.st_hh < e_thour THEN '60' ELSE e_tmm END))) AS hh_24
+				FROM VW_DAM_CODE T0
+				JOIN (
+					SELECT st_hh, f_dam, f_hogi
+					FROM (
+						SELECT LPAD(LEVEL-1,2,'0') AS st_hh
+						FROM DUAL
+						CONNECT BY LEVEL <= 24
+						)
+					CROSS
+					JOIN VM_GEN_CODE
+				) T1
+				ON T0.dam_cd2 = T1.f_dam
+				LEFT OUTER
+				JOIN VW_HOGI_TIME T2
+				ON T1.st_hh >= s_thour
+				AND T1.st_hh <= e_thour
+				AND T1.f_dam = T2.f_dam
+				AND T1.f_hogi = T2.f_hogi
+				WHERE 1=1
+				GROUP BY T1.st_hh, T0.dam_cd1, T1.f_dam, T1.f_hogi
+			)
+		GROUP BY dam_cd1, dam_cd2, dam_nm, f_hogi
+		UNION ALL
+		SELECT dam_cd1, dam_cd2, dam_nm
+			, f_hogi	AS hogi_gbn
+			, '발전시각' AS sum_gen
+			, MAX(hh_01) AS hh_01, MAX(hh_02) AS hh_02, MAX(hh_03) AS hh_03, MAX(hh_04) AS hh_04, MAX(hh_05) AS hh_05
+			, MAX(hh_06) AS hh_06, MAX(hh_07) AS hh_07, MAX(hh_08) AS hh_08, MAX(hh_09) AS hh_09, MAX(hh_10) AS hh_10
+			, MAX(hh_11) AS hh_11, MAX(hh_12) AS hh_12, MAX(hh_13) AS hh_13, MAX(hh_14) AS hh_14, MAX(hh_15) AS hh_15
+			, MAX(hh_16) AS hh_16, MAX(hh_17) AS hh_17, MAX(hh_18) AS hh_18, MAX(hh_19) AS hh_19, MAX(hh_20) AS hh_20
+			, MAX(hh_21) AS hh_21, MAX(hh_22) AS hh_22, MAX(hh_23) AS hh_23, MAX(hh_24) AS hh_24, NULL	AS hh_sum
+			, MAX(sort_key) AS sort_key1
+			, 5				AS sort_key2
+		FROM (
+				SELECT T0.dam_cd1, T1.f_dam AS dam_cd2, MAX(T0.dam_nm) AS dam_nm, T1.f_hogi, MAX(T0.sort_key) AS sort_key
+					, MAX(DECODE(T1.st_hh,'00',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_01
+					, MAX(DECODE(T1.st_hh,'01',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_02
+					, MAX(DECODE(T1.st_hh,'02',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_03
+					, MAX(DECODE(T1.st_hh,'03',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_04
+					, MAX(DECODE(T1.st_hh,'04',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_05
+					, MAX(DECODE(T1.st_hh,'05',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_06
+					, MAX(DECODE(T1.st_hh,'06',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_07
+					, MAX(DECODE(T1.st_hh,'07',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_08
+					, MAX(DECODE(T1.st_hh,'08',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_09
+					, MAX(DECODE(T1.st_hh,'09',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_10
+					, MAX(DECODE(T1.st_hh,'10',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_11
+					, MAX(DECODE(T1.st_hh,'11',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_12
+					, MAX(DECODE(T1.st_hh,'12',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_13
+					, MAX(DECODE(T1.st_hh,'13',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_14
+					, MAX(DECODE(T1.st_hh,'14',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_15
+					, MAX(DECODE(T1.st_hh,'15',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_16
+					, MAX(DECODE(T1.st_hh,'16',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_17
+					, MAX(DECODE(T1.st_hh,'17',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_18
+					, MAX(DECODE(T1.st_hh,'18',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_19
+					, MAX(DECODE(T1.st_hh,'19',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_20
+					, MAX(DECODE(T1.st_hh,'20',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_21
+					, MAX(DECODE(T1.st_hh,'21',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_22
+					, MAX(DECODE(T1.st_hh,'22',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_23
+					, MAX(DECODE(T1.st_hh,'23',(CASE WHEN T1.st_hh <= e_thour THEN s_hour||'~'||e_hour END))) AS hh_24
+				FROM VW_DAM_CODE T0
+				JOIN (
+					SELECT st_hh, f_dam, f_hogi
+						FROM (
+							SELECT LPAD(LEVEL-1,2,'0') AS st_hh
+							FROM DUAL
+							CONNECT BY LEVEL <= 24
+							)
+						CROSS
+						JOIN VM_GEN_CODE
+					) T1
+				ON T0.dam_cd2 = T1.f_dam
+				LEFT OUTER
+				JOIN VW_HOGI_TIME T2
+				ON T1.st_hh >= s_thour
+				AND T1.st_hh <= e_thour
+				AND T1.f_dam = T2.f_dam
+				AND T1.f_hogi = T2.f_hogi
+				WHERE 1=1
+				GROUP BY T1.st_hh, T0.dam_cd1, T1.f_dam, T1.f_hogi
+			)
+		GROUP BY dam_cd1, dam_cd2, dam_nm, f_hogi
+		*/
+		ORDER BY
+			sort_key1, sort_key2, dam_nm
+		]]>
+	</select>
+
+	<select id="getHistoryData" resultType="su01DTO">
+		WITH VM_DAM_CODE AS (
+			SELECT '21' AS dam_cd1, 'SY' AS dam_cd2, '소양강댐' AS dam_nm, 1 AS sort_key FROM DUAL UNION ALL
+			SELECT '22' AS dam_cd1, 'CJ' AS dam_cd2, '충주댐' AS dam_nm, 2 AS sort_key FROM DUAL UNION ALL
+			SELECT '23' AS dam_cd1, 'AD' AS dam_cd2, '안동댐' AS dam_nm, 3 AS sort_key FROM DUAL UNION ALL
+			SELECT '25' AS dam_cd1, 'HC' AS dam_cd2, '합천댐' AS dam_nm, 4 AS sort_key FROM DUAL UNION ALL
+			SELECT '24' AS dam_cd1, 'IH' AS dam_cd2, '임하댐' AS dam_nm, 5 AS sort_key FROM DUAL UNION ALL
+			SELECT '26' AS dam_cd1, 'NK' AS dam_cd2, '남강댐' AS dam_nm, 6 AS sort_key FROM DUAL UNION ALL
+			SELECT '27' AS dam_cd1, 'DC' AS dam_cd2, '대청댐' AS dam_nm, 7 AS sort_key FROM DUAL UNION ALL
+			SELECT '28' AS dam_cd1, 'YD' AS dam_cd2, '용담댐' AS dam_nm, 8 AS sort_key FROM DUAL UNION ALL
+			SELECT '29' AS dam_cd1, 'JA' AS dam_cd2, '주암댐' AS dam_nm, 9 AS sort_key FROM DUAL
+		),
+		VM_GEN_CODE AS (
+			SELECT 'NK' AS f_dam, '0181220101' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'NK' AS f_dam, '0182220101' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'IH' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'IH' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'DC' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'DC' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'SY' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'SY' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'AD' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'AD' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'YD' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'YD' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'JA' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'JA' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'CJ' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'CJ' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'CJ' AS f_dam, '0183220102' AS f_gen_item, '0183770106' AS f_time_item, '3' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'CJ' AS f_dam, '0184220102' AS f_gen_item, '0184770106' AS f_time_item, '4' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'HC' AS f_dam, '0181220102' AS f_gen_item, '0181770106' AS f_time_item, '1' AS f_hogi FROM DUAL UNION ALL
+			SELECT 'HC' AS f_dam, '0182220102' AS f_gen_item, '0182770106' AS f_time_item, '2' AS f_hogi FROM DUAL
+		)
+		SELECT 
+			A.dam_cd2 AS dam_cd, A.dam_nm, 
+			NVL(MAX(C.sum_wp), 0)/DECODE(A.dam_cd2, 'CJ', 1, 1) AS sum_wp,
+			ROUND(SUM(TO_NUMBER(D.f_value)/DECODE(A.dam_cd2,'CJ',1000,1000)),1) AS sum_gen
+		FROM VM_DAM_CODE A
+			JOIN VM_GEN_CODE B
+			ON A.dam_cd2 = B.f_dam
+			JOIN (
+				SELECT
+					TRIM(dam) AS dam_cd, ymd,
+					wp_01+wp_02+wp_03+wp_04+wp_05+wp_06+wp_07+wp_08+wp_09+wp_10
+					+wp_11+wp_12+wp_13+wp_14+wp_15+wp_16+wp_17+wp_18+wp_19+wp_20
+					+wp_21+wp_22+wp_23+wp_24 AS sum_wp
+				FROM EXWGIOS.T_GEN_PLAN_EMS
+				WHERE 1=1 AND ymd = TO_CHAR(SYSDATE, 'YYYYMMDD')
+			) C
+			ON A.dam_cd1 = C.dam_cd
+			JOIN SGIOS.T_RAW_TABLE D
+			ON B.f_dam = D.f_dam
+			AND B.f_gen_item = D.f_item
+			AND D.f_date BETWEEN TO_DATE(TO_CHAR(SYSDATE, 'YYYYMMDD'))
+							AND TO_DATE(TO_CHAR(SYSDATE, 'YYYYMMDD'))+.99999
+			GROUP BY A.dam_cd1, A.dam_cd2, A.dam_nm, A.sort_key
+			ORDER BY A.sort_key
+	</select>
+
+</mapper>

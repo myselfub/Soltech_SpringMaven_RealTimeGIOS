@@ -1,0 +1,925 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/su/su02.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="gridDataList1" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="ymd" name="ymd" dataType="text"></w2:column>
+						<w2:column id="plant_code" name="plant_code" dataType="text"></w2:column>
+						<w2:column id="b" name="b" dataType="text"></w2:column>
+						<w2:column id="c" name="c" dataType="text"></w2:column>
+						<w2:column id="d" name="d" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="gridDataList2" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="usr_id" name="usr_id" dataType="text"></w2:column>
+						<w2:column id="plant_code" name="plant_code" dataType="text"></w2:column>
+						<w2:column id="fact_su" name="fact_su" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="gridDataList3" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="ymd" name="ymd" dataType="text"></w2:column>
+						<w2:column id="hh" name="hh" dataType="text"></w2:column>
+						<w2:column id="other" name="기타유입" dataType="text"></w2:column>
+						<w2:column id="b" name="b" dataType="text"></w2:column>
+						<w2:column id="c" name="c" dataType="text"></w2:column>
+						<w2:column id="d" name="d" dataType="text"></w2:column>
+						<w2:column id="e" name="e" dataType="text"></w2:column>
+						<w2:column id="f" name="f" dataType="text"></w2:column>
+						<w2:column id="g" name="g" dataType="text"></w2:column>
+						<w2:column id="h" name="h" dataType="text"></w2:column>
+						<w2:column id="i" name="i" dataType="text"></w2:column>
+						<w2:column id="j" name="j" dataType="text"></w2:column>
+						<w2:column id="k" name="k" dataType="text"></w2:column>
+						<w2:column id="l" name="l" dataType="text"></w2:column>
+						<w2:column id="m" name="m" dataType="text"></w2:column>
+						<w2:column id="n" name="n" dataType="text"></w2:column>
+						<w2:column id="o" name="o" dataType="text"></w2:column>
+						<w2:column id="p" name="p" dataType="text"></w2:column>
+						<w2:column id="q" name="q" dataType="text"></w2:column>
+						<w2:column id="key" name="key" dataType="text"></w2:column>
+						<w2:column id="dataCheck" name="dataCheck" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap baseNode="list" repeatNode="map" id="updateData" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="searchDate" name="searchDate" dataType="text"></w2:key>
+						<w2:key id="searchPlantCode" name="searchPlantCode" dataType="text"></w2:key>
+						<w2:key id="fact_su1" name="fact_su1" dataType="text"></w2:key>
+						<w2:key id="fact_su2" name="fact_su2" dataType="text"></w2:key>
+						<w2:key id="fact_su3" name="fact_su3" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subUpdateGridData3" ref="data:json,updateData" action="/su/su020100-gridList3" method="put"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다."
+				ev:submitdone="scwin.subUpdateGridData3_submitdone">
+			</xf:submission>
+			<xf:submission id="subUpdateGridData2" ref="data:json,updateData" action="/su/su020100-gridList2" method="put"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다."
+				ev:submitdone="scwin.subUpdateGridData2_submitdone">
+			</xf:submission>
+			<xf:submission action="/su/su020100-delete-save-data" encoding="UTF-8" ev:submitdone="scwin.subDeleteSaveData_submitdone"
+				id="subDeleteSaveData" mediatype="application/json" method="delete" mode="asynchronous" processMsg="초기화 중입니다."
+				ref="data:json,updateData" style="">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/chartjs/chart.js"></script>
+		<script type="text/javascript" src="/resources/js/chartjs/chartjs-plugin-datalabels/chartjs-plugin-datalabels.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.initGrd2Check = "Y";
+	scwin.includeNextDay = "N";
+	scwin.chart = null;
+
+	scwin.onpageload = function() {
+		btnRevise.setDisabled(true);
+		btnRevise.addClass("btn-revise-off");
+		btnFinish.setDisabled(true);
+		btnFinish.addClass("btn-finish-off");
+		scwin.ctx_create();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	/*
+	 ** 예측수위 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subGridDataList1
+	 * @param {string} searchDate : 조회일자
+	 * @returns {}
+	 */
+	scwin.mk_subGridDataList1 = function(searchDate) {
+		let submissionObj = {
+			id : "subGridDataList1",
+			target : "data:json,gridDataList1",
+			action : "/su/su020100-gridList1?searchDate=" + searchDate
+				+ "&searchPlantCode=IH",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var dataList = e.responseJSON.gridDataList1[0];
+				if (dataList === undefined) {
+					ibxGrd1_Data1.setValue("");
+					ibxGrd1_Data2.setValue("");
+				} else {
+					ibxGrd1_Data1.setValue(dataList.b);
+					ibxGrd1_Data2.setValue(dataList.c);
+				}
+
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 보정계수 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subGridDataList2
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.mk_subGridDataList2 = function() {
+		let submissionObj = {
+			id : "subGridDataList2",
+			target : "data:json,gridDataList2",
+			action : "/su/su020100-gridList2?searchPlantCode=IH",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var dataList = e.responseJSON.gridDataList2;
+				scwin.initGrd2Check = "Y";
+				ibxGrd2_Data1.setValue(dataList[0].fact_su);
+				ibxGrd2_Data2.setValue(dataList[1].fact_su);
+				ibxGrd2_Data3.setValue(dataList[2].fact_su);
+				scwin.initGrd2Check = "N";
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 조정지수위예측 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subGridDataList3
+	 * @param {string} searchDate : 조회일자
+	 * @returns {}
+	 */
+	scwin.mk_subGridDataList3 = function(searchDate) {
+		let submissionObj = {
+			id : "subGridDataList3",
+			target : "data:json,gridDataList3",
+			action : "/su/su020100-gridList3?searchDate=" + searchDate
+				+ "&searchPlantCode=IH&searchNextData=" + scwin.includeNextDay,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var dataList = e.responseJSON.gridDataList3[0];
+				if (dataList.i == null) {
+					ibxGrd1_Data3.setValue("");
+				} else {
+					ibxGrd1_Data3.setValue(dataList.i);
+				}
+
+				for (var i = 1; i < grdDataList.getDataLength(); i++) {
+					if (grdDataList.getCellDisplayData(i, 18) == "Y") {
+						grdDataList.setCellBackgroundColor(i, 10, "#ff0000");
+					}
+					if (scwin.includeNextDay == "Y") { // 익일 체크라면
+						var dataLeng = 2;
+					} else {
+						var dataLeng = 1;
+					}
+					// Footer 부분 수정불가
+					if (i >= grdDataList.getDataLength() - dataLeng) {
+						grdDataList.setRowReadOnly(i, true);
+					} else {
+						for (var k = 2; k <= 6; k++) {
+							grdDataList.setCellBackgroundColor(i, k, "#ddebf7");
+						}
+						for (var k = 9; k <= 9; k++) {
+							grdDataList.setCellBackgroundColor(i, k, "#ddebf7");
+						}
+					}
+				}
+				if (grdDataList.getDataLength() > 0) {
+					for (var i = 2; i <= 9; i++) {
+						grdDataList.setCellReadOnly(0, i, true);
+					}
+					for (var i = 10; i <= 17; i++) {
+						grdDataList.setCellColor(0, i, "#ff0000");
+					}
+
+					if (scwin.includeNextDay == "Y") {
+						//grdDataList.setGridHeight("1400px");
+						grdDataList.setGridHeight("1500px");
+					} else {
+						//grdDataList.setGridHeight("780px");
+						grdDataList.setGridHeight("880px");
+					}
+				}
+				scwin.ctx_update();
+				btnRevise.setDisabled(false);
+				btnRevise.removeClass("btn-revise-off");
+				btnFinish.setDisabled(false);
+				btnFinish.removeClass("btn-finish-off");
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 보정계수 계산 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subCalcGridDataList2
+	 * @param {string} searchDate : 조회기준일
+	 * @param {string} calcCondition : 계산일 수
+	 * @returns {}
+	 */
+	scwin.mk_subCalcGridDataList2 = function(searchDate, calcCondition) {
+		let submissionObj = {
+			id : "subCalcGridDataList2",
+			target : "data:json,gridDataList2",
+			action : "/su/su020100-gridList2-calc?searchDate="
+				+ searchDate + "&calcCondition=" + calcCondition
+				+ "&searchPlantCode=IH",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var dataList = e.responseJSON.gridDataList2;
+				scwin.initGrd2Check = "Y";
+
+				ibxGrd2_Data1.setValue(dataList[0].fact_su);
+				ibxGrd2_Data2.setValue(dataList[1].fact_su);
+				ibxGrd2_Data3.setValue(dataList[2].fact_su);
+				scwin.initGrd2Check = "N";
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 예측수위 값 change 이벤트
+	 * session attribute 에 저장
+	 * 
+	 * @function scwin.ibxGrd1_Data3_onchange
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.ibxGrd1_Data3_onchange = function() {
+		$.ajax({
+			url : "/su/su020100-gridList1-edit",
+			type : "GET",
+			data : {
+				ymd : icaSearchDate.getValue(),
+				saveData : ibxGrd1_Data3.getValue(),
+				plantCode : "IH"
+			},
+			dataType : "json",
+			async : false,
+		}).done(function(data) {
+		});
+	};
+
+	/*
+	 ** 보정계수 값 session attribute 에 저장
+	 * 
+	 * @function scwin.setGrd2Attr
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.setGrd2Attr = function(saveIdx, saveData) {
+		$.ajax({
+			url : "/su/su020100-gridList2-edit",
+			type : "GET",
+			data : {
+				saveIdx : saveIdx,
+				saveData : saveData,
+				plantCode : "IH"
+			},
+			dataType : "json",
+			async : false,
+		}).done(function(data) {
+		});
+	};
+
+	/*
+	 * grdDataList 의 cell 수정 후 이벤트
+	 ** 변경row 값 session attribute 에 저장
+	 * 
+	 * @function scwin.grdDataList_onafteredit
+	 * @param {}
+	 * @returns {}
+	scwin.grdDataList_onafteredit = function(row, col, value) {
+		$.ajax({
+			url : "/su/su020100-gridList3-edit",
+			type : "GET",
+			data : {
+				searchDate : icaSearchDate.getValue(),
+				includeNext : scwin.includeNextDay,
+				plantCode : "IH",
+				saveData : JSON.stringify(gridDataList3.getRowJSON(row))
+			},
+			dataType : "json",
+			async : false,
+		}).done(function(data) {
+		});
+	};
+	 */
+
+	scwin.grdDataList_onviewchange = function(info) {
+		$.ajax({
+			url : "/su/su020100-gridList3-edit",
+			type : "GET",
+			data : {
+				searchDate : icaSearchDate.getValue(),
+				includeNext : scwin.includeNextDay,
+				plantCode : "IH",
+				saveData : JSON.stringify(gridDataList3.getRowJSON(info.rowIndex))
+			},
+			dataType : "json",
+			async : false,
+		}).done(function(data) {
+		});
+	};
+
+
+	scwin.subUpdateGridData2_submitdone = function(e) {
+		$p.executeSubmission("subUpdateGridData3");
+	};
+
+	scwin.subUpdateGridData3_submitdone = function(e) {
+		alert("저장되었습니다");
+	};
+
+	scwin.ibxGrd2_Data1_onchange = function() {
+		if (scwin.initGrd2Check == "Y") {
+			return;
+		}
+		scwin.setGrd2Attr(1, ibxGrd2_Data1.getValue());
+	};
+
+	scwin.ibxGrd2_Data2_onchange = function() {
+		if (scwin.initGrd2Check == "Y") {
+			return;
+		}
+		scwin.setGrd2Attr(2, ibxGrd2_Data2.getValue());
+	};
+
+	scwin.ibxGrd2_Data3_onchange = function() {
+		if (scwin.initGrd2Check == "Y") {
+			return;
+		}
+		scwin.setGrd2Attr(3, ibxGrd2_Data3.getValue());
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_subGridDataList1(icaSearchDate.getValue());
+		$p.executeSubmission("subGridDataList1");
+
+		scwin.mk_subGridDataList2();
+		$p.executeSubmission("subGridDataList2");
+
+		scwin.mk_subGridDataList3(icaSearchDate.getValue());
+		$p.executeSubmission("subGridDataList3");
+	};
+
+	scwin.btnRevise_onclick = function(e) {
+		//보정
+		scwin.mk_subGridDataList3(icaSearchDate.getValue());
+		$p.executeSubmission("subGridDataList3");
+	};
+
+	scwin.btnCalc_onclick = function(e) {
+		//보정계수계산
+		if (scwin.validateCalcDate()) {
+			scwin.mk_subCalcGridDataList2(icaSearchDate.getValue(), sbxCalcCondition.getValue());
+			$p.executeSubmission("subCalcGridDataList2");
+		}
+	};
+
+	scwin.btnFinish_onclick = function(e) {
+		//완료
+		updateData.set("searchPlantCode", "IH");
+		$p.executeSubmission("subUpdateGridData2");
+	};
+
+	scwin.btnClear_onclick = function(e) {
+		//초기화
+		updateData.set("searchPlantCode", "IH");
+		$p.executeSubmission("subDeleteSaveData");
+	};
+
+	scwin.validateCalcDate = function(e) {
+		if (icaSearchDate.getValue() >= $p.getCurrentServerDate("yyyyMMdd")) {
+			alert("금일 이후 데이터로는 계산할 수 없습니다");
+			return false;
+		}
+		return true;
+	};
+
+	scwin.cbxVieNextDay_onchange = function() {
+		if (cbxVieNextDay.getValue() == "1") {
+			scwin.includeNextDay = "Y";
+		} else {
+			scwin.includeNextDay = "N";
+		}
+	};
+
+	scwin.ctx_update = function() {
+		scwin.config.data.labels.length = 0;
+		//chart data 초기화
+		for (var i = 0; i < scwin.chart.data.datasets.length; i++) {
+			scwin.chart.data.datasets[i].data.length = 0;
+		}
+		//chart data insert
+		var ctxd = gridDataList3.getAllJSON();
+		var len = 1;
+		//익일 체크라면 2 아니라면 1
+		if (scwin.includeNextDay == "Y") {
+			len = 2;
+		}
+
+		for (var i = 1; i < ctxd.length - len; i++) {
+			scwin.config.data.labels.push(ctxd[i].hh + "시");
+			scwin.config.data.datasets[0].data.push(ctxd[i].h);
+			if (ctxd[i].l != "") {
+				realAmt = ctxd[i].l;
+				scwin.config.data.datasets[1].data.push(ctxd[i].l);
+			} else {
+				scwin.config.data.datasets[1].data.push(null);
+			}
+			scwin.config.data.datasets[2].data.push(ctxd[i].i);
+			if (ctxd[i].k != "") {
+				scwin.config.data.datasets[3].data.push(ctxd[i].k);
+			} else {
+				scwin.config.data.datasets[3].data.push(null);
+			}
+			scwin.config.data.datasets[4].data.push(101.3);
+			scwin.config.data.datasets[5].data.push(102.5);
+			scwin.config.data.datasets[6].data.push(ctxd[i].c);
+		}
+		scwin.chart.update();
+	};
+
+	scwin.ctx_create = function() {
+		var ctx = document.getElementById($p.getFrameId() + "_ctx");
+		var config = {
+			plugins : [ChartDataLabels],
+			data : {
+				labels : [],
+				datasets : [{
+					label : "예측 방류량",
+					type : "line",
+					data : [],
+					yAxisID : "yAxesA",
+					backgroundColor : "#fbff03",
+					borderColor : "#fbff03",
+					borderWidth : 1,
+					lineTension : 0.1,
+					pointRadius : 2,
+					datalabels : {
+						display : "auto",
+						color : "black",
+						align : "top",
+						anchor : "end",
+						font : {
+							size : 14
+						}
+					}
+				}, {
+					label : "실제 방류량",
+					type : "line",
+					data : [],
+					yAxisID : "yAxesA",
+					backgroundColor : "#018212",
+					borderColor : "#018212",
+					borderWidth : 1,
+					lineTension : 0.1,
+					pointRadius : 2,
+					datalabels : {
+						display : "auto",
+						color : "black",
+						align : "top",
+						anchor : "end",
+						font : {
+							size : 14
+						}
+					}
+				}, {
+					label : "예측 수위",
+					type : "line",
+					data : [],
+					yAxisID : "yAxesB",
+					backgroundColor : "#0c08ff",
+					borderColor : "#0c08ff",
+					borderWidth : 1,
+					lineTension : 0.3,
+					pointRadius : 2,
+					datalabels : {
+						display : "auto",
+						color : "black",
+						align : "top",
+						anchor : "end",
+						font : {
+							size : 14
+						}
+					}
+				}, {
+					label : "실제 수위",
+					type : "line",
+					data : [],
+					yAxisID : "yAxesB",
+					backgroundColor : "#ff0818",
+					borderColor : "#ff0818",
+					borderWidth : 1,
+					lineTension : 0.3,
+					pointRadius : 2,
+					datalabels : {
+						display : "auto",
+						color : "black",
+						align : "top",
+						anchor : "end",
+						font : {
+							size : 14
+						}
+					}
+				}, {
+					label : "수위 하한",
+					type : "line",
+					data : [],
+					yAxisID : "yAxesB",
+					backgroundColor : "#bd4b00",
+					borderColor : "#bd4b00",
+					borderWidth : 1,
+					borderDash : [5, 5],
+					pointRadius : 1
+				}, {
+					label : "수위 상한",
+					type : "line",
+					data : [],
+					yAxisID : "yAxesB",
+					backgroundColor : "#783508",
+					borderColor : "#783508",
+					borderWidth : 1,
+					borderDash : [5, 5],
+					pointRadius : 1
+				}, {
+					label : "유입량",
+					type : "bar",
+					data : [],
+					yAxisID : "yAxesA",
+					backgroundColor : "#178be3",
+					borderColor : "#178be3",
+					borderWidth : 1,
+					datalabels : {
+						display : "auto",
+						color : "black",
+						align : "top",
+						anchor : "start",
+						font : {
+							size : 14
+						}
+					}
+				}]
+			},
+			options : {
+				responsive : false,
+				maintainAspectRatio : false,
+				scales : {
+					yAxesA : {
+						id : "yAxesA",
+						display : true,
+						position : "left",
+						title : {
+							display : true,
+							text : "방류량",
+							align : "end"
+						},
+						suggestedMin : 0,
+						suggestedMax : 120,
+						ticks : {
+							stepSize : 20,
+						}
+					},
+					yAxesB : {
+						id : "yAxesB",
+						min : 101.10,
+						max : 102.60,
+						ticks : {
+							stepSize : 0.5,
+						},
+						position : "right",
+						title : {
+							display : true,
+							text : "저수위",
+							align : "end"
+						},
+						grid : {
+							display : false
+						}
+					}
+				}
+			}
+		};
+		scwin.config = config;
+		scwin.chart = new Chart(ctx, config);
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="조회 일자"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="icaSearchDate" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false"
+							footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" ref="data:updateData.searchDate" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnRevise" class="btn btn-revise-on" tagname="button" ev:onclick="scwin.btnRevise_onclick">
+							<xf:group class="icon-revise-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="보정"></w2:span>
+						</xf:group>
+						<xf:group id="btnFinish" class="btn btn-finish-on" tagname="button" ev:onclick="scwin.btnFinish_onclick">
+							<xf:group class="icon-finish-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="저장"></w2:span>
+						</xf:group>
+						<xf:group class="btn btn-delete-on" ev:onclick="scwin.btnClear_onclick" id="btnClear" tagname="button" style="">
+							<xf:group class="icon-delete-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="초기화"></w2:span>
+						</xf:group>
+						<xf:select id="cbxVieNextDay" selectedindex="-1" appearance="full" style="width:148px;"
+							ev:onchange="scwin.cbxVieNextDay_onchange">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[익일 자료 같이 보기]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select>
+
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box display-flex" style="justify-content:space-between">
+				<xf:group class="display-flex" style="width:40%;">
+					<xf:group class="w2tb" tagname="table" style="width:40%;height:45px;">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="caption"></xf:group>
+						<xf:group tagname="colgroup">
+							<xf:group tagname="col" style="width:100px;"></xf:group>
+							<xf:group tagname="col" style="width:100px;"></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group class="w2tb_th" tagname="th">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+								<w2:textbox label="계획 수량"></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<w2:textbox class="width-100"></w2:textbox>
+								<xf:input id="ibxGrd1_Data1" class="ibx width-100 height-100" adjustMaxLength="false" readOnly="true"></xf:input>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group class="w2tb_th" tagname="th">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+								<w2:textbox label="전 수 비 "></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<w2:textbox class="width-100"></w2:textbox>
+								<xf:input id="ibxGrd1_Data2" class="ibx width-100 height-100" adjustMaxLength="false" readOnly="true"></xf:input>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group class="w2tb_th" tagname="th">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+								<w2:textbox label="예측 수위"></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<xf:input id="ibxGrd1_Data3" class="ibx width-100 height-100" adjustMaxLength="false" ev:onchange="scwin.ibxGrd1_Data3_onchange"
+									dataType="float"></xf:input>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group class="w2tb margin-r-ts" tagname="table" style="width:40%;height:45px;">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="caption"></xf:group>
+						<xf:group tagname="colgroup">
+							<xf:group tagname="col" style="width:100px;"></xf:group>
+							<xf:group tagname="col" style="width:100px;"></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group class="w2tb_th" tagname="th">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+								<w2:textbox label="1수력 보정계수"></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<xf:input id="ibxGrd2_Data1" class="ibx width-100 height-100" adjustMaxLength="false" ev:onchange="scwin.ibxGrd2_Data1_onchange"
+									dataType="float" ref="data:updateData.fact_su1"></xf:input>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group class="w2tb_th" tagname="th">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+								<w2:textbox label="수문 보정계수"></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<xf:input id="ibxGrd2_Data2" class="ibx width-100 height-100" adjustMaxLength="false" ev:onchange="scwin.ibxGrd2_Data2_onchange"
+									dataType="float" ref="data:updateData.fact_su2"></xf:input>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group class="w2tb_th" tagname="th">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+								<w2:textbox label="소수력 보정계수"></w2:textbox>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<xf:input id="ibxGrd2_Data3" class="ibx width-100 height-100" adjustMaxLength="false" ev:onchange="scwin.ibxGrd2_Data3_onchange"
+									dataType="float" ref="data:updateData.fact_su3"></xf:input>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group class="w90p">
+						<xf:select1 id="sbxCalcCondition" allOption="" appearance="minimal" class="sbx w90p margin-r-5p" direction="auto"
+							disabled="false" disabledClass="w2selectbox_disabled" submenuSize="auto" visibleRowNum="25">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[1일간]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[2일간]]></xf:label>
+									<xf:value><![CDATA[2]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[3일간]]></xf:label>
+									<xf:value><![CDATA[3]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+						<xf:group id="btnCalc" class="btn btn-revise-on width-150 margin-t-11p" tagname="button" ev:onclick="scwin.btnCalc_onclick">
+							<xf:group class="icon-revise-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="보정계수 계산"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<xf:group class="display-flex" style="width:60%;justify-content:flex-end;">
+					<xf:group style="border:1px solid black;width:auto;height:auto;">
+						<w2:textbox
+							label='임하자료&lt;br/&gt;본댐최대발전=59.6*2대=119.2cms(시간당)&lt;br/&gt;소수력최대발전=10.8x2대=21.6cms(발전최저수위:101.30)&lt;br/&gt;&lt;span style="color: red;"&gt;수위 운영범위 =101.30~102.50(폭:1.2m, 저수량: 109만톤)&lt;/span&gt;'
+							style="padding:5px 10px 0 10px;"></w2:textbox>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group id="dynamicGridViewGroup">
+					<w2:gridView id="grdDataList" class="grd width-100" readOnly="true" style="height:780px;" scrollByColumn="false"
+						scrollByColumnAdaptive="false" dataList="data:gridDataList3" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" autoFit="allColumn"
+						ev:onafteredit="scwin.grdDataList_onafteredit" useShiftKey="true" dataDragSelect="true" selectedCellColor="#32FF96" ev:onviewchange="scwin.grdDataList_onviewchange">
+						<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+						<w2:header>
+							<w2:row id="row1">
+								<w2:column id="h_h" width="70" inputType="text" style="height:40px;" value="시간" rowSpan="3">
+								</w2:column>
+								<w2:column id="b_c_h" width="140" inputType="text" style="height:40px;" value="발전계획" colSpan="2">
+								</w2:column>
+								<w2:column id="d_j_h" width="490" inputType="text" style="height:40px;" value="조정지댐 (예측)_자료" colSpan="9">
+								</w2:column>
+								<w2:column id="k_n_h" hidden="false" width="70" inputType="text" style="height:40px;" value="조정지댐 (실적)_자료" colSpan="4">
+								</w2:column>
+								<w2:column id="o_p_h" hidden="false" width="140" inputType="text" style="height:40px;" value="발전실적" colSpan="2">
+								</w2:column>
+								<w2:column id="hidden_h" width="70" inputType="text" style="height:100px;" rowSpan="3" hidden="true">
+								</w2:column>
+							</w2:row>
+							<w2:row>
+								<w2:column id="b_h" width="70" inputType="text" value="발전량" rowSpan="2">
+								</w2:column>
+								<w2:column id="c_h" width="70" inputType="text" value="사용수량" rowSpan="2">
+								</w2:column>
+								<w2:column id="other_h" width="70" inputType="text" style="height:40px;" value="기타유입" rowSpan="2">
+								</w2:column>
+								<w2:column id="d_e_h" width="140" inputType="text" value="개도" colSpan="2">
+								</w2:column>
+								<w2:column id="f_h" hidden="false" width="70" inputType="text" value="소수력&lt;br/&gt;방류량" rowSpan="2">
+								</w2:column>
+								<w2:column id="g_h" width="70" inputType="text" value="수문방류량" rowSpan="2">
+								</w2:column>
+								<w2:column id="h_h" width="70" inputType="text" value="총방류량" rowSpan="2">
+								</w2:column>
+								<w2:column id="q_h" width="70" inputType="text" value="비상방류량" rowSpan="2">
+								</w2:column>
+								<w2:column id="i_h" width="70" inputType="text" value="저수위(예측)" rowSpan="2">
+								</w2:column>
+								<w2:column id="j_h" width="70" inputType="text" value="저수량" rowSpan="2">
+								</w2:column>
+								<w2:column id="k_h" width="70" inputType="text" value="저수위" rowSpan="2">
+								</w2:column>
+								<w2:column id="l_h" width="70" inputType="text" value="총방류량" rowSpan="2">
+								</w2:column>
+								<w2:column id="m_h" width="70" inputType="text" value="수문방류량" rowSpan="2">
+								</w2:column>
+								<w2:column id="n_h" width="70" inputType="text" value="소수력방류량" rowSpan="2">
+								</w2:column>
+								<w2:column id="o_h" width="70" inputType="text" value="유입량" rowSpan="2">
+								</w2:column>
+								<w2:column id="p_h" width="70" inputType="text" value="발전수량" rowSpan="2">
+								</w2:column>
+							</w2:row>
+							<w2:row id="row2">
+								<w2:column id="d_h" width="70" inputType="text" value="5번">
+								</w2:column>
+								<w2:column id="e_h" width="70" inputType="text" value="6번">
+								</w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody>
+							<w2:row>
+								<w2:column id="hh" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="b" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="c" width="70" inputType="text" readOnly="false" dataType="float">
+								</w2:column>
+								<w2:column id="other" width="70" inputType="text" style="height:20px" readOnly="false" dataType="float">
+								</w2:column>
+								<w2:column id="d" width="70" inputType="text" readOnly="false" dataType="float">
+								</w2:column>
+								<w2:column id="e" width="70" inputType="text" readOnly="false" dataType="float">
+								</w2:column>
+								<w2:column id="f" width="70" inputType="text" readOnly="false" dataType="float">
+								</w2:column>
+								<w2:column id="g" width="70" inputType="text" readOnly="true" dataType="float">
+								</w2:column>
+								<w2:column id="h" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="q" width="70" inputType="text" readOnly="false" dataType="float">
+								</w2:column>
+								<w2:column id="i" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="j" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="k" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="l" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="m" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="n" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="o" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="p" width="70" inputType="text" readOnly="true">
+								</w2:column>
+								<w2:column id="dataCheck" width="70" inputType="text">
+								</w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+				<xf:group class="su-chart-box">
+					<xf:group id="ctx" tagname="canvas" style="width:117rem; height:40rem;margin:auto;"></xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,1059 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gi.gi04.mapper.Gi0401Mapper">
+	<!-- 김천부항댐 -->
+	<select id="selectGiData040101_01_01" parameterType="gridDataDTO" resultType="egovMap">
+		WITH LIST AS (
+			SELECT M.dp_hh F_HH
+				, MAX(N.f_date)			AS f_date
+				, MAX(N.f_item)			AS f_item
+					, case when N.mapp_cd in ('F', 'L') then TO_NUMBER(ABS(MAX(N.f_value))) 
+							when N.mapp_cd = 'P' then TO_NUMBER(SUM(N.f_value)) else TO_NUMBER(MAX(N.f_value)) end AS f_value
+				, N.mapp_cd
+			FROM (
+				SELECT dp_hh
+					, DECODE(dp_hh,'00', d1_ymd, st_ymd) || wr_hh AS s_ymdh
+					FROM (
+						SELECT LEVEL	AS rn
+							, LEVEL-1 AS rn_1
+							, LPAD(DECODE(LEVEL,1,24,LEVEL-1),2,'0')	AS wr_hh
+							, LPAD(TO_CHAR(LEVEL-1),2,'0')			AS dp_hh
+							, #{searchDate}						AS st_ymd
+							, TO_CHAR(TO_DATE(#{searchDate} ,'YYYYMMDD')-1,'YYYYMMDD') AS d1_ymd
+						FROM DUAL
+						CONNECT BY LEVEL&lt;=25
+						)
+				) M
+			LEFT OUTER
+			JOIN (
+				SELECT /*+ index_asc(B PK_T_RAW_TABLE)*/ DECODE(TO_CHAR(B.f_date,'HH24'),'00'
+					, DECODE(TO_CHAR(B.f_date,'DD'), SUBSTR(#{searchDate} ,-2),'00','24')
+					, TO_CHAR(B.f_date,'HH24')) AS f_hh
+					, B.f_date
+					, B.f_item
+					, ROUND(TO_NUMBER(B.f_value),6) AS f_value
+					, A.mapp_cd
+					FROM RGIOS_F.T_REPORT_ITEM	A
+					,SGIOS_F.T_RAW_TABLE B
+					WHERE
+					B.f_date BETWEEN TO_DATE(#{searchDate} ,'YYYYMMDD') 
+								AND TO_DATE(#{searchDate} ,'YYYYMMDD')+1
+					AND B.f_dam = <include refid="mapper.CommonSQL.gi_damcd_char"></include> 
+					AND A.menu_id = <include refid="mapper.CommonSQL.gi_menu_id"></include>
+					AND A.grup_cd = '01'
+					AND A.item_cd = B.f_item
+					AND A.item2_cd = B.f_dam
+				) N
+				ON M.dp_hh = N.f_hh
+			GROUP BY M.dp_hh,N.mapp_cd
+			ORDER BY M.dp_hh
+		)
+		, LIST2 AS (
+			SELECT f_hh hh
+				, MAX(DECODE(mapp_cd,'B' ,f_value)) AS B
+				, MAX(DECODE(mapp_cd,'C' ,f_value)) AS C
+				, MAX(DECODE(mapp_cd,'D' ,f_value)) AS D
+				, CASE WHEN LAG(MAX(DECODE(mapp_cd, 'E', f_value))) OVER (ORDER BY f_hh) IS NULL THEN ' '
+					WHEN MAX(DECODE(mapp_cd, 'E', f_value)) IS NULL THEN ' '
+					ELSE SGIOS.FN_SET_FM((MAX(DECODE(mapp_cd, 'E', f_value)) 
+						- LAG(MAX(DECODE(mapp_cd, 'E', f_value))) OVER (ORDER BY f_hh)) * 1000, 0)
+					END AS E
+				, MAX(DECODE(mapp_cd,'F' ,f_value)) AS F
+				, MAX(DECODE(mapp_cd,'G' ,f_value)) AS G
+				, MAX(DECODE(mapp_cd,'H' ,f_value)) AS H
+				, MAX(DECODE(mapp_cd,'I' ,f_value)) AS I
+				, CASE WHEN LAG(MAX(DECODE(mapp_cd, 'K', f_value))) OVER (ORDER BY f_hh) IS NULL THEN ' '
+					WHEN MAX(DECODE(mapp_cd, 'K', f_value)) IS NULL THEN ' '
+					ELSE SGIOS.FN_SET_FM((MAX(DECODE(mapp_cd, 'K', f_value)) 
+						- LAG(MAX(DECODE(mapp_cd, 'K', f_value))) OVER (ORDER BY f_hh)) * 1000, 2)
+					END AS J
+				, MAX(DECODE(mapp_cd,'K' ,f_value)) AS K
+				, MAX(DECODE(mapp_cd,'L' ,f_value)) AS L
+				, MAX(DECODE(mapp_cd,'M' ,f_value)) AS M
+				, MAX(DECODE(mapp_cd,'N' ,f_value)) AS N
+				, MAX(DECODE(mapp_cd,'O' ,f_value)) AS O
+				, SUM(DECODE(mapp_cd,'P' ,f_value)) AS P
+				, MAX(DECODE(mapp_cd,'R' ,f_value)) AS R
+				, MAX(DECODE(mapp_cd,'S' ,f_value)) AS S
+				, MAX(DECODE(mapp_cd,'T' ,f_value)) AS T
+				, MAX(DECODE(mapp_cd,'U' ,f_value)) AS U
+				, MAX(DECODE(mapp_cd,'V' ,f_value)) AS V
+				, MAX(DECODE(mapp_cd,'W' ,f_value)) AS W
+				, MAX(DECODE(mapp_cd,'X' ,f_value)) AS X
+				, MAX(DECODE(mapp_cd,'Y' ,f_value)) AS Y
+				, MAX(DECODE(mapp_cd,'Z' ,f_value)) AS Z
+				, MAX(DECODE(mapp_cd,'AA' ,f_value)) AS AA
+				, MAX(DECODE(mapp_cd,'AB' ,f_value)) AS AB
+			FROM LIST
+			GROUP BY f_hh
+			ORDER BY f_hh
+			),DATA AS (
+				SELECT 
+					M.mapp_cd COL
+					, case when min(M.start_time) is null then '' else TO_CHAR(min(M.start_time),'HH24:MI') end as S_HOUR
+					, case when min(N.end_time) is null then '' else TO_CHAR(min(N.end_time) ,'HH24:MI') end as E_HOUR
+				FROM (
+						SELECT A.item_cd, A.mapp_cd
+							, B.f_date, B.f_date start_time
+						FROM RGIOS_F.T_REPORT_ITEM A
+						JOIN SGIOS_F.T_RAW_TABLE	B
+						ON A.item_cd = B.f_item
+						AND A.item2_cd = B.f_dam
+						WHERE
+						B.f_date BETWEEN TO_DATE(#{searchDate},'yyyymmdd')
+										AND TO_DATE(#{searchDate},'yyyymmdd') + .99999
+						AND B.f_value = '1'
+						AND A.menu_id = <include refid="mapper.CommonSQL.gi_menu_id"></include>
+						AND A.grup_cd IN ('01')
+						AND A.mapp_cd IN ('Q')
+					) M
+				JOIN (
+						SELECT A.item_cd, A.mapp_cd
+							, B.f_date, B.f_date end_time
+						FROM RGIOS_F.T_REPORT_ITEM A
+						JOIN SGIOS_F.T_RAW_TABLE	B
+						ON A.item_cd = B.f_item
+						AND A.item2_cd = B.f_dam
+						WHERE
+							B.f_date BETWEEN TO_DATE(#{searchDate},'yyyymmdd')
+											AND TO_DATE(#{searchDate},'yyyymmdd') + .99999
+							AND B.f_value = '0'
+							AND A.menu_id = <include refid="mapper.CommonSQL.gi_menu_id"></include>
+							AND A.grup_cd IN ('01')
+							AND A.mapp_cd IN ('Q')
+					) N
+					ON M.item_cd = N.item_cd
+				WHERE M.start_time &lt; N.end_time
+				GROUP BY M.item_cd, M.mapp_cd, M.start_time
+				ORDER BY M.mapp_cd, M.start_time
+			),
+				DATA2 AS(
+					select 
+						case when min(S_HOUR) is null then '' else min(S_HOUR) || '~' || max(E_HOUR) end as B
+					from DATA
+				)
+		SELECT HH
+			, case when B is null then ' ' else SGIOS.FN_SET_FM(B ,1) end as B
+			, case when C is null then ' ' else SGIOS.FN_SET_FM(C ,1) end as C
+			, case when D is null then ' ' else SGIOS.FN_SET_FM(D ,1) end as D
+			, case when E is null then ' ' else SGIOS.FN_SET_FM(E ,0) end AS E
+			, case when F is null then ' ' else SGIOS.FN_SET_FM(F ,2) end as F
+			, case when G is null then ' ' else SGIOS.FN_SET_FM(G ,1) end as G
+			, case when H is null then ' ' else SGIOS.FN_SET_FM(H ,1) end as H
+			, case when I is null then ' ' else SGIOS.FN_SET_FM(I ,1) end as I
+			, case when J is null then ' ' else SGIOS.FN_SET_FM(J, 2) end as J
+			, case when K is null then ' ' else SGIOS.FN_SET_FM(K ,2) end as K
+			, case when L is null then ' ' else SGIOS.FN_SET_FM(L ,2) end as L
+			, case when M is null then ' ' else SGIOS.FN_SET_FM(M ,1) end as M
+			, case when N is null then ' ' else SGIOS.FN_SET_FM(N ,0) end as N
+			, case when O is null then ' ' else SGIOS.FN_SET_FM(O ,0) end as O
+			, case when P is null then ' ' else SGIOS.FN_SET_FM(P ,2) end as P
+			, case when R is null then ' ' else SGIOS.FN_SET_FM(R ,1) end as R
+			, case when S is null then ' ' else SGIOS.FN_SET_FM(S ,1) end as S
+			, case when T is null then ' ' else SGIOS.FN_SET_FM(T ,1) end as T
+			, case when U is null then ' ' else SGIOS.FN_SET_FM(U ,1) end as U
+			, case when V is null then ' ' else SGIOS.FN_SET_FM(V ,1) end as V
+			, case when W is null then ' ' else SGIOS.FN_SET_FM(W ,2) end as W
+			, case when X is null then ' ' else SGIOS.FN_SET_FM(X ,2) end as X
+			, case when Y is null then ' ' else SGIOS.FN_SET_FM(Y ,2) end as Y
+			, case when Z is null then ' ' else SGIOS.FN_SET_FM(Z ,2) end as Z
+			, case when AA is null then ' ' else SGIOS.FN_SET_FM(AA ,2) end as AA
+			, case when AB is null then ' ' else SGIOS.FN_SET_FM(AB ,2) end as AB
+		FROM LIST2
+		UNION ALL
+		SELECT
+			'가동시간' AS HH,
+			'' AS B,
+			'' AS C,
+			'' AS D,
+			'' AS E,
+			'' AS F,
+			'' AS G,
+			'' AS H,
+			'' AS I,
+			'' AS J,
+			'' AS K,
+			'' AS L,
+			'' AS M,
+			'' AS N,
+			'' AS O,
+			'일누적' AS P,
+			'' AS R,
+			'' AS S,
+			'' AS T,
+			'' AS U,
+			'' AS V,
+			'' AS W,
+			'' AS X,
+			'' AS Y,
+			'' AS Z,
+			'' AS AA,
+			'' AS AB
+		FROM
+			DUAL
+		UNION ALL
+		SELECT 'ZA' AS HH
+			, SGIOS.FN_SET_FM(MAX(B),1) AS B
+			, SGIOS.FN_SET_FM(MAX(C),1) AS C
+			, SGIOS.FN_SET_FM(MAX(D),1) AS D
+			, SGIOS.FN_SET_FM(MAX(E),0) AS E
+			, SGIOS.FN_SET_FM(MAX(F),2) AS F
+			, SGIOS.FN_SET_FM(MAX(G),1) AS G
+			, SGIOS.FN_SET_FM(MAX(H),1) AS H
+			, SGIOS.FN_SET_FM(MAX(I),1) AS I
+			, SGIOS.FN_SET_FM(MAX(J),2) AS J
+			, SGIOS.FN_SET_FM(MAX(K),0) AS K
+			, SGIOS.FN_SET_FM(MAX(L),2) AS L
+			, SGIOS.FN_SET_FM(MAX(M),1) AS M
+			, SGIOS.FN_SET_FM(MAX(N),0) AS N
+			, SGIOS.FN_SET_FM(MAX(O),0) AS O
+			, SGIOS.FN_SET_FM(MAX(P),2) AS P
+			, SGIOS.FN_SET_FM(MAX(R),1) AS R
+			, SGIOS.FN_SET_FM(MAX(S),1) AS S
+			, SGIOS.FN_SET_FM(MAX(T),1) AS T
+			, SGIOS.FN_SET_FM(MAX(U),1) AS U
+			, SGIOS.FN_SET_FM(MAX(V),1) AS V
+			, SGIOS.FN_SET_FM(MAX(W),2) AS W
+			, SGIOS.FN_SET_FM(MAX(X),2) AS X
+			, SGIOS.FN_SET_FM(MAX(Y),2) AS Y
+			, SGIOS.FN_SET_FM(MAX(Z),2) AS Z
+			, SGIOS.FN_SET_FM(MAX(AA),2) AS AA
+			, SGIOS.FN_SET_FM(MAX(AB),2) AS AB
+		FROM LIST2
+		WHERE 1=1
+			AND HH != '00'
+		UNION ALL
+		SELECT 'ZB' AS HH
+			, SGIOS.FN_SET_FM(MIN(B),1) AS B
+			, SGIOS.FN_SET_FM(MIN(C),1) AS C
+			, SGIOS.FN_SET_FM(MIN(D),1) AS D
+			, SGIOS.FN_SET_FM(MAX(E),0) AS E
+			, SGIOS.FN_SET_FM(MIN(F),2) AS F
+			, SGIOS.FN_SET_FM(MIN(G),1) AS G
+			, SGIOS.FN_SET_FM(MIN(H),1) AS H
+			, SGIOS.FN_SET_FM(MIN(I),1) AS I
+			, SGIOS.FN_SET_FM(MAX(J),2) AS J
+			, SGIOS.FN_SET_FM(MIN(K),0) AS K
+			, SGIOS.FN_SET_FM(MIN(L),2) AS L
+			, SGIOS.FN_SET_FM(MIN(M),1) AS M
+			, SGIOS.FN_SET_FM(MIN(N),0) AS N
+			, SGIOS.FN_SET_FM(MIN(O),0) AS O
+			, SGIOS.FN_SET_FM(MIN(P),2) AS P
+			, SGIOS.FN_SET_FM(MIN(R),1) AS R
+			, SGIOS.FN_SET_FM(MIN(S),1) AS S
+			, SGIOS.FN_SET_FM(MIN(T),1) AS T
+			, SGIOS.FN_SET_FM(MIN(U),1) AS U
+			, SGIOS.FN_SET_FM(MIN(V),1) AS V
+			, SGIOS.FN_SET_FM(MIN(W),2) AS W
+			, SGIOS.FN_SET_FM(MIN(X),2) AS X
+			, SGIOS.FN_SET_FM(MIN(Y),2) AS Y
+			, SGIOS.FN_SET_FM(MIN(Z),2) AS Z
+			, SGIOS.FN_SET_FM(MIN(AA),2) AS AA
+			, SGIOS.FN_SET_FM(MIN(AB),2) AS AB
+		FROM LIST2
+		WHERE 1=1
+			AND HH != '00'
+			UNION ALL
+		SELECT 'ZD' AS HH
+			, SGIOS.FN_SET_FM(AVG(B),1) AS B
+			, SGIOS.FN_SET_FM(AVG(C),1) AS C
+			, SGIOS.FN_SET_FM(AVG(D),1) AS D
+			, SGIOS.FN_SET_FM(MAX(E),0) AS E
+			, SGIOS.FN_SET_FM(AVG(F),2) AS F
+			, SGIOS.FN_SET_FM(AVG(G),1) AS G
+			, SGIOS.FN_SET_FM(AVG(H),1) AS H
+			, SGIOS.FN_SET_FM(AVG(I),1) AS I
+			, SGIOS.FN_SET_FM(MAX(J),2) J
+			, SGIOS.FN_SET_FM(AVG(K),0) AS K
+			, SGIOS.FN_SET_FM(AVG(L),2) AS L
+			, SGIOS.FN_SET_FM(AVG(M),1) AS M
+			, SGIOS.FN_SET_FM(AVG(N),0) AS N
+			, SGIOS.FN_SET_FM(AVG(O),0) AS O
+			, SGIOS.FN_SET_FM(AVG(P),2) AS P
+			, SGIOS.FN_SET_FM(AVG(R),1) AS R
+			, SGIOS.FN_SET_FM(AVG(S),1) AS S
+			, SGIOS.FN_SET_FM(AVG(T),1) AS T
+			, SGIOS.FN_SET_FM(AVG(U),1) AS U
+			, SGIOS.FN_SET_FM(AVG(V),1) AS V
+			, SGIOS.FN_SET_FM(AVG(W),2) AS W
+			, SGIOS.FN_SET_FM(AVG(X),2) AS X
+			, SGIOS.FN_SET_FM(AVG(Y),2) AS Y
+			, SGIOS.FN_SET_FM(AVG(Z),2) AS Z
+			, SGIOS.FN_SET_FM(AVG(AA),2) AS AA
+			, SGIOS.FN_SET_FM(AVG(AB),2) AS AB
+		FROM LIST2
+		WHERE 1=1
+			AND HH != '00'
+		UNION ALL
+		SELECT 'ZC' AS HH
+			, NULL AS B
+			, NULL AS C
+			, NULL AS D
+			, NULL AS E
+			, NULL AS F
+			, NULL AS G
+			, NULL AS H
+			, NULL AS I
+			, NULL AS J
+			, NULL AS K
+			, NULL AS L
+			, NULL AS M
+			, NULL AS N
+			, NULL AS O
+			, NULL AS P
+			, NULL AS R
+			, NULL AS S
+			, NULL AS T
+			, NULL AS U
+			, NULL AS V
+			, NULL AS W
+			, NULL AS X
+			, NULL AS Y
+			, NULL AS Z
+			, NULL AS AA
+			, NULL AS AB
+		FROM DUAL
+	</select>
+
+	<select id="selectGiData040101_01_02" parameterType="gridDataDTO" resultType="egovMap">
+		SELECT
+			DECODE(SGIOS_F.FN_FGIOS_GEN_TIME(#{searchDate}, 'GB', '1'), null, ' ', SGIOS_F.FN_FGIOS_GEN_TIME(#{searchDate}, 'GB', '1')) as Q 
+		FROM
+			DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL SELECT ' ' AS Q FROM DUAL
+		UNION ALL
+		SELECT
+			SGIOS_F.FN_GENTIME_DAYSUM(<include refid="mapper.CommonSQL.gi_damcd_char"></include>, '0181770101', #{searchDate}) AS Q
+		FROM
+			DUAL
+<!-- 		with list as  -->
+<!-- 		( -->
+<!-- 			select A.dp_hh, B.f_date, B.f_value -->
+<!-- 			from( -->
+<!-- 				( -->
+<!-- 					SELECT dp_hh  -->
+<!-- 					from( -->
+<!-- 					SELECT LEVEL	AS rn -->
+<!-- 					, LEVEL-1 AS rn_1 -->
+<!-- 					, LPAD(DECODE(LEVEL,1,24,LEVEL-1),2,'0')	AS wr_hh -->
+<!-- 					, LPAD(TO_CHAR(LEVEL-1),2,'0')			AS dp_hh -->
+<!-- 					, #{searchDate}						AS st_ymd -->
+<!-- 					, TO_CHAR(TO_DATE(#{searchDate} ,'YYYYMMDD')-1,'YYYYMMDD') AS d1_ymd -->
+<!-- 						FROM DUAL -->
+<!-- 					CONNECT BY LEVEL&lt;=25 -->
+<!-- 						) -->
+<!-- 				)A -->
+<!-- 				left outer join -->
+<!-- 			( -->
+<!-- 				/*select SUBSTR(f_date, 12,2) as hh, SUBSTR(f_date,12,8) as f_date, f_value*/ -->
+<!-- 				select -->
+<!-- 					decode(SUBSTR(f_date, 12,2),'00',SUBSTR(f_date, 12,2),SUBSTR(f_date, 12,2)+1) as hh, -->
+<!-- 					SUBSTR(f_date,12,8) as f_date, -->
+<!-- 					f_value -->
+<!-- 				from -->
+<!-- 				( -->
+<!-- 					select to_char(f_date, 'YYYY/MM/DD hh24:mi:ss') as f_date, f_value from  -->
+<!-- 					SGIOS_F.T_RAW_TABLE -->
+<!-- 					where f_dam = <include refid="mapper.CommonSQL.gi_damcd_char"></include> -->
+<!-- 					and f_item = '0181770101' -->
+<!-- 					and f_date like SUBSTR(TO_DATE(#{searchDate} ,'YYYYMMDD'),0,10) || '%' -->
+<!-- 				) -->
+<!-- 			)B -->
+<!-- 				on A.dp_hh = B.hh -->
+<!-- 			) -->
+<!-- 			order by A.dp_hh, B.f_date -->
+<!-- 		) -->
+<!-- 		SELECT f_date || f_value as Q -->
+<!-- 			FROM ( -->
+<!-- 			SELECT CASE WHEN f_date IS NULL THEN ' ' ELSE f_date END AS f_date, CASE WHEN f_value IS NULL THEN NULL ELSE f_value END AS f_value -->
+<!-- 				FROM list -->
+<!-- 			) -->
+<!-- 		UNION ALL -->
+<!-- 		SELECT -->
+<!-- 			SGIOS_F.FN_GENTIME_DAYSUM(<include refid="mapper.CommonSQL.gi_damcd_char"></include>, '0181770101', #{searchDate}) AS Q -->
+<!-- 		FROM -->
+<!-- 			DUAL -->
+	</select>
+
+	<select id="selectGiData040102_01_01" parameterType="gridDataDTO" resultType="egovMap">
+		WITH HDAPS_LIST AS (
+				SELECT A.*
+				, DECODE(DP_HH,'00', D1_YMD, ST_YMD) || WR_HH S_YMDH
+				FROM (
+				SELECT LEVEL RN
+				, LEVEL-1 RN_1
+				, LPAD(DECODE(LEVEL,1,24,LEVEL-1),2,'0') WR_HH
+				, LPAD(TO_CHAR(LEVEL-1),2,'0') DP_HH
+				, #{searchDate} ST_YMD
+				, TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD') D1_YMD
+				FROM DUAL
+				CONNECT BY LEVEL&lt;=25
+				) A
+		),
+			HDAPS_LIST2 AS (
+				SELECT DP_HH
+					, TO_DATE(DECODE(T.DP_HH, '24', TO_CHAR(TO_DATE(T.ST_YMD, 'YYYYMMDD')+1,'YYYYMMDD') || '00', T.ST_YMD || T.DP_HH ) || '0000', 'YYYYMMDDHH24MISS') AS F_DATE
+					,B.*
+				FROM 
+				(
+				SELECT * FROM SGIOS.DUBHRDAMIF WHERE DAMCD = <include refid="mapper.CommonSQL.gi_damcd_com"></include>
+				) B
+				RIGHT OUTER JOIN HDAPS_LIST T
+				ON T.S_YMDH = B.OBSDH
+		)
+		, LIST AS (
+				SELECT M.dp_hh F_HH
+					, MAX(N.f_date)			AS f_date
+					, MAX(N.f_item)			AS f_item
+					, case when N.mapp_cd in ('C', 'D', 'E', 'F', 'G', 'H', 'K', 'O', 'S') then TO_NUMBER(SUM(N.f_value)) else TO_NUMBER(MAX(N.f_value)) end AS f_value
+					, N.mapp_cd
+				FROM (
+					SELECT dp_hh
+						, DECODE(dp_hh,'00', d1_ymd, st_ymd) || wr_hh AS s_ymdh
+						FROM (
+							SELECT LEVEL	AS rn
+								, LEVEL-1 AS rn_1
+								, LPAD(DECODE(LEVEL,1,24,LEVEL-1),2,'0')	AS wr_hh
+								, LPAD(TO_CHAR(LEVEL-1),2,'0')			AS dp_hh
+								, #{searchDate}						AS st_ymd
+								, TO_CHAR(TO_DATE(#{searchDate} ,'YYYYMMDD')-1,'YYYYMMDD') AS d1_ymd
+							FROM DUAL
+							CONNECT BY LEVEL&lt;=25
+							)
+					) M
+				LEFT OUTER
+				JOIN (
+					SELECT /*+ index_asc(B PK_T_RAW_TABLE)*/ DECODE(TO_CHAR(B.f_date,'HH24'),'00'
+								, DECODE(TO_CHAR(B.f_date,'DD'), SUBSTR(#{searchDate} ,-2),'00','24')
+								, TO_CHAR(B.f_date,'HH24')) AS f_hh
+						, B.f_date
+						, B.f_item
+						, ROUND(TO_NUMBER(B.f_value),6) AS f_value
+						, A.mapp_cd
+						FROM RGIOS_F.T_REPORT_ITEM	A
+						,SGIOS_F.T_RAW_TABLE B
+						WHERE
+							B.f_date BETWEEN TO_DATE(#{searchDate} ,'YYYYMMDD') 
+										AND TO_DATE(#{searchDate} ,'YYYYMMDD')+1
+							AND B.f_dam = <include refid="mapper.CommonSQL.gi_damcd_char"></include>
+							AND A.menu_id = <include refid="mapper.CommonSQL.gi_menu_id"></include>
+							AND A.grup_cd = '01'
+							AND A.item_cd = B.f_item
+							AND A.item2_cd = B.f_dam
+					AND A.MAPP_CD NOT IN ('C','D','F','G','H')
+					UNION
+					SELECT A.* FROM 
+					(
+						SELECT DP_HH AS F_HH, F_DATE
+							, '0199010199' AS F_ITEM
+							, IQTY AS F_VALUE
+							, 'C' AS MAPP_CD
+						FROM HDAPS_LIST2
+						UNION
+						SELECT DP_HH AS F_HH, F_DATE
+							, '0199550199' AS F_ITEM
+						, TDQTY AS F_VALUE
+						, 'D' AS MAPP_CD
+						FROM HDAPS_LIST2
+						UNION
+						SELECT DP_HH AS F_HH, F_DATE
+							, '0180550201' AS F_ITEM
+						, OTLTDQTY AS F_VALUE
+						, 'F' AS MAPP_CD
+						FROM HDAPS_LIST2
+						UNION
+						SELECT DP_HH AS F_HH, F_DATE
+							, '0180550301' AS F_ITEM
+						, (ETCDQTY1 + ETCDQTY2) AS F_VALUE
+						, 'G' AS MAPP_CD
+						FROM HDAPS_LIST2
+						UNION
+						SELECT DP_HH AS F_HH, F_DATE
+							, '0199550299' AS F_ITEM
+						, SPDQTY AS F_VALUE
+						, 'H' AS MAPP_CD
+						FROM HDAPS_LIST2
+					) A
+					) N
+					ON M.dp_hh = N.f_hh
+				GROUP BY M.dp_hh,N.mapp_cd
+				ORDER BY M.dp_hh
+			)
+			, LIST2 AS (
+				SELECT f_hh hh
+					, MAX(DECODE(mapp_cd,'B' ,f_value)) AS B
+					, SUM(DECODE(mapp_cd,'C' ,f_value)) AS C
+					, SUM(DECODE(mapp_cd,'D' ,f_value)) AS D
+					, SUM(DECODE(mapp_cd,'E' ,f_value)) AS E
+					, SUM(DECODE(mapp_cd,'F' ,f_value)) AS F
+					, SUM(DECODE(mapp_cd,'G' ,f_value)) AS G
+					, SUM(DECODE(mapp_cd,'H' ,f_value)) AS H
+					, MAX(DECODE(mapp_cd,'I' ,f_value)) AS I
+					, MAX(DECODE(mapp_cd,'J' ,f_value)) AS J
+					, SUM(DECODE(mapp_cd,'K' ,f_value)) AS K
+					, MAX(DECODE(mapp_cd,'L' ,f_value)) AS L
+					, MAX(DECODE(mapp_cd,'M' ,f_value)) AS M
+					, MAX(DECODE(mapp_cd,'N' ,f_value)) AS N
+					, SUM(DECODE(mapp_cd,'O' ,f_value)) AS O
+					, MAX(DECODE(mapp_cd,'P' ,f_value)) AS P
+					, MAX(DECODE(mapp_cd,'Q' ,f_value)) AS Q
+					, MAX(DECODE(mapp_cd,'R' ,f_value)) AS R
+					, SUM(DECODE(mapp_cd,'S' ,f_value)) AS S
+					, MAX(DECODE(mapp_cd,'T' ,f_value)) AS T
+					, MAX(DECODE(mapp_cd,'U' ,(f_value+10000)/100)) AS U
+					, MAX(DECODE(mapp_cd,'V' ,(f_value+10000)/100)) AS V
+					, MAX(DECODE(mapp_cd,'W' ,f_value)) AS W
+					, MAX(DECODE(mapp_cd,'X' ,f_value)) AS X
+					, MAX(DECODE(mapp_cd,'Y' ,f_value)) AS Y
+				FROM LIST
+				GROUP BY f_hh
+				ORDER BY f_hh
+				)
+			SELECT HH
+				, case when B is null then ' ' else SGIOS.FN_SET_FM(B ,2) end as B
+				, case when C is null then ' ' else SGIOS.FN_SET_FM(C ,2) end as C
+				, case when D is null then ' ' else SGIOS.FN_SET_FM(D ,2) end as D
+				, case when E is null then ' ' else SGIOS.FN_SET_FM(E ,2) end as E
+				, case when F is null then ' ' else SGIOS.FN_SET_FM(F ,2) end as F
+				, case when G is null then ' ' else SGIOS.FN_SET_FM(G ,2) end as G
+				, case when H is null then ' ' else SGIOS.FN_SET_FM(H ,2) end as H
+				, case when I is null then ' ' else SGIOS.FN_SET_FM(I ,0) end as I
+				, case when J is null then ' ' else SGIOS.FN_SET_FM(J ,0) end as J
+				, case when K is null then ' ' else SGIOS.FN_SET_FM(K ,2) end as K
+				, case when L is null then ' ' else SGIOS.FN_SET_FM(L ,1) end as L
+				, case when M is null then ' ' else SGIOS.FN_SET_FM(M ,0) end as M
+				, case when N is null then ' ' else SGIOS.FN_SET_FM(N ,0) end as N
+				, case when O is null then ' ' else SGIOS.FN_SET_FM(O ,2) end as O
+				, case when P is null then ' ' else SGIOS.FN_SET_FM(P ,1) end as P
+				, case when Q is null then ' ' else SGIOS.FN_SET_FM(Q ,0) end as Q
+				, case when R is null then ' ' else SGIOS.FN_SET_FM(R ,0) end as R
+				, case when S is null then ' ' else SGIOS.FN_SET_FM(S ,2) end as S
+				, case when T is null then ' ' else SGIOS.FN_SET_FM(T ,1) end as T
+				, case when U is null then ' ' else SGIOS.FN_SET_FM(U ,2) end as U
+				, case when V is null then ' ' else SGIOS.FN_SET_FM(V ,2) end as V
+				, case when W is null then ' ' else SGIOS.FN_SET_FM(W ,0) end as W
+				, case when X is null then ' ' else SGIOS.FN_SET_FM(X ,0) end as X
+				, case when Y is null then ' ' else SGIOS.FN_SET_FM(Y ,0) end as Y
+			FROM LIST2
+			UNION ALL
+			SELECT 'ZA' AS HH
+				, SGIOS.FN_SET_FM(MAX(B),2) AS B
+				, SGIOS.FN_SET_FM(MAX(C),2) AS C
+				, SGIOS.FN_SET_FM(MAX(D),2) AS D
+				, SGIOS.FN_SET_FM(MAX(E),2) AS E
+				, SGIOS.FN_SET_FM(MAX(F),2) AS F
+				, SGIOS.FN_SET_FM(MAX(G),2) AS G
+				, SGIOS.FN_SET_FM(MAX(H),2) AS H
+				, SGIOS.FN_SET_FM(MAX(I),0) AS I
+				, SGIOS.FN_SET_FM(MAX(J),0) AS J
+				, SGIOS.FN_SET_FM(MAX(K),2) AS K
+				, SGIOS.FN_SET_FM(MAX(L),1) AS L
+				, SGIOS.FN_SET_FM(MAX(M),0) AS M
+				, SGIOS.FN_SET_FM(MAX(N),0) AS N
+				, SGIOS.FN_SET_FM(MAX(O),2) AS O
+				, SGIOS.FN_SET_FM(MAX(P),1) AS P
+				, SGIOS.FN_SET_FM(MAX(Q),0) AS Q
+				, SGIOS.FN_SET_FM(MAX(R),0) AS R
+				, SGIOS.FN_SET_FM(MAX(S),2) AS S
+				, SGIOS.FN_SET_FM(MAX(T),1) AS T
+				, SGIOS.FN_SET_FM(MAX(U),2) AS U
+				, SGIOS.FN_SET_FM(MAX(V),2) AS V
+				, SGIOS.FN_SET_FM(MAX(W),0) AS W
+				, SGIOS.FN_SET_FM(MAX(X),0) AS X
+				, SGIOS.FN_SET_FM(MAX(Y),0) AS Y
+			FROM LIST2
+			WHERE 1=1
+				AND HH != '00'
+			UNION ALL
+			SELECT 'ZB' AS HH
+				, SGIOS.FN_SET_FM(MIN(B),2) AS B
+				, SGIOS.FN_SET_FM(MIN(C),2) AS C
+				, SGIOS.FN_SET_FM(MIN(D),2) AS D
+				, SGIOS.FN_SET_FM(MIN(E),2) AS E
+				, SGIOS.FN_SET_FM(MIN(F),2) AS F
+				, SGIOS.FN_SET_FM(MIN(G),2) AS G
+				, SGIOS.FN_SET_FM(MIN(H),2) AS H
+				, SGIOS.FN_SET_FM(MIN(I),0) AS I
+				, SGIOS.FN_SET_FM(MIN(J),0) AS J
+				, SGIOS.FN_SET_FM(MIN(K),2) AS K
+				, SGIOS.FN_SET_FM(MIN(L),1) AS L
+				, SGIOS.FN_SET_FM(MIN(M),0) AS M
+				, SGIOS.FN_SET_FM(MIN(N),0) AS N
+				, SGIOS.FN_SET_FM(MIN(O),2) AS O
+				, SGIOS.FN_SET_FM(MIN(P),1) AS P
+				, SGIOS.FN_SET_FM(MIN(Q),0) AS Q
+				, SGIOS.FN_SET_FM(MIN(R),0) AS R
+				, SGIOS.FN_SET_FM(MIN(S),2) AS S
+				, SGIOS.FN_SET_FM(MIN(T),1) AS T
+				, SGIOS.FN_SET_FM(MIN(U),2) AS U
+				, SGIOS.FN_SET_FM(MIN(V),2) AS V
+				, SGIOS.FN_SET_FM(MIN(W),0) AS W
+				, SGIOS.FN_SET_FM(MIN(X),0) AS X
+				, SGIOS.FN_SET_FM(MIN(Y),0) AS Y
+			FROM LIST2
+			WHERE 1=1
+				AND HH != '00'
+			UNION ALL
+			SELECT 'ZD' AS HH
+				, SGIOS.FN_SET_FM(AVG(B),2) AS B
+				, SGIOS.FN_SET_FM(AVG(C),2) AS C
+				, SGIOS.FN_SET_FM(AVG(D),2) AS D
+				, SGIOS.FN_SET_FM(AVG(E),2) AS E
+				, SGIOS.FN_SET_FM(AVG(F),2) AS F
+				, SGIOS.FN_SET_FM(AVG(G),2) AS G
+				, SGIOS.FN_SET_FM(AVG(H),2) AS H
+				, SGIOS.FN_SET_FM(AVG(I),0) AS I
+				, SGIOS.FN_SET_FM(AVG(J),0) AS J
+				, SGIOS.FN_SET_FM(AVG(K),2) AS K
+				, SGIOS.FN_SET_FM(AVG(L),1) AS L
+				, SGIOS.FN_SET_FM(AVG(M),0) AS M
+				, SGIOS.FN_SET_FM(AVG(N),0) AS N
+				, SGIOS.FN_SET_FM(AVG(O),2) AS O
+				, SGIOS.FN_SET_FM(AVG(P),1) AS P
+				, SGIOS.FN_SET_FM(AVG(Q),0) AS Q
+				, SGIOS.FN_SET_FM(AVG(R),0) AS R
+				, SGIOS.FN_SET_FM(AVG(S),2) AS S
+				, SGIOS.FN_SET_FM(AVG(T),1) AS T
+				, SGIOS.FN_SET_FM(AVG(U),2) AS U
+				, SGIOS.FN_SET_FM(AVG(V),2) AS V
+				, SGIOS.FN_SET_FM(AVG(W),0) AS W
+				, SGIOS.FN_SET_FM(AVG(X),0) AS X
+				, SGIOS.FN_SET_FM(AVG(Y),0) AS Y
+			FROM LIST2
+			WHERE 1=1
+				AND HH != '00'
+			UNION ALL
+			SELECT 'ZC' AS HH
+				, NULL AS B
+				, NULL AS C
+				, NULL AS D
+				, NULL AS E
+				, NULL AS F
+				, NULL AS G
+				, NULL AS H
+				, NULL AS I
+				, NULL AS J
+				, NULL AS K
+				, NULL AS L
+				, NULL AS M
+				, NULL AS N
+				, NULL AS O
+				, NULL AS P
+				, NULL AS Q
+				, NULL AS R
+				, NULL AS S
+				, NULL AS T
+				, NULL AS U
+				, NULL AS V
+				, NULL AS W
+				, NULL AS X
+				, NULL AS Y
+			FROM DUAL
+	</select>
+
+	<select id="selectGiData040103_01_01" parameterType="gridDataDTO" resultType="egovMap">
+		WITH LIST AS (
+			SELECT M.dp_hh AS F_HH
+				, MAX(N.f_date)			AS f_date
+				, MAX(N.f_item)			AS f_item
+				, case when N.mapp_cd = 'B' then TO_NUMBER (MAX(N.f_value)) else TO_NUMBER(SUM(f_value)) end AS f_value
+				, N.mapp_cd
+			from 
+				(
+					SELECT LEVEL dd, TO_CHAR(TO_DATE(SUBSTR(#{searchDate}, 0, 6),'yyyymm') + LEVEL - 1,'yyyymmdd') v_ymd,
+					SUBSTR(TO_CHAR(TO_DATE(SUBSTR(#{searchDate}, 0, 6),'yyyymm') + LEVEL - 1,'yyyymmdd'),7,2) dp_hh
+					FROM dual
+					CONNECT BY LEVEL &lt;= TO_CHAR(LAST_DAY(TO_DATE(SUBSTR(#{searchDate}, 0, 6),'yyyymm')),'dd') 
+				) M
+				left outer
+				join ( 
+					SELECT TO_CHAR(B.f_date,'dd') as F_HH
+						, B.f_item
+						, B.f_date
+						, ROUND(TO_NUMBER(B.f_value),6) AS f_value
+						, A.mapp_cd
+						FROM RGIOS_F.T_REPORT_ITEM A, SGIOS_F.T_RAW_TABLE B
+						WHERE
+							B.f_date BETWEEN TO_DATE(SUBSTR(#{searchDate}, 0, 6) || '01' ,'YYYYMMDD')
+								AND LAST_DAY(TO_DATE(SUBSTR(#{searchDate}, 0, 6) || '01' ,'YYYYMMDD')) + .99999
+							AND B.f_dam = <include refid="mapper.CommonSQL.gi_damcd_char"></include>
+							AND A.menu_id = <include refid="mapper.CommonSQL.gi_menu_id"></include>
+							AND A.grup_cd = '01'
+							AND A.item2_cd = B.f_dam
+							AND A.item_cd = B.f_item
+					)N
+					ON M.dp_hh= N.f_hh
+				GROUP BY M.dp_hh,N.mapp_cd
+				ORDER BY M.dp_hh
+			)
+			, LIST2 AS (
+				SELECT f_hh hh
+					, MAX(DECODE(mapp_cd,'B' ,f_value)) AS B
+					, SUM(DECODE(mapp_cd,'C' ,f_value)) AS C
+					, SUM(DECODE(mapp_cd,'D' ,f_value)) AS D
+					, SUM(DECODE(mapp_cd,'E' ,f_value)) AS E
+					, SUM(DECODE(mapp_cd,'F' ,f_value)) AS F
+					, SUM(DECODE(mapp_cd,'G' ,f_value)) AS G
+				FROM LIST
+				GROUP BY f_hh
+				ORDER BY f_hh
+				)
+			SELECT HH
+				, case when B is null then ' ' else SGIOS.FN_SET_FM(B ,2) end as B
+				, case when C is null then ' ' else SGIOS.FN_SET_FM(C ,2) end as C
+				, case when D is null then ' ' else SGIOS.FN_SET_FM(D ,2) end as D
+				, case when E is null then ' ' else SGIOS.FN_SET_FM(E ,2) end as E
+				, case when F is null then ' ' else SGIOS.FN_SET_FM(F ,2) end as F
+				, case when G is null then ' ' else SGIOS.FN_SET_FM(G ,2) end as G
+			FROM LIST2
+			UNION ALL
+			SELECT 'ZA' AS HH
+				, SGIOS.FN_SET_FM(MAX(B),2) AS B
+				, SGIOS.FN_SET_FM(MAX(C),2) AS C
+				, SGIOS.FN_SET_FM(MAX(D),2) AS D
+				, SGIOS.FN_SET_FM(MAX(E),2) AS E
+				, SGIOS.FN_SET_FM(MAX(F),2) AS F
+				, SGIOS.FN_SET_FM(MAX(G),2) AS G
+			FROM LIST2
+			WHERE 1=1
+				AND HH != '00'
+			UNION ALL
+			SELECT 'ZB' AS HH
+				, SGIOS.FN_SET_FM(MIN(B),2) AS B
+				, SGIOS.FN_SET_FM(MIN(C),2) AS C
+				, SGIOS.FN_SET_FM(MIN(D),2) AS D
+				, SGIOS.FN_SET_FM(MIN(E),2) AS E
+				, SGIOS.FN_SET_FM(MIN(F),2) AS F
+				, SGIOS.FN_SET_FM(MIN(G),2) AS G
+			FROM LIST2
+			WHERE 1=1
+				AND HH != '00'
+			UNION ALL
+				SELECT 'ZD' AS HH
+				, SGIOS.FN_SET_FM(AVG(B),2) AS B
+				, SGIOS.FN_SET_FM(AVG(C),2) AS C
+				, SGIOS.FN_SET_FM(AVG(D),2) AS D
+				, SGIOS.FN_SET_FM(AVG(E),2) AS E
+				, SGIOS.FN_SET_FM(AVG(F),2) AS F
+				, SGIOS.FN_SET_FM(AVG(G),2) AS G
+			FROM LIST2
+			WHERE 1=1
+				AND HH != '00'
+			UNION ALL
+			SELECT 'ZC' AS HH
+				, NULL AS B
+				, NULL AS C
+				, NULL AS D
+				, NULL AS E
+				, NULL AS F
+				, NULL AS G
+			FROM DUAL
+	</select>
+
+	<select id="selectGiData040103_01_02" parameterType="gridDataDTO" resultType="egovMap">
+	<!-- H,I-->
+	WITH LIST AS (SELECT M.HH, max(H) as H, max(I) as I
+		from
+			(
+				(SELECT LEVEL dd, TO_CHAR(TO_DATE(SUBSTR(#{searchDate}, 0, 6),'yyyymm') + LEVEL - 1,'yyyymmdd') v_ymd,
+				SUBSTR(TO_CHAR(TO_DATE(SUBSTR(#{searchDate}, 0, 6),'yyyymm') + LEVEL - 1,'yyyymmdd'),7,2) HH
+				FROM dual 
+				CONNECT BY LEVEL &lt;= TO_CHAR(LAST_DAY(TO_DATE(SUBSTR(#{searchDate}, 0, 6),'yyyymm')),'dd') 
+				)M
+				left outer join
+				(
+				select SUBSTR(ymd, 7,2) as HH, SDAY_SUP as H, BDAY_SUP as I
+				from SGIOS_F.t_g10002_so
+				where
+					dam_cd = <include refid="mapper.CommonSQL.gi_damcd_char"></include> 
+					AND ymd BETWEEN TO_DATE(SUBSTR(#{searchDate}, 0, 6) || '01' ,'YYYYMMDD')
+						AND LAST_DAY(TO_DATE(SUBSTR(#{searchDate}, 0, 6) || '01' ,'YYYYMMDD'))
+				)N
+				on M.HH = N.HH
+			)
+			group by M.HH
+			order by M.HH
+		)
+		(SELECT CASE WHEN H is NULL THEN ' ' ELSE SGIOS.FN_SET_FM(H,1) END AS H, 
+			CASE WHEN I IS NULL THEN ' ' ELSE SGIOS.FN_SET_FM(I,1) end as I
+			from list )
+		UNION ALL
+		(
+			select SGIOS.FN_SET_FM(max(H),1) as H, SGIOS.FN_SET_FM(max(I),1) as I
+			from list
+			union all
+			select SGIOS.FN_SET_FM(min(H),1) as H, SGIOS.FN_SET_FM(min(I),1) as I
+			from list
+			union all
+			select SGIOS.FN_SET_FM(avg(H),1) as H, SGIOS.FN_SET_FM(avg(I),1) as I
+			from list
+			union all
+			select null as H, null as I
+			from dual
+		)
+	</select>
+
+	<select id="selectGiData040103_01_03" parameterType="gridDataDTO" resultType="egovMap">
+		<!-- J -->
+		with list as(
+		select M.HH as HH, sum(J) as J
+			from
+			(
+				(SELECT LEVEL dd, TO_CHAR(TO_DATE(SUBSTR(#{searchDate}, 0, 6),'yyyymm') + LEVEL - 1,'yyyymmdd') v_ymd,
+				SUBSTR(TO_CHAR(TO_DATE(SUBSTR(#{searchDate}, 0, 6),'yyyymm') + LEVEL - 1,'yyyymmdd'),7,2) HH
+				FROM dual 
+				CONNECT BY LEVEL &lt;= TO_CHAR(LAST_DAY(TO_DATE(SUBSTR(#{searchDate}, 0, 6),'yyyymm')),'dd') 
+				)M
+				left outer join
+				(
+				select SUBSTR(ymd, 7,2) as HH, (HH*60 + MM) as J
+				from SGIOS_F.t_g10005_so
+				where
+					dam_cd = <include refid="mapper.CommonSQL.gi_damcd_char"></include> 
+					AND ymd BETWEEN TO_DATE(SUBSTR(#{searchDate}, 0, 6) || '01' ,'YYYYMMDD')
+						AND LAST_DAY(TO_DATE(SUBSTR(#{searchDate}, 0, 6) || '01' ,'YYYYMMDD'))
+				)N
+				on M.HH = N.HH
+			)
+				group by M.HH
+				order by M.HH
+		)
+		(select case when J is null then ' ' else SGIOS.FN_SET_HM(J) end as J 
+		from list) 
+		union all
+		(
+			select SGIOS.FN_SET_HM(max(J)) as J
+			from list
+			union all
+			select SGIOS.FN_SET_HM(min(J)) as J
+			from list
+			union all
+			select SGIOS.FN_SET_HM(avg(J)) as J
+			from list
+			union all
+			select SGIOS.FN_SET_HM(sum(J)) as J
+			from list
+		)
+	</select>
+
+	<select id="selectGiData040104_01_01" parameterType="gridDataDTO" resultType="egovMap">
+		<!-- B~G -->
+		WITH LIST AS (
+				select M.F_HH AS F_HH
+					, MAX(N.f_date)			AS f_date
+					, MAX(N.f_item)			AS f_item
+					, case when N.mapp_cd = 'B' then TO_NUMBER(MAX(N.f_value)) else TO_NUMBER(SUM(N.f_value)) end AS f_value
+					, N.mapp_cd
+			from 
+				(
+					select F_HH, concat(#{searchDate},F_HH) as YM
+					from
+					(select lpad(level,2,0) as F_HH
+					from dual
+					connect by level &lt;= 12)
+				) M
+				left outer
+				join ( 
+					SELECT TO_CHAR(B.f_date,'mm') as F_HH
+						, B.f_date
+						, B.f_item
+						, ROUND(TO_NUMBER(B.f_value),6) AS f_value
+						, A.mapp_cd
+						FROM RGIOS_F.T_REPORT_ITEM A, SGIOS_F.T_RAW_TABLE B
+						WHERE
+							B.f_date BETWEEN TO_DATE(SUBSTR(#{searchDate}, 0, 4) || '0101', 'YYYYMMDD')
+								AND TO_DATE(SUBSTR(#{searchDate}, 0, 4) || '1231', 'YYYYMMDD') + .99999
+							AND B.f_dam = 'GB'
+							AND A.menu_id = <include refid="mapper.CommonSQL.gi_menu_id"></include>
+							AND A.grup_cd = '01'
+							AND A.item_cd = B.f_item
+							AND A.item2_cd = B.f_dam
+					)N
+					ON M.F_HH= N.f_hh
+				GROUP BY M.F_HH,N.mapp_cd
+				ORDER BY M.F_HH
+			)
+			, LIST2 AS (
+				SELECT f_hh hh
+					, MAX(DECODE(mapp_cd,'B' ,f_value)) AS B
+					, SUM(DECODE(mapp_cd,'C' ,f_value)) AS C
+					, SUM(DECODE(mapp_cd,'D' ,f_value)) AS D
+					, SUM(DECODE(mapp_cd,'E' ,f_value)) AS E
+					, SUM(DECODE(mapp_cd,'F' ,f_value)) AS F
+					, SUM(DECODE(mapp_cd,'G' ,f_value)) AS G
+				FROM LIST
+				GROUP BY f_hh
+				ORDER BY f_hh
+				)
+			SELECT HH
+			, case when B is null then ' ' else SGIOS.FN_SET_FM(B ,2) end as B
+			, case when C is null then ' ' else SGIOS.FN_SET_FM(C ,2) end as C
+			, case when D is null then ' ' else SGIOS.FN_SET_FM(D ,2) end as D
+			, case when E is null then ' ' else SGIOS.FN_SET_FM(E ,2) end as E
+			, case when F is null then ' ' else SGIOS.FN_SET_FM(F ,2) end as F
+			, case when G is null then ' ' else SGIOS.FN_SET_FM(G ,2) end as G
+			FROM LIST2
+			UNION ALL
+			SELECT 'ZA' AS HH
+			, SGIOS.FN_SET_FM(MAX(B),2) AS B
+			, SGIOS.FN_SET_FM(MAX(C),2) AS C
+			, SGIOS.FN_SET_FM(MAX(D),2) AS D
+			, SGIOS.FN_SET_FM(MAX(E),2) AS E
+			, SGIOS.FN_SET_FM(MAX(F),2) AS F
+			, SGIOS.FN_SET_FM(MAX(G),2) AS G
+			FROM LIST2
+				WHERE 1=1
+					AND HH != '00'
+			UNION ALL
+			SELECT 'ZB' AS HH
+			, SGIOS.FN_SET_FM(MIN(B),2) AS B
+			, SGIOS.FN_SET_FM(MIN(C),2) AS C
+			, SGIOS.FN_SET_FM(MIN(D),2) AS D
+			, SGIOS.FN_SET_FM(MIN(E),2) AS E
+			, SGIOS.FN_SET_FM(MIN(F),2) AS F
+			, SGIOS.FN_SET_FM(MIN(G),2) AS G
+			FROM LIST2
+			WHERE 1=1
+				AND HH != '00'
+			UNION ALL
+			SELECT 'ZD' AS HH
+			, SGIOS.FN_SET_FM(AVG(B),2) AS B
+			, SGIOS.FN_SET_FM(AVG(C),2) AS C
+			, SGIOS.FN_SET_FM(AVG(D),2) AS D
+			, SGIOS.FN_SET_FM(AVG(E),2) AS E
+			, SGIOS.FN_SET_FM(AVG(F),2) AS F
+			, SGIOS.FN_SET_FM(AVG(G),2) AS G
+			FROM LIST2
+			WHERE 1=1
+			AND HH != '00'
+			UNION ALL
+			SELECT 'ZC' AS HH
+			, NULL AS B
+			, NULL AS C
+			, NULL AS D
+			, NULL AS E
+			, NULL AS F
+			, NULL AS G
+			FROM DUAL
+	</select>
+
+	<select id="selectGiData040104_01_02" parameterType="gridDataDTO" resultType="egovMap">
+		<!-- H,I -->
+		with list as(
+			select M.HH as HH, sum(H) as H, sum(I) as I
+							from(
+								(
+								select HH, concat(#{searchDate},HH) as YM
+								from
+								(select lpad(level,2,0) as HH
+								from dual
+								connect by level &lt;= 12)
+								)M
+								left outer join
+								(
+								select SUBSTR(ymd,5,2) as HH, SDAY_SUP as H, BDAY_SUP as I
+								from SGIOS_F.t_g10002_so
+								where
+									dam_cd ='GB'
+									and ymd between SUBSTR(#{searchDate}, 0, 4) || '0101'
+										AND SUBSTR(#{searchDate}, 0, 4) || '1231'
+								)N
+								on M.HH = N.HH
+								)
+							group by M.HH
+							order by M.HH
+		)
+			(select case when H is null then ' ' else SGIOS.FN_SET_FM(H,1) end as H, 
+				case when I is null then ' ' else SGIOS.FN_SET_FM(I,1) end as I
+				from list )
+			union all
+		(
+				select SGIOS.FN_SET_FM(max(H),1) as H, SGIOS.FN_SET_FM(max(I),1) as I
+				from list
+				union all
+				select SGIOS.FN_SET_FM(min(H),1) as H, SGIOS.FN_SET_FM(min(I),1) as I
+				from list
+				union all
+				select
+				SGIOS.FN_SET_FM(avg(H),1) as H, 
+				SGIOS.FN_SET_FM(avg(I),1) as I
+				from list
+				union all
+				select 
+				null as H,
+				null as I
+				from dual
+		)
+		</select>
+
+	<select id="selectGiData040104_01_03" parameterType="gridDataDTO" resultType="egovMap">
+		<!-- J -->
+		with list as(
+				select M.HH as HH, sum(J) as J
+					from(
+						(
+						select HH, concat(#{searchDate},HH) as YM
+						from
+						(select lpad(level,2,0) as HH
+						from dual
+						connect by level &lt;= 12)
+						)M
+						left outer join
+						(
+						select SUBSTR(ymd,5,2) as HH, (HH*60 + MM) as J
+						from SGIOS_F.t_g10005_so
+						where
+							dam_cd ='GB' 
+							and ymd between SUBSTR(#{searchDate}, 0, 4) || '0101'
+								AND SUBSTR(#{searchDate}, 0, 4) || '1231'
+						)N
+						on M.HH = N.HH
+						)
+					group by M.HH
+					order by M.HH
+				)
+		(select case when J is null then ' ' else SGIOS.FN_SET_HM(J) end as J 
+		from list) 
+		union all
+		(
+			select 
+			SGIOS.FN_SET_HM(max(J)) as J
+			from list
+			union all
+			select 
+			SGIOS.FN_SET_HM(min(J)) as J
+			from list
+			union all
+			select 
+			SGIOS.FN_SET_HM(avg(J)) as J
+			from list
+			union all
+			select 
+			SGIOS.FN_SET_HM(sum(J)) as J
+			from list
+		)
+	</select>
+</mapper>

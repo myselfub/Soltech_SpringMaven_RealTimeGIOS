@@ -1,0 +1,1103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr03.mapper.Gr03Mapper">
+
+	<select id="selectGr03WorkerList" parameterType="gr03DTO" resultType="gr03DTO">
+		SELECT
+			f_worker_no,
+			f_worker_nm	AS f_worker_name,
+			f_worker_location
+		FROM
+			RGIOS.t_gios_worker
+		WHERE
+			1 = 1
+		<if test="searchWkLoc != null and searchWkLoc != ''">
+			AND f_worker_location = #{searchWkLoc}
+		</if>
+		ORDER BY
+			1
+	</select>
+
+	<insert id="insertGr03Commute" parameterType="gr03DTO">
+		INSERT INTO
+			RGIOS.t_gios_commute
+		VALUES (
+			TO_DATE(#{f_work_date}, 'YYYYMMDD'),
+			#{f_worker_no},
+			#{f_work_code}
+		)
+	</insert>
+
+	<insert id="insertGr03Ilbo" parameterType="gr03DTO">
+		INSERT INTO
+			RGIOS.t_gios_ilbo
+			(f_work_no, f_seq, f_equip_no, f_site_gubun, f_site_area, f_site_power_plant,
+			f_equip_major_category, f_equip_sub_category, f_equip_host, f_requsetor,
+			f_requst_date, f_subject, f_contents, f_worker_no, f_work_date, f_compelete_date,
+			f_report_file, f_work_state, f_delyn, f_report_file_path, f_payment_status, f_sort_no)
+		VALUES(
+			RGIOS.SEQ_T_GIOS_ILBO.NEXTVAL, 1,
+			<choose>
+				<when test="f_site_area != null and f_site_area != ''">
+			( SELECT
+				f_equip_no
+			FROM
+				( SELECT
+					f_equip_no
+				FROM
+					<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+				WHERE
+					f_site_gubun				= #{f_site_gbn}
+					AND f_site_area				= #{f_site_area}
+					AND f_site_power_plant		= #{f_site_plant}
+					AND f_equip_major_category	= #{f_equip_major_category}
+					AND f_equip_sub_category	= #{f_equip_sub_category}
+					AND f_equip_host			= #{f_equip_host}
+				ORDER BY
+					f_equip_no ASC
+				)
+			WHERE ROWNUM = 1
+			),
+				</when>
+				<otherwise>
+			NULL,
+				</otherwise>
+			</choose>
+			#{f_site_gbn}, #{f_site_area}, #{f_site_plant}, #{f_equip_major_category},
+			#{f_equip_sub_category}, #{f_equip_host}, #{f_requestor},
+			TO_DATE(#{f_request_date}, 'YYYY-MM-DD'), trim(#{f_subject}),
+			#{f_contents}, #{f_worker_no}, TO_DATE(#{f_work_date}, 'YYYY-MM-DD'),
+			TO_DATE(#{f_complete_date}, 'YYYY-MM-DD'), #{f_report_file},
+			#{f_work_state}, 'N', '', '1', #{f_sort_no}
+		)
+	</insert>
+
+	<update id="updateGr03Ilbo" parameterType="gr03DTO">
+		UPDATE
+			RGIOS.t_gios_ilbo
+		SET
+			f_requsetor			= #{f_requestor},
+			f_subject			= trim(#{f_subject}),
+			f_contents			= #{f_contents},
+			f_worker_no			= #{f_worker_no},
+			f_work_date			= #{f_work_date},
+			f_compelete_date	= #{f_complete_date},
+			f_report_file		= #{f_report_file},
+			f_work_state		= #{f_work_state},
+			f_sort_no			= #{f_sort_no}
+		WHERE
+			f_work_no			= #{f_work_no}
+			AND f_seq			= #{f_seq}
+	</update>
+
+	<update id="deleteGr03Ilbo" parameterType="gr03DTO">
+		UPDATE
+			RGIOS.t_gios_ilbo
+		SET
+			f_delyn = 'Y'
+		WHERE
+			f_work_no = #{f_work_no}
+			AND f_seq = #{f_seq}
+	</update>
+
+	<select id="selectGr03BeforeIlboList" parameterType="gr03DTO" resultType="gr03DTO">
+		/* selectGr03BeforeIlboList */
+		WITH
+		DATE_PARSE_LIST AS (
+			SELECT	DECODE(COUNT(f_work_date), 0, TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 1),
+					MIN(f_work_date_from)) AS f_work_date_from,
+					DECODE(COUNT(f_work_date), 0, TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 1),
+					MIN(f_work_date_to)) AS f_work_date_to
+			FROM 	(
+					SELECT
+							TO_CHAR(f_work_date_before - DECODE(TO_CHAR(f_work_date_before, 'd'), '1', 2, '7', 1, 0), 'YYYYMMDD') AS f_work_date_from,
+							TO_CHAR(f_work_date_before, 'YYYYMMDD') AS f_work_date_to,
+							TO_CHAR(f_work_date, 'YYYYMMDD') AS f_work_date
+					FROM 	(
+							SELECT	LAG(f_work_date) OVER (ORDER BY f_work_date) AS f_work_date_before, f_work_date
+							FROM 	(
+									SELECT	DISTINCT f_work_date AS f_work_date
+									FROM	RGIOS.t_gios_ilbo
+							WHERE	f_work_date BETWEEN TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 14, 'YYYYMMDD') AND TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD'), 'YYYYMMDD')
+							)
+					)
+					WHERE	f_work_date = TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD'))
+					AND ROWNUM = 1
+					)
+		),
+		BEFORE_DATA AS (
+			SELECT
+					F_SITE_GUBUN		AS F_SITE_GBN,
+					F_SITE_AREA,
+					F_SITE_POWER_PLANT	AS F_SITE_PLANT,
+					F_EQUIP_MAJOR_CATEGORY,
+					F_EQUIP_SUB_CATEGORY,
+					F_EQUIP_HOST,
+					F_REQUSETOR			AS F_REQUESTOR,
+					F_REQUST_DATE		AS F_REQUEST_DATE,
+					F_SUBJECT,
+					F_CONTENTS,
+					(SELECT	F_WORKER_NM	FROM RGIOS.T_GIOS_WORKER WHERE F_WORKER_NO = RGIOS.T_GIOS_ILBO.F_WORKER_NO) AS F_WORKER_NO,
+					F_WORK_DATE,
+					F_COMPELETE_DATE	AS F_COMPLETE_DATE,
+					F_REPORT_FILE,
+					F_WORK_NO,
+					F_SEQ,
+					F_WORK_STATE,
+					NVL(F_EQUIP_NO, 0) AS F_EQUIP_NO,
+					F_SORT_NO
+			FROM	RGIOS.T_GIOS_ILBO
+			WHERE	F_DELYN = 'N'
+			AND F_WORK_DATE BETWEEN (SELECT	F_WORK_DATE_FROM FROM DATE_PARSE_LIST) AND (SELECT F_WORK_DATE_TO FROM DATE_PARSE_LIST)
+		),
+		TODAY_DATA AS (
+			SELECT
+						F_SITE_GUBUN		AS F_SITE_GBN,
+						F_SITE_AREA,
+						F_SITE_POWER_PLANT	AS F_SITE_PLANT,
+						F_EQUIP_MAJOR_CATEGORY,
+						F_EQUIP_SUB_CATEGORY,
+						F_EQUIP_HOST,
+						F_REQUSETOR			AS F_REQUESTOR,
+						F_REQUST_DATE		AS F_REQUEST_DATE,
+						F_SUBJECT,
+						F_CONTENTS,
+						(SELECT F_WORKER_NM	FROM RGIOS.T_GIOS_WORKER WHERE	F_WORKER_NO = RGIOS.T_GIOS_ILBO.F_WORKER_NO) AS F_WORKER_NO,
+						F_WORK_DATE,
+						F_COMPELETE_DATE	AS F_COMPLETE_DATE,
+						F_REPORT_FILE,
+						F_WORK_NO,
+						F_SEQ,
+						F_WORK_STATE,
+						NVL(F_EQUIP_NO, 0) AS F_EQUIP_NO,
+						F_SORT_NO
+			FROM		RGIOS.T_GIOS_ILBO
+			WHERE		F_DELYN			= 'N'
+			AND F_WORK_DATE = TO_DATE(#{searchWorkDate}, 'YYYYMMDD')
+		),
+		FULL_DATA AS (
+			SELECT	*
+			FROM	(
+					SELECT	BF.F_SITE_GBN AS BF_F_SITE_GBN,
+							BF.F_SITE_AREA AS BF_F_SITE_AREA,					
+							BF.F_SITE_PLANT AS BF_F_SITE_PLANT,
+							BF.F_EQUIP_MAJOR_CATEGORY AS BF_F_EQUIP_MAJOR_CATEGORY,	
+							BF.F_EQUIP_SUB_CATEGORY AS BF_F_EQUIP_SUB_CATEGORY,	
+							BF.F_EQUIP_HOST AS BF_F_EQUIP_HOST,
+							BF.F_REQUESTOR AS BF_F_REQUESTOR,			
+							BF.F_REQUEST_DATE AS BF_F_REQUEST_DATE,
+							BF.F_SUBJECT AS BF_F_SUBJECT,
+							BF.F_CONTENTS AS BF_F_CONTENTS,
+							BF.F_WORKER_NO AS BF_F_WORKER_NO,
+							BF.F_WORK_DATE AS BF_F_WORK_DATE,
+							BF.F_COMPLETE_DATE AS BF_F_COMPLETE_DATE,
+							BF.F_REPORT_FILE AS BF_F_REPORT_FILE,
+							BF.F_WORK_NO AS BF_F_WORK_NO,
+							BF.F_SEQ AS BF_F_SEQ,
+							BF.F_WORK_STATE AS BF_F_WORK_STATE,
+							BF.F_EQUIP_NO AS BF_F_EQUIP_NO,
+							BF.F_SORT_NO AS BF_F_SORT_NO,
+							TD.F_SITE_GBN AS TD_F_SITE_GBN,
+							TD.F_SITE_AREA AS TD_F_SITE_AREA,
+							TD.F_SITE_PLANT AS TD_F_SITE_PLANT,
+							TD.F_EQUIP_MAJOR_CATEGORY AS TD_F_EQUIP_MAJOR_CATEGORY,
+							TD.F_EQUIP_SUB_CATEGORY AS TD_F_EQUIP_SUB_CATEGORY,
+							TD.F_EQUIP_HOST AS TD_F_EQUIP_HOST,
+							TD.F_REQUESTOR AS TD_F_REQUESTOR,
+							TD.F_REQUEST_DATE AS TD_F_REQUEST_DATE,
+							TD.F_SUBJECT AS TD_F_SUBJECT,
+							TD.F_CONTENTS AS TD_F_CONTENTS,
+							TD.F_WORKER_NO AS TD_F_WORKER_NO,
+							TD.F_WORK_DATE AS TD_F_WORK_DATE,
+							TD.F_COMPLETE_DATE AS TD_F_COMPLETE_DATE,
+							TD.F_REPORT_FILE AS TD_F_REPORT_FILE,
+							TD.F_WORK_NO AS TD_F_WORK_NO,
+							TD.F_SEQ AS TD_F_SEQ,
+							TD.F_WORK_STATE AS TD_F_WORK_STATE,
+							TD.F_EQUIP_NO AS TD_F_EQUIP_NO,
+							TD.F_SORT_NO AS TD_F_SORT_NO
+					FROM 	BEFORE_DATA BF FULL OUTER JOIN TODAY_DATA TD
+					ON		BF.F_SUBJECT = TD.F_SUBJECT AND BF.F_WORKER_NO = TD.F_WORKER_NO
+					WHERE 	BF.F_SITE_GBN <![CDATA[<>]]> '05' OR TD.F_SITE_GBN <![CDATA[<>]]> '05'
+					UNION ALL
+					SELECT	BF.F_SITE_GBN AS BF_F_SITE_GBN,
+							BF.F_SITE_AREA AS BF_F_SITE_AREA,					
+							BF.F_SITE_PLANT AS BF_F_SITE_PLANT,
+							BF.F_EQUIP_MAJOR_CATEGORY AS BF_F_EQUIP_MAJOR_CATEGORY,	
+							BF.F_EQUIP_SUB_CATEGORY AS BF_F_EQUIP_SUB_CATEGORY,	
+							BF.F_EQUIP_HOST AS BF_F_EQUIP_HOST,
+							BF.F_REQUESTOR AS BF_F_REQUESTOR,			
+							BF.F_REQUEST_DATE AS BF_F_REQUEST_DATE,
+							BF.F_SUBJECT AS BF_F_SUBJECT,
+							BF.F_CONTENTS AS BF_F_CONTENTS,
+							BF.F_WORKER_NO AS BF_F_WORKER_NO,
+							BF.F_WORK_DATE AS BF_F_WORK_DATE,
+							BF.F_COMPLETE_DATE AS BF_F_COMPLETE_DATE,
+							BF.F_REPORT_FILE AS BF_F_REPORT_FILE,
+							BF.F_WORK_NO AS BF_F_WORK_NO,
+							BF.F_SEQ AS BF_F_SEQ,
+							BF.F_WORK_STATE AS BF_F_WORK_STATE,
+							BF.F_EQUIP_NO AS BF_F_EQUIP_NO,
+							BF.F_SORT_NO AS BF_F_SORT_NO,
+							TD.F_SITE_GBN AS TD_F_SITE_GBN,
+							TD.F_SITE_AREA AS TD_F_SITE_AREA,
+							TD.F_SITE_PLANT AS TD_F_SITE_PLANT,
+							TD.F_EQUIP_MAJOR_CATEGORY AS TD_F_EQUIP_MAJOR_CATEGORY,
+							TD.F_EQUIP_SUB_CATEGORY AS TD_F_EQUIP_SUB_CATEGORY,
+							TD.F_EQUIP_HOST AS TD_F_EQUIP_HOST,
+							TD.F_REQUESTOR AS TD_F_REQUESTOR,
+							TD.F_REQUEST_DATE AS TD_F_REQUEST_DATE,
+							TD.F_SUBJECT AS TD_F_SUBJECT,
+							TD.F_CONTENTS AS TD_F_CONTENTS,
+							TD.F_WORKER_NO AS TD_F_WORKER_NO,
+							TD.F_WORK_DATE AS TD_F_WORK_DATE,
+							TD.F_COMPLETE_DATE AS TD_F_COMPLETE_DATE,
+							TD.F_REPORT_FILE AS TD_F_REPORT_FILE,
+							TD.F_WORK_NO AS TD_F_WORK_NO,
+							TD.F_SEQ AS TD_F_SEQ,
+							TD.F_WORK_STATE AS TD_F_WORK_STATE,
+							TD.F_EQUIP_NO AS TD_F_EQUIP_NO,
+							TD.F_SORT_NO AS TD_F_SORT_NO
+					FROM 	BEFORE_DATA BF FULL OUTER JOIN TODAY_DATA TD
+					ON		BF.F_SUBJECT = TD.F_SUBJECT 
+					WHERE 	BF.F_SITE_GBN = '05' OR TD.F_SITE_GBN = '05'
+					)
+				ORDER BY 	DECODE(BF_F_SITE_GBN,NULL,TD_F_SITE_GBN,BF_F_SITE_GBN),
+							DECODE(BF_F_SORT_NO,NULL,TD_F_SORT_NO,BF_F_SORT_NO),
+							DECODE(BF_F_SUBJECT,NULL,TD_F_SUBJECT,BF_F_SUBJECT)
+		)
+		
+		<!--전일 데이터-->
+		SELECT 	NVL(BF_F_SITE_GBN,TD_F_SITE_GBN) AS F_SITE_GBN,
+				BF_F_SITE_AREA AS F_SITE_AREA,
+				BF_F_SITE_PLANT AS F_SITE_PLANT,
+				BF_F_EQUIP_MAJOR_CATEGORY AS F_EQUIP_MAJOR_CATEGORY,
+				BF_F_EQUIP_SUB_CATEGORY AS F_EQUIP_SUB_CATEGORY,
+				BF_F_EQUIP_HOST AS F_EQUIP_HOST,
+				BF_F_REQUESTOR AS F_REQUESTOR,
+				NVL(BF_F_REQUEST_DATE,TRUNC(SYSDATE-1,'DD')) AS F_REQUEST_DATE,
+				NVL(BF_F_SUBJECT,'-') AS F_SUBJECT,
+				NVL(BF_F_CONTENTS,' ') AS F_CONTENTS,
+				BF_F_WORKER_NO AS F_WORKER_NO,
+				NVL(BF_F_WORK_DATE,TRUNC(SYSDATE-1,'DD')) AS F_WORK_DATE,
+				NVL(BF_F_COMPLETE_DATE,TRUNC(SYSDATE-1,'DD')) AS F_COMPLETE_DATE,
+				BF_F_REPORT_FILE AS F_REPORT_FILE,
+				BF_F_WORK_NO AS F_WORK_NO,
+				BF_F_SEQ AS F_SEQ,
+				BF_F_WORK_STATE AS F_WORK_STATE,
+				BF_F_EQUIP_NO AS F_EQUIP_NO
+		FROM 	FULL_DATA
+<!-- 
+		WITH
+		DATE_PARSE_LIST AS (
+			SELECT
+				DECODE(COUNT(f_work_date), 0, TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 1),
+					MIN(f_work_date_from)) AS f_work_date_from,
+				DECODE(COUNT(f_work_date), 0, TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 1),
+					MIN(f_work_date_to)) AS f_work_date_to
+			FROM (
+				SELECT
+					TO_CHAR(f_work_date_before - DECODE(TO_CHAR(f_work_date_before, 'd'), '1', 2, '7', 1, 0), 'YYYYMMDD') AS f_work_date_from,
+					TO_CHAR(f_work_date_before, 'YYYYMMDD') AS f_work_date_to,
+					TO_CHAR(f_work_date, 'YYYYMMDD') AS f_work_date
+				FROM (
+					SELECT
+						LAG(f_work_date) OVER (ORDER BY f_work_date) AS f_work_date_before, f_work_date
+					FROM (
+						SELECT
+							DISTINCT f_work_date AS f_work_date
+						FROM
+							RGIOS.t_gios_ilbo
+						WHERE
+							f_work_date BETWEEN TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 14, 'YYYYMMDD')
+							AND TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD'), 'YYYYMMDD')
+					)
+				)
+				WHERE
+					f_work_date = TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD'))
+					AND ROWNUM = 1
+			)
+		)
+		SELECT
+			f_site_gubun		AS f_site_gbn,
+			f_site_area,
+			f_site_power_plant	AS f_site_plant,
+			f_equip_major_category,
+			f_equip_sub_category,
+			f_equip_host,
+			f_requsetor			AS f_requestor,
+			f_requst_date		AS f_request_date,
+			f_subject,
+			f_contents,
+			(
+				SELECT
+					f_worker_nm
+				FROM
+					RGIOS.t_gios_worker
+				WHERE
+					f_worker_no = RGIOS.t_gios_ilbo.f_worker_no
+			) AS f_worker_no,
+			f_work_date,
+			f_compelete_date	AS f_complete_date,
+			f_report_file,
+			f_work_no,
+			f_seq,
+			f_work_state,
+			NVL(f_equip_no, 0) AS f_equip_no
+		FROM
+			RGIOS.t_gios_ilbo
+		WHERE
+			f_delyn = 'N'
+			AND f_work_date BETWEEN (
+				SELECT
+					f_work_date_from
+				FROM
+					DATE_PARSE_LIST
+			) AND (
+				SELECT
+					f_work_date_to
+				FROM
+					DATE_PARSE_LIST
+			)
+		ORDER BY
+			F_SITE_GBN,
+			F_SORT_NO,
+			F_SUBJECT
+-->
+	</select>
+
+	<select id="selectGr03IlboList" parameterType="gr03DTO" resultType="gr03DTO">
+		/* selectGr03IlboList */
+		WITH
+		DATE_PARSE_LIST AS (
+			SELECT	DECODE(COUNT(f_work_date), 0, TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 1),
+					MIN(f_work_date_from)) AS f_work_date_from,
+					DECODE(COUNT(f_work_date), 0, TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 1),
+					MIN(f_work_date_to)) AS f_work_date_to
+			FROM 	(
+					SELECT
+							TO_CHAR(f_work_date_before - DECODE(TO_CHAR(f_work_date_before, 'd'), '1', 2, '7', 1, 0), 'YYYYMMDD') AS f_work_date_from,
+							TO_CHAR(f_work_date_before, 'YYYYMMDD') AS f_work_date_to,
+							TO_CHAR(f_work_date, 'YYYYMMDD') AS f_work_date
+					FROM 	(
+							SELECT	LAG(f_work_date) OVER (ORDER BY f_work_date) AS f_work_date_before, f_work_date
+							FROM 	(
+									SELECT	DISTINCT f_work_date AS f_work_date
+									FROM	RGIOS.t_gios_ilbo
+							WHERE	f_work_date BETWEEN TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 14, 'YYYYMMDD') AND TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD'), 'YYYYMMDD')
+							)
+					)
+					WHERE	f_work_date = TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD'))
+					AND ROWNUM = 1
+					)
+		),
+		BEFORE_DATA AS (
+			SELECT
+					F_SITE_GUBUN		AS F_SITE_GBN,
+					F_SITE_AREA,
+					F_SITE_POWER_PLANT	AS F_SITE_PLANT,
+					F_EQUIP_MAJOR_CATEGORY,
+					F_EQUIP_SUB_CATEGORY,
+					F_EQUIP_HOST,
+					F_REQUSETOR			AS F_REQUESTOR,
+					F_REQUST_DATE		AS F_REQUEST_DATE,
+					F_SUBJECT,
+					F_CONTENTS,
+					(SELECT	F_WORKER_NM	FROM RGIOS.T_GIOS_WORKER WHERE F_WORKER_NO = RGIOS.T_GIOS_ILBO.F_WORKER_NO) AS F_WORKER_NO,
+					F_WORK_DATE,
+					F_COMPELETE_DATE	AS F_COMPLETE_DATE,
+					F_REPORT_FILE,
+					F_WORK_NO,
+					F_SEQ,
+					F_WORK_STATE,
+					NVL(F_EQUIP_NO, 0) AS F_EQUIP_NO,
+					F_SORT_NO
+			FROM	RGIOS.T_GIOS_ILBO
+			WHERE	F_DELYN = 'N'
+			AND F_WORK_DATE BETWEEN (SELECT	F_WORK_DATE_FROM FROM DATE_PARSE_LIST) AND (SELECT F_WORK_DATE_TO FROM DATE_PARSE_LIST)
+		),
+		TODAY_DATA AS (
+			SELECT
+						F_SITE_GUBUN		AS F_SITE_GBN,
+						F_SITE_AREA,
+						F_SITE_POWER_PLANT	AS F_SITE_PLANT,
+						F_EQUIP_MAJOR_CATEGORY,
+						F_EQUIP_SUB_CATEGORY,
+						F_EQUIP_HOST,
+						F_REQUSETOR			AS F_REQUESTOR,
+						F_REQUST_DATE		AS F_REQUEST_DATE,
+						F_SUBJECT,
+						F_CONTENTS,
+						(SELECT F_WORKER_NM	FROM RGIOS.T_GIOS_WORKER WHERE	F_WORKER_NO = RGIOS.T_GIOS_ILBO.F_WORKER_NO) AS F_WORKER_NO,
+						F_WORK_DATE,
+						F_COMPELETE_DATE	AS F_COMPLETE_DATE,
+						F_REPORT_FILE,
+						F_WORK_NO,
+						F_SEQ,
+						F_WORK_STATE,
+						NVL(F_EQUIP_NO, 0) AS F_EQUIP_NO,
+						F_SORT_NO
+			FROM		RGIOS.T_GIOS_ILBO
+			WHERE		F_DELYN			= 'N'
+			AND F_WORK_DATE = TO_DATE(#{searchWorkDate}, 'YYYYMMDD')
+		),
+		FULL_DATA AS (
+			SELECT	*
+			FROM	(
+					SELECT	BF.F_SITE_GBN AS BF_F_SITE_GBN,
+							BF.F_SITE_AREA AS BF_F_SITE_AREA,					
+							BF.F_SITE_PLANT AS BF_F_SITE_PLANT,
+							BF.F_EQUIP_MAJOR_CATEGORY AS BF_F_EQUIP_MAJOR_CATEGORY,	
+							BF.F_EQUIP_SUB_CATEGORY AS BF_F_EQUIP_SUB_CATEGORY,	
+							BF.F_EQUIP_HOST AS BF_F_EQUIP_HOST,
+							BF.F_REQUESTOR AS BF_F_REQUESTOR,			
+							BF.F_REQUEST_DATE AS BF_F_REQUEST_DATE,
+							BF.F_SUBJECT AS BF_F_SUBJECT,
+							BF.F_CONTENTS AS BF_F_CONTENTS,
+							BF.F_WORKER_NO AS BF_F_WORKER_NO,
+							BF.F_WORK_DATE AS BF_F_WORK_DATE,
+							BF.F_COMPLETE_DATE AS BF_F_COMPLETE_DATE,
+							BF.F_REPORT_FILE AS BF_F_REPORT_FILE,
+							BF.F_WORK_NO AS BF_F_WORK_NO,
+							BF.F_SEQ AS BF_F_SEQ,
+							BF.F_WORK_STATE AS BF_F_WORK_STATE,
+							BF.F_EQUIP_NO AS BF_F_EQUIP_NO,
+							BF.F_SORT_NO AS BF_F_SORT_NO,
+							TD.F_SITE_GBN AS TD_F_SITE_GBN,
+							TD.F_SITE_AREA AS TD_F_SITE_AREA,
+							TD.F_SITE_PLANT AS TD_F_SITE_PLANT,
+							TD.F_EQUIP_MAJOR_CATEGORY AS TD_F_EQUIP_MAJOR_CATEGORY,
+							TD.F_EQUIP_SUB_CATEGORY AS TD_F_EQUIP_SUB_CATEGORY,
+							TD.F_EQUIP_HOST AS TD_F_EQUIP_HOST,
+							TD.F_REQUESTOR AS TD_F_REQUESTOR,
+							TD.F_REQUEST_DATE AS TD_F_REQUEST_DATE,
+							TD.F_SUBJECT AS TD_F_SUBJECT,
+							TD.F_CONTENTS AS TD_F_CONTENTS,
+							TD.F_WORKER_NO AS TD_F_WORKER_NO,
+							TD.F_WORK_DATE AS TD_F_WORK_DATE,
+							TD.F_COMPLETE_DATE AS TD_F_COMPLETE_DATE,
+							TD.F_REPORT_FILE AS TD_F_REPORT_FILE,
+							TD.F_WORK_NO AS TD_F_WORK_NO,
+							TD.F_SEQ AS TD_F_SEQ,
+							TD.F_WORK_STATE AS TD_F_WORK_STATE,
+							TD.F_EQUIP_NO AS TD_F_EQUIP_NO,
+							TD.F_SORT_NO AS TD_F_SORT_NO
+					FROM 	BEFORE_DATA BF FULL OUTER JOIN TODAY_DATA TD
+					ON		BF.F_SUBJECT = TD.F_SUBJECT AND BF.F_WORKER_NO = TD.F_WORKER_NO
+					WHERE 	BF.F_SITE_GBN <![CDATA[<>]]> '05' OR TD.F_SITE_GBN <![CDATA[<>]]> '05'
+					UNION ALL
+					SELECT	BF.F_SITE_GBN AS BF_F_SITE_GBN,
+							BF.F_SITE_AREA AS BF_F_SITE_AREA,					
+							BF.F_SITE_PLANT AS BF_F_SITE_PLANT,
+							BF.F_EQUIP_MAJOR_CATEGORY AS BF_F_EQUIP_MAJOR_CATEGORY,	
+							BF.F_EQUIP_SUB_CATEGORY AS BF_F_EQUIP_SUB_CATEGORY,	
+							BF.F_EQUIP_HOST AS BF_F_EQUIP_HOST,
+							BF.F_REQUESTOR AS BF_F_REQUESTOR,			
+							BF.F_REQUEST_DATE AS BF_F_REQUEST_DATE,
+							BF.F_SUBJECT AS BF_F_SUBJECT,
+							BF.F_CONTENTS AS BF_F_CONTENTS,
+							BF.F_WORKER_NO AS BF_F_WORKER_NO,
+							BF.F_WORK_DATE AS BF_F_WORK_DATE,
+							BF.F_COMPLETE_DATE AS BF_F_COMPLETE_DATE,
+							BF.F_REPORT_FILE AS BF_F_REPORT_FILE,
+							BF.F_WORK_NO AS BF_F_WORK_NO,
+							BF.F_SEQ AS BF_F_SEQ,
+							BF.F_WORK_STATE AS BF_F_WORK_STATE,
+							BF.F_EQUIP_NO AS BF_F_EQUIP_NO,
+							BF.F_SORT_NO AS BF_F_SORT_NO,
+							TD.F_SITE_GBN AS TD_F_SITE_GBN,
+							TD.F_SITE_AREA AS TD_F_SITE_AREA,
+							TD.F_SITE_PLANT AS TD_F_SITE_PLANT,
+							TD.F_EQUIP_MAJOR_CATEGORY AS TD_F_EQUIP_MAJOR_CATEGORY,
+							TD.F_EQUIP_SUB_CATEGORY AS TD_F_EQUIP_SUB_CATEGORY,
+							TD.F_EQUIP_HOST AS TD_F_EQUIP_HOST,
+							TD.F_REQUESTOR AS TD_F_REQUESTOR,
+							TD.F_REQUEST_DATE AS TD_F_REQUEST_DATE,
+							TD.F_SUBJECT AS TD_F_SUBJECT,
+							TD.F_CONTENTS AS TD_F_CONTENTS,
+							TD.F_WORKER_NO AS TD_F_WORKER_NO,
+							TD.F_WORK_DATE AS TD_F_WORK_DATE,
+							TD.F_COMPLETE_DATE AS TD_F_COMPLETE_DATE,
+							TD.F_REPORT_FILE AS TD_F_REPORT_FILE,
+							TD.F_WORK_NO AS TD_F_WORK_NO,
+							TD.F_SEQ AS TD_F_SEQ,
+							TD.F_WORK_STATE AS TD_F_WORK_STATE,
+							TD.F_EQUIP_NO AS TD_F_EQUIP_NO,
+							TD.F_SORT_NO AS TD_F_SORT_NO
+					FROM 	BEFORE_DATA BF FULL OUTER JOIN TODAY_DATA TD
+					ON		BF.F_SUBJECT = TD.F_SUBJECT 
+					WHERE 	BF.F_SITE_GBN = '05' OR TD.F_SITE_GBN = '05'
+					)
+				ORDER BY 	DECODE(BF_F_SITE_GBN,NULL,TD_F_SITE_GBN,BF_F_SITE_GBN),
+							DECODE(BF_F_SORT_NO,NULL,TD_F_SORT_NO,BF_F_SORT_NO),
+							DECODE(BF_F_SUBJECT,NULL,TD_F_SUBJECT,BF_F_SUBJECT)
+		)
+
+		<!--금일 데이터-->
+		SELECT 	NVL(TD_F_SITE_GBN,BF_F_SITE_GBN) AS F_SITE_GBN,
+				TD_F_SITE_AREA AS F_SITE_AREA,
+				TD_F_SITE_PLANT AS F_SITE_PLANT,
+				TD_F_EQUIP_MAJOR_CATEGORY AS F_EQUIP_MAJOR_CATEGORY,
+				TD_F_EQUIP_SUB_CATEGORY AS F_EQUIP_SUB_CATEGORY,
+				TD_F_EQUIP_HOST AS F_EQUIP_HOST,
+				TD_F_REQUESTOR AS F_REQUESTOR,
+				NVL(TD_F_REQUEST_DATE,TRUNC(SYSDATE,'DD')) AS F_REQUEST_DATE,
+				NVL(TD_F_SUBJECT,'-') AS F_SUBJECT,
+				NVL(TD_F_CONTENTS,' ') AS F_CONTENTS,
+				TD_F_WORKER_NO AS F_WORKER_NO,
+				NVL(TD_F_WORK_DATE,TRUNC(SYSDATE,'DD')) AS F_WORK_DATE,
+				NVL(TD_F_COMPLETE_DATE,TRUNC(SYSDATE,'DD')) AS F_COMPLETE_DATE,
+				TD_F_REPORT_FILE AS F_REPORT_FILE,
+				TD_F_WORK_NO AS F_WORK_NO,
+				TD_F_SEQ AS F_SEQ,
+				TD_F_WORK_STATE AS F_WORK_STATE,
+				TD_F_EQUIP_NO AS F_EQUIP_NO
+		FROM 	FULL_DATA
+	</select>
+
+	<!-- <select id="selectGr03ExcelList" parameterType="gr03DTO" resultType="gr03DTO">
+		SELECT 
+			#{searchWorkDate} as f_work_date,
+			NVL(T1.f_site_gbn, T2.f_site_gbn) as f_site_gbn,
+			DECODE(NVL(T1.f_site_gbn, T2.f_site_gbn), '01', '댐', '02', '보', '03', '중소규모댐', '04', '공통작업', '05', '특이사항') AS f_site_name, 
+			T2.f_subject AS f_before_subject,
+			T2.f_requsetor AS f_before_requestor,
+			T2.f_contents AS f_before_contents,
+			T2.f_worker_name AS f_before_worker_name,
+			T1.f_subject,
+			T1.f_requsetor AS f_requestor,
+			T1.f_contents,
+			T1.f_worker_name
+		FROM (
+			SELECT
+				RANK() OVER (PARTITION BY f_site_gubun ORDER BY f_contents, f_work_no, f_seq ) AS RNK,
+				f_site_gubun AS f_site_gbn,
+				f_subject,
+				f_requsetor,
+				f_contents,
+				( 
+					SELECT
+						f_worker_nm
+					FROM
+						RGIOS.t_gios_worker
+					WHERE
+						f_worker_no = RGIOS.t_gios_ilbo.f_worker_no
+					) AS f_worker_name
+			FROM
+				RGIOS.t_gios_ilbo
+			WHERE
+				f_delyn			= 'N'
+				AND f_work_date = TO_DATE(#{searchWorkDate}, 'YYYYMMDD')
+		) T1
+		FULL OUTER JOIN (
+			SELECT
+				RANK() OVER (PARTITION BY f_site_gubun ORDER BY f_contents, f_work_no, f_seq ) AS RNK,
+				f_site_gubun AS f_site_gbn,
+				f_subject,
+				f_requsetor,
+				f_contents,
+				(
+					SELECT
+						f_worker_nm
+					FROM
+						RGIOS.t_gios_worker
+					WHERE
+						f_worker_no = RGIOS.t_gios_ilbo.f_worker_no
+				) AS f_worker_name
+			FROM
+				RGIOS.t_gios_ilbo
+			WHERE
+				f_delyn			= 'N'
+				AND f_work_date = TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') -1,'YYYYMMDD')
+		) T2
+		ON T1.f_site_gbn = T2.f_site_gbn AND T1.rnk = T2.rnk
+		ORDER BY f_site_gbn
+	</select> -->
+
+<!--
+	<select id="selectGr03ExcelList" parameterType="gr03DTO" resultType="gr03DTO">
+		WITH
+		DATE_PARSE_LIST AS (
+			SELECT
+				DECODE(COUNT(f_work_date), 0, TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 1),
+					MIN(f_work_date_from)) AS f_work_date_from,
+				DECODE(COUNT(f_work_date), 0, TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 1),
+					MIN(f_work_date_to)) AS f_work_date_to
+			FROM (
+				SELECT
+					TO_CHAR(f_work_date_before - DECODE(TO_CHAR(f_work_date_before, 'd'), '1', 2, '7', 1, 0), 'YYYYMMDD') AS f_work_date_from,
+					TO_CHAR(f_work_date_before, 'YYYYMMDD') AS f_work_date_to,
+					TO_CHAR(f_work_date, 'YYYYMMDD') AS f_work_date
+				FROM (
+					SELECT
+						LAG(f_work_date) OVER (ORDER BY f_work_date) AS f_work_date_before, f_work_date
+					FROM (
+						SELECT
+							DISTINCT f_work_date AS f_work_date
+						FROM
+							RGIOS.t_gios_ilbo
+						WHERE
+							f_work_date BETWEEN TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 14, 'YYYYMMDD')
+							AND TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD'), 'YYYYMMDD')
+					)
+				)
+				WHERE
+					f_work_date = TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD'))
+					AND ROWNUM = 1
+			)
+		), SUBJECT_ALIGN AS (
+			SELECT
+				f_site_gbn, f_subject, MIN(f_sort_no) AS f_sort_no
+			FROM
+				(
+				SELECT
+					f_site_gubun AS f_site_gbn, f_subject, f_sort_no
+				FROM
+					RGIOS.t_gios_ilbo 
+				WHERE
+					f_delyn = 'N' AND f_work_date = TO_DATE(#{searchWorkDate}, 'YYYYMMDD') 
+				UNION
+				SELECT
+					f_site_gubun AS f_site_gbn, f_subject, f_sort_no
+				FROM
+					RGIOS.t_gios_ilbo
+				WHERE
+					f_delyn = 'N'
+					AND f_work_date BETWEEN (
+						SELECT
+							f_work_date_from
+						FROM
+							DATE_PARSE_LIST
+					) AND (
+						SELECT
+							f_work_date_to
+						FROM
+							DATE_PARSE_LIST
+					)
+				)
+			GROUP BY
+				f_site_gbn, f_subject
+			ORDER BY
+				f_site_gbn, f_sort_no, f_subject
+		)
+		SELECT 
+			#{searchWorkDate} AS f_work_date,
+			L.F_SITE_GBN,
+			DECODE(L.F_SITE_GBN, '01', '댐', '02', '보',
+				'03', '중소규모댐', '04', '공통작업', '05', '특이사항') AS f_site_name,
+			T2.f_subject AS f_before_subject,
+			T2.f_requsetor AS f_before_requestor,
+			T2.f_contents AS f_before_contents,
+			T2.f_worker_name AS f_before_worker_name,
+			T2.f_report_file AS f_before_report_file,
+			T1.f_subject,
+			T1.f_requsetor AS f_requestor,
+			T1.f_contents,
+			T1.f_worker_name,
+			T1.f_report_file AS f_report_file,
+			L.f_sort_no
+		FROM
+			SUBJECT_ALIGN L LEFT JOIN (
+				SELECT
+					RANK() OVER (PARTITION BY f_site_gubun ORDER BY f_contents, f_work_no, f_seq) AS RNK,
+					f_site_gubun AS f_site_gbn, f_subject, f_requsetor, f_contents,
+					(SELECT
+						f_worker_nm
+					FROM
+						RGIOS.t_gios_worker
+					WHERE
+						f_worker_no = RGIOS.t_gios_ilbo.f_worker_no
+					) AS f_worker_name,
+					f_report_file,
+					f_sort_no
+				FROM
+					RGIOS.t_gios_ilbo 
+				WHERE
+					f_delyn = 'N'
+					AND f_work_date = TO_DATE(#{searchWorkDate}, 'YYYYMMDD')
+			) T1
+			ON (
+				L.f_site_gbn = T1.f_site_gbn
+				AND L.f_subject = T1.f_subject
+			)
+		LEFT JOIN (
+			SELECT 
+				RANK() OVER (PARTITION BY f_site_gubun ORDER BY f_contents, f_work_no, f_seq) AS RNK,
+				f_site_gubun AS f_site_gbn, f_subject, f_requsetor, f_contents,
+				(SELECT
+					f_worker_nm
+				FROM
+					RGIOS.t_gios_worker
+				WHERE
+					f_worker_no = RGIOS.t_gios_ilbo.f_worker_no
+				) AS f_worker_name,
+				f_report_file,
+				f_sort_no
+			FROM
+				RGIOS.t_gios_ilbo
+			WHERE
+				f_delyn = 'N'
+				AND f_work_date BETWEEN (
+					SELECT
+						f_work_date_from
+					FROM
+						DATE_PARSE_LIST
+				) AND (
+					SELECT
+						f_work_date_to
+					FROM
+						DATE_PARSE_LIST
+				)
+		) T2
+		ON (
+			L.f_site_gbn = T2.f_site_gbn
+			AND L.f_subject = T2.f_subject
+		)
+	</select>
+-->
+
+	<select id="selectGr03ExcelList" parameterType="gr03DTO" resultType="gr03DTO">
+		WITH
+		DATE_PARSE_LIST AS (
+			SELECT
+				DECODE(COUNT(f_work_date), 0, TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 1),
+					MIN(f_work_date_from)) AS f_work_date_from,
+				DECODE(COUNT(f_work_date), 0, TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 1),
+					MIN(f_work_date_to)) AS f_work_date_to
+			FROM (
+				SELECT
+					TO_CHAR(f_work_date_before - DECODE(TO_CHAR(f_work_date_before, 'd'), '1', 2, '7', 1, 0), 'YYYYMMDD') AS f_work_date_from,
+					TO_CHAR(f_work_date_before, 'YYYYMMDD') AS f_work_date_to,
+					TO_CHAR(f_work_date, 'YYYYMMDD') AS f_work_date
+				FROM (
+					SELECT
+						LAG(f_work_date) OVER (ORDER BY f_work_date) AS f_work_date_before, f_work_date
+					FROM (
+						SELECT
+							DISTINCT f_work_date AS f_work_date
+						FROM
+							RGIOS.t_gios_ilbo
+						WHERE
+							f_work_date BETWEEN TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD') - 14, 'YYYYMMDD')
+							AND TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD'), 'YYYYMMDD')
+					)
+				)
+				WHERE
+					f_work_date = TO_CHAR(TO_DATE(#{searchWorkDate}, 'YYYYMMDD'))
+					AND ROWNUM = 1
+			)
+		), LISTDATA AS (
+			SELECT 
+				F_WORK_DATE, L.F_SITE_GUBUN,
+				F_SITE_GUBUN_NM,
+				F_SITE_AREA_NM,
+				F_SITE_POWER_PLANT_NM,
+				F_EQUIP_MAJOR_CATEGORY_NM,
+				F_EQUIP_SUB_CATEGORY_NM,
+				F_EQUIP_HOST,
+				F_REQUSETOR,
+				F_SUBJECT,
+				F_CONTENTS,
+				F_WORKER_NM,
+				DECODE(F_REPORT_FILE, NULL, ' ', 'o') AS F_REPORT_FILE,
+				F_SORT_NO
+			FROM
+				RGIOS.T_GIOS_ILBO L 
+			LEFT JOIN 
+			(
+				SELECT 
+					F_SITE_GUBUN,
+					MAX(F_SITE_GUBUN_NM) AS F_SITE_GUBUN_NM  
+				FROM
+					RGIOS.T_GIOS_JANGBI
+				GROUP BY
+					F_SITE_GUBUN
+				UNION ALL 
+				SELECT
+					'04' AS F_SITE_GUBUN,
+					'공통작업' AS F_SITE_GUBUN_NM
+				FROM DUAL
+				UNION ALL 
+				SELECT
+					'05' AS F_SITE_GUBUN,
+					'특이사항' AS F_SITE_GUBUN_NM
+				FROM DUAL
+			) G ON(L.F_SITE_GUBUN = G.F_SITE_GUBUN)
+			LEFT JOIN 
+			(
+				SELECT
+					F_SITE_AREA,
+					MAX(F_SITE_AREA_NM) AS F_SITE_AREA_NM  
+				FROM
+					RGIOS.T_GIOS_JANGBI 
+				GROUP BY
+					F_SITE_AREA
+			) A ON(L.F_SITE_AREA = A.F_SITE_AREA)
+			LEFT JOIN 
+			(
+				SELECT
+					F_SITE_POWER_PLANT,
+					MAX(F_SITE_POWER_PLANT_NM) AS F_SITE_POWER_PLANT_NM  
+				FROM
+					RGIOS.T_GIOS_JANGBI 
+				GROUP BY
+					F_SITE_POWER_PLANT
+			) P ON(L.F_SITE_POWER_PLANT = P.F_SITE_POWER_PLANT)
+			LEFT JOIN 
+			(
+				SELECT
+					F_EQUIP_MAJOR_CATEGORY,
+					MAX(F_EQUIP_MAJOR_CATEGORY_NM) AS F_EQUIP_MAJOR_CATEGORY_NM  
+				FROM
+					RGIOS.T_GIOS_JANGBI 
+				GROUP BY
+					F_EQUIP_MAJOR_CATEGORY
+			) M ON(L.F_EQUIP_MAJOR_CATEGORY = M.F_EQUIP_MAJOR_CATEGORY)
+			LEFT JOIN 
+			(
+				SELECT
+					F_EQUIP_SUB_CATEGORY,
+					MAX(F_EQUIP_SUB_CATEGORY_NM) AS F_EQUIP_SUB_CATEGORY_NM  
+				FROM
+					RGIOS.T_GIOS_JANGBI 
+				GROUP BY
+					F_EQUIP_SUB_CATEGORY
+			) S ON(L.F_EQUIP_SUB_CATEGORY = S.F_EQUIP_SUB_CATEGORY)
+			LEFT JOIN RGIOS.T_GIOS_WORKER W ON(L.F_WORKER_NO = W.F_WORKER_NO)
+			WHERE L.F_WORK_DATE BETWEEN (SELECT F_WORK_DATE_FROM FROM DATE_PARSE_LIST) AND #{searchWorkDate}
+			AND L.F_DELYN = 'N'
+			ORDER BY F_SITE_GUBUN, F_SORT_NO, F_SUBJECT
+		), LISTTITLE AS
+		(
+			SELECT
+				F_SITE_GUBUN,
+				MAX(F_SITE_GUBUN_NM) AS F_SITE_GUBUN_NM,
+				F_SUBJECT,
+				MIN(F_SORT_NO) AS F_SORT_NO
+			FROM
+				LISTDATA
+			GROUP
+				BY F_SITE_GUBUN, F_SUBJECT 
+			ORDER BY
+				F_SITE_GUBUN, F_SORT_NO
+		)
+		SELECT 
+			#{searchWorkDate} AS F_WORK_DATE,
+			A.F_SITE_GUBUN AS F_SITE_GBN,
+			A.F_SITE_GUBUN_NM AS F_SITE_NAME,
+			B.F_SUBJECT AS F_BEFORE_SUBJECT,
+			B.F_REQUSETOR AS f_before_requestor,
+			B.F_CONTENTS AS f_before_contents,
+			B.F_WORKER_NM AS f_before_worker_name,
+			DECODE(B.F_REPORT_FILE, ' ', null, 'O') AS f_before_report_file,
+			C.F_SUBJECT,
+			C.F_REQUSETOR AS f_requestor,
+			C.F_CONTENTS,
+			C.F_WORKER_NM AS f_worker_name,
+			DECODE(C.F_REPORT_FILE, ' ', null, 'O') AS F_REPORT_FILE,
+			A.F_SORT_NO
+		FROM LISTTITLE A LEFT JOIN
+		(
+			SELECT 
+				F_SITE_GUBUN,
+				F_SITE_GUBUN_NM,
+				F_SUBJECT,
+				WM_CONCAT(DISTINCT F_WORKER_NM) AS F_WORKER_NM,
+				MAX(F_REQUSETOR) AS F_REQUSETOR,
+				MAX(F_CONTENTS) AS F_CONTENTS,
+				MAX(F_SORT_NO) AS F_SORT_NO,
+				MAX(F_REPORT_FILE) AS F_REPORT_FILE
+			FROM
+				LISTDATA
+			WHERE /*F_WORK_DATE = (SELECT F_WORK_DATE_FROM FROM DATE_PARSE_LIST)*/
+				F_WORK_DATE BETWEEN (SELECT F_WORK_DATE_FROM FROM DATE_PARSE_LIST) AND (SELECT F_WORK_DATE_TO FROM DATE_PARSE_LIST)
+			GROUP BY F_SITE_GUBUN, F_SITE_GUBUN_NM, F_SUBJECT
+		) B ON A.F_SITE_GUBUN = B.F_SITE_GUBUN AND A.F_SUBJECT = B.F_SUBJECT
+		LEFT JOIN
+		(
+			SELECT
+				F_SITE_GUBUN,
+				F_SITE_GUBUN_NM,
+				F_SUBJECT,
+				WM_CONCAT(DISTINCT F_WORKER_NM) AS F_WORKER_NM,
+				MAX(F_REQUSETOR) AS F_REQUSETOR,
+				MAX(F_CONTENTS) AS F_CONTENTS,
+				MAX(F_SORT_NO) AS F_SORT_NO,
+				MAX(F_REPORT_FILE) AS F_REPORT_FILE
+			FROM LISTDATA WHERE F_WORK_DATE = #{searchWorkDate}
+			GROUP BY F_SITE_GUBUN, F_SITE_GUBUN_NM, F_SUBJECT
+		) C ON A.F_SITE_GUBUN = C.F_SITE_GUBUN AND A.F_SUBJECT = C.F_SUBJECT
+		ORDER BY A.F_SITE_GUBUN, A.F_SORT_NO, A.F_SUBJECT
+	</select>
+
+	<select id="selectGr03IlboDetail" parameterType="gr03DTO" resultType="HashMap">
+		SELECT
+			f_site_gubun		AS f_site_gbn,
+			f_site_area,
+			f_site_power_plant	AS f_site_plant,
+			f_equip_major_category,
+			f_equip_sub_category,
+			f_equip_host,
+			f_requsetor			AS f_requestor,
+			f_subject,
+			f_contents,
+			f_worker_no,
+			TO_CHAR(f_requst_date,'YYYY-MM-dd')	AS f_request_date,
+			TO_CHAR(f_work_date,'YYYY-MM-dd')		AS f_work_date,
+			TO_CHAR(f_compelete_date,'YYYY-MM-dd')	AS f_complete_date,
+			f_report_file,
+			f_work_no,
+			f_seq,
+			f_work_state,
+			NVL(f_equip_no, 0)						AS f_equip_no,
+			f_sort_no
+		FROM
+			RGIOS.t_gios_ilbo
+		WHERE
+			f_delyn			= 'N'
+			AND f_work_no	= #{searchWorkNo}
+			AND f_seq		= #{searchSeq}
+	</select>
+
+	<select id="selectGr03ExcelTitle" parameterType="gr03DTO" resultType="egovMap">
+	/* selectGr03ExcelTitle */
+		SELECT
+			cl_code,
+			code_id,
+			code_nm,
+			code_dc,
+			cre_dt
+		FROM
+			RGIOS.t_gios_code
+		WHERE
+			cl_code = 'G10000'
+			and code_id = #{date}
+			and use_yn = 'Y'
+	</select>
+
+	<select id="selectGr03CommuteList" parameterType="gr03DTO" resultType="gr03DTO">
+		SELECT
+			( SELECT
+				f_worker_nm
+			FROM
+				RGIOS.t_gios_worker
+			WHERE
+				f_worker_no = RGIOS.t_gios_commute.f_worker_no
+			) AS f_worker_no,
+			f_work_code
+		FROM
+			RGIOS.t_gios_commute
+		WHERE
+			f_work_date = TO_DATE(#{searchWorkDate}, 'YYYYMMDD')
+		ORDER BY
+			f_work_code DESC
+	</select>
+
+	<!-- 사용자가 일보결재승인에 접근할 수 있는지 체크 -->
+	<select id="selectGr03UserPaymentCheck" parameterType="gr03DTO" resultType="gr03DTO">
+		SELECT
+			DISTINCT U.usr_id AS F_USR_ID,
+			U.ilbo_alarm_yn AS F_ILBO_ALARM_YN,
+			W.f_worker_role AS F_WORKER_ROLE,
+			DECODE(W.f_worker_role, '', '', W.f_worker_no) AS F_WORKER_NO
+		FROM 
+			RGIOS.t_gios_user U
+		LEFT JOIN
+			RGIOS.t_gios_worker W
+		ON
+			U.usr_id = W.f_worker_nm
+		WHERE 
+			usr_id = #{f_usr_id}
+	</select>
+
+	<!-- 해당 날짜의 결재상태를 조회 (99:데이터가 없는 경우, 1:승인요청전, 2:승인요청중,3:승인완료, 4:승인반려, 5:승인회수)-->
+	<select id="selectGr03IlboPaymentStatus" parameterType="gr03DTO" resultType="gr03DTO">
+		SELECT
+			NVL(MAX(f_payment_status), '99') AS F_PAYMENT_STATUS
+		FROM
+			RGIOS.t_gios_ilbo
+		WHERE
+			f_delyn			= 'N'
+			AND f_work_date = TO_DATE(#{searchWorkDate}, 'YYYYMMDD')
+	</select>
+
+	<update id="updateGr03IlboPaymentStatus" parameterType="gr03DTO">
+		UPDATE
+			RGIOS.t_gios_ilbo
+		SET
+			f_payment_status = #{f_payment_status}
+		WHERE
+			f_delyn			= 'N'
+			AND f_work_date = TO_DATE(#{searchWorkDate}, 'YYYYMMDD')
+	</update>
+
+	<select id="selectGr03PaymentStatusCalendar" parameterType="gr03DTO" resultType="gr03DTO">
+		<!-- 
+			SELECT
+				TO_CHAR(F_WORK_DATE, 'YYYY-MM-DD') AS F_WORK_DATE,
+				NVL(MAX(F_PAYMENT_STATUS), '99') AS F_PAYMENT_STATUS
+			FROM
+				RGIOS.T_GIOS_ILBO
+			WHERE
+				F_DELYN	= 'N'
+				AND F_WORK_DATE BETWEEN #{searchFrom} || '01' AND
+				TO_CHAR(TO_DATE(#{searchFrom} + 1 || '01')-1, 'YYYY-MM-DD')
+			GROUP BY F_WORK_DATE
+		 -->
+		 WITH ilbo_list AS (
+			SELECT
+				TO_CHAR(f_work_date, 'YYYY-MM-DD') AS f_work_date
+			FROM
+				rgios.t_gios_ilbo
+			WHERE
+				f_work_date BETWEEN TO_CHAR(TO_DATE(#{searchFrom}, 'YYYYMM'), 'YYYY-MM-DD')
+			    AND TO_CHAR(LAST_DAY(TO_DATE(#{searchFrom}, 'YYYYMM') ), 'YYYY-MM-DD')
+			GROUP BY
+				f_work_date
+		), payment_init_list AS (
+			SELECT
+				payment_target_date,
+				payment_seq,
+				DECODE(payment_status, 'A', 1, 'B', 2, 'R', 4, 'D', 5, 'C', 3) AS payment_status,
+				<!-- DECODE(payment_status, 'A', 2, 'B', 2, 'R', 3, 'D', 4, 'C', 5) AS payment_status -->
+				TO_CHAR(INS_DATE, 'YYYY-MM-DD HH24:MI') AS INS_DATE
+			FROM
+				rgios.t_gios_payment
+			WHERE
+				payment_type = 'GR03'
+				AND payment_target_date BETWEEN TO_CHAR(TO_DATE(#{searchFrom},'YYYYMM'),'YYYY-MM-DD')
+				AND TO_CHAR(LAST_DAY(TO_DATE(#{searchFrom},'YYYYMM') ),'YYYY-MM-DD')
+			ORDER BY
+				payment_target_date
+		), payment_list AS (
+			SELECT
+				TO_CHAR(payment_target_date, 'YYYY-MM-dd') AS payment_target_date,
+				MAX(payment_seq) payment_seq,
+				MAX(payment_status) KEEP (DENSE_RANK FIRST ORDER BY payment_seq DESC ) AS payment_status
+			FROM
+				payment_init_list
+			WHERE
+				(payment_target_date, INS_DATE) IN (
+					SELECT
+						TO_CHAR(payment_target_date, 'YYYY-MM-dd') AS payment_target_date,
+						MAX(INS_DATE) as INS_DATE
+					FROM
+						payment_init_list
+					GROUP BY
+						payment_target_date
+				)
+			GROUP BY
+				payment_target_date
+		)
+		SELECT
+			A.f_work_date,
+			<!-- B.payment_status, -->
+			NVL(B.payment_status, 1) AS f_payment_status
+		FROM
+			ilbo_list A
+		LEFT JOIN
+			payment_list B
+		ON
+			A.f_work_date = B.payment_target_date
+	</select>
+</mapper>

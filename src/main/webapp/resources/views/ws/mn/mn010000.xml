@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="reqData">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="cd_idx" name="메뉴얼 아이디"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="reqData1" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="cd_idx" name="메뉴얼 아이디"></w2:column>
+						<w2:column dataType="text" id="c_title" name="메뉴얼 제목"></w2:column>
+						<w2:column dataType="text" id="c_contents" name="메뉴얼 내용"></w2:column>
+						<w2:column dataType="text" id="c_filename" name="첨부파일 물리명"></w2:column>
+						<w2:column dataType="text" id="c_upload_user" name="작성자 아이디"></w2:column>
+						<w2:column dataType="text" id="c_upload_date" name="작성일자"></w2:column>
+						<w2:column dataType="text" id="flg_delete" name="삭제 여부"></w2:column>
+						<w2:column dataType="text" id="chk" name="선택 여부"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="list" id="menualList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="cd_idx" name="메뉴얼 아이디"></w2:column>
+						<w2:column dataType="text" id="c_title" name="메뉴얼 제목"></w2:column>
+						<w2:column dataType="text" id="c_contents" name="메뉴얼 내용"></w2:column>
+						<w2:column dataType="text" id="c_filename" name="첨부파일 물리명"></w2:column>
+						<w2:column dataType="text" id="c_upload_user" name="작성자 아이디"></w2:column>
+						<w2:column dataType="text" id="c_upload_date" name="작성일자"></w2:column>
+						<w2:column dataType="text" id="flg_delete" name="삭제 여부"></w2:column>
+						<w2:column dataType="text" id="chk" name="선택 여부"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbmMenualDelete" ref="data:json,reqData" action="/mn/mn010000/delete" method="delete" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submitdone="scwin.sbmMenualDelete_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		//column9.setUserData("userData1", "false");
+		var now = $p.getCurrentServerDate("yyyyMMdd");
+		var fromDate = common_js.parseDate(now, "yyyyMMdd");
+		fromDate = fromDate.setMonth(fromDate.getMonth() - 3);
+		icaFromDt.setValue(common_js.parseDateFormat(fromDate, "yyyyMMdd"));
+		icaToDt.setValue(now);
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId());
+					grdMenualList.setStyle("height", (size.height - 15) + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_sbmMenualList = function(searchMenualName, searchDtType, searchFromDate, searchToDate) {
+		let submissionObj = {
+			id : "sbmMenualList",
+			target : "data:json,menualList",
+			action : "/mn/mn010000?searchMenualName=" + searchMenualName
+				+ "&searchFromDate=" + searchFromDate
+				+ "&searchToDate=" + searchToDate
+				+ "&searchDtType=" + searchDtType,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_sbmFileDownload = function(c_filename) {
+		let submissionObj = {
+			id : "sbmFileDownload",
+			action : "/mn/mn-file-down?fileName=" + c_filename,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.grdMenualList_oncellclick = function(row, col, colId) {
+		requires("uiplugin.popup");
+		if (col != 0) {
+			var params = {
+				"cd_idx" : grdMenualList.getCellData(row, "cd_idx")
+			};
+
+			var dataObj = {
+				"type" : "json",
+				"name" : "paramJson",
+				"data" : params
+			};
+
+			var options = {
+				id : "menualModify",
+				width : "800px",
+				height : "550px",
+				type : "window",
+				top : "150px",
+				left : "550px",
+				scrollbars : "true",
+				popupName : "매뉴얼 수정",
+				modal : true,
+				useIFrame : false,
+				dataObject : dataObj,
+			};
+			$p.openPopup("../mn/mn010200.xml", options);
+		}
+	};
+
+	scwin.sbmMenualDelete_submitdone = function(e) {
+		//scwin.btnSearch_onclick();
+		//$w.closePopup();
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		var searchMenualName = ibxMenualName.getValue();
+		var searchDtType = sbxDtType.getValue();
+		var searchFromDate = icaFromDt.getValue();
+		var searchToDate = icaToDt.getValue();
+		scwin.mk_sbmMenualList(searchMenualName, searchDtType, searchFromDate,
+				searchToDate);
+		$p.executeSubmission("sbmMenualList");
+	};
+
+	scwin.btnDownload_onclick = function(e) {
+		var chArr = grdMenualList.getCheckedJSON("chk");
+		if (chArr.length < 1) {
+			alert("다운로드 받을 파일을 선택 하세요");
+		} else {
+			for (var i = 0; i < chArr.length; i++) {
+					var url = "/mn/mn-file-down?fileName="+ chArr[i].c_filename;
+					var link = document.createElement("a");
+					document.body.appendChild(link);
+					link.href = url;
+					link.download = chArr[i].c_filename;
+					link.click();
+
+			}
+		}
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		var chArr = grdMenualList.getCheckedJSON("chk");
+		if (chArr.length < 1) {
+			alert("삭제할 파일을 선택 하세요");
+		} else {
+			if (confirm("선택된 파일을 삭제하시겠습니까?")) {
+				for (var i = 0; i < chArr.length; i++) {
+					reqData.set("cd_idx", chArr[i].cd_idx);
+					$p.executeSubmission("sbmMenualDelete");
+				}
+				alert("게시글이 삭제되었습니다.");
+				scwin.btnSearch_onclick();
+			}
+		}
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		var options = {
+			id : "menualRegist",
+			width : "800px",
+			height : "500px",
+			type : "window",
+			top : "150px",
+			left : "550px",
+			scrollbars : "false",
+			popupName : "매뉴얼 등록",
+			modal : true,
+			useIFrame : false,
+		};
+		$w.openPopup("../mn/mn010100.xml", options);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="메뉴얼 이름"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxMenualName" class="ibx"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxDtType" class="sbx" allOption="true" appearance="minimal" chooseOption="" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" ref="" submenuSize="auto" visibleRowNum="25">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[조회일]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="icaFromDt" class="ica" calendarValueType="yearMonthDate" caption="" focusOnDateSelect="false"
+							footerDiv="false" renderDiv="true" renderType="component" rightAlign="false">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar id="icaToDt" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+							renderDiv="true" renderType="component" rightAlign="false">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+							<xf:group class="icon-regist-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="등록"></w2:span>
+						</xf:group>
+						<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+							<xf:group class="icon-delete-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="삭제"></w2:span>
+						</xf:group>
+						<xf:group id="btnDownload" class="btn btn-download-on" tagname="button" ev:onclick="scwin.btnDownload_onclick">
+							<xf:group class="icon-download-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="저장"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<w2:gridView id="grdMenualList" class="width-100" readOnly="true" tooltipDisplay="false" scrollByColumn="false"
+					scrollByColumnAdaptive="false" dataList="data:menualList" ev:oncellclick="scwin.grdMenualList_oncellclick" autoFit="allColumn"
+					rowNumVisible="true" rowNumHeaderValue="NO" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF"
+					tooltipDisplayColumn="chk,c_title,c_filename,c_upload_user,c_upload_date">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="chk_h" inputType="checkbox" value="선택" width="50" blockSelect="false" removeBorderStyle="false" displayMode="label">
+							</w2:column>
+							<w2:column id="menual_name_h" inputType="text" value="메뉴얼 제목" width="200" blockSelect="false" removeBorderStyle="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="menual_contents_h" inputType="text" value="메뉴얼 내용" width="400" blockSelect="false" removeBorderStyle="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="attch_file_name_h" inputType="text" value="첨부파일 물리명" width="250" blockSelect="false" removeBorderStyle="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="ins_id_h" inputType="text" value="작성자 아이디" width="90" blockSelect="false" removeBorderStyle="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="ins_date_h" inputType="text" value="작성일자" width="90" blockSelect="false" displayMode="label"
+								removeBorderStyle="false">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="chk" inputType="checkbox" value="" width="70" blockSelect="false" displayMode="label" removeBorderStyle="false">
+							</w2:column>
+							<w2:column id="c_title" inputType="text" value="" width="70" blockSelect="false" displayMode="label" removeBorderStyle="false" textAlign="left">
+							</w2:column>
+							<w2:column id="c_contents" inputType="text" value="" width="70" blockSelect="false" displayMode="label" removeBorderStyle="false"
+								textAlign="left">
+							</w2:column>
+							<w2:column id="c_filename" inputType="text" value="" width="70" blockSelect="false" displayMode="label" removeBorderStyle="false" textAlign="left">
+							</w2:column>
+							<w2:column id="c_upload_user" inputType="text" value="" width="70" blockSelect="false" displayMode="label"
+								removeBorderStyle="false">
+							</w2:column>
+							<w2:column id="c_upload_date" inputType="text" value="" width="70" blockSelect="false" displayMode="label"
+								removeBorderStyle="false">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

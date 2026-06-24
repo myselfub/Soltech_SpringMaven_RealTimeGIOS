@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="list" repeatNode="map" id="menualRegist" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="cd_idx" name="메뉴얼 아이디" dataType="text"></w2:key>
+						<w2:key id="c_title" name="메뉴얼 제목" dataType="text"></w2:key>
+						<w2:key id="c_contents" name="메뉴얼 내용" dataType="text"></w2:key>
+						<w2:key id="c_filename" name="첨부파일 경로" dataType="text"></w2:key>
+						<w2:key id="c_upload_user" name="작성자 아이디" dataType="text"></w2:key>
+						<w2:key id="c_upload_date" name="작성일자" dataType="text"></w2:key>
+						<w2:key id="flg_delete" name="삭제여부" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data></w2:data>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbmMenualRegist" ref="data:json,menualRegist" action="/mn/mn010100" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.sbmMenualRegist_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.strFile = "";
+
+	scwin.onpageload = function() {
+		tbxInsId.setValue(sessionStorage.usr_id);
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.validateRegistData = function() {
+		var strUpdFile = "";
+		var updFileTmp = "";
+		var updFileName = "";
+		var updFileExt = "";
+
+		if (updFile.getValue() != "") {
+			strUpdFile = updFile.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileExt = updFileName.split(".")[1].toString();
+
+			if (updFileName.split(".")[1] != "xls"
+					&& updFileName.split(".")[1] != "xlsx"
+					&& updFileName.split(".")[1] != "hwp"
+					&& updFileName.split(".")[1] != "png"
+					&& updFileName.split(".")[1] != "pdf"
+					&& updFileName.split(".")[1] != "zip") {
+				alert("보안 상 첨부파일은 hwp/xls/xlsx/png/pdf/zip 관련 파일만 가능합니다.");
+				return;
+			}
+		}
+		if (iptTitle.getValue() == null || iptTitle.getValue() == "") {
+			alert("제목을 입력하세요.");
+			return;
+		}
+		if (txaMenualContents.getValue() == null || txaMenualContents.getValue() == "") {
+			alert("업무내용을 입력하세요.");
+			return;
+		}
+		if (updFile.getValue() == null || updFile.getValue() == "") {
+			alert("메뉴얼을 업로드하세요.");
+			return;
+		}
+
+		return true;
+	};
+
+	scwin.sbmMenualRegist_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			//alert("저장되었습니다.");
+			alert(result.msg);
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.updFile_ondone = function(retXml) {
+		scwin.strFile = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		menualRegist.set("c_filename", scwin.strFile);
+		$p.executeSubmission("sbmMenualRegist");
+	};
+
+	scwin.btnDeleteFile_onclick = function(e) {
+		updFile.reset();
+	};
+
+	scwin.btnSave_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			if (updFile.getValue() != "") {
+				updFile.submit();
+			}
+		}
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="메뉴얼 작성"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:20%;"></xf:group>
+						<xf:group tagname="col" style="width:80%"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							제목
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="iptTitle" class="ibx width-100" adjustMaxLength="false" ref="data:menualRegist.c_title">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							작성자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:textbox id="tbxInsId" class="width-100" ref="data:menualRegist.c_upload_user"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:textarea id="txaMenualContents" class="width-100" ref="data:menualRegist.c_contents" style="height:250px;">
+							</xf:textarea>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							첨부파일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:upload id="updFile" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+								inputStyle="vertical-align:middle;word-wrap:break-word" subDir="mp/g1002" ev:ondone="scwin.updFile_ondone">
+							</w2:upload><!-- subDir="mn" -->
+							<xf:group class="btn-wrap btn-wrap-middle float-r margin-r-auto">
+								<xf:group id="btnDeleteFile" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDeleteFile_onclick">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-auto">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

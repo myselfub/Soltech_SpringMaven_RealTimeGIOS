@@ -1,0 +1,3197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BizNexus width="1904" height="809" backColor="16777215" backImage="" valueRequestInterval="0">
+    <rectangle name="" left="0" top="0" width="1904" height="809" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>00_main_09.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <group>
+        <rectangle name="TCO2" left="136" top="91" width="49" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+            <font>
+                <fontFamily>Noto Sans KR Light</fontFamily>
+                <fontSize>11</fontSize>
+                <textColor>16777215</textColor>
+                <fontStyle>1</fontStyle>
+                <textAlignVert>1</textAlignVert>
+                <textAlignHorz>2</textAlignHorz>
+                <textDirection>0</textDirection>
+            </font>
+            <line>
+                <lineColor>16777215</lineColor>
+                <lineOpacity>255</lineOpacity>
+                <lineWidth>0</lineWidth>
+                <lineRadius>0</lineRadius>
+                <lineStyle>0</lineStyle>
+                <lineStartCap>0</lineStartCap>
+                <lineEndCap>0</lineEndCap>
+            </line>
+            <fill>
+                <fillColor>4955135</fillColor>
+                <fillOpacity>255</fillOpacity>
+                <text>-</text>
+                <image></image>
+            </fill>
+            <shadow>
+                <shadowDirection>1</shadowDirection>
+                <shadowColor>13882323</shadowColor>
+                <shadowOffset>0</shadowOffset>
+            </shadow>
+        </rectangle>
+        <rectangle name="CNT" left="352" top="91" width="54" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+            <font>
+                <fontFamily>Noto Sans KR Light</fontFamily>
+                <fontSize>11</fontSize>
+                <textColor>16777215</textColor>
+                <fontStyle>1</fontStyle>
+                <textAlignVert>1</textAlignVert>
+                <textAlignHorz>2</textAlignHorz>
+                <textDirection>0</textDirection>
+            </font>
+            <line>
+                <lineColor>16777215</lineColor>
+                <lineOpacity>255</lineOpacity>
+                <lineWidth>0</lineWidth>
+                <lineRadius>0</lineRadius>
+                <lineStyle>0</lineStyle>
+                <lineStartCap>0</lineStartCap>
+                <lineEndCap>0</lineEndCap>
+            </line>
+            <fill>
+                <fillColor>4955135</fillColor>
+                <fillOpacity>255</fillOpacity>
+                <text>-</text>
+                <image></image>
+            </fill>
+            <shadow>
+                <shadowDirection>1</shadowDirection>
+                <shadowColor>13882323</shadowColor>
+                <shadowOffset>0</shadowOffset>
+            </shadow>
+        </rectangle>
+        <rectangle name="CNT_GEN" left="552.95856" top="91" width="53" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+            <font>
+                <fontFamily>Noto Sans KR Light</fontFamily>
+                <fontSize>11</fontSize>
+                <textColor>16777215</textColor>
+                <fontStyle>1</fontStyle>
+                <textAlignVert>1</textAlignVert>
+                <textAlignHorz>2</textAlignHorz>
+                <textDirection>0</textDirection>
+            </font>
+            <line>
+                <lineColor>16777215</lineColor>
+                <lineOpacity>255</lineOpacity>
+                <lineWidth>0</lineWidth>
+                <lineRadius>0</lineRadius>
+                <lineStyle>0</lineStyle>
+                <lineStartCap>0</lineStartCap>
+                <lineEndCap>0</lineEndCap>
+            </line>
+            <fill>
+                <fillColor>4955135</fillColor>
+                <fillOpacity>255</fillOpacity>
+                <text>-</text>
+                <image></image>
+            </fill>
+            <shadow>
+                <shadowDirection>1</shadowDirection>
+                <shadowColor>13882323</shadowColor>
+                <shadowOffset>0</shadowOffset>
+            </shadow>
+        </rectangle>
+        <rectangle name="CAP_TOTAL" left="725.45856" top="91" width="65" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+            <font>
+                <fontFamily>Noto Sans KR Light</fontFamily>
+                <fontSize>11</fontSize>
+                <textColor>16777215</textColor>
+                <fontStyle>1</fontStyle>
+                <textAlignVert>1</textAlignVert>
+                <textAlignHorz>2</textAlignHorz>
+                <textDirection>0</textDirection>
+            </font>
+            <line>
+                <lineColor>16777215</lineColor>
+                <lineOpacity>255</lineOpacity>
+                <lineWidth>0</lineWidth>
+                <lineRadius>0</lineRadius>
+                <lineStyle>0</lineStyle>
+                <lineStartCap>0</lineStartCap>
+                <lineEndCap>0</lineEndCap>
+            </line>
+            <fill>
+                <fillColor>4955135</fillColor>
+                <fillOpacity>255</fillOpacity>
+                <text>-</text>
+                <image></image>
+            </fill>
+            <shadow>
+                <shadowDirection>1</shadowDirection>
+                <shadowColor>13882323</shadowColor>
+                <shadowOffset>0</shadowOffset>
+            </shadow>
+        </rectangle>
+        <rectangle name="ACTION_TOTAL" left="922" top="91" width="70" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+            <font>
+                <fontFamily>Noto Sans KR Light</fontFamily>
+                <fontSize>11</fontSize>
+                <textColor>16777215</textColor>
+                <fontStyle>1</fontStyle>
+                <textAlignVert>1</textAlignVert>
+                <textAlignHorz>2</textAlignHorz>
+                <textDirection>0</textDirection>
+            </font>
+            <line>
+                <lineColor>16777215</lineColor>
+                <lineOpacity>255</lineOpacity>
+                <lineWidth>0</lineWidth>
+                <lineRadius>0</lineRadius>
+                <lineStyle>0</lineStyle>
+                <lineStartCap>0</lineStartCap>
+                <lineEndCap>0</lineEndCap>
+            </line>
+            <fill>
+                <fillColor>4955135</fillColor>
+                <fillOpacity>255</fillOpacity>
+                <text>-</text>
+                <image></image>
+            </fill>
+            <shadow>
+                <shadowDirection>1</shadowDirection>
+                <shadowColor>13882323</shadowColor>
+                <shadowOffset>0</shadowOffset>
+            </shadow>
+        </rectangle>
+        <rectangle name="SUM_DAY" left="1174" top="91" width="83" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+            <font>
+                <fontFamily>Noto Sans KR Light</fontFamily>
+                <fontSize>11</fontSize>
+                <textColor>16777215</textColor>
+                <fontStyle>1</fontStyle>
+                <textAlignVert>1</textAlignVert>
+                <textAlignHorz>2</textAlignHorz>
+                <textDirection>0</textDirection>
+            </font>
+            <line>
+                <lineColor>16777215</lineColor>
+                <lineOpacity>255</lineOpacity>
+                <lineWidth>0</lineWidth>
+                <lineRadius>0</lineRadius>
+                <lineStyle>0</lineStyle>
+                <lineStartCap>0</lineStartCap>
+                <lineEndCap>0</lineEndCap>
+            </line>
+            <fill>
+                <fillColor>4955135</fillColor>
+                <fillOpacity>255</fillOpacity>
+                <text>-</text>
+                <image></image>
+            </fill>
+            <shadow>
+                <shadowDirection>1</shadowDirection>
+                <shadowColor>13882323</shadowColor>
+                <shadowOffset>0</shadowOffset>
+            </shadow>
+        </rectangle>
+        <rectangle name="SUM_MONTH" left="1440" top="91" width="93" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+            <font>
+                <fontFamily>Noto Sans KR Light</fontFamily>
+                <fontSize>11</fontSize>
+                <textColor>16777215</textColor>
+                <fontStyle>1</fontStyle>
+                <textAlignVert>1</textAlignVert>
+                <textAlignHorz>2</textAlignHorz>
+                <textDirection>0</textDirection>
+            </font>
+            <line>
+                <lineColor>16777215</lineColor>
+                <lineOpacity>255</lineOpacity>
+                <lineWidth>0</lineWidth>
+                <lineRadius>0</lineRadius>
+                <lineStyle>0</lineStyle>
+                <lineStartCap>0</lineStartCap>
+                <lineEndCap>0</lineEndCap>
+            </line>
+            <fill>
+                <fillColor>4955135</fillColor>
+                <fillOpacity>255</fillOpacity>
+                <text>-</text>
+                <image></image>
+            </fill>
+            <shadow>
+                <shadowDirection>1</shadowDirection>
+                <shadowColor>13882323</shadowColor>
+                <shadowOffset>0</shadowOffset>
+            </shadow>
+        </rectangle>
+        <rectangle name="SUM_YEAR" left="1725.75" top="91" width="93" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+            <font>
+                <fontFamily>Noto Sans KR Light</fontFamily>
+                <fontSize>11</fontSize>
+                <textColor>16777215</textColor>
+                <fontStyle>1</fontStyle>
+                <textAlignVert>1</textAlignVert>
+                <textAlignHorz>2</textAlignHorz>
+                <textDirection>0</textDirection>
+            </font>
+            <line>
+                <lineColor>16777215</lineColor>
+                <lineOpacity>255</lineOpacity>
+                <lineWidth>0</lineWidth>
+                <lineRadius>0</lineRadius>
+                <lineStyle>0</lineStyle>
+                <lineStartCap>0</lineStartCap>
+                <lineEndCap>0</lineEndCap>
+            </line>
+            <fill>
+                <fillColor>4955135</fillColor>
+                <fillOpacity>255</fillOpacity>
+                <text>-</text>
+                <image></image>
+            </fill>
+            <shadow>
+                <shadowDirection>1</shadowDirection>
+                <shadowColor>13882323</shadowColor>
+                <shadowOffset>0</shadowOffset>
+            </shadow>
+        </rectangle>
+    </group>
+    <rectangle name="FACTI_SH_G01" left="486.45856" top="612.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FDIFF_SH_G01" left="486.45856" top="580.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FACTI_SH_G05" left="917.45856" top="612.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FDIFF_SH_G05" left="917.45856" top="580.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FDIFF_SH_G02" left="596.95856" top="580.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FDIFF_SH_G03" left="702.45856" top="580.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FDIFF_SH_G04" left="810.95856" top="580.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FACTI_SH_G02" left="596.95856" top="612.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FACTI_SH_G03" left="702.45856" top="612.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FACTI_SH_G04" left="810.95856" top="612.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FACTI_SH_G06" left="486.45856" top="750.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FDIFF_SH_G06" left="486.45856" top="717.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FACTI_SH_G10" left="917.45856" top="750.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FDIFF_SH_G10" left="917.45856" top="717.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FDIFF_SH_G07" left="596.95856" top="717.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FDIFF_SH_G08" left="702.45856" top="717.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FDIFF_SH_G09" left="810.95856" top="717.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FACTI_SH_G07" left="596.95856" top="750.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FACTI_SH_G08" left="702.45856" top="750.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FACTI_SH_G09" left="810.95856" top="750.72607" width="65" height="21" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="FVALUE_TOTAL" left="1245.0326" top="518.41174" width="52" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>5471560</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>6407521</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="FVALUE_GATE_01" left="1246.0326" top="571.07904" width="49" height="20" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>5471560</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>5471560</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="FVALUE_GATE_02" left="1246.0326" top="597.453" width="49" height="20" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>5471560</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>5471560</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="FVALUE_GATE_03" left="1246.0326" top="623.82697" width="49" height="20" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>5471560</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>5471560</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="FVALUE_GATE_04" left="1246.0326" top="650.20093" width="49" height="20" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>5471560</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>5471560</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="FVALUE_GATE_05" left="1246.0326" top="676.57489" width="49" height="20" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>5471560</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>5471560</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="FVALUE_GATE_06" left="1246.0326" top="702.94885" width="49" height="20" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>5471560</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>5471560</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="FVALUE_GATE_07" left="1246.0326" top="729.32281" width="49" height="20" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>5471560</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>5471560</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="FVALUE_GATE_08" left="1246.0326" top="754.69678" width="49" height="20" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>5471560</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>5471560</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G01_1" left="611" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>1</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G02_1" left="638" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>2</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G03_1" left="664.90302" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>3</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G04_1" left="691.75024" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>4</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="FVALUE_SH_LWL" left="869" top="421.70456" width="44" height="18.500034" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>16777215</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>14919533</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="FVALUE_SH_SWL" left="869" top="186.63634" width="42.48122" height="18.500034" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>16777215</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>15053441</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>0</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G05_1" left="717.59747" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>5</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G06_1" left="744.4447" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>6</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G07_1" left="772" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>7</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G08_1" left="798" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>8</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_02_1" left="940.44073" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>2</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_03_1" left="967.67285" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>3</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_04_1" left="995" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>4</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_05_1" left="1022" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>5</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_06_1" left="1048" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>6</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_07_1" left="1074.6013" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>7</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_08_1" left="1101.8335" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>8</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G09_1" left="824.98639" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>9</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G10_1" left="850.83362" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>10</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="BTN_02_HH" left="825" top="27" width="98" height="28" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="BTN_02_HG" left="935" top="27" width="98" height="28" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="BTN_02_HY" left="1045" top="27" width="98" height="28" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="BTN_02_HN" left="1154" top="27" width="98" height="28" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="BTN_02_BIG" left="1324" top="27" width="98" height="28" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="BTN_02_BO" left="1435.5" top="27" width="98" height="28" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="BTN_02_JS" left="1545" top="27" width="98" height="28" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="BTN_02_SIN" left="1654" top="27" width="98" height="28" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="BTN_02_SH" left="1765" top="27" width="98" height="28" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="BTN_02_ALL" left="714" top="27" width="98" height="28" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_01" left="1174" top="574.72607" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_02" left="1174" top="600.86475" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_03" left="1174" top="627.00342" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_04" left="1174" top="653.14209" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_05" left="1174" top="679.28076" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_06" left="1174" top="705.41943" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_07" left="1174" top="731.55811" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_08" left="1174" top="756.69678" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G01" left="524" top="551" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G06" left="524" top="690" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G02" left="635" top="551" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G07" left="635" top="690" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G03" left="740" top="551" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G08" left="740" top="690" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G04" left="851.20856" top="551" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G09" left="851.20856" top="690" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G05" left="957.45856" top="551" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_SH_G10" left="957.45856" top="690" width="18" height="18" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Noto Sans KR Light</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_GATE_01_1" left="913" top="327" width="19" height="19" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>9</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>1</text>
+            <image>redcir.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName></tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="="></image>
+            <image operValue="1" operSymbol="=">redcir.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="STATE_ON_WATER_04" left="916" top="360.20459" width="200" height="80" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Arial</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>51</fillOpacity>
+            <text></text>
+            <image>arrow(2).gif</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="STATE_ON_WATER_01" left="614" top="172.20459" width="200" height="80" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Arial</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>51</fillOpacity>
+            <text></text>
+            <image>down_arrow.gif</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <jsScript><![CDATA[
+    var path = commonSettings.getContextPath() + "/rt/rt-db-tag";
+	$.ajax({
+      url: path, 
+      async: false,
+      type: 'POST',
+      traditional : true,
+      data: JSON.stringify({
+		 gubun:7
+      }),
+      contentType : "application/json; charset=UTF-8",
+      dataType:"json",
+      success: function(res){
+      	var Q1 = res.Q1;
+      	var Q2 = res.Q2;
+      	var Q3 = res.Q3;
+      	var Q4 = res.Q4;
+      	var Q5 = res.Q5;
+      	var Q6 = res.Q6;
+      	
+		//main query 3_1
+		setAttr("TCO2", "FILLTEXT", Q1.tco2);
+		setAttr("CNT", "FILLTEXT", Q1.cnt);
+		setAttr("CNT_GEN", "FILLTEXT", Q1.cntGen);
+		setAttr("CAP_TOTAL", "FILLTEXT", Q1.capTotal);
+		setAttr("ACTION_TOTAL", "FILLTEXT", Q1.actionTotal);
+		
+		//main query 3_2
+		setAttr("SUM_DAY", "FILLTEXT", Q2.sumDay);
+		setAttr("SUM_MONTH", "FILLTEXT", Q2.sumMonth);
+		setAttr("SUM_YEAR", "FILLTEXT", Q2.sumYear);
+		
+		//main query 4_1 배수로
+		var gif2 = false;
+		var gif4 = false;
+    	for (var i=0; i < Q3.length; i++) {
+    		var code =  Q3[i].fTagname;
+    		
+    		if (Q3[i].fState == "0") {
+    			setAttr("STATE_ON_"+code, "SHOW", false);
+    			setAttr("STATE_ON_"+code+"_1", "SHOW", false);
+    		} else {
+    			setAttr("STATE_ON_"+code, "SHOW", true);
+    			setAttr("STATE_ON_"+code+"_1", "SHOW", true);
+    		}
+    		setAttr("FVALUE_"+code, "FILLTEXT", Q3[i].fValue);
+    		
+    		//배수문 gif 2,4
+    		if (Q3[i].fState == "1") {
+    			gif2 = true;
+    			//setAttr("STATE_ON_WATER_02", "SHOW", false);
+    		}
+    		setAttr("STATE_ON_WATER_02", "SHOW", gif2);
+    		setAttr("STATE_ON_WATER_04", "SHOW", gif2);
+	   	 }
+	   	 
+	   	//main query 4_2 발전기
+		var gif1 = false;
+		var gif3 = false;
+		for (var i=0; i < Q4.length; i++) {
+			var code = Q4[i].fTagname;
+
+			if (Q4[i].fState == "0") {
+				setAttr("STATE_ON_"+code, "SHOW", false);
+				setAttr("STATE_ON_"+code+"_1", "SHOW", false);
+			} else {
+				setAttr("STATE_ON_"+code, "SHOW", true);
+				setAttr("STATE_ON_"+code+"_1", "SHOW", true);
+			}
+			setAttr("FDIFF_"+code, "FILLTEXT", Q4[i].fDiff);
+			setAttr("FACTI_"+code, "FILLTEXT", Q4[i].fActi);
+    		
+			//발전기 gif 1,3
+    		if (Number(Q4[i].fVolt) > 10) {
+    			var gif1 = true;
+    		}
+    		setAttr("STATE_ON_WATER_01", "SHOW", gif1);
+    		setAttr("STATE_ON_WATER_03", "SHOW", gif1);
+	   	}
+	   	 
+	   	 //main query 4_3
+	   	for (var i=0; i < Q5.length; i++) {
+	   		var code1 = Q5[i].code;
+	   		setAttr("FVALUE_"+code1, "FILLTEXT", Q5[i].fValue);
+	   	}
+	}
+});
+    ]]></jsScript>
+</BizNexus>

@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.sy.sy04.mapper.Sy04Mapper">
+	<sql id="commonsSQL">
+		WITH LIST_MENU AS (
+			SELECT
+				UPPER(menu_id) AS MENU_ID,
+				MAX(menu_name) AS MENU_NAME
+				<!-- MAX(TRIM(REGEXP_SUBSTR(LOWER(menu_desc), '[^lvl]+', 1, 2))) AS MENU_NAME -->
+			FROM (
+				SELECT
+					ROW_NUMBER() OVER(PARTITION BY url ORDER BY srt_no DESC) AS ROWIDX,
+					menu_id, menu_name, menu_desc, menu_lvl,
+					REGEXP_SUBSTR(UPPER(TRIM(url)), '[^/]+', 1, 3) AS URL
+				FROM
+					RGIOS.t_gios_menu
+				WHERE
+					UPPER(menu_id) != UPPER('LOGIN')
+					AND dsp_yn = 'Y'
+					AND del_yn = 'N'
+			)
+			WHERE
+				rowidx = 1
+			GROUP BY
+				UPPER(menu_id)
+		), LIST_LOG_DATA AS (
+			SELECT
+				session_id,
+				ins_date, user_id, device, browser,
+				REGEXP_SUBSTR(UPPER(TRIM(DBMS_LOB.SUBSTR(req_data))), '[^=]+', 1, 2) AS REQ_DATA,
+				login_ip
+			FROM
+				RGIOS.t_gios_user_log
+			WHERE
+				uri IN (
+							'/gios/get-first-child-by-menu-id',
+							'/get-first-child-by-menu-id',
+							'/m/sub-menu'
+							)
+				AND http_method = 'GET'
+				/* AND ins_date &gt;= SYSDATE - 1 - INTERVAL '1' YEAR */
+				<if test="search_Type == 'date'">
+					<if test="date_Type == 'day'">
+						AND ins_date BETWEEN TO_DATE(#{search_From}, 'YYYYMMDD')
+						AND TO_DATE(#{search_To}, 'YYYYMMDD') + 1
+					</if>
+					<if test="date_Type == 'month'">
+						AND ins_date BETWEEN TRUNC(TO_DATE(#{search_From}, 'YYYY-MM'), 'mm')
+						AND TO_DATE(#{search_To}, 'YYYY-MM') + INTERVAL '1' MONTH - INTERVAL '1' SECOND
+					</if>
+				</if>
+				<if test="search_Type == 'user'">
+					AND ins_date BETWEEN TO_DATE(#{search_From}, 'YYYYMMDD')
+					AND TO_DATE(#{search_To}, 'YYYYMMDD') + 1
+				</if>
+		), LIST_LOG AS (
+			SELECT
+				session_id,
+				TRUNC(ins_date, 'DD') AS INS_DATE,
+				user_id, device, browser,
+				B.menu_id,
+				login_ip,
+				MAX(B.menu_name) AS MENU_NAME,
+				1 AS CNT
+			FROM (
+				SELECT
+					session_id,
+					ins_date, user_id, device, browser,
+					CASE WHEN
+						req_data IN (
+							SELECT
+								DISTINCT X.req_data
+							FROM
+								LIST_LOG_DATA X
+							LEFT JOIN
+								RGIOS.t_gios_menu Y
+							ON
+								X.req_data = REGEXP_SUBSTR(UPPER(TRIM(Y.url)), '[^/]+', 1, 3)
+							WHERE
+								Y.menu_id IS NULL
+						)
+					THEN (
+						SELECT
+							REGEXP_SUBSTR(UPPER(TRIM(url)), '[^/]+', 1, 3)
+						FROM
+							RGIOS.t_gios_menu
+						WHERE
+							menu_id = req_data
+					) ELSE
+						req_data
+					END AS MENU_ID, login_ip
+				FROM
+					LIST_LOG_DATA
+			) A JOIN LIST_MENU B
+			ON
+				UPPER(A.menu_id) = B.menu_id
+			GROUP BY
+				session_id,
+				user_id, device, browser,
+				B.menu_id, login_ip,
+				TRUNC(ins_date, 'DD')
+		)
+	</sql>
+
+	<select id="selectSy04User" resultType="sy04DTO">
+		SELECT
+			usr_nm
+		FROM
+			RGIOS.t_gios_user
+		WHERE
+			del_yn = 'N'
+		ORDER BY 1
+	</select>
+
+	<select id="selectSy04Day" parameterType="sy04DTO" resultType="sy04DTO">
+		<include refid="or.kwater.gios.sy.sy04.mapper.Sy04Mapper.commonsSQL">
+		</include>
+		, DAYS AS (
+			SELECT
+				TO_CHAR(TO_DATE(#{search_From}, 'YYYY-MM-DD') + LEVEL - 1, 'YYYYMMDD') AS ins_date
+			FROM
+				DUAL
+			CONNECT BY LEVEL &lt;= TO_DATE(#{search_To}) - TO_DATE(#{search_From}) + 1
+		)
+		<if test="search_Type == 'date'">
+			SELECT
+				ins_date, SUM(cnt) AS CNT
+			FROM (
+			<if test="date_Type == 'day'">
+				SELECT
+					session_id,
+					TO_CHAR(TRUNC(ins_date, 'DD'), 'YYYYMMDD') AS INS_DATE,
+					1 AS CNT,
+					user_id
+				FROM
+					LIST_LOG
+			</if>
+			<if test="date_Type == 'month'">
+				SELECT
+					session_id,
+					TO_CHAR(TRUNC(ins_date, 'MM'), 'YYYYMM') AS INS_DATE,
+					1 AS CNT,
+					user_id
+				FROM
+					LIST_LOG
+			</if>
+				GROUP BY
+					session_id,
+					ins_date,
+					user_id
+			)
+			GROUP BY
+				ins_date
+			ORDER BY
+				1
+		</if>
+		<if test="search_Type == 'user'">
+			SELECT DAYS.ins_date, DECODE(A.CNT, NULL, 0 , A.CNT) AS CNT
+			FROM (
+				SELECT
+					ins_date,
+					SUM(cnt) AS CNT
+				FROM (
+					SELECT
+						session_id,
+						ins_date,
+						1 AS CNT
+					FROM (
+						SELECT
+							session_id,
+							TO_CHAR(TRUNC(ins_date, 'DD'), 'YYYYMMDD') AS INS_DATE,
+							user_id
+						FROM
+							LIST_LOG
+						WHERE
+							user_id = #{search_Name}
+					)
+					GROUP BY
+						session_id,
+						ins_date
+				)
+				GROUP BY
+					ins_date
+				ORDER BY
+					1
+				) A RIGHT JOIN DAYS ON A.ins_date = DAYS.ins_date
+			ORDER BY 1;
+		</if>
+	</select>
+
+	<select id="selectSy04PageView" parameterType="sy04DTO" resultType="sy04DTO">
+		<include refid="commonsSQL"></include>
+			SELECT
+				menu_name, SUM(CNT) AS CNT
+			FROM (
+				SELECT
+					session_id, ins_date, 1 AS CNT, user_id,
+					/*DECODE(SUBSTRING(menu_id,0,2), 'MB', '모바일 - ' || menu_name,*/
+					DECODE(SUBSTRING(menu_id,0,4), 'GI02', '기록일지 - ' || menu_name, 
+													'GI03', '기록일지 - ' || menu_name,
+													'GI04', '기록일지 - ' || menu_name,
+													'GI05', '기록일지 - ' || menu_name,
+													'GR05', '유지보수 - ' || menu_name,
+													'GR07', '온라인진단보고서 - ' || menu_name,
+													'RT01', '통합관제 - ' || menu_name,
+													'RT02', '변전설비 - ' || menu_name,
+													'RT03', '시스템상태 - ' || menu_name,
+													'RT05', '시스템상태 - ' || menu_name,
+													/*'SR01', '자료검색 - ' || menu_name,*/
+													'SU02', '수위예측 - ' || menu_name,
+													'MB01', '모바일 - 발전현황 - ' || menu_name,
+													'MB02', '모바일 - 통합관제 - ' || menu_name,
+													'MB03', '모바일 - 변전설비 - ' || menu_name,
+													'MB04', '모바일 - 운영자료 - ' || menu_name,
+													'MB05', '모바일 - ' || menu_name,
+													'MB06', '모바일 - ' || menu_name,
+													'MB07', '모바일 - ' || menu_name,
+													'MB08', '모바일 - ' || menu_name,
+							menu_name) AS menu_name
+				FROM
+					LIST_LOG
+				WHERE
+					1=1
+			<if test="date_Type == 'day'">
+				<if test="search_Type == 'user'">
+					AND user_id = #{search_Name}
+				</if>
+			</if>
+			<if test="date_Type == 'month'">
+					AND ins_date BETWEEN TRUNC(TO_DATE(#{search_From}, 'YYYY-MM'), 'mm')
+						AND TO_DATE(#{search_To}, 'YYYY-MM') + INTERVAL '1' MONTH - INTERVAL '1' SECOND
+			</if>
+			<if test="search_Type == 'date'">
+				GROUP BY
+					session_id, ins_date, user_id, menu_id, menu_name
+			</if>
+			)
+			GROUP BY
+				menu_name
+			ORDER BY
+				CNT DESC
+	</select>
+
+	<select id="selectSy04Device" parameterType="sy04DTO" resultType="sy04DTO">
+		<include refid="commonsSQL"></include>
+		<if test="search_Type == 'date'">
+			SELECT
+				device,
+				SUM(CNT) AS CNT
+			FROM (
+				SELECT
+					session_id,
+					ins_date,
+					1 AS CNT,
+					user_id,
+					DECODE(device, 'Desktop', 'PC', device) AS DEVICE
+				FROM
+					LIST_LOG
+				GROUP BY
+					session_id,ins_date, user_id, device
+			)
+			GROUP BY
+				device
+			ORDER BY
+				1 DESC
+		</if>
+		<if test="search_Type == 'user'">
+		SELECT
+			device,
+			SUM(cnt) AS CNT
+		FROM (
+			SELECT
+				session_id,
+				device,
+				1 AS CNT
+			FROM (
+				SELECT
+					session_id,
+					ins_date,
+					user_id,
+					DECODE(device, 'Desktop', 'PC', device) AS DEVICE
+				FROM
+					LIST_LOG
+				WHERE
+					user_id = #{search_Name}
+			)
+			GROUP BY
+				session_id,
+				device
+			ORDER BY
+				1 DESC
+			)
+		GROUP BY
+			device
+		</if>
+	</select>
+
+	<select id="selectSy04Browser" parameterType="sy04DTO" resultType="sy04DTO">
+		<include refid="commonsSQL"></include>
+		<if test="search_Type == 'date'">
+			SELECT
+				browser, SUM(CNT) AS CNT
+			FROM (
+				SELECT
+					session_id,
+					ins_date,
+					1 AS CNT,
+					user_id,
+					browser
+				FROM
+					LIST_LOG
+				GROUP BY
+					session_id,
+					ins_date,
+					user_id,
+					browser
+			)
+			GROUP BY
+				browser
+			ORDER BY
+				1 DESC
+		</if>
+		<if test="search_Type == 'user'">
+			SELECT
+				browser, sum(cnt) AS cnt
+			FROM (
+				SELECT
+					session_id,
+					browser,
+					1 AS CNT
+				FROM (
+					SELECT
+						session_id,
+						ins_date,
+						user_id,
+						browser
+					FROM
+						LIST_LOG
+					WHERE
+						user_id = #{search_Name}
+				)
+				GROUP BY
+					session_id,
+					browser
+				ORDER BY
+					1 DESC
+				)
+			GROUP BY
+				browser
+		</if>
+	</select>
+</mapper>

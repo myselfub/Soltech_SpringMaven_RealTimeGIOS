@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="chartData" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="mbChart010210_0" name="월별발전량 실적" dataType="text"></w2:key>
+						<w2:key id="mbChart010210_1" name="발전소별 연간 실적" dataType="text"></w2:key>
+						<w2:key id="mbChart010205_0" name="발전소별 실적" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="gjRecord" baseNode="list" repeatNode="map">
+					<w2:columnInfo>
+						<w2:column id="gbn_name" name="구분 이름" datatype="text" />
+						<w2:column id="plant_name" name="댐 이름" datatype="text" />
+						<w2:column id="power_name" name="수력 이름" datatype="text" />
+						<w2:column id="gen_name" name="호기 코드(영문)" datatype="text" />
+						<w2:column id="contents" name="내용" datatype="text" />
+						<w2:column id="start_date" name="시작 날짜" datatype="text" />
+						<w2:column id="end_date" name="종료 날짜" datatype="text" />
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		var lastUri = common_js.parseLastUri();
+		lastUri = lastUri ? lastUri : "mb010210";
+		mb_js["frameId"] = $p.getFrameId();
+		mb_js.reportBoxVisible(lastUri.toLowerCase());
+		mb_js.renderBiz("mb_" + lastUri.toLowerCase(), $p.getFrameId(), "0px", "0px");
+		mb_js.createChart(lastUri.toLowerCase(), $p.getFrameId());
+	};
+
+	scwin.onpageunload = function() {
+	};
+]]></script>
+		<script type="text/javascript" src="/resources/js/mb/mb.js"></script>
+		<script type="text/javascript" src="/resources/js/chartjs/chart.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/bizrender.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/contextmenu.js"></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group id="mbContentBox" class="contents-box position-absolute">
+			<xf:group id="realtimeCanvas" class="text-center"></xf:group>
+		</xf:group>
+		<xf:group id="grpGJReportBox" class="gj-report-box">
+			<xf:group id="mrqGJReport" tagname="marquee">
+				<w2:attributes>
+					<w2:width>100%</w2:width>
+					<w2:height>100%</w2:height>
+					<w2:scrolldelay>12</w2:scrolldelay>
+					<w2:scrollamount>8</w2:scrollamount>
+					<w2:behavior>scroll</w2:behavior>
+					<w2:direction>left</w2:direction>
+					<w2:loop>0</w2:loop>
+					<w2:ontouchstart>this.stop()</w2:ontouchstart>
+					<w2:ontouchend>this.start()</w2:ontouchend>
+				</w2:attributes>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

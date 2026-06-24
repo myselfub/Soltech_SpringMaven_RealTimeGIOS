@@ -1,0 +1,1083 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:data use="true" />
+				<w2:dataList id="printList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_work_date" name="F_WORK_DATE" dataType="text"></w2:column>
+						<w2:column id="f_site_name" name="F_SITE_NAME" dataType="text"></w2:column>
+						<w2:column id="f_subject" name="F_SUBJECT" dataType="text"></w2:column>
+						<w2:column id="f_requestor" name="F_REQUESTOR" dataType="text"></w2:column>
+						<w2:column id="f_contents" name="F_CONTENTS" dataType="text"></w2:column>
+						<w2:column id="f_worker_name" name="F_WORKER_NO" dataType="text"></w2:column>
+						<w2:column id="f_report_file" name="F_REPORT_FILE" dataType="text"></w2:column>
+						<w2:column id="f_before_subject" name="F_BEFORE_SUBJECT" dataType="text"></w2:column>
+						<w2:column id="f_before_requestor" name="F_BEFORE_REQUESTOR" dataType="text"></w2:column>
+						<w2:column id="f_before_contents" name="F_BEFORE_CONTENTS" dataType="text"></w2:column>
+						<w2:column id="f_before_worker_name" name="F_BEFORE_WORKER_NAME" dataType="text"></w2:column>
+						<w2:column id="f_before_report_file" name="F_BEFORE_REPORT_FILE" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="paymentStatusList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="payment_receiver" name="결재 수신인" dataType="text"></w2:column>
+						<w2:column id="payment_seq" name="결재 순서" dataType="text"></w2:column>
+						<w2:column id="payment_date" name="결재 대상일" dataType="text"></w2:column>
+						<w2:column id="payment_status" name="결재 상태" dataType="text"></w2:column>
+						<w2:column id="dept_name" name="부서명" dataType="text"></w2:column>
+						<w2:column id="usr_nm" name="유저명" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="requestGr03" ref="data:json,request" action="/gr/gr03-request" method="post"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="조회 중입니다." ev:submitdone="scwin.requestGr03_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script lazy="false" type="text/javascript"><![CDATA[
+	scwin.payment_type = "";
+	scwin.payment_target_date = "";
+	
+	scwin.pageHeight = [1450, 1550];
+	scwin.docId = [];
+	scwin.docHeight = [];
+	scwin.dam = [];
+	scwin.bo = [];
+	scwin.msdam = [];
+	scwin.com = [];
+	scwin.spc = [];
+
+	scwin.printHeaderDiv = function(id) {
+		var htmlCode = "";
+		htmlCode += '<table class="w2group w2tb tbl" style="page-break-before:always">';
+		htmlCode += '<caption class="w2group"></caption>';
+		htmlCode += '<colgroup class="w2group">';
+		htmlCode += '<col style="width:5%" class="w2group">';
+		htmlCode += '<col style="width:43.5%" class="w2group">';
+		htmlCode += '<col style="width:7%" class="w2group">';
+		htmlCode += '<col style="width:43%" class="w2group">';
+		htmlCode += '<col style="width:7.5%" class="w2group">';
+		htmlCode += '</colgroup>';
+		htmlCode += '<thead class="w2group">';
+		htmlCode += '<tr class="w2group">';
+		htmlCode += '<th class="w2group w2tb_th" scope="row" colspan="2" rowspan="2">';
+		htmlCode += '<span class="w2span">전일&nbsp;작업&nbsp;실적</span>';
+		htmlCode += '</th>';
+		htmlCode += '<th class="w2group w2tb_th" scope="row">작업자</th>';
+		htmlCode += '<th class="w2group w2tb_th" scope="row" colspan="1" rowspan="2">';
+		htmlCode += '<span class="w2span">금일&nbsp;작업&nbsp;계획</span>';
+		htmlCode += '</th>';
+		htmlCode += '<th class="w2group w2tb_th" scope="row">작업자</th>';
+		htmlCode += '<tr class="w2group">';
+		htmlCode += '<th class="w2group w2tb_th" scope="row">보고서</th>';
+		htmlCode += '<th class="w2group w2tb_th" scope="row">보고서</th>';
+		htmlCode += '</tr>';
+		htmlCode += '</thead>';
+		htmlCode += '</table>';
+		document.getElementById(id).insertAdjacentHTML('afterend', htmlCode);
+	};
+
+	scwin.onpageload = function() {
+		scwin.beforePrint();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.beforePrint = function() {
+		scwin.payment_type = $p.getParameter("rowJSON").payment_type;
+		scwin.payment_target_date = $p.getParameter("rowJSON").ymd;
+		document.body.style.width = $p.getParameter("rowJSON").width + "px";
+		var ilboDate = common_js.parseDate($p.getParameter("rowJSON").ymd, "yyyyMMdd");
+		var ilboDateStr = common_js.parseDateFormat(ilboDate, "yyyy.MM.dd(dy)");
+		tbxYmd.setValue("점검일보 : " + ilboDateStr);
+		var startYear = ilboDate.getFullYear();
+
+		scwin.mk_sbmGetLastPayment();
+
+		var submissionObj = {
+			id : "printIlboTitle",
+			action : "/gr/excel-ilbo-title?date=" + startYear,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			submitDoneHandler : function(e) {
+				var title = e.responseJSON.excelTitle;
+				var ilboBizName = title.codeNm;
+				tbxBizName.setValue("사업명 : " + ilboBizName);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("printIlboTitle");
+	};
+
+	/*
+	 ** 점검정비일보 엑셀 다운로드 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_excelList
+	 * @param {string} searchWorkDate : 장비점검 조회 기준일
+	 * @returns {}
+	 */
+	scwin.mk_excelList = function(searchWorkDate) {
+		var submissionObj = {
+			id : "printIlbo",
+			target : "data:json,printList",
+			action : "/gr/excel-ilbo?searchWorkDate=" + searchWorkDate,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			submitDoneHandler : function(e) {
+				var printList = e.responseJSON.excelList;
+				var d = b = j = c = s = a = 0;
+				var id = "";
+				var height = 0;
+				var heightIdx = 0;
+				var heightTot = 0;
+				for (var i = 0; i < printList.length; i++) {
+					//작업자 수를 세는 변수
+					var b_worker_num = 0;
+					var worker_num = 0;
+					if (printList[i].f_site_gbn == "01") {
+						genDamList.insertChild(d);
+						if (printList[i].f_before_subject != null) {
+							var strDamBfData = "☐ " /*(제목) "*/ + printList[i].f_before_subject + "<p>";
+//							if (printList[i].f_before_requestor) {
+//								strDamBfData += "ㅇ (요청자) " + printList[i].f_before_requestor + "<p>";
+//							}
+							// 글자색, 음영 관련 수정 내용 (이전 데이터도 정상적으로 보이기 위해서 if문 추가)
+							if ((printList[i].f_before_contents || "").split("<p>").length > 1) {
+								strDamBfData += "<p>"+ printList[i].f_before_contents.replaceAll("  ", "&nbsp; ");
+							} else {
+								strDamBfData += "<p>"+ common_js.ckEditorTextChange(printList[i].f_before_contents, "html");
+							}
+							if (printList[i].f_before_report_file != null) {
+								//strDamBfData += "<p>[보고서] " + printList[i].f_before_report_file;
+								$p.getComponentById($p.getFrameId() + "_genDamList_" + d
+									+ "_txaDamBfReport").removeClass("visibility-hidden");
+							}
+							document.getElementById($p.getFrameId() + "_genDamList_" + d + "_txaDamBfWork").innerHTML = strDamBfData;
+							$p.getComponentById($p.getFrameId() + "_genDamList_" + d
+								+ "_txaDamBfWorker").setValue(printList[i].f_before_worker_name.replaceAll(",","\n"));
+						}
+						if (printList[i].f_subject != null) {
+							var strDamAfData = "☐ " /*(제목) "*/ + printList[i].f_subject;
+//							if (printList[i].f_requestor) {
+//								strDamAfData += "<p>" + "ㅇ (요청자) " + printList[i].f_requestor
+//							}
+							if ((printList[i].f_contents || "").split("<p>").length > 1) {
+								strDamAfData += "<p>"+ printList[i].f_contents.replaceAll("  ", "&nbsp; ");
+							} else {
+								strDamAfData += "<p>"+ common_js.ckEditorTextChange(printList[i].f_contents, "html");
+							}
+							if (printList[i].f_report_file != null) {
+								//strDamAfData += "<p>[보고서] " + printList[i].f_report_file;
+								$p.getComponentById($p.getFrameId() + "_genDamList_" + d
+									+ "_txaDamAftReport").removeClass("visibility-hidden");
+							}
+							document.getElementById($p.getFrameId() + "_genDamList_" + d
+								+ "_txaDamAftWork").innerHTML = strDamAfData;
+							$p.getComponentById($p.getFrameId() + "_genDamList_" + d
+								+ "_txaDamAftWorker").setValue(printList[i].f_worker_name.replaceAll(",","\n"));
+						}
+						id = $p.getFrameId() + "_genDamList_" + d + "_tableCut";
+						scwin.dam.push(id);
+						height = document.getElementById($p.getFrameId() + "_genDamList_" + d + "_tableCut").clientHeight;
+						heightTot += height;
+						if (scwin.pageHeight[heightIdx] > heightTot) {
+							scwin.docHeight.push(height);
+							scwin.docId.push(id);
+						} else {
+							var diff = (scwin.pageHeight[heightIdx] - (heightTot - height)) / scwin.docId.length;
+							for (var len = 0; len < scwin.docId.length; len++) {
+								document.getElementById(scwin.docId[len]).style.height = (scwin.docHeight[len] + diff) + "px";
+							}
+							scwin.printHeaderDiv(scwin.docId[len-1]);
+							scwin.docId = [id];
+							scwin.docHeight = [height];
+							heightTot = height;
+							if (heightIdx != 1) heightIdx++;
+						}
+						d++;
+					} else if (printList[i].f_site_gbn == "02") {
+						genBoList.insertChild(b);
+						if (printList[i].f_before_subject != null) {
+							var strBoBfData = "☐ " /*(제목) "*/ + printList[i].f_before_subject;
+//							if (printList[i].f_before_requestor) {
+//								strBoBfData += "<p>" + "ㅇ (요청자) " + printList[i].f_before_requestor;
+//							}
+							if ((printList[i].f_before_contents || "").split("<p>").length > 1) {
+								strBoBfData += "<p>"+ printList[i].f_before_contents.replaceAll("  ", "&nbsp; ");
+							} else {
+								strBoBfData += "<p>"+ common_js.ckEditorTextChange(printList[i].f_before_contents, "html");
+							}
+							if (printList[i].f_before_report_file != null) {
+								//strBoBfData += "<p>[보고서] " + printList[i].f_before_report_file;
+								$p.getComponentById($p.getFrameId() + "_genBoList_" + b
+									+ "_txaBoBfReport").removeClass("visibility-hidden");
+							}
+							document.getElementById($p.getFrameId() + "_genBoList_" + b
+								+ "_txaBoBfWork").innerHTML = strBoBfData;
+							$p.getComponentById($p.getFrameId() + "_genBoList_" + b
+								+ "_txaBoBfWorker").setValue(printList[i].f_before_worker_name.replaceAll(",","\n"));
+						}
+						if (printList[i].f_subject != null) {
+							var strBoAfData = "☐ " /*(제목) "*/ + printList[i].f_subject;
+//							if (printList[i].f_requestor) {
+//								strBoAfData += "<p>" + "ㅇ (요청자) " + printList[i].f_requestor;
+//							}
+							if ((printList[i].f_contents || "").split("<p>").length > 1) {
+								strBoAfData += "<p>"+ printList[i].f_contents.replaceAll("  ", "&nbsp; ");
+							} else {
+								strBoAfData += "<p>"+ common_js.ckEditorTextChange(printList[i].f_contents, "html");
+							}
+							if (printList[i].f_report_file != null) {
+								//strBoAfData += "<p>[보고서] " + printList[i].f_report_file;
+								$p.getComponentById($p.getFrameId() + "_genBoList_" + b
+									+ "_txaBoAftReport").removeClass("visibility-hidden");
+							}
+							document.getElementById($p.getFrameId() + "_genBoList_" + b
+								+ "_txaBoAftWork").innerHTML = strBoAfData;
+							$p.getComponentById($p.getFrameId() + "_genBoList_" + b
+								+ "_txaBoAftWorker").setValue(printList[i].f_worker_name.replaceAll(",","\n"));
+						}
+						id = $p.getFrameId() + "_genBoList_" + b + "_tableCut";
+						scwin.bo.push(id);
+						height = document.getElementById($p.getFrameId() + "_genBoList_" + b + "_tableCut").clientHeight;
+						heightTot += height;
+						if (scwin.pageHeight[heightIdx] > heightTot) {
+							scwin.docHeight.push(height);
+							scwin.docId.push(id);
+						} else {
+							var diff = (scwin.pageHeight[heightIdx] - (heightTot - height)) / scwin.docId.length;
+							for (var len = 0; len < scwin.docId.length; len++) {
+								document.getElementById(scwin.docId[len]).style.height = (scwin.docHeight[len] + diff) + "px";
+							}
+							scwin.printHeaderDiv(scwin.docId[len-1]);
+							scwin.docId = [id];
+							scwin.docHeight = [height];
+							heightTot = height;
+							if (heightIdx != 1) heightIdx++;
+						}
+						b++;
+					} else if (printList[i].f_site_gbn == "03") {
+						genMsDamList.insertChild(j);
+						if (printList[i].f_before_subject != null) {
+							var strMsDamBfData = "☐ " /*(제목) "*/ + printList[i].f_before_subject;
+//							if (printList[i].f_before_requestor) {
+//								strMsDamBfData += "<p>" + "ㅇ (요청자) " + printList[i].f_before_requestor;
+//							}
+							if ((printList[i].f_before_contents || "").split("<p>").length > 1) {
+								strMsDamBfData += "<p>"+ printList[i].f_before_contents.replaceAll("  ", "&nbsp; ");
+							} else {
+								strMsDamBfData += "<p>"+ common_js.ckEditorTextChange(printList[i].f_before_contents, "html");
+							}
+							if (printList[i].f_before_report_file != null) {
+								//strMsDamBfData += "<p>[보고서] " + printList[i].f_before_report_file;
+								$p.getComponentById($p.getFrameId() + "_genMsDamList_" + j
+									+ "_txaMsDamBfReport").removeClass("visibility-hidden");
+							}
+							document.getElementById($p.getFrameId() + "_genMsDamList_" + j
+								+ "_txaMsDamBfWork").innerHTML = strMsDamBfData;
+							$p.getComponentById($p.getFrameId() + "_genMsDamList_" + j
+								+ "_txaMsDamBfWorker").setValue(printList[i].f_before_worker_name.replaceAll(",","\n"));
+						}
+						if (printList[i].f_subject != null) {
+							var strMsDamAfData = "☐ " /*(제목) "*/ + printList[i].f_subject;
+//							if (printList[i].f_requestor) {
+//								strMsDamAfData += "<p>" + "ㅇ (요청자) " + printList[i].f_requestor;
+//							}
+							if ((printList[i].f_contents || "").split("<p>").length > 1) {
+								strMsDamAfData += "<p>"+ printList[i].f_contents.replaceAll("  ", "&nbsp; ");
+							} else {
+								strMsDamAfData += "<p>"+ common_js.ckEditorTextChange(printList[i].f_contents, "html");
+							}
+							if (printList[i].f_report_file != null) {
+								//strMsDamAfData += "<p>[보고서] " + printList[i].f_report_file;
+								$p.getComponentById($p.getFrameId() + "_genMsDamList_" + j
+									+ "_txaMsDamAftReport").removeClass("visibility-hidden");
+							}
+							document.getElementById($p.getFrameId() + "_genMsDamList_" + j
+								+ "_txaMsDamAftWork").innerHTML = strMsDamAfData;
+							$p.getComponentById($p.getFrameId() + "_genMsDamList_" + j
+								+ "_txaMsDamAftWorker").setValue(printList[i].f_worker_name.replaceAll(",","\n"));
+						}
+						id = $p.getFrameId() + "_genMsDamList_" + j + "_tableCut";
+						scwin.msdam.push(id);
+						height = document.getElementById($p.getFrameId() + "_genMsDamList_" + j + "_tableCut").clientHeight;
+						heightTot += height; 
+						if (scwin.pageHeight[heightIdx] > heightTot) {
+							scwin.docHeight.push(height);
+							scwin.docId.push(id);
+						} else {
+							var diff = (scwin.pageHeight[heightIdx] - (heightTot - height)) / scwin.docId.length;
+							for (var len = 0; len < scwin.docId.length; len++) {
+								document.getElementById(scwin.docId[len]).style.height = (scwin.docHeight[len] + diff) + "px";
+							}
+							scwin.printHeaderDiv(scwin.docId[len-1]);
+							scwin.docId = [id];
+							scwin.docHeight = [height];
+							heightTot = height;
+							if (heightIdx != 1) heightIdx++;
+						}
+						j++;
+					} else if (printList[i].f_site_gbn == "04") {
+						genCommonList.insertChild(c);
+						if (printList[i].f_before_subject != null) {
+							var strCommonBfData = "☐ " /*(제목) "*/ + printList[i].f_before_subject;
+//							if (printList[i].f_before_requestor) {
+//								strCommonBfData += "<p>" + "ㅇ (요청자) " + printList[i].f_before_requestor;
+//							}
+							if ((printList[i].f_before_contents || "").split("<p>").length > 1) {
+								strCommonBfData += "<p>"+ printList[i].f_before_contents.replaceAll("  ", "&nbsp; ");
+							} else {
+								strCommonBfData += "<p>"+ common_js.ckEditorTextChange(printList[i].f_before_contents, "html");
+							}
+							if (printList[i].f_before_report_file != null) {
+								//strCommonBfData += "<p>[보고서] " + printList[i].f_before_report_file;
+								$p.getComponentById($p.getFrameId() + "_genCommonList_" + c
+									+ "_txaCommonBfReport").removeClass("visibility-hidden");
+							}
+							document.getElementById($p.getFrameId() + "_genCommonList_" + c
+								+ "_txaCommonBfWork").innerHTML = strCommonBfData;
+							$p.getComponentById($p.getFrameId() + "_genCommonList_" + c
+								+ "_txaCommonBfWorker").setValue(printList[i].f_before_worker_name.replaceAll(",","\n"));
+						}
+						if (printList[i].f_subject != null) {
+							var strCommonAfData = "☐ " /*(제목) "*/ + printList[i].f_subject;
+//							if (printList[i].f_requestor) {
+//								strCommonAfData += "<p>" + "ㅇ (요청자) " + printList[i].f_requestor;
+//							}
+							if ((printList[i].f_contents || "").split("<p>").length > 1) {
+								strCommonAfData += "<p>"+ printList[i].f_contents.replaceAll("  ", "&nbsp; ");
+							} else {
+								strCommonAfData += "<p>"+ common_js.ckEditorTextChange(printList[i].f_contents, "html");
+							}
+							if (printList[i].f_report_file != null) {
+								//strCommonAfData += "<p>[보고서] " + printList[i].f_report_file;
+								$p.getComponentById($p.getFrameId() + "_genCommonList_" + c
+									+ "_txaCommonAftReport").removeClass("visibility-hidden");
+							}
+							document.getElementById($p.getFrameId() + "_genCommonList_" + c
+								+ "_txaCommonAftWork").innerHTML = strCommonAfData;
+							$p.getComponentById($p.getFrameId() + "_genCommonList_" + c
+								+ "_txaCommonAftWorker").setValue(printList[i].f_worker_name.replaceAll(",","\n"));
+						}
+						if (b_worker_num > 2 || worker_num > 2) {
+							if (b_worker_num > worker_num) {
+								document.getElementById($p.getFrameId() + "_genCommonList_" + c + "_txaCommonBfWorker").style.height = (35 + (b_worker_num-2) * 20) + "px";
+							} else {
+								document.getElementById($p.getFrameId() + "_genCommonList_" + c + "_txaCommonAftWorker").style.height = (35 + (worker_num-2) * 20) + "px";
+							}
+						}
+						id = $p.getFrameId() + "_genCommonList_" + c + "_tableCut";
+						scwin.com.push(id);
+						height = document.getElementById($p.getFrameId() + "_genCommonList_" + c + "_tableCut").clientHeight;
+						heightTot += height; 
+						if (scwin.pageHeight[heightIdx] > heightTot) {
+							scwin.docHeight.push(height);
+							scwin.docId.push(id);
+						} else {
+							var diff = (scwin.pageHeight[heightIdx] - (heightTot - height)) / scwin.docId.length;
+							for (var len = 0; len < scwin.docId.length; len++) {
+								document.getElementById(scwin.docId[len]).style.height = (scwin.docHeight[len] + diff) + "px";
+							}
+							scwin.printHeaderDiv(scwin.docId[len-1]);
+							scwin.docId = [id];
+							scwin.docHeight = [height];
+							heightTot = height;
+							if (heightIdx != 1) heightIdx++;
+						}
+						c++;
+					} else if (printList[i].f_site_gbn == "05") {
+						genSpecialList.insertChild(s);
+
+						if (printList[i].f_before_subject != null) {
+							var strSpecialBfData = "☐ " /*(제목) "*/ + printList[i].f_before_subject
+								// + "<p>" + "ㅇ (요청자) " + printList[i].f_before_requestor
+								+ "<p>"+ common_js.ckEditorTextChange(printList[i].f_before_contents, "html");
+							document.getElementById($p.getFrameId() + "_genSpecialList_" + s
+								+ "_txaSpecialBfWork").innerHTML = strSpecialBfData;
+						}
+
+						if (printList[i].f_subject != null) {
+							var strSpecialAftData = "☐ " /*(제목) "*/ + printList[i].f_subject
+								// + "<p>" + "ㅇ (요청자) " + printList[i].f_requestor
+								+ "<p>"+ common_js.ckEditorTextChange(printList[i].f_contents, "html");
+							document.getElementById($p.getFrameId() + "_genSpecialList_" + s
+								+ "_txaSpecialAftWork").innerHTML = strSpecialAftData;
+						}
+						id = $p.getFrameId() + "_genSpecialList_" + s + "_tableCut";
+						scwin.spc.push(id);
+						height = document.getElementById($p.getFrameId() + "_genSpecialList_" + s + "_tableCut").clientHeight;
+						heightTot += height; 
+						if (scwin.pageHeight[heightIdx] > heightTot) {
+							scwin.docHeight.push(height);
+							scwin.docId.push(id);
+						} else {
+							var diff = (scwin.pageHeight[heightIdx] - (heightTot - height)) / scwin.docId.length;
+							for (var len = 0; len < scwin.docId.length; len++) {
+								document.getElementById(scwin.docId[len]).style.height = (scwin.docHeight[len] + diff) + "px";
+							}
+							scwin.printHeaderDiv(scwin.docId[len-1]);
+							scwin.docId = [id];
+							scwin.docHeight = [height];
+							heightTot = height;
+							if (heightIdx != 1) heightIdx++;
+						}
+						s++;
+					}
+				}
+
+				//표 합치기
+				scwin.tableStyle();
+
+				//프린트
+				if (window.matchMedia) {
+					var mediaQueryList = window.matchMedia("print");
+					mediaQueryList.addListener(function(mql) {
+						if (mql.matches) {
+							
+						} else {
+							scwin.afterPrint();
+						}
+					});
+				}
+//				document.querySelector("txaDamBfReport").onload = function() {
+//				document.querySelector(".reportImg").onload = function() {
+//					window.print();
+//				};
+				setTimeout(function () {
+					window.print();
+				}, 100);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("printIlbo");
+	};
+
+	/*
+		 ** 결재 라인 및 상태 조회 submission
+		 * 
+		 * @function scwin.mk_sbmGetLastPayment
+		 * @returns {}
+	 */
+	scwin.mk_sbmGetLastPayment = function() {
+		var submissionObj = {
+			id : "sbmGetLastPayment",
+			target : "data:json,paymentStatusList",
+			action : "/payment/line-status"
+				+ "?payment_type=" + scwin.payment_type + "&payment_target_date=" + scwin.payment_target_date,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			submitDoneHandler : function(e) {
+				var userList = paymentStatusList.getAllJSON();
+
+				var paymentDeptLines = document.querySelectorAll("td.payment-line-dept");
+				var paymentUserLines = document.querySelectorAll("td.payment-line-user");
+				var paymentStatusLines = document.querySelectorAll("td.payment-line-status");
+
+				//결재라인 값 초기화
+				for (var i = 0; i < 5; i++) {
+					paymentDeptLines[i].innerHTML = "";
+					paymentUserLines[i].innerHTML = "";
+					paymentStatusLines[i].innerHTML = "";
+				}
+
+				//결재라인 값 삽입
+				if (userList.length > 0) {
+					for (var user of userList) {
+						var userSeqNo = user.payment_seq;
+						var userName = user.usr_nm;
+						var userDeptName = user.dept_name;
+						var userStatus = "";
+						if (user.payment_status == "C") {
+							userStatus = user.payment_date.substring(5,10) + " 결재";
+						}
+						paymentDeptLines[userSeqNo].innerHTML = userDeptName;
+						paymentUserLines[userSeqNo].innerHTML = userName;
+						paymentStatusLines[userSeqNo].innerHTML = userStatus.replace("-", ".");
+					}
+				}
+				scwin.mk_excelList($p.getParameter("rowJSON").ymd);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGetLastPayment");
+	};
+
+	scwin.afterPrint = function() {
+		//$w.closePopup();
+	};
+
+	scwin.tableStyle = function() {
+		if (scwin.dam.length >= 2) {
+			for (var i = 0; i < scwin.dam.length; i++) {
+				var gubun = document.querySelector("#mf_genDamList_" + i + "_gubun");
+				if (i == 0) {
+					gubun.style.borderBottomColor = "#f1f1f1";
+				} else if (i == scwin.dam.length-1) {
+					gubun.innerHTML = "";
+					gubun.style.borderTopColor = "#f1f1f1";
+				} else {
+					gubun.innerHTML = "";
+					gubun.style.borderTopColor = "#f1f1f1";
+					gubun.style.borderBottomColor = "#f1f1f1";
+				}
+			}
+		}
+		if (scwin.bo.length >= 2) {
+			for (var i = 0; i < scwin.bo.length; i++) {
+				var gubun = document.querySelector("#mf_genBoList_" + i + "_gubun");
+				if (i == 0) {
+					gubun.style.borderBottomColor = "#f1f1f1";
+				} else if (i == scwin.bo.length-1) {
+					gubun.innerHTML = "";
+					gubun.style.borderTopColor = "#f1f1f1";
+				} else {
+					gubun.innerHTML = "";
+					gubun.style.borderTopColor = "#f1f1f1";
+					gubun.style.borderBottomColor = "#f1f1f1";
+				}
+			}
+		}
+		if (scwin.msdam.length >= 2) {
+			for (var i = 0; i < scwin.msdam.length; i++) {
+				var gubun = document.querySelector("#mf_genMsDamList_" + i + "_gubun");
+				if (i == 0) {
+					gubun.style.borderBottomColor = "#f1f1f1";
+				} else if (i == scwin.msdam.length-1) {
+					gubun.innerHTML = "";
+					gubun.style.borderTopColor = "#f1f1f1";
+				} else {
+					gubun.innerHTML = "";
+					gubun.style.borderTopColor = "#f1f1f1";
+					gubun.style.borderBottomColor = "#f1f1f1";
+				}
+			}
+		}
+		if (scwin.com.length >= 2) {
+			for (var i = 0; i < scwin.com.length; i++) {
+				var gubun = document.querySelector("#mf_genCommonList_" + i + "_gubun");
+				if (i == 0) {
+					gubun.style.borderBottomColor = "#f1f1f1";
+				} else if (i == scwin.com.length-1) {
+					gubun.innerHTML = "";
+					gubun.style.borderTopColor = "#f1f1f1";
+				} else {
+					gubun.innerHTML = "";
+					gubun.style.borderTopColor = "#f1f1f1";
+					gubun.style.borderBottomColor = "#f1f1f1";
+				}
+			}
+		}
+		if (scwin.spc.length >= 2) {
+			for (var i = 0; i < scwin.spc.length; i++) {
+				var gubun = document.querySelector("#mf_genSpecialList_" + i + "_gubun");
+				if (i == 0) {
+					gubun.style.borderBottomColor = "#f1f1f1";
+				} else if (i == scwin.spc.length-1) {
+					gubun.innerHTML = "";
+					gubun.style.borderTopColor = "#f1f1f1";
+				} else {
+					gubun.innerHTML = "";
+					gubun.style.borderTopColor = "#f1f1f1";
+					gubun.style.borderBottomColor = "#f1f1f1";
+				}
+			}
+		}
+	};
+
+	scwin.txaResize = function(e) {
+		var docId = document.getElementById(e.id);
+		docId.style.height = "1px";
+		docId.style.height = (12 + docId.scrollHeight) + "px";
+	};
+
+	scwin.txaDamBfWorker_onkeyup = function(e) {
+		scwin.txaResize(this);
+	};
+	
+	scwin.txaDamAftWorker_onkeyup = function(e) {
+		scwin.txaResize(this);
+	};
+	
+	scwin.txaBoBfWorker_onkeyup = function(e) {
+		scwin.txaResize(this);
+	};
+	
+	scwin.txaBoAftWorker_onkeyup = function(e) {
+		scwin.txaResize(this);
+	};
+	
+	scwin.txaMsDamBfWorker_onkeyup = function(e) {
+		scwin.txaResize(this);
+	};
+	
+	scwin.txaMsDamAftWorker_onkeyup = function(e) {
+		scwin.txaResize(this);
+	};
+	
+	scwin.txaCommonBfWorker_onkeyup = function(e) {
+		scwin.txaResize(this);
+	};
+	
+	scwin.txaCommonAftWorker_onkeyup = function(e) {
+		scwin.txaResize(this);
+	};
+	]]></script>
+		<style type="text/css"><![CDATA[
+		:root {
+			--default-font-size: 1.0rem;
+		}
+
+		@page {
+			margin: 5mm;
+		}
+
+		@media print {
+			tr    { page-break-inside: auto ; page-break-after : auto; }
+			td    { page-break-inside: auto ; page-break-after : auto; }
+		}
+
+		.reportImg { 
+			width: 24px;
+			height: 24px;
+/*			margin-left: 35%;*/
+			margin: 20px;
+/*			background-image: url("/resources/images/commons/board/icon/icon_memo3.png");*/
+			background-repeat: no-repeat;
+			background-size: contain;
+		}
+	]]></style>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload" style="height:99%;">
+		<xf:group>
+			<xf:group class="contents-box" style=";font-size:14px;">
+				<xf:group tagname="table" class="w2tb">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:60%"></xf:group>
+						<xf:group tagname="col" style="width:40%;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="td">
+							<w2:textbox class="text-center" tagname="h1" label="일 일 점 검 일 보" style="font-size:2.4rem;" />
+							<w2:textbox id="tbxBizName" label="사업명 : " style="text-align:left;" />
+							<w2:textbox id="tbxYmd" label="점검일보 : YYYY.MM.DD(DY)" style="text-align:left;" />
+						</xf:group>
+						<xf:group tagname="td">
+							<xf:group id="paymentLineBox" class="width-99 payment-line-box margin-b-5p">
+								<xf:group id="tblPaymentLine" tagname="table" class="w2tb tbl">
+									<w2:attributes>
+										<w2:summary></w2:summary>
+									</w2:attributes>
+									<xf:group tagname="caption"></xf:group>
+									<xf:group tagname="colgroup">
+										<xf:group tagname="col" style="width:7.5%"></xf:group>
+										<xf:group tagname="col" style="width:18.5%"></xf:group>
+										<xf:group tagname="col" style="width:18.5%"></xf:group>
+										<xf:group tagname="col" style="width:18.5%"></xf:group>
+										<xf:group tagname="col" style="width:18.5%"></xf:group>
+										<xf:group tagname="col" style="width:18.5%"></xf:group>
+									</xf:group>
+									<xf:group tagname="tr">
+										<xf:group tagname="td" class="w2tb_td payment-text text-center">
+											<w2:attributes>
+												<w2:rowspan>3</w2:rowspan>
+											</w2:attributes>
+											결 재
+										</xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-dept"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-dept"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-dept"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-dept"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-dept"></xf:group>
+									</xf:group>
+									<xf:group tagname="tr">
+										<xf:group tagname="td" class="w2tb_td payment-line-user"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-user"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-user"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-user"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-user"></xf:group>
+									</xf:group>
+									<xf:group tagname="tr">
+										<xf:group tagname="td" class="w2tb_td payment-line-status"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-status"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-status"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-status"></xf:group>
+										<xf:group tagname="td" class="w2tb_td payment-line-status"></xf:group>
+									</xf:group>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<xf:group id="grpDynamicTbl" style="width:100%;" tagname="table">
+					<xf:group id="table1" class="w2tb tbl" tagname="table">
+						<w2:attributes>
+							<w2:summary />
+						</w2:attributes>
+						<xf:group tagname="caption" />
+						<xf:group tagname="colgroup">
+							<xf:group style="width:5%" tagname="col" />
+							<xf:group style="width:43.5%" tagname="col" />
+							<xf:group style="width:7%;" tagname="col" />
+							<xf:group style="width:43%" tagname="col" />
+							<xf:group style="width:7.5%;" tagname="col" />
+						</xf:group>
+						<xf:group tagname="thead">
+							<xf:group tagname="tr">
+								<xf:group class="w2tb_th" tagname="th">
+									<w2:span label="전일&amp;nbsp;작업&amp;nbsp;실적" style=";font-size:18px;"/>
+									<w2:attributes>
+										<w2:scope>row</w2:scope>
+										<w2:colspan>2</w2:colspan>
+										<w2:rowspan>2</w2:rowspan>
+									</w2:attributes>
+								</xf:group>
+								<xf:group class="w2tb_th" tagname="th">
+									작업자
+									<w2:attributes>
+										<w2:scope>row</w2:scope>
+									</w2:attributes>
+								</xf:group>
+								<xf:group class="w2tb_th" tagname="th">
+									<w2:span label="금일 작업 계획" style=";font-size:18px;"/>
+									<w2:attributes>
+										<w2:colspan>1</w2:colspan>
+										<w2:rowspan>2</w2:rowspan>
+									</w2:attributes>
+								</xf:group>
+								<xf:group class="w2tb_th" tagname="th">
+									작업자
+									<w2:attributes>
+										<w2:scope>row</w2:scope>
+									</w2:attributes>
+								</xf:group>
+							</xf:group>
+							<xf:group tagname="tr">
+								<xf:group class="w2tb_th" tagname="th">
+									보고서
+									<w2:attributes>
+										<w2:scope>row</w2:scope>
+									</w2:attributes>
+								</xf:group>
+								<xf:group class="w2tb_th" tagname="th">
+									보고서
+									<w2:attributes>
+										<w2:scope>row</w2:scope>
+									</w2:attributes>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+						<w2:generator id="genDamList" style="width:100%;">
+							<xf:group id="tableCut" class="w2tb tbl" tagname="table">
+								<w2:attributes>
+									<w2:summary />
+								</w2:attributes>
+								<xf:group tagname="caption" />
+								<xf:group tagname="colgroup">
+									<xf:group style="width:5%" tagname="col" />
+									<xf:group style="width:43.5%" tagname="col" />
+									<xf:group style="width:7%;" tagname="col" />
+									<xf:group style="width:43%" tagname="col" />
+									<xf:group style="width:7.5%;" tagname="col" />
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group id="gubun" class="w2tb_th" tagname="td">
+										댐
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group id="txaDamBfWork" ev:ondblclick="scwin.txaDamBfWork_ondblclick" readOnly="true" style='width:100%;height:100%;border:0;font-size:17px;' />
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:textarea id="txaDamBfWorker" style="width:100%;height:100%;text-align:center;border:0;overflow:hidden;" class="autosize" ev:onkeyup="scwin.txaDamBfWorker_onkeyup">
+										</xf:textarea>
+										<xf:input id="ibxDamBfSeq" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0" />
+										<xf:input id="ibxDamBfWorkNo" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0" />
+									</xf:group>
+									<xf:group class="w2tb_td" style="position: relative;" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group id="txaDamAftWork" ev:ondblclick="scwin.txaDamAftWork_ondblclick" readOnly="true" style="width:100%;height:100%;border:0;font-size:17px;" />
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:textarea id="txaDamAftWorker" style="width:100%;height:100%;text-align:center;border:0;overflow:hidden;" class="autosize" ev:onkeyup="scwin.txaDamAftWorker_onkeyup">
+										</xf:textarea>
+										<xf:input id="ibxDamAftSeq" adjustMaxLength="false" style="visibility:hidden;height:0"></xf:input>
+										<xf:input id="ibxDamAftWorkNo" adjustMaxLength="false" style="visibility:hidden;height:0"></xf:input>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:image id="txaDamBfReport" class="visibility-hidden reportImg" src="/resources/images/commons/board/icon/icon_memo3.png"></xf:image>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:image id="txaDamAftReport" class="visibility-hidden reportImg" src="/resources/images/commons/board/icon/icon_memo3.png"></xf:image>
+									</xf:group>
+								</xf:group>
+							</xf:group>
+						</w2:generator>
+						<w2:generator id="genBoList" style="width:100%;">
+							<xf:group id="tableCut" class="w2tb tbl" tagname="table">
+								<w2:attributes>
+									<w2:summary />
+								</w2:attributes>
+								<xf:group tagname="caption" />
+								<xf:group tagname="colgroup">
+									<xf:group style="width:5%" tagname="col" />
+									<xf:group style="width:43.5%" tagname="col" />
+									<xf:group style="width:7%;" tagname="col" />
+									<xf:group style="width:43%" tagname="col" />
+									<xf:group style="width:7.5%;" tagname="col" />
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group id="gubun" class="w2tb_th" tagname="td">
+										보
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group id="txaBoBfWork" readOnly="true" ev:ondblclick="scwin.txaBoBfWork_ondblclick" style="width:100%;height:100%;border:0;font-size:17px;" />
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:textarea id="txaBoBfWorker" style="width:100%;height:100%;text-align:center;border:0;overflow:hidden;" ref="" class="autosize" ev:onkeyup="scwin.txaBoBfWorker_onkeyup"/>
+										<xf:input id="ibxBoBfSeq" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0" />
+										<xf:input id="ibxBoBfWorkNo" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0" />
+									</xf:group>
+									<xf:group class="w2tb_td" style="position: relative;" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group id="txaBoAftWork" readOnly="true" style="width:100%;height:100%;border:0;font-size:17px;" ev:ondblclick="scwin.txaBoAftWork_ondblclick" />
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:textarea id="txaBoAftWorker" style="width:100%;height:100%;text-align: center;border:0;overflow:hidden;" class="autosize" ev:onkeyup="scwin.txaBoAftWorker_onkeyup"/>
+										<xf:input id="ibxBoAftSeq" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0"></xf:input>
+										<xf:input id="ibxBoAftWorkNo" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0"></xf:input>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:image id="txaBoBfReport" class="visibility-hidden reportImg" src="/resources/images/commons/board/icon/icon_memo3.png"></xf:image>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:image id="txaBoAftReport" class="visibility-hidden reportImg" src="/resources/images/commons/board/icon/icon_memo3.png"></xf:image>
+									</xf:group>
+								</xf:group>
+							</xf:group>
+						</w2:generator>
+						<w2:generator id="genMsDamList" style="width:100%;">
+							<xf:group id="tableCut" class="w2tb tbl" tagname="table">
+								<w2:attributes>
+									<w2:summary />
+								</w2:attributes>
+								<xf:group tagname="caption" />
+								<xf:group tagname="colgroup">
+									<xf:group style="width:5%" tagname="col" />
+									<xf:group style="width:43.5%" tagname="col" />
+									<xf:group style="width:7%;" tagname="col" />
+									<xf:group style="width:43%" tagname="col" />
+									<xf:group style="width:7.5%;" tagname="col" />
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group id="gubun" class="w2tb_th" tagname="td">
+										중소규모댐
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group id="txaMsDamBfWork" ev:ondblclick="scwin.txaMsDamBfWork_ondblclick" readOnly="true"
+											style="width:100%;height:100%;border:0;font-size:17px;" />
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:textarea id="txaMsDamBfWorker" style="width:100%;height:100%;text-align:center;border:0;overflow:hidden;" class="autosize" ev:onkeyup="scwin.txaMsDamBfWorker_onkeyup"/>
+										<xf:input id="ibxMsDamBfSeq" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0" />
+										<xf:input id="ibxMsDamBfWorkNo" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0" />
+									</xf:group>
+									<xf:group class="w2tb_td" style="position: relative;" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group id="txaMsDamAftWork" readOnly="true" style="border:0;width:100%;height:100%;font-size:17px;" ev:ondblclick="scwin.txaMsDamAftWork_ondblclick" />
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:textarea id="txaMsDamAftWorker" style="width:100%;height:100%;text-align:center;border:0;overflow:hidden;" class="autosize" ev:onkeyup="scwin.txaMsDamAftWorker_onkeyup"/>
+										<xf:input id="ibxMsDamAftSeq" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0"></xf:input>
+										<xf:input id="ibxMsDamAftWorkNo" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0"></xf:input>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:image id="txaMsDamBfReport" class="visibility-hidden reportImg" src="/resources/images/commons/board/icon/icon_memo3.png"></xf:image>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:image id="txaMsDamAftReport" class="visibility-hidden reportImg" src="/resources/images/commons/board/icon/icon_memo3.png"></xf:image>
+									</xf:group>
+								</xf:group>
+							</xf:group>
+						</w2:generator>
+						<w2:generator id="genCommonList" style="width:100%;">
+							<xf:group id="tableCut" class="w2tb tbl" tagname="table">
+								<w2:attributes>
+									<w2:summary />
+								</w2:attributes>
+								<xf:group tagname="caption" />
+								<xf:group tagname="colgroup">
+									<xf:group style="width:5%" tagname="col" />
+									<xf:group style="width:43.5%" tagname="col" />
+									<xf:group style="width:7%;" tagname="col" />
+									<xf:group style="width:43%" tagname="col" />
+									<xf:group style="width:7.5%;" tagname="col" />
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group id="gubun" class="w2tb_th" tagname="td">
+										공통작업
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group id="txaCommonBfWork" ev:ondblclick="scwin.txaCommonBfWork_ondblclick" readOnly="true"
+											style="width:100%;height:100%;border:0;font-size:17px;" />
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:textarea id="txaCommonBfWorker" style="width:100%;height:100%;text-align:center;border:0;overflow:hidden;" class="autosize" ev:onkeyup="scwin.txaCommonBfWorker_onkeyup"/>
+										<xf:input id="ibxCommonBfSeq" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0" />
+										<xf:input id="ibxCommonBfWorkNo" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0" />
+									</xf:group>
+									<xf:group class="w2tb_td" style="position: relative;" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group id="txaCommonAftWork" readOnly="true" style="border:0;width:100%;height:100%;font-size:17px;" ev:ondblclick="scwin.txaCommonAftWork_ondblclick" />
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:textarea id="txaCommonAftWorker" style="width:100%;height:100%;text-align:center;border:0;overflow:hidden;" class="autosize" ev:onkeyup="scwin.txaCommonAftWorker_onkeyup"/>
+										<xf:input id="ibxCommonAftSeq" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0"></xf:input>
+										<xf:input id="ibxCommonAftWorkNo" class="ibx" adjustMaxLength="false" style="visibility:hidden;height:0"></xf:input>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:image id="txaCommonBfReport" class="visibility-hidden reportImg" src="/resources/images/commons/board/icon/icon_memo3.png"></xf:image>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:image id="txaCommonAftReport" class="visibility-hidden reportImg" src="/resources/images/commons/board/icon/icon_memo3.png"></xf:image>
+									</xf:group>
+								</xf:group>
+							</xf:group>
+						</w2:generator>
+						<w2:generator id="genSpecialList" style="width:100%;">
+							<xf:group id="tableCut" class="w2tb tbl" tagname="table">
+								<w2:attributes>
+									<w2:summary />
+								</w2:attributes>
+								<xf:group tagname="caption" />
+								<xf:group tagname="colgroup">
+									<xf:group style="width:5%" tagname="col" />
+									<xf:group style="width:43.5%" tagname="col" />
+									<xf:group style="width:7%;" tagname="col" />
+									<xf:group style="width:43%" tagname="col" />
+									<xf:group style="width:7.5%;" tagname="col" />
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group id="gubun" class="w2tb_th" tagname="td">
+										특이사항
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group id="txaSpecialBfWork" readOnly="true" style="width:100%;height:100%;border:0;font-size:17px;" ev:ondblclick="scwin.txaSpecialBfWork_ondblclick" />
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group id="txaSpecialAftWork" readOnly="true" style="width:100%;height:100%;border:0;font-size:17px;" ev:ondblclick="scwin.txaSpecialAftWork_ondblclick" />
+									</xf:group>
+								</xf:group>
+							</xf:group>
+						</w2:generator>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.mb.mb04.mapper.Mb04Mapper">
+
+	<select id="selectMb04MenuListByUrl" parameterType="giosMenuDTO" resultType="giosMenuDTO">
+		SELECT
+			REPLACE(GI.menu_id, SUBSTR(GI.menu_id, 0, 2)
+				, SUBSTR(MB.menu_id, 0, 4)) AS menu_id,
+			GI.menu_name,
+			REPLACE(GI.menu_desc, '운영자료', '모바일 - 운영자료') AS menu_desc,
+			GI.menu_lvl, GI.upp_menu_id,
+			replace(SUBSTR(MB.url, 0, LENGTH(MB.url) - 4)||SUBSTR(GI.url, -4), '/gios') AS url,
+			MB.view_name, MB.roll_code,
+			SUBSTR(MB.srt_no, 0, 6)||SUBSTR(GI.srt_no, 7) AS srt_no,
+			GI.dsp_yn
+		FROM
+			RGIOS.t_gios_menu MB
+			LEFT JOIN (
+				SELECT
+					menu_id, menu_name, menu_desc, menu_lvl,
+					SUBSTR(REPLACE(upp_menu_id, SUBSTR(menu_id, 0, 2), #{menu_id}), 0, 6)
+						||'00' AS upp_menu_id,
+					url, view_name, roll_code, srt_no, dsp_yn
+				FROM
+					RGIOS.t_gios_menu
+				WHERE
+					UPPER(url) LIKE UPPER('%' || #{upp_menu_id} || '%')
+					AND UPPER(del_yn) = 'N'
+					AND menu_lvl > (
+						SELECT
+							MAX(menu_lvl) - 1
+						FROM
+							RGIOS.t_gios_menu
+						WHERE
+							UPPER(url) LIKE UPPER('%' || SUBSTR(#{upp_menu_id}, 0, LENGTH(#{upp_menu_id}) - 2) || '%')
+							AND UPPER(del_yn) = 'N'
+					)
+			) GI
+		ON
+			MB.menu_id = GI.upp_menu_id
+		WHERE
+			UPPER(MB.url) LIKE UPPER('%' || #{url} || '%')
+			AND UPPER(MB.del_yn) = 'N'
+		ORDER BY
+			MB.srt_no DESC
+	</select>
+
+	<select id="selectMb04MenuList" parameterType="giosMenuDTO" resultType="giosMenuDTO">
+		SELECT
+			REPLACE(GI.menu_id, SUBSTR(GI.menu_id, 0, 2)
+				, SUBSTR(MB.menu_id, 0, 4)) AS menu_id,
+			GI.menu_name, GI.menu_lvl,
+			replace(SUBSTR(MB.url, 0, LENGTH(MB.url) - 4)||SUBSTR(GI.url, -4), '/gios') AS url,
+			GI.dsp_yn
+		FROM
+			RGIOS.t_gios_menu MB
+			LEFT JOIN (
+			SELECT
+				menu_id, menu_name, menu_lvl,
+				SUBSTR(REPLACE(upp_menu_id, SUBSTR(menu_id, 0, 2), #{menu_id}), 0, 6)
+					||'00' AS upp_menu_id,
+				url, view_name, dsp_yn
+			FROM
+				RGIOS.t_gios_menu
+			WHERE
+				UPPER(upp_menu_id) = #{upp_menu_id} || '00'
+			) GI
+		ON
+			MB.menu_id = GI.upp_menu_id
+		WHERE
+			UPPER(MB.url) LIKE UPPER('%' || #{url} || '%')
+			AND GI.menu_id IS NOT NULL
+			AND UPPER(MB.del_yn) = 'N'
+		ORDER BY
+			GI.url
+	</select>
+
+</mapper>

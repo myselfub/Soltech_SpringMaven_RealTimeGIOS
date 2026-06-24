@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/layout/layout.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map"></w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.confirmFlag = true;
+
+	scwin.onpageload = function() {
+		window.onresize = function(event) {
+			$(".w2tabcontrol_container").css("height", "calc(100% - var(--bottom-tab-height))");
+			$(".w2tabcontrol_tabhost").css({
+				"top" : "",
+				"bottom" : "0px",
+				"height" : "30px"
+			});
+		};
+
+		$p.dynamicCreate("tabBtnWrap", "group", {
+			tagname : "li"
+		}, mf_tac1_tabhost);
+		tabBtnWrap.addClass("tab-btn-wrap");
+		$p.dynamicCreate("tabAllClose", "group", {
+			tagname : "button"
+		}, tabBtnWrap);
+		tabAllClose.setTitle("모든탭 닫기");
+		var tabAllCloseEmt = document.getElementById(tabAllClose.id);
+		tabAllCloseEmt.classList.add("tab-all-close");
+		$p.dynamicCreate("tabNotice", "group", {
+			tagname : "button"
+		}, tabBtnWrap);
+		var tabNoticeEmt = document.getElementById(tabNotice.id);
+		tabNoticeEmt.classList.add("tab-notice");
+		tabNoticeEmt.innerHTML = '<svg id="'
+			+ $p.getFrameId()
+			+ '_tabNoticeImg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
+			+ '<!--! Font Awesome Pro 6.1.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. -->'
+			+ '<path d="M480 179.6C498.6 188.4 512 212.1 512 240C512 267.9 498.6 291.6 480 300.4V448C480 460.9 472.2 472.6 460.2 477.6C448.3 482.5 434.5 479.8 425.4 470.6L381.7 426.1C333.7 378.1 268.6 352 200.7 352H192V480C192 497.7 177.7 512 160 512H96C78.33 512 64 497.7 64 480V352C28.65 352 0 323.3 0 288V192C0 156.7 28.65 128 64 128H200.7C268.6 128 333.7 101 381.7 53.02L425.4 9.373C434.5 .2215 448.3-2.516 460.2 2.437C472.2 7.39 480 19.06 480 32V179.6zM200.7 192H192V288H200.7C280.5 288 357.2 317.8 416 371.3V108.7C357.2 162.2 280.5 192 200.7 192V192z" />'
+			+ '</svg>공지사항';
+		tabNoticeEmt.addEventListener("click", function() {
+			scwin.fn_addTabContent("SU040000", "공지사항 게시판", "2lvl 운영지원 - 공지사항 게시판",
+				"/su/su040000", "su/su040000.xml");
+		});
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	//Add Tab
+	scwin.fn_addTabContent = function(menu_id, menu_name, menu_desc, url, view_name, isWframe) {
+		var tmpTabIdx = tac1.getTabIndex(menu_id),
+			maxTabCount = 10,
+			curTabCount = tac1.getTabCount(),
+			i,
+			tabOptions,
+			contentsOptions;
+		var rowJSON = {
+			"url" : url,
+			"menu_id" : menu_id,
+			"menu_name" : menu_name,
+			"menu_desc" : menu_desc
+		};
+
+		if (curTabCount === maxTabCount) {
+			if (tmpTabIdx !== null) {
+				tac1.setSelectedTabIndex(tmpTabIdx);
+			} else {
+				if (scwin.confirmFlag) {
+					if (confirm("권장 창의 개수는 " + maxTabCount
+						+ "개까지 입니다.\n첫번째 창을 닫고 다시 여시겠습니까?")) {
+						tac1.deleteTab(1);
+						scwin.confirmFlag = false;
+					} else {
+						return;
+					}
+				} else {
+					tac1.deleteTab(1);
+				}
+			}
+		}
+
+		tabOptions = {
+			label : menu_name.replace(/(\s*)/g, "") + "("
+				+ menu_desc.split("-")[0].substring(menu_desc.indexOf("lvl") + "lvl".length).trim()
+				+ ")",
+			closable : true,
+			openAction : "select"
+		};
+
+		var src = rootContext + "/resources/views/ws/" + view_name;
+		contentsOptions = {
+			"src" : src,
+			"alwaysDraw" : "true",
+			"frameMode" : "wframe",
+			"dataObject" : {
+				"type" : "json",
+				"name" : "tabParam",
+				"data" : rowJSON
+			}
+		};
+
+		if (isWframe === true) {
+			contentsOptions.scope = true;
+		}
+
+		for (var i = 0; i < tac1.getTabCount(); i++) {
+			if (tabOptions.label.replace(/(\s*)/g, "") ==
+				tac1.getLabelText(i).replace(/(\s*)/g, "")) {
+				var mn = $p.getComponentById(wfTopMenu.getID() + "_menuList").getAllJSON();
+				if (mn != "") {
+					tabOptions.label = menu_name.replace(/(\s*)/g, "") + "("
+						+ menu_desc.substring(menu_desc.indexOf("lvl") + "lvl".length).trim().split("-")[0]
+						+ " - " + menu_desc.substring(menu_desc.indexOf("lvl") + "lvl".length).trim().split("-")[1]
+						+ ")";
+					tabOptions.tabWidth = tabOptions.label.length * 10 + "px"
+				}
+			}
+		}
+		var xmlHttp = new XMLHttpRequest();
+		xmlHttp.open("GET", src, true);
+		xmlHttp.onreadystatechange = function(event) {
+			if (event.target.readyState == 4) {
+				if (event.target.status == 200) {
+					tac1.addTab(menu_id, tabOptions, contentsOptions);
+					//선택한 Tab 활성화.
+					tac1.setSelectedTabIndex(tac1.getTabIndex(menu_id));
+				} else if (event.target.status == 403) {
+					com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00403"]);
+				} else {
+					var errSrc = rootContext + "/resources/views/ws/common/error500.xml";
+					contentsOptions["src"] = errSrc;
+					tac1.addTab(menu_id, tabOptions, contentsOptions);
+					//선택한 Tab 활성화.
+					tac1.setSelectedTabIndex(tac1.getTabIndex(menu_id));
+				}
+			}
+		};
+		xmlHttp.send(null);
+	};
+
+	scwin.tac1_onchange = function(tabID, idx, userTabID) {
+		var dataMenuId = document.querySelector(".menu-sub-1depth>dt").getAttribute("data-menu-id");
+		if ((dataMenuId && dataMenuId != userTabID.substr(0, 4).toUpperCase()) && !wfSubMenu.getWindow().scwin.isRunSubMenu) {
+			wfSubMenu.getWindow().scwin.mk_sbmSubMenu(userTabID.substr(0, 4).toUpperCase(), userTabID);
+			wfSubMenu.getWindow().$p.executeSubmission("getSubList");
+		} else {
+			wfSubMenu.getWindow().scwin.subMenuSelected(userTabID);
+		}
+
+		var tabAllCloseEmt = document.getElementById("mf_tabAllClose");
+		tabAllCloseEmt.addEventListener("click", function() {
+			var tabControll = $p.getComponentById($p.getFrameId() + "_tac1");
+			var tabCnt = tabControll.getTabCount();
+			if (tabCnt > 1) {
+				for (i = 1; i < tabCnt; i++) {
+					tabControll.deleteTab(1);
+				}
+			}
+		});
+
+		var tabNoticeEmt = document.getElementById("mf_tabNotice");
+		tabNoticeEmt.addEventListener("click", function() {
+			scwin.fn_addTabContent("SU040000", "공지사항 게시판", "2lvl 운영지원 - 공지사항 게시판",
+				"/su/su040000", "su/su040000.xml");
+			/*
+			wfSubMenu.getWindow().scwin.mk_sbmSubMenu("SU04", "SU04");
+			$p.executeSubmission("getSubList");
+			*/
+		});
+
+		common_js.btnIconCreate();
+		common_js.redirectQuery();
+	};
+
+	scwin.loginToLogout = function() {
+		var logoutElm = '<li class="'
+			+ "LOGOUT"
+			+ '"><div class="menu-top-area"><a href="'
+			+ "/logout"
+			+ '" id="'
+			+ "LOGOUT"
+			+ '" name="'
+			+ "로그아웃"
+			+ '" data-isLast="'
+			+ "Y"
+			+ '">'
+			+ '<span><img class="menu-top-icon icon-'
+			+ "LOGOUT"
+			+ '"></img>'
+			+ "로그아웃" + "</span>"
+			+ "</a></div></li>";
+		$("ul.menu-top > li").last().remove();
+		$("ul.menu-top").append(logoutElm);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<w2:wframe id="wfTopMenu" src="./menu_top.xml" class="top-menu" tagname="header"></w2:wframe>
+		<xf:group id="tabContainer" class="tab-container" tagname="main">
+			<w2:wframe id="wfSubMenu" src="./menu_sub.xml" class="sub-menu"></w2:wframe>
+			<xf:group id="contentGrp" class="content-grp" tagname="section">
+				<w2:tabControl id="tac1" class="tac1 width-100 height-100" useMoveNextTabFocus="false" useTabKeyOnly="true" useConfirmMessage="false"
+					removeBridge="true" confirmTrueAction="exist" confirmFalseAction="select" alwaysDraw="false" tabPosition="bottom"
+					ev:onchange="scwin.tac1_onchange">
+					<w2:tabs id="MS020000" disabled="false" style="height:var(--bottom-tab-height);width:100px;" label="발전운영현황" closable="false">
+					</w2:tabs>
+					<w2:content id="content1" src="/resources/views/ws/ms/ms000000.xml" class="height-100" alwaysDraw="false"></w2:content>
+				</w2:tabControl>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr02.mapper.Gr02Mapper">
+	<select id="selectGr02List" parameterType="gr02DTO" resultType="gr02DTO">
+		SELECT
+			A.sw_id,
+			A.inst_gb	AS gbn_code,
+			B.big_gbn,
+			A.inst_cd	AS plant_code_char,
+			B.inst_nm	AS plant_name,
+			A.sw_class,
+			A.sw_name,
+			TO_CHAR(A.purchase_dt,'YYYY.MM.DD')	AS purchase_date,
+			TO_CHAR(A.install_dt,'YYYY.MM.DD')	AS install_date,
+			A.install_system,
+			A.install_quantity,
+			A.license_type,
+			A.license_key,
+			A.license_term,
+			A.note
+		FROM
+			RGIOS.t_software_info A,
+			RGIOS.t_gios_instance B
+		WHERE
+			A.inst_gb		= B.inst_gb
+			AND A.inst_cd	= B.inst_cd
+			AND B.menu_id	= 'G070000'
+		<if test="searchGbn != null and searchGbn != ''">
+			AND A.inst_gb	= #{searchGbn}
+		</if>
+		<if test="searchPlant != null and searchPlant != ''">
+			AND A.inst_cd	= #{searchPlant}
+		</if>
+		<if test="searchSystem != null and searchSystem != ''">
+			AND A.install_system LIKE replace(replace(#{searchSystem}, '*', '%'), '?', '_')
+		</if>
+		<if test="searchName != null and searchName != ''">
+			AND A.sw_name LIKE replace(replace(#{searchName}, '*', '%'), '?', '_')
+		</if>
+		<if test="searchDateType == ''">
+			AND (
+				TO_CHAR(A.purchase_dt, 'YYYYMMDD') BETWEEN #{searchFromDate} AND #{searchToDate} OR
+				TO_CHAR(A.install_dt, 'YYYYMMDD') BETWEEN #{searchFromDate} AND #{searchToDate}
+			)
+		</if>
+		<if test='searchDateType == "1"'>
+			AND TO_CHAR(A.purchase_dt,'YYYYMMDD') BETWEEN #{searchFromDate} AND #{searchToDate}
+		</if>
+		<if test='searchDateType == "2"'>
+			AND TO_CHAR(A.install_dt,'YYYYMMDD') BETWEEN #{searchFromDate} AND #{searchToDate}
+		</if>
+		ORDER BY
+			sw_class,
+			sw_name,
+			plant_name
+	</select>
+
+	<select id="selectGr02Detail" parameterType="gr02DTO" resultType="HashMap">
+		SELECT
+			sw_id,
+			inst_gb AS gbn_code,
+			inst_cd AS plant_code_char,
+			sw_class,
+			sw_name,
+			TO_CHAR(purchase_dt,'YYYYMMDD') AS purchase_date,
+			TO_CHAR(install_dt,'YYYYMMDD') AS install_date,
+			install_system,
+			install_quantity,
+			license_type,
+			license_key,
+			license_term,
+			note,
+			TO_CHAR(ins_date,'YYYY/MM/DD HH24:MI:SS') AS ins_date,
+			TO_CHAR(upd_date,'YYYY/MM/DD HH24:MI:SS') AS upd_date
+		FROM
+			RGIOS.t_software_info
+		WHERE
+			sw_id = #{sw_id}
+	</select>
+
+	<insert id="insertGr02" parameterType="gr02DTO">
+		INSERT
+			INTO RGIOS.t_software_info
+		SELECT
+			(SELECT NVL(MAX(sw_id),0) + 1 FROM RGIOS.t_software_info) AS sw_id,
+			#{gbn_code},
+			#{plant_code_char},
+			#{sw_class},
+			#{sw_name},
+			TO_DATE(#{purchase_date}, 'YYYYMMDD'),
+			TO_DATE(#{install_date}, 'YYYYMMDD'),
+			#{install_system},
+			TRANSLATE(#{install_quantity}, '0123456789'||#{install_quantity}, '0123456789'),
+			#{license_type},
+			#{license_key},
+			#{license_term},
+			#{note},
+			SYSDATE,
+			NULL
+		FROM
+			DUAL
+	</insert>
+
+	<update id="updateGr02" parameterType="gr02DTO">
+		UPDATE
+			RGIOS.t_software_info
+		SET
+			inst_gb				= #{gbn_code},
+			inst_cd				= #{plant_code_char},
+			sw_class			= #{sw_class},
+			sw_name				= #{sw_name},
+			purchase_dt			= TO_DATE(#{purchase_date}, 'YYYYMMDD'),
+			install_dt			= TO_DATE(#{install_date}, 'YYYYMMDD'),
+			install_system		= #{install_system},
+			install_quantity	= TRANSLATE(#{install_quantity}, '0123456789'||#{install_quantity}, '0123456789'),
+			license_type		= #{license_type},
+			license_key			= #{license_key},
+			license_term		= #{license_term},
+			note				= #{note},
+			upd_date			= SYSDATE
+		WHERE
+			sw_id				= #{sw_id}
+	</update>
+
+	<delete id="deleteGr02" parameterType="gr02DTO">
+		DELETE
+		FROM 
+			RGIOS.t_software_info
+		WHERE
+			sw_id = #{sw_id}
+	</delete>
+
+	<select id="selectGr0202List" parameterType="or.kwater.gios.gr.dto.Gr0202DTO" resultType="or.kwater.gios.gr.dto.Gr0202DTO">
+		SELECT
+			TO_CHAR(TO_DATE(lics_ymd, 'YYYYMMDD'), 'YYYY/MM/DD') AS lics_ymd,
+			mac_addr,
+			lics_issu,
+			ins_usr,
+			req_usr,
+			svr_nm	AS svr_name,
+			prj_nm	AS prj_name,
+			cpn_nm	AS cpn_name
+		FROM
+			RGIOS.t_gios_license
+		WHERE
+			lics_ymd BETWEEN #{searchFromDate} AND #{searchToDate}
+		<if test="searchPrjName != null and searchPrjName != ''">
+			AND prj_nm LIKE replace(replace(#{searchPrjName}, '*', '%'), '?', '_')
+		</if>
+		<if test="searchSvrName != null and searchSvrName != ''">
+			AND svr_nm LIKE replace(replace(#{searchSvrName}, '*', '%'), '?', '_')
+		</if>
+		ORDER BY
+			prj_name,
+			svr_name
+	</select>
+
+	<insert id="insertGr0202" parameterType="or.kwater.gios.gr.dto.Gr0202DTO">
+		INSERT INTO
+			RGIOS.t_gios_license
+		VALUES (
+			#{lics_issu},
+			REPLACE(#{mac_addr}, ':', '-'),
+			#{prj_name},
+			#{svr_name},
+			#{req_usr},
+			#{cpn_name},
+			TO_CHAR(SYSDATE, 'YYYYMMDD'),
+			#{ins_usr},
+			''
+		)
+	</insert>
+</mapper>

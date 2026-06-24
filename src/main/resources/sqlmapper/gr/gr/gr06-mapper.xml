@@ -1,0 +1,407 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr06.mapper.Gr06Mapper">
+	<select id="selectGr060100List" parameterType="gr06DTO" resultType="gr06DTO">
+		SELECT
+			CASE
+				WHEN b.name IS NOT NULL THEN b.name
+				ELSE
+					(CASE
+						WHEN SUBSTR(RTRIM(d.name), -1) = '보'	THEN '소수력'
+						WHEN SUBSTR(RTRIM(d.name), -3) = '소수력' THEN '소수력'
+						WHEN SUBSTR(RTRIM(d.name), -2) = '수력'	THEN '대수력'
+						WHEN SUBSTR(RTRIM(d.name), -2) = '풍력'	THEN '풍력'
+						WHEN SUBSTR(RTRIM(d.name), -3) = '태양광' THEN '태양광'
+						WHEN INSTR(RTRIM(d.name), '태양광') > 0	THEN '태양광'
+					END)
+			END AS "perspot",
+			CASE
+				WHEN RTRIM(c.name) IS NOT NULL THEN c.name
+				ELSE
+					(CASE
+						WHEN INSTR(RTRIM(d.name), '대청') > 0		THEN '대청관리단'
+						WHEN SUBSTR(RTRIM(d.name), -1) = '보'	THEN '16개 보 소수력'
+					END)
+			END AS "group",
+			d.name AS "plant",
+			a.name AS "meter",
+			a.protocoltype AS "method",
+			x.sido AS "region",
+			a.grade AS "level",
+			a.model AS "model",
+			DECODE(a.ismaster, 1, '주계량기', '비교계량기') AS "division"
+		FROM
+			[DBSCHEMA].mi_energymeter a
+		LEFT OUTER
+		JOIN (
+			SELECT
+				*
+			FROM
+				[DBSCHEMA].t_g20001_k
+			WHERE
+				ymd = TO_CHAR(SYSDATE - 1,'yyyymmdd')
+			) b
+		ON REPLACE(a.id, 'C') = b.curmeterid
+		AND a.powergeneratorid = b.powergeneratorid
+		LEFT OUTER
+		JOIN [DBSCHEMA].mi_powerstation c
+			ON b.powerstationid = c.id
+		LEFT OUTER
+		JOIN [DBSCHEMA].mi_powergenerator d
+			ON a.powergeneratorid = d.id
+		LEFT OUTER
+		JOIN (
+			SELECT
+				zipcode,
+				MAX(sido) AS sido
+			FROM
+				[DBSCHEMA].post
+			GROUP BY
+				zipcode
+			) x
+		ON c.postno = x.zipcode
+		WHERE 1=1
+		<if test="searchPerspot != null and searchPerspot != ''">
+			AND b.name = #{searchPerspot}
+		</if>
+		<if test="searchGroup != null and searchGroup != ''">
+			AND c.name LIKE replace(replace(UPPER(#{searchGroup}), '*', '%'), '?', '_')
+		</if>
+		<if test="searchPlant != null and searchPlant != ''">
+			AND d.name LIKE replace(replace(UPPER(#{searchPlant}), '*', '%'), '?', '_')
+		</if>
+		<if test="searchMethod != null and searchMethod != ''">
+			AND a.protocoltype = #{searchMethod}
+		</if>
+		<if test="searchRegion != null and searchRegion != ''">
+			AND x.sido = #{searchRegion}
+		</if>
+		<if test="searchLevel != null and searchLevel != ''">
+			AND a.grade = #{searchLevel}
+		</if>
+		<if test="searchModel != null and searchModel != ''">
+			AND a.model = #{searchModel}
+		</if>
+		<if test="searchDivision != null and searchDivision != ''">
+			AND DECODE(a.ismaster, 1, '주계량기', '비교계량기') = #{searchDivision}
+		</if>
+		ORDER BY
+			1,2,3,4
+	</select>
+
+	<select id="selectGr060200List" parameterType="gr06DTO" resultType="gr06DTO">
+		SELECT
+			CASE
+				WHEN b.name IS NOT NULL THEN b.name
+				ELSE
+					(CASE
+						WHEN SUBSTR(RTRIM(d.name), -1) = '보'	THEN '소수력'
+						WHEN SUBSTR(RTRIM(d.name), -3) = '소수력' THEN '소수력'
+						WHEN SUBSTR(RTRIM(d.name), -2) = '수력'	THEN '대수력'
+						WHEN SUBSTR(RTRIM(d.name), -2) = '풍력'	THEN '풍력'
+						WHEN SUBSTR(RTRIM(d.name), -3) = '태양광'	THEN '태양광'
+						WHEN INSTR(RTRIM(d.name), '태양광') > 0	THEN '태양광'
+					END)
+			END AS "perspot",
+			CASE
+				WHEN RTRIM(c.name) IS NOT NULL THEN c.name
+				ELSE
+					(CASE
+						WHEN INSTR(RTRIM(d.name), '대청') > 0 	THEN '대청관리단'
+						WHEN SUBSTR(RTRIM(d.name), -1) = '보' 	THEN '16개 보 소수력'
+					END)
+			END AS "group",
+			d.name || '-' || DECODE(a.ismaster, 1, '주', '비교') AS "plant",
+			e.portno,
+			e.telno,
+			TO_CHAR(TO_DATE(e.installdate,'YYYY-MM-DD HH24:MI:SS'),'YYYY-MM-DD HH24:MI:SS') AS installdate
+		FROM
+			[DBSCHEMA].mi_energymeter a
+		LEFT OUTER
+		JOIN (
+			SELECT
+				*
+			FROM
+				[DBSCHEMA].t_g20001_k
+			WHERE
+				ymd = TO_CHAR(SYSDATE, 'yyyymmdd')
+			) b
+		ON REPLACE(a.id, 'C') = b.curmeterid
+		AND a.powergeneratorid = b.powergeneratorid
+		LEFT OUTER
+		JOIN [DBSCHEMA].mi_powerstation c
+		ON b.powerstationid = c.id
+		LEFT OUTER
+		JOIN [DBSCHEMA].mi_powergenerator d
+		ON a.powergeneratorid = d.id
+		LEFT OUTER
+		JOIN [DBSCHEMA].mi_modem e
+		ON a.modemid = e.id
+		WHERE 1=1
+		<if test="searchPerspot != null and searchPerspot != ''">
+			AND b.name = #{searchPerspot}
+		</if>
+		<if test="searchGroup != null and searchGroup != ''">
+			AND c.name LIKE replace(replace(UPPER(#{searchGroup}), '*', '%'), '?', '_')
+		</if>
+		<if test="searchPlant != null and searchPlant != ''">
+			AND d.name LIKE replace(replace(UPPER(#{searchPlant}), '*', '%'), '?', '_')
+		</if>
+		ORDER BY
+			1,2,
+			d.name,
+			a.ismaster DESC,
+			4
+	</select>
+	
+	<select id="selectGroupList" parameterType="gr06DTO" resultType="gr06DTO">
+		SELECT
+			DISTINCT powerstationname AS "group"
+		FROM
+			[DBSCHEMA].t_g20001_k
+		WHERE
+			ymd = (SELECT MAX(ymd) FROM [DBSCHEMA].t_g20001_k)
+			AND powerstationname IS NOT NULL
+			AND name = #{searchPerspot}
+	</select>
+	
+	<select id="selectPlantList" parameterType="gr06DTO" resultType="gr06DTO">
+		SELECT
+			DISTINCT powergeneratorname AS "plant"
+		FROM
+			[DBSCHEMA].t_g20001_k
+		WHERE
+			ymd = (SELECT MAX(ymd) FROM [DBSCHEMA].t_g20001_k)
+			AND name = #{searchPerspot}
+			AND powerstationname = #{searchGroup}
+	</select>
+
+	<select id="selectCategoryList" parameterType="gr06DTO" resultType="gr06DTO">
+		SELECT
+			DISTINCT metername AS "name",
+			meterid
+		FROM
+			[DBSCHEMA].t_g20001_k
+		WHERE
+			ymd = (SELECT MAX(ymd) FROM [DBSCHEMA].t_g20001_k)
+			AND name = #{searchPerspot}
+			AND powerstationname = #{searchGroup}
+			AND powergeneratorname = #{searchPlant}
+		ORDER BY
+			1
+	</select>
+
+	<select id="selectGr060300List" parameterType="gr06DTO" resultType="gr06DTO">
+		SELECT
+		<if test="searchType == 3">
+			DECODE(yyyymmdd, '합	계', yyyymmdd, '평	균', yyyymmdd, TO_CHAR(TO_DATE(yyyymmdd), 'YYYY-MM')) AS yyyymmdd,
+		</if>
+		<if test="searchType != 3">
+			DECODE(yyyymmdd, '합	계', yyyymmdd, '평	균', yyyymmdd, TO_CHAR(TO_DATE(yyyymmdd), 'YYYY-MM-DD')) AS yyyymmdd,
+		</if>
+			hh,
+		<if test="searchType == 1">
+			DECODE(REPLACE(HH,CHR(32)),'합계','',TO_CHAR(pfactor_value,'FM9,999,999,999,990.90')) AS pfactor_value,
+			flag,
+		</if>
+		<if test="searchType != 1">
+			'' AS pfactor_value,
+			'-' AS flag,
+		</if>
+			TO_CHAR(ch1_value,'FM9,999,999,999,990') AS ch1_value,
+			TO_CHAR(ch2_value,'FM9,999,999,999,990') AS ch2_value,
+			TO_CHAR(ch3_value,'FM9,999,999,999,990') AS ch3_value,
+			TO_CHAR(ch4_value,'FM9,999,999,999,990') AS ch4_value,
+			TO_CHAR(ch5_value,'FM9,999,999,999,990') AS ch5_value,
+			TO_CHAR(ch6_value,'FM9,999,999,999,990') AS ch6_value,
+			TO_CHAR(forward_value/1000,'FM9,999,999,999,990.990') AS forward_value,
+			TO_CHAR(reverse_value/1000,'FM9,999,999,999,990.990') AS reverse_value
+		FROM
+			(
+			SELECT
+			<if test="searchType == 1">
+				yyyymmdd,
+				LPAD(HH+1, 2, '0') AS hh,
+				MAX(NVL(pfactor_00,0)) AS pfactor_value,
+				CASE WHEN MAX(ch1_00) IS NULL THEN '' ELSE '정상' END AS flag,
+			</if>
+			<if test="searchType == 2">
+				yyyymmdd,
+				NULL AS hh,
+				MAX(NVL(pfactor_00,0)) AS pfactor_value,
+				'-' AS flag,
+			</if>
+			<if test="searchType == 3">
+				SUBSTR(yyyymmdd, 1, 6)||'01' AS yyyymmdd,
+				NULL AS hh,
+				'-' AS pfactor_value,
+				'-' AS flag,
+			</if>
+				SUM(NVL(ch1_00,0) + NVL(ch1_05,0) + NVL(ch1_10,0) + NVL(ch1_15,0) + NVL(ch1_20,0) + NVL(ch1_25,0) + NVL(ch1_30,0) + NVL(ch1_35,0) + NVL(ch1_40,0) + NVL(ch1_45,0) + NVL(ch1_50,0) + NVL(ch1_55,0)) AS ch1_value,
+				SUM(NVL(ch2_00,0) + NVL(ch2_05,0) + NVL(ch2_10,0) + NVL(ch2_15,0) + NVL(ch2_20,0) + NVL(ch2_25,0) + NVL(ch2_30,0) + NVL(ch2_35,0) + NVL(ch2_40,0) + NVL(ch2_45,0) + NVL(ch2_50,0) + NVL(ch2_55,0)) AS ch2_value,
+				SUM(NVL(ch3_00,0) + NVL(ch3_05,0) + NVL(ch3_10,0) + NVL(ch3_15,0) + NVL(ch3_20,0) + NVL(ch3_25,0) + NVL(ch3_30,0) + NVL(ch3_35,0) + NVL(ch3_40,0) + NVL(ch3_45,0) + NVL(ch3_50,0) + NVL(ch3_55,0)) AS ch3_value,
+				SUM(NVL(ch4_00,0) + NVL(ch4_05,0) + NVL(ch4_10,0) + NVL(ch4_15,0) + NVL(ch4_20,0) + NVL(ch4_25,0) + NVL(ch4_30,0) + NVL(ch4_35,0) + NVL(ch4_40,0) + NVL(ch4_45,0) + NVL(ch4_50,0) + NVL(ch4_55,0)) AS ch4_value,
+				SUM(NVL(ch5_00,0) + NVL(ch5_05,0) + NVL(ch5_10,0) + NVL(ch5_15,0) + NVL(ch5_20,0) + NVL(ch5_25,0) + NVL(ch5_30,0) + NVL(ch5_35,0) + NVL(ch5_40,0) + NVL(ch5_45,0) + NVL(ch5_50,0) + NVL(ch5_55,0)) AS ch5_value,
+				SUM(NVL(ch6_00,0) + NVL(ch6_05,0) + NVL(ch6_10,0) + NVL(ch6_15,0) + NVL(ch6_20,0) + NVL(ch6_25,0) + NVL(ch6_30,0) + NVL(ch6_35,0) + NVL(ch6_40,0) + NVL(ch6_45,0) + NVL(ch6_50,0) + NVL(ch6_55,0)) AS ch6_value,
+				SUM(NVL(forwardvalue_00,0) + NVL(forwardvalue_05,0) + NVL(forwardvalue_10,0) + NVL(forwardvalue_15,0) + NVL(forwardvalue_20,0) + NVL(forwardvalue_25,0) + NVL(forwardvalue_30,0) + NVL(forwardvalue_35,0) + NVL(forwardvalue_40,0) + NVL(forwardvalue_45,0) + NVL(forwardvalue_50,0) + NVL(forwardvalue_55,0)) AS forward_value,
+				SUM(NVL(reversevalue_00,0) + NVL(reversevalue_05,0) + NVL(reversevalue_10,0) + NVL(reversevalue_15,0) + NVL(reversevalue_20,0) + NVL(reversevalue_25,0) + NVL(reversevalue_30,0) + NVL(reversevalue_35,0) + NVL(reversevalue_40,0) + NVL(reversevalue_45,0) + NVL(reversevalue_50,0) + NVL(reversevalue_55,0)) AS reverse_value
+			FROM
+				[DBSCHEMA].lp_em
+			WHERE 1=1
+				AND meterid = #{searchMeterId}
+			<if test="searchType == 1">
+				AND (yyyymmdd BETWEEN #{searchFromDate} AND #{searchToDate})
+			GROUP BY
+				yyyymmdd,
+				hh
+			</if>
+			<if test="searchType == 2">
+				AND (yyyymmdd BETWEEN #{searchFromDate} AND #{searchToDate})
+			GROUP BY
+				yyyymmdd
+			</if>
+			<if test="searchType == 3">
+				AND (yyyymmdd BETWEEN SUBSTR(#{searchFromDate}, 1, 6)||'01' AND SUBSTR(#{searchToDate}, 1, 6)||'31')
+			GROUP BY
+				SUBSTR(yyyymmdd, 1, 6)
+			</if>
+			UNION
+			
+			SELECT
+			<if test="searchType == 1">
+				yyyymmdd,
+				'합	계'	AS hh,
+				0.0 AS pfactor_value,
+			</if>
+			<if test="searchType == 2">
+				'합	계'	AS yyyymmdd,
+				NULL AS hh,
+				0.0 AS pfactor_value,
+			</if>
+			<if test="searchType == 3">
+				'합	계'	AS yyyymmdd,
+				NULL AS hh,
+				'-' AS pfactor_value,
+			</if>
+				'-' AS flag,
+				SUM(NVL(ch1_00,0) + NVL(ch1_05,0) + NVL(ch1_10,0) + NVL(ch1_15,0) + NVL(ch1_20,0) + NVL(ch1_25,0) + NVL(ch1_30,0) + NVL(ch1_35,0) + NVL(ch1_40,0) + NVL(ch1_45,0) + NVL(ch1_50,0) + NVL(ch1_55,0)) AS ch1_value,
+				SUM(NVL(ch2_00,0) + NVL(ch2_05,0) + NVL(ch2_10,0) + NVL(ch2_15,0) + NVL(ch2_20,0) + NVL(ch2_25,0) + NVL(ch2_30,0) + NVL(ch2_35,0) + NVL(ch2_40,0) + NVL(ch2_45,0) + NVL(ch2_50,0) + NVL(ch2_55,0)) AS ch2_value,
+				SUM(NVL(ch3_00,0) + NVL(ch3_05,0) + NVL(ch3_10,0) + NVL(ch3_15,0) + NVL(ch3_20,0) + NVL(ch3_25,0) + NVL(ch3_30,0) + NVL(ch3_35,0) + NVL(ch3_40,0) + NVL(ch3_45,0) + NVL(ch3_50,0) + NVL(ch3_55,0)) AS ch3_value,
+				SUM(NVL(ch4_00,0) + NVL(ch4_05,0) + NVL(ch4_10,0) + NVL(ch4_15,0) + NVL(ch4_20,0) + NVL(ch4_25,0) + NVL(ch4_30,0) + NVL(ch4_35,0) + NVL(ch4_40,0) + NVL(ch4_45,0) + NVL(ch4_50,0) + NVL(ch4_55,0)) AS ch4_value,
+				SUM(NVL(ch5_00,0) + NVL(ch5_05,0) + NVL(ch5_10,0) + NVL(ch5_15,0) + NVL(ch5_20,0) + NVL(ch5_25,0) + NVL(ch5_30,0) + NVL(ch5_35,0) + NVL(ch5_40,0) + NVL(ch5_45,0) + NVL(ch5_50,0) + NVL(ch5_55,0)) AS ch5_value,
+				SUM(NVL(ch6_00,0) + NVL(ch6_05,0) + NVL(ch6_10,0) + NVL(ch6_15,0) + NVL(ch6_20,0) + NVL(ch6_25,0) + NVL(ch6_30,0) + NVL(ch6_35,0) + NVL(ch6_40,0) + NVL(ch6_45,0) + NVL(ch6_50,0) + NVL(ch6_55,0)) AS ch6_value,
+				SUM(NVL(forwardvalue_00,0) + NVL(forwardvalue_05,0) + NVL(forwardvalue_10,0) + NVL(forwardvalue_15,0) + NVL(forwardvalue_20,0) + NVL(forwardvalue_25,0) + NVL(forwardvalue_30,0) + NVL(forwardvalue_35,0) + NVL(forwardvalue_40,0) + NVL(forwardvalue_45,0) + NVL(forwardvalue_50,0) + NVL(forwardvalue_55,0)) AS forward_value,
+				SUM(NVL(reversevalue_00,0) + NVL(reversevalue_05,0) + NVL(reversevalue_10,0) + NVL(reversevalue_15,0) + NVL(reversevalue_20,0) + NVL(reversevalue_25,0) + NVL(reversevalue_30,0) + NVL(reversevalue_35,0) + NVL(reversevalue_40,0) + NVL(reversevalue_45,0) + NVL(reversevalue_50,0) + NVL(reversevalue_55,0)) AS reverse_value
+			FROM
+				[DBSCHEMA].lp_em
+			WHERE 1=1
+				AND meterid = #{searchMeterId}
+			<if test="searchType == 1">
+				AND yyyymmdd BETWEEN #{searchFromDate} AND #{searchToDate}
+			GROUP BY
+				yyyymmdd
+			</if>
+			<if test="searchType == 2">
+				AND yyyymmdd BETWEEN #{searchFromDate} AND #{searchToDate}
+			</if>
+			<if test="searchType == 3">
+				AND yyyymmdd BETWEEN SUBSTR(#{searchFromDate}, 1, 6)||'01' AND SUBSTR(#{searchToDate}, 1, 6)||'01'
+			</if>
+			UNION
+			SELECT
+			<if test="searchType == 1">
+				yyyymmdd,
+				'평	균' AS hh,
+				AVG(NVL(pfactor_00,0)) AS pfactor_value,
+				'-' AS flag,
+				AVG(NVL(ch1_00,0) + NVL(ch1_05,0) + NVL(ch1_10,0) + NVL(ch1_15,0) + NVL(ch1_20,0) + NVL(ch1_25,0) + NVL(ch1_30,0) + NVL(ch1_35,0) + NVL(ch1_40,0) + NVL(ch1_45,0) + NVL(ch1_50,0) + NVL(ch1_55,0)) AS ch1_value,
+				AVG(NVL(ch2_00,0) + NVL(ch2_05,0) + NVL(ch2_10,0) + NVL(ch2_15,0) + NVL(ch2_20,0) + NVL(ch2_25,0) + NVL(ch2_30,0) + NVL(ch2_35,0) + NVL(ch2_40,0) + NVL(ch2_45,0) + NVL(ch2_50,0) + NVL(ch2_55,0)) AS ch2_value,
+				AVG(NVL(ch3_00,0) + NVL(ch3_05,0) + NVL(ch3_10,0) + NVL(ch3_15,0) + NVL(ch3_20,0) + NVL(ch3_25,0) + NVL(ch3_30,0) + NVL(ch3_35,0) + NVL(ch3_40,0) + NVL(ch3_45,0) + NVL(ch3_50,0) + NVL(ch3_55,0)) AS ch3_value,
+				AVG(NVL(ch4_00,0) + NVL(ch4_05,0) + NVL(ch4_10,0) + NVL(ch4_15,0) + NVL(ch4_20,0) + NVL(ch4_25,0) + NVL(ch4_30,0) + NVL(ch4_35,0) + NVL(ch4_40,0) + NVL(ch4_45,0) + NVL(ch4_50,0) + NVL(ch4_55,0)) AS ch4_value,
+				AVG(NVL(ch5_00,0) + NVL(ch5_05,0) + NVL(ch5_10,0) + NVL(ch5_15,0) + NVL(ch5_20,0) + NVL(ch5_25,0) + NVL(ch5_30,0) + NVL(ch5_35,0) + NVL(ch5_40,0) + NVL(ch5_45,0) + NVL(ch5_50,0) + NVL(ch5_55,0)) AS ch5_value,
+				AVG(NVL(ch6_00,0) + NVL(ch6_05,0) + NVL(ch6_10,0) + NVL(ch6_15,0) + NVL(ch6_20,0) + NVL(ch6_25,0) + NVL(ch6_30,0) + NVL(ch6_35,0) + NVL(ch6_40,0) + NVL(ch6_45,0) + NVL(ch6_50,0) + NVL(ch6_55,0)) AS ch6_value,
+				AVG(NVL(forwardvalue_00,0) + NVL(forwardvalue_05,0) + NVL(forwardvalue_10,0) + NVL(forwardvalue_15,0) + NVL(forwardvalue_20,0) + NVL(forwardvalue_25,0) + NVL(forwardvalue_30,0) + NVL(forwardvalue_35,0) + NVL(forwardvalue_40,0) + NVL(forwardvalue_45,0) + NVL(forwardvalue_50,0) + NVL(forwardvalue_55,0)) AS forward_value,
+				AVG(NVL(reversevalue_00,0) + NVL(reversevalue_05,0) + NVL(reversevalue_10,0) + NVL(reversevalue_15,0) + NVL(reversevalue_20,0) + NVL(reversevalue_25,0) + NVL(reversevalue_30,0) + NVL(reversevalue_35,0) + NVL(reversevalue_40,0) + NVL(reversevalue_45,0) + NVL(reversevalue_50,0) + NVL(reversevalue_55,0)) AS reverse_value
+			FROM
+				[DBSCHEMA].lp_em
+			WHERE
+				yyyymmdd BETWEEN #{searchFromDate} AND #{searchToDate}
+				AND meterid = #{searchMeterId}
+			GROUP BY
+				yyyymmdd
+			</if>
+			<if test="searchType == 2">
+				'평	균' AS yyyymmdd,
+				NULL AS hh,
+				0.0 AS pfactor_value,
+				'-' AS flag,
+				AVG(ch1_value) AS ch1_value,
+				AVG(ch2_value) AS ch2_value,
+				AVG(ch3_value) AS ch3_value,
+				AVG(ch4_value) AS ch4_value,
+				AVG(ch5_value) AS ch5_value,
+				AVG(ch6_value) AS ch6_value,
+				AVG(forward_value) AS forward_value,
+				AVG(reverse_value) AS reverse_value
+			FROM
+				(
+				SELECT
+					yyyymmdd,
+					SUM(NVL(ch1_00,0) + NVL(ch1_05,0) + NVL(ch1_10,0) + NVL(ch1_15,0) + NVL(ch1_20,0) + NVL(ch1_25,0) + NVL(ch1_30,0) + NVL(ch1_35,0) + NVL(ch1_40,0) + NVL(ch1_45,0) + NVL(ch1_50,0) + NVL(ch1_55,0)) AS ch1_value,
+					SUM(NVL(ch2_00,0) + NVL(ch2_05,0) + NVL(ch2_10,0) + NVL(ch2_15,0) + NVL(ch2_20,0) + NVL(ch2_25,0) + NVL(ch2_30,0) + NVL(ch2_35,0) + NVL(ch2_40,0) + NVL(ch2_45,0) + NVL(ch2_50,0) + NVL(ch2_55,0)) AS ch2_value,
+					SUM(NVL(ch3_00,0) + NVL(ch3_05,0) + NVL(ch3_10,0) + NVL(ch3_15,0) + NVL(ch3_20,0) + NVL(ch3_25,0) + NVL(ch3_30,0) + NVL(ch3_35,0) + NVL(ch3_40,0) + NVL(ch3_45,0) + NVL(ch3_50,0) + NVL(ch3_55,0)) AS ch3_value,
+					SUM(NVL(ch4_00,0) + NVL(ch4_05,0) + NVL(ch4_10,0) + NVL(ch4_15,0) + NVL(ch4_20,0) + NVL(ch4_25,0) + NVL(ch4_30,0) + NVL(ch4_35,0) + NVL(ch4_40,0) + NVL(ch4_45,0) + NVL(ch4_50,0) + NVL(ch4_55,0)) AS ch4_value,
+					SUM(NVL(ch5_00,0) + NVL(ch5_05,0) + NVL(ch5_10,0) + NVL(ch5_15,0) + NVL(ch5_20,0) + NVL(ch5_25,0) + NVL(ch5_30,0) + NVL(ch5_35,0) + NVL(ch5_40,0) + NVL(ch5_45,0) + NVL(ch5_50,0) + NVL(ch5_55,0)) AS ch5_value,
+					SUM(NVL(ch6_00,0) + NVL(ch6_05,0) + NVL(ch6_10,0) + NVL(ch6_15,0) + NVL(ch6_20,0) + NVL(ch6_25,0) + NVL(ch6_30,0) + NVL(ch6_35,0) + NVL(ch6_40,0) + NVL(ch6_45,0) + NVL(ch6_50,0) + NVL(ch6_55,0)) AS ch6_value,
+					SUM(NVL(forwardvalue_00,0) + NVL(forwardvalue_05,0) + NVL(forwardvalue_10,0) + NVL(forwardvalue_15,0) + NVL(forwardvalue_20,0) + NVL(forwardvalue_25,0) + NVL(forwardvalue_30,0) + NVL(forwardvalue_35,0) + NVL(forwardvalue_40,0) + NVL(forwardvalue_45,0) + NVL(forwardvalue_50,0) + NVL(forwardvalue_55,0)) AS forward_value,
+					SUM(NVL(reversevalue_00,0) + NVL(reversevalue_05,0) + NVL(reversevalue_10,0) + NVL(reversevalue_15,0) + NVL(reversevalue_20,0) + NVL(reversevalue_25,0) + NVL(reversevalue_30,0) + NVL(reversevalue_35,0) + NVL(reversevalue_40,0) + NVL(reversevalue_45,0) + NVL(reversevalue_50,0) + NVL(reversevalue_55,0)) AS reverse_value,
+					SUM(NVL(pfactor_00,0)) AS pfactor_value
+				FROM
+					[DBSCHEMA].lp_em
+				WHERE
+					yyyymmdd BETWEEN #{searchFromDate} AND #{searchToDate}
+					AND meterid = #{searchMeterId}
+				GROUP BY
+					yyyymmdd
+				)
+			</if>
+			<if test="searchType == 3">
+				'평	균' AS yyyymmdd,
+				NULL AS hh,
+				'-' AS pfactor_value,
+				'-' AS flag,
+				AVG(ch1_value) AS ch1_value,
+				AVG(ch2_value) AS ch2_value,
+				AVG(ch3_value) AS ch3_value,
+				AVG(ch4_value) AS ch4_value,
+				AVG(ch5_value) AS ch5_value,
+				AVG(ch6_value) AS ch6_value,
+				AVG(forward_value) AS forward_value,
+				AVG(reverse_value) AS reverse_value
+			FROM
+				(
+				SELECT
+					SUBSTR(yyyymmdd, 1, 6) AS yyyymmdd,
+					SUM(NVL(ch1_00,0) + NVL(ch1_05,0) + NVL(ch1_10,0) + NVL(ch1_15,0) + NVL(ch1_20,0) + NVL(ch1_25,0) + NVL(ch1_30,0) + NVL(ch1_35,0) + NVL(ch1_40,0) + NVL(ch1_45,0) + NVL(ch1_50,0) + NVL(ch1_55,0)) as ch1_value,
+					SUM(NVL(ch2_00,0) + NVL(ch2_05,0) + NVL(ch2_10,0) + NVL(ch2_15,0) + NVL(ch2_20,0) + NVL(ch2_25,0) + NVL(ch2_30,0) + NVL(ch2_35,0) + NVL(ch2_40,0) + NVL(ch2_45,0) + NVL(ch2_50,0) + NVL(ch2_55,0)) as ch2_value,
+					SUM(NVL(ch3_00,0) + NVL(ch3_05,0) + NVL(ch3_10,0) + NVL(ch3_15,0) + NVL(ch3_20,0) + NVL(ch3_25,0) + NVL(ch3_30,0) + NVL(ch3_35,0) + NVL(ch3_40,0) + NVL(ch3_45,0) + NVL(ch3_50,0) + NVL(ch3_55,0)) as ch3_value,
+					SUM(NVL(ch4_00,0) + NVL(ch4_05,0) + NVL(ch4_10,0) + NVL(ch4_15,0) + NVL(ch4_20,0) + NVL(ch4_25,0) + NVL(ch4_30,0) + NVL(ch4_35,0) + NVL(ch4_40,0) + NVL(ch4_45,0) + NVL(ch4_50,0) + NVL(ch4_55,0)) as ch4_value,
+					SUM(NVL(ch5_00,0) + NVL(ch5_05,0) + NVL(ch5_10,0) + NVL(ch5_15,0) + NVL(ch5_20,0) + NVL(ch5_25,0) + NVL(ch5_30,0) + NVL(ch5_35,0) + NVL(ch5_40,0) + NVL(ch5_45,0) + NVL(ch5_50,0) + NVL(ch5_55,0)) as ch5_value,
+					SUM(NVL(ch6_00,0) + NVL(ch6_05,0) + NVL(ch6_10,0) + NVL(ch6_15,0) + NVL(ch6_20,0) + NVL(ch6_25,0) + NVL(ch6_30,0) + NVL(ch6_35,0) + NVL(ch6_40,0) + NVL(ch6_45,0) + NVL(ch6_50,0) + NVL(ch6_55,0)) as ch6_value,
+					SUM(NVL(forwardvalue_00,0) + NVL(forwardvalue_05,0) + NVL(forwardvalue_10,0) + NVL(forwardvalue_15,0) + NVL(forwardvalue_20,0) + NVL(forwardvalue_25,0) + NVL(forwardvalue_30,0) + NVL(forwardvalue_35,0) + NVL(forwardvalue_40,0) + NVL(forwardvalue_45,0) + NVL(forwardvalue_50,0) + NVL(forwardvalue_55,0)) as forward_value,
+					SUM(NVL(reversevalue_00,0) + NVL(reversevalue_05,0) + NVL(reversevalue_10,0) + NVL(reversevalue_15,0) + NVL(reversevalue_20,0) + NVL(reversevalue_25,0) + NVL(reversevalue_30,0) + NVL(reversevalue_35,0) + NVL(reversevalue_40,0) + NVL(reversevalue_45,0) + NVL(reversevalue_50,0) + NVL(reversevalue_55,0)) as reverse_value,
+					SUM(NVL(pfactor_00,0)) as pfactor_value
+				FROM
+					[DBSCHEMA].lp_em
+				WHERE
+					yyyymmdd BETWEEN SUBSTR(#{searchFromDate}, 1, 6)||'01' AND SUBSTR(#{searchToDate}, 1, 6)||'31'
+					AND meterid = #{searchMeterId}
+				GROUP BY
+					SUBSTR(yyyymmdd, 1, 6)
+				)
+			</if>
+			)
+		ORDER BY
+			1,2
+	</select>
+</mapper>

@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="armList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="no" name="NUM" dataType="text"></w2:column>
+						<w2:column id="date_last" name="일시" dataType="text"></w2:column>
+						<w2:column id="tag_no" name="태그명" dataType="text"></w2:column>
+						<w2:column id="state" name="상태" dataType="text"></w2:column>
+						<w2:column id="msg" name="메세지" dataType="text"></w2:column>
+						<w2:column id="value" name="값" dataType="text"></w2:column>
+						<w2:column id="priority" name="우선순위" dataType="text"></w2:column>
+						<w2:column id="type" name="속성" dataType="text"></w2:column>
+						<w2:column id="reason" name="알람원인" dataType="text"></w2:column>
+						<w2:column id="action" name="조치결과" dataType="text"></w2:column>
+						<w2:column id="totalCount" name="총게시물개수" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="excelList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="no" name="NUM" dataType="text"></w2:column>
+						<w2:column id="date_last" name="일시" dataType="text"></w2:column>
+						<w2:column id="tag_no" name="태그명" dataType="text"></w2:column>
+						<w2:column id="state" name="상태" dataType="text"></w2:column>
+						<w2:column id="msg" name="메세지" dataType="text"></w2:column>
+						<w2:column id="value" name="값" dataType="text"></w2:column>
+						<w2:column id="priority" name="우선순위" dataType="text"></w2:column>
+						<w2:column id="type" name="속성" dataType="text"></w2:column>
+						<w2:column id="reason" name="알람원인" dataType="text"></w2:column>
+						<w2:column id="action" name="조치결과" dataType="text"></w2:column>
+						<w2:column id="tatalCount" name="총게시물수" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap id="upsertData" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="date_last" name="일시" dataType="text"></w2:key>
+						<w2:key id="tag_no" name="태그명" dataType="text"></w2:key>
+						<w2:key id="reason" name="알람원인" dataType="text"></w2:key>
+						<w2:key id="action" name="조치결과" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.radGbnVal = "";
+	scwin.fromVal = "";
+	scwin.toVal = "";
+	scwin.tagNameVal = "";
+	scwin.stateVal = "";
+	scwin.msgVal = "";
+	scwin.high = "";
+	scwin.mid = "";
+	scwin.low = "";
+	scwin.delOk = "";
+	scwin.pageNo = "";
+	scwin.sortVal = "";
+	scwin.damlistVal = "";
+	scwin.searchTypeVal = "";
+	scwin.pagePerPage = 10; // 페이지 항목수
+	scwin.rowPerPage = 25; // 표시 게시물 수
+
+	scwin.onpageload = function() {
+		//체크박스 설정
+		radGbn.click(0);
+		rankGbn.click(0);
+		rankGbn.click(1);
+		rankGbn.click(2);
+		rankGbn.oldValueForIE[0] = true;
+		rankGbn.oldValueForIE[1] = true;
+		rankGbn.oldValueForIE[2] = true;
+		delOk.click(0);
+		delOk.oldValueForIE[0] = true;
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId());
+					grdAlarm.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_searchArmList = function(radGbn, from, to, tagName, state, msg,
+			high, mid, low, pageNo, sort, damlist, type, ok) {
+		tagName = encodeURIComponent(tagName);
+		msg = encodeURIComponent(msg);
+		var submissionObj = {
+			id : "searchArmList",
+			target : "data:json,armList",
+			action : "/al/al020100?searchFrom=" + from + "&searchTo=" + to
+				+ "&radGbn=" + radGbn + "&tag_no=" + tagName + "&state=" + state
+				+ "&msg=" + msg + "&high=" + high + "&mid=" + mid
+				+ "&low=" + low + "&pageNo=" + pageNo + "&sort=" + sort
+				+ "&damlist=" + damlist + "&type=" + type + "&ok=" + ok,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				btnExcel.setDisabled(false);
+				var count = armList.getAllJSON();
+				pgAlarm.setCount(Math.ceil(count[0].totalCount
+						/ scwin.rowPerPage));
+				pgAlarm.setSelectedIndex(pageNo);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_excelDown = function(radGbn, from, to, tagName, state, msg, high,
+			mid, low, sort, damlist, type, ok) {
+		var submissionObj = {
+			id : "excelDown",
+			target : "data:json,excelList",
+			action : "/al/excelArm?searchFrom=" + from + "&searchTo=" + to
+				+ "&radGbn=" + radGbn + "&tag_no=" + tagName + "&state=" + state
+				+ "&msg=" + msg + "&high=" + high + "&mid=" + mid
+				+ "&low=" + low + "&sort=" + sort
+				+ "&damlist=" + damlist + "&type=" + type + "&ok=" + ok,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			submitDoneHandler : function(e) {
+				var excelOptions = {};
+				excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_알람과거이력.xls";
+				excelGridList.advancedExcelDownload(excelOptions);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_sbmUpsertData = function() {
+		var submissionObj = {
+			id : "sbmUpsertData",
+			ref : "data:json,upsertData",
+			action : "/al/al02rs-at-upsert",
+			method : "post",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			submitDoneHandler : function(e) {
+				
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmUpsertData");
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.pageNo = $p.getComponentById($p.getFrameId() + "_pgAlarm_input").value = 1;
+		scwin.radGbnVal = radGbn.getValue();
+		scwin.fromVal = searchFrom.getFormattedValue();
+		scwin.toVal = searchTo.getFormattedValue();
+		scwin.tagNameVal = tagName.getValue();
+		scwin.stateVal = state.getValue();
+		scwin.msgVal = msg.getValue();
+		scwin.high = "";
+		scwin.mid = "";
+		scwin.low = "";
+		scwin.delOk = delOk.getValue();
+		var priority = rankGbn.getValue().split(" ");
+		for (var i = 0; i < priority.length; i++) {
+			if (priority[i] == "HIGH")
+				scwin.high = "HIGH";
+			if (priority[i] == "MID")
+				scwin.mid = "MID";
+			if (rankGbn.oldValueForIE[2] == true)
+				scwin.low = "LOW";
+		}
+		scwin.sortVal = sort.getValue();
+		scwin.damlistVal = damlist.getValue();
+		scwin.searchTypeVal = searchType.getValue();
+		scwin.mk_searchArmList(scwin.radGbnVal, scwin.fromVal, scwin.toVal,
+				scwin.tagNameVal, scwin.stateVal, scwin.msgVal, scwin.high,
+				scwin.mid, scwin.low, scwin.pageNo, scwin.sortVal,
+				scwin.damlistVal, scwin.searchTypeVal, scwin.delOk);
+		$p.executeSubmission("searchArmList");
+	};
+
+	scwin.btnExcel_onclick = function(e) {
+		scwin.mk_excelDown(scwin.radGbnVal, scwin.fromVal, scwin.toVal,
+				scwin.tagNameVal, scwin.stateVal, scwin.msgVal, scwin.high,
+				scwin.mid, scwin.low, scwin.sortVal, scwin.damlistVal,
+				scwin.searchTypeVal, scwin.delOk);
+		$p.executeSubmission("excelDown");
+	};
+
+	scwin.pgAlarm_onclick = function(idx) {
+		scwin.pageNo = idx;
+		scwin.mk_searchArmList(scwin.radGbnVal, scwin.fromVal, scwin.toVal,
+				scwin.tagNameVal, scwin.stateVal, scwin.msgVal, scwin.high,
+				scwin.mid, scwin.low, scwin.pageNo, scwin.sortVal,
+				scwin.damlistVal, scwin.searchTypeVal, scwin.delOk);
+		$p.executeSubmission("searchArmList");
+	};
+
+	scwin.radGbn_onchange = function() {
+		if (radGbn.getSelectedIndex() == 0) {
+			damlist.removeAll(false);
+			damlist.addItem("", "전체");
+			damlist.addItem("HO", "본사");
+			damlist.addItem("SY", "소양강댐");
+			damlist.addItem("CJ", "충주댐");
+			damlist.addItem("AD", "안동댐");
+			damlist.addItem("HC", "합천댐");
+			damlist.addItem("IH", "임하댐");
+			damlist.addItem("NK", "남강댐");
+			damlist.addItem("DC", "대청댐");
+			damlist.addItem("YD", "용담댐");
+			damlist.addItem("JA", "주암댐");
+			damlist.addItem("SH", "시화조력");
+			damlist.addItem("HH", "한강유역");
+			damlist.addItem("HG", "금강유역");
+			//2025.03.18 금영섬분리
+			damlist.addItem("HY", "영섬유역");
+			damlist.addItem("HN", "낙동강유역");
+			damlist.setSelectedIndex(0);
+		}
+
+		if (radGbn.getSelectedIndex() == 1) {
+			damlist.removeAll(false);
+
+			damlist.addItem("", "전체");
+			damlist.addItem("FO", "본사");
+			damlist.addItem("YJ", "여주보");
+			damlist.addItem("IP", "이포보");
+			damlist.addItem("GC", "강천보");
+			damlist.addItem("BJ", "백제보");
+			damlist.addItem("GJ", "공주보");
+			damlist.addItem("SE", "세종보");
+			damlist.addItem("SC", "승촌보");
+			damlist.addItem("JS", "죽산보");
+			damlist.addItem("SJ", "상주보");
+			damlist.addItem("ND", "낙단보");
+			damlist.addItem("GM", "구미보");
+			damlist.addItem("CG", "칠곡보");
+			damlist.addItem("GG", "강정고령보");
+			damlist.addItem("DS", "달성보");
+			damlist.addItem("CH", "합천창녕보");
+			damlist.addItem("HA", "창녕함안보");
+			damlist.addItem("FH", "한강유역");
+			damlist.addItem("FG", "금강유역");
+			//2025.03.18 금영섬분리
+			damlist.addItem("FY", "영섬유역");
+			damlist.addItem("FN", "낙동강유역");
+			damlist.setSelectedIndex(0);
+		}
+
+		if (radGbn.getSelectedIndex() == 2) {
+			damlist.removeAll(false);
+
+			damlist.addItem("", "전체");
+			damlist.addItem("GB", "부항댐");
+			damlist.addItem("BH", "보현산댐");
+			damlist.addItem("SG", "섬진강댐");
+			damlist.addItem("SD", "성덕댐");
+			damlist.addItem("GW", "군위댐");
+			damlist.addItem("YU", "영주댐");
+			damlist.addItem("HS", "횡성댐");
+			damlist.setSelectedIndex(0);
+		}
+	};
+
+	scwin.grdAlarm_onafteredit = function(row,col,value) {
+		//upsertData.set("date_last", grdAlarm.getCellDisplayData(row, 1));
+		upsertData.setEmptyValue();
+		upsertData.set("date_last", armList.getAllJSON()[row]["date_last"]);
+		upsertData.set("tag_no", armList.getAllJSON()[row]["tag_no"]);
+		upsertData.set("reason", armList.getAllJSON()[row]["reason"]);
+		upsertData.set("action", armList.getAllJSON()[row]["action"]);
+
+		scwin.mk_sbmUpsertData();
+	};
+
+	scwin.grdAlarm_date_last_formatter = function(value) {
+		if (value.length > 19) {
+			var splited = value.split(".");
+			splited.splice(-1);
+			var result = "";
+			for (var str of splited) {
+				result += str;
+			}
+			return result;
+		} else {
+			return value;
+		}
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="search-box">
+			<xf:group tagname="dl">
+				<xf:group tagname="dt">
+					<w2:span label="구분" class="margin-r-8p"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:select1 id="radGbn" selectedIndex="-1" appearance="full" rows="1" renderType="radiogroup" ev:onchange="scwin.radGbn_onchange">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[9개댐]]></xf:label>
+								<xf:value><![CDATA[09]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[16개보]]></xf:label>
+								<xf:value><![CDATA[04]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[중소규모댐]]></xf:label>
+								<xf:value><![CDATA[06]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:select1 id="damlist" class="sbx" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+						submenuSize="auto" visibleRowNum="25">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[전체]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[소양강댐]]></xf:label>
+								<xf:value><![CDATA[SK]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[충주댐]]></xf:label>
+								<xf:value><![CDATA[CJ]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[안동댐]]></xf:label>
+								<xf:value><![CDATA[AD]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[합천댐]]></xf:label>
+								<xf:value><![CDATA[HC]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[임하댐]]></xf:label>
+								<xf:value><![CDATA[IH]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[남강댐]]></xf:label>
+								<xf:value><![CDATA[NK]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[대청댐]]></xf:label>
+								<xf:value><![CDATA[DC]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[용당댐]]></xf:label>
+								<xf:value><![CDATA[YD]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[주암댐]]></xf:label>
+								<xf:value><![CDATA[JA]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[본사]]></xf:label>
+								<xf:value><![CDATA[HO]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[시화조력]]></xf:label>
+								<xf:value><![CDATA[SH]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+				<xf:group tagname="dt">
+					<w2:span label="조회일"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<w2:inputCalendar id="searchFrom" class="ica" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+						calendarValueType="yearMonthDate" rightAlign="false" renderType="component" setCurrentDate="true">
+					</w2:inputCalendar>
+					<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+					<w2:inputCalendar id="searchTo" class="ica" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+						calendarValueType="yearMonthDate" rightAlign="false" renderType="component" setCurrentDate="true">
+					</w2:inputCalendar>
+				</xf:group>
+				<xf:group tagname="dt">
+					<w2:span label="등급 선택"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:select id="rankGbn" class="width-100" selectedindex="-1" appearance="full" rows="1" renderType="checkboxgroup">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[HIGH]]></xf:label>
+								<xf:value><![CDATA[HIGH]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[MID]]></xf:label>
+								<xf:value><![CDATA[MID]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[LOW]]></xf:label>
+								<xf:value><![CDATA[LOW]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select>
+					<xf:select class="sbx" appearance="full" selectedindex="-1"></xf:select>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:select id="delOk" class="width-100" selectedindex="-1" appearance="full" rows="1" renderType="checkboxgroup">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[OK제외]]></xf:label>
+								<xf:value><![CDATA[OK]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select>
+					<xf:select class="sbx" appearance="full" selectedindex="-1"></xf:select>
+				</xf:group>
+				<xf:group class="btn-wrap float-r" tagname="dd">
+					<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+						<xf:group class="icon-search-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="조회"></w2:span>
+					</xf:group>
+					<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick" disabled="true">
+						<xf:group class="icon-excel-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="엑셀"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group tagname="dl">
+				<xf:group tagname="dt">
+					<w2:span label="TAG 명"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:input id="tagName" class="ibx w180p"></xf:input>
+					<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+				</xf:group>
+				<xf:group tagname="dt">
+					<w2:span label="상태"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:select1 id="state" class="sbx" submenuSize="auto" disabled="false" direction="auto" disabledClass="w2selectbox_disabled" visibleRowNum="25">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[전체]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[OK]]></xf:label>
+								<xf:value><![CDATA[OK]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[LOLO]]></xf:label>
+								<xf:value><![CDATA[LOLO]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[LO]]></xf:label>
+								<xf:value><![CDATA[LO]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[HI]]></xf:label>
+								<xf:value><![CDATA[HI]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[HIHI]]></xf:label>
+								<xf:value><![CDATA[HIHI]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[RATE]]></xf:label>
+								<xf:value><![CDATA[RATE]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[COS]]></xf:label>
+								<xf:value><![CDATA[COS]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[CFN]]></xf:label>
+								<xf:value><![CDATA[CFN]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[DEV]]></xf:label>
+								<xf:value><![CDATA[DEV]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[FLT]]></xf:label>
+								<xf:value><![CDATA[FLT]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[MANL]]></xf:label>
+								<xf:value><![CDATA[MANL]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[DSAB]]></xf:label>
+								<xf:value><![CDATA[DSAB]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[ERROR]]></xf:label>
+								<xf:value><![CDATA[ERROR]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[ANV]]></xf:label>
+								<xf:value><![CDATA[ANV]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[NEW]]></xf:label>
+								<xf:value><![CDATA[NEW]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[TIME]]></xf:label>
+								<xf:value><![CDATA[TIME]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[SQL LOG]]></xf:label>
+								<xf:value><![CDATA[SQL LOG]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[SQL CMD]]></xf:label>
+								<xf:value><![CDATA[SQL CMD]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[DATA MATCH]]></xf:label>
+								<xf:value><![CDATA[DATA MATCH]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[FIELD READ]]></xf:label>
+								<xf:value><![CDATA[FIELD READ]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[FIELD WRITE]]></xf:label>
+								<xf:value><![CDATA[FIELD WRITE]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[IOF]]></xf:label>
+								<xf:value><![CDATA[IOF]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[OCD]]></xf:label>
+								<xf:value><![CDATA[OCD]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[URNG]]></xf:label>
+								<xf:value><![CDATA[URNG]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[ORNG]]></xf:label>
+								<xf:value><![CDATA[ORNG]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[RANG]]></xf:label>
+								<xf:value><![CDATA[RANG]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[COMM]]></xf:label>
+								<xf:value><![CDATA[COMM]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[DEVICE]]></xf:label>
+								<xf:value><![CDATA[DEVICE]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[STATION]]></xf:label>
+								<xf:value><![CDATA[STATION]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[ACCESS]]></xf:label>
+								<xf:value><![CDATA[ACCESS]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[NODATA]]></xf:label>
+								<xf:value><![CDATA[NODATA]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[NOXDATA]]></xf:label>
+								<xf:value><![CDATA[NOXDATA]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+				<xf:group tagname="dt">
+					<w2:span label="메세지"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:input id="msg" class="ibx w352p" adjustMaxLength="false"></xf:input>
+					<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+				</xf:group>
+				<xf:group tagname="dt">
+					<w2:span label="속성"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:select1 id="searchType" class="sbx" submenuSize="auto" disabled="false" direction="auto" disabledClass="w2selectbox_disabled">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[전체]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[설비]]></xf:label>
+								<xf:value><![CDATA[ANS]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[운영]]></xf:label>
+								<xf:value><![CDATA[OPR]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[시스템]]></xf:label>
+								<xf:value><![CDATA[SYS]]>
+								</xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+				<xf:group tagname="dt">
+					<w2:span label="정렬"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:select1 id="sort" class="sbx w135p" submenuSize="auto" disabled="false" direction="auto" appearance="minimal"
+						disabledClass="w2selectbox_disabled">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[내림차순]]></xf:label>
+								<xf:value><![CDATA[DESC]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[오름차순]]></xf:label>
+								<xf:value><![CDATA[ASC]]>
+								</xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box">
+			<w2:gridView id="grdAlarm" class="width-100" readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false" dataList="data:armList"
+				rowNumHeaderValue="NO" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" rowNumVisible="false" autoFit="allColumn"
+				ev:onafteredit="scwin.grdAlarm_onafteredit">
+				<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header>
+					<w2:row>
+						<w2:column id="h_no" inputType="text" value="NO" width="30">
+						</w2:column>
+						<w2:column id="h_date_last" inputType="text" value="일시" width="139">
+						</w2:column>
+						<w2:column id="h_tag_no" inputType="text" value="Tag 명" width="140">
+						</w2:column>
+						<w2:column id="h_state" inputType="text" value="상태" width="40">
+						</w2:column>
+						<w2:column id="h_msg" inputType="text" value="메시지" width="422">
+						</w2:column>
+						<w2:column id="h_value" inputType="text" value="값" width="61">
+						</w2:column>
+						<w2:column id="h_priority" inputType="text" value="순위" width="57">
+						</w2:column>
+						<w2:column id="h_type" inputType="text" value="속성" width="61">
+						</w2:column>
+						<w2:column id="h_reason" inputType="text" value="알람원인" width="260">
+						</w2:column>
+						<w2:column id="h_action" inputType="text" value="조치결과" width="260">
+						</w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody>
+					<w2:row>
+						<w2:column id="no" inputType="text" width="70">
+						</w2:column>
+						<w2:column id="date_last" inputType="text" width="139" displayFormatter="scwin.grdAlarm_date_last_formatter">
+						</w2:column>
+						<w2:column id="tag_no" inputType="text" width="198">
+						</w2:column>
+						<w2:column id="state" inputType="text" width="167">
+						</w2:column>
+						<w2:column id="msg" inputType="text" width="422" textAlign="left">
+						</w2:column>
+						<w2:column id="value" inputType="text" width="61" textAlign="right">
+						</w2:column>
+						<w2:column id="priority" inputType="text" width="57">
+						</w2:column>
+						<w2:column id="type" inputType="text" width="61">
+						</w2:column>
+						<w2:column id="reason" inputType="text" width="61" textAlign="left" readOnly="false">
+						</w2:column>
+						<w2:column id="action" inputType="text" width="61" textAlign="right" readOnly="false">
+						</w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+			<w2:pageList id="pgAlarm" pageSize="10" displayButtonType="display" displayFormat="#" renderType="list" displaySearchbox="true"
+				ev:onclick="scwin.pgAlarm_onclick">
+			</w2:pageList>
+			<w2:gridView class="display-none" readOnly="true" dataList="data:excelList" evenRowBackgroundColor="#F8F8F8" id="excelGridList"
+				rowMouseOverColor="#FAFCFF" rowNumHeaderValue="NO" rowNumVisible="false" scrollByColumn="false" scrollByColumnAdaptive="false">
+				<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header>
+					<w2:row>
+						<w2:column id="h_no" inputType="text" value="NO" width="30">
+						</w2:column>
+						<w2:column id="h_date_last" inputType="text" value="일시" width="139">
+						</w2:column>
+						<w2:column id="h_tag_no" inputType="text" value="Tag 명" width="140">
+						</w2:column>
+						<w2:column id="h_state" inputType="text" value="상태" width="40">
+						</w2:column>
+						<w2:column id="h_msg" inputType="text" value="메시지" width="422">
+						</w2:column>
+						<w2:column id="h_value" inputType="text" value="값" width="61">
+						</w2:column>
+						<w2:column id="h_priority" inputType="text" value="순위" width="57">
+						</w2:column>
+						<w2:column id="h_type" inputType="text" value="속성" width="61">
+						</w2:column>
+						<w2:column id="h_reason" inputType="text" value="알람원인" width="260">
+						</w2:column>
+						<w2:column id="h_action" inputType="text" value="조치결과" width="260">
+						</w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody>
+					<w2:row>
+						<w2:column id="no" inputType="text" width="70">
+						</w2:column>
+						<w2:column id="date_last" inputType="text" width="139">
+						</w2:column>
+						<w2:column id="tag_no" inputType="text" width="198">
+						</w2:column>
+						<w2:column id="state" inputType="text" width="167">
+						</w2:column>
+						<w2:column id="msg" inputType="text" width="422" textAlign="left">
+						</w2:column>
+						<w2:column id="value" inputType="text" width="61" textAlign="right">
+						</w2:column>
+						<w2:column id="priority" inputType="text" width="57">
+						</w2:column>
+						<w2:column id="type" inputType="text" width="61">
+						</w2:column>
+						<w2:column id="reason" inputType="text" width="61" textAlign="right">
+						</w2:column>
+						<w2:column id="action" inputType="text" width="61" textAlign="right">
+						</w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+		</xf:group>
+	</body>
+</html>

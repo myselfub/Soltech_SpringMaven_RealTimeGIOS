@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/gr/gr02.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="searchFilter" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="searchPrjName" name="프로젝트명" dataType="text"></w2:column>
+						<w2:column id="searchSvrName" name="서버명" dataType="text"></w2:column>
+						<w2:column id="searchFrom" name="조회시작일자" dataType="text"></w2:column>
+						<w2:column id="searchTo" name="조회종료일자" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data>
+						<w2:row></w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList id="lcsKeyList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="lics_ymd" name="LICS_YMD" dataType="text"></w2:column>
+						<w2:column id="mac_addr" name="MAC_ADDR" dataType="text"></w2:column>
+						<w2:column id="lics_issu" name="LICS_ISSU" dataType="text"></w2:column>
+						<w2:column id="req_usr" name="REQ_USR" dataType="text"></w2:column>
+						<w2:column id="svr_name" name="SVR_name" dataType="text"></w2:column>
+						<w2:column id="prj_name" name="PRJ_name" dataType="text"></w2:column>
+						<w2:column id="cpn_name" name="CPN_name" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+				<w2:dataMap id="lcsKeyRegist" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="mac_addr" name="MAC_ADDR" dataType="text"></w2:key>
+						<w2:key id="prj_name" name="PRJ_name" dataType="text"></w2:key>
+						<w2:key id="svr_name" name="SVR_name" dataType="text"></w2:key>
+						<w2:key id="cpn_name" name="CPN_name" dataType="text"></w2:key>
+						<w2:key id="req_usr" name="REQ_USR" dataType="text"></w2:key>
+						<w2:key id="lics_issu" name="LICS_ISSU" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data></w2:data>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subLcsKeyRegist" ref="data:json,lcsKeyRegist" action="/gr/gr020200" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.subLcsKeyRegist_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId(), 46, 9 * 2);
+					grdIssue.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	/*
+	 ** 라이센스 키 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subLcsKeyList
+	 * @param {string} searchPrjName : 프로젝트명
+	 * @param {string} searchSvrName : 서버명
+	 * @param {string} searchFrom : 조회시작일자
+	 * @param {string} searchTo : 조회종료일자
+	 * @returns {}
+	 */
+	scwin.mk_subLcsKeyList = function(searchPrjName, searchSvrName, searchFrom,
+			searchTo) {
+		let submissionObj = {
+			id : "subLcsKeyList",
+			target : "data:json,lcsKeyList",
+			action : "/gr/gr020200?searchPrjName=" + searchPrjName
+				+ "&searchSvrName=" + searchSvrName
+				+ "&searchFrom=" + searchFrom
+				+ "&searchTo=" + searchTo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (lcsKeyList.getRowCount() > 0) {
+					btnExcel.setDisabled(false);
+				} else {
+					btnExcel.setDisabled(true);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 라이센스키 발급 후 inputbox 셋팅
+	 * 
+	 * @function scwin.issueLcs
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.issueLcs = function(e) {
+		var strMacKey = "";
+		for (var i = 1; i < 7; i++) {
+			//var comObj = WebSquare.util.getComponentById("iptAddr" + i);
+			var comObj = scwin.$w.getComponentById(scwin.$w.getFrameId() + "_iptAddr" + i);
+			var strTmp = parseInt(comObj.getValue().toString(16), 16);
+
+			strMacKey += (strTmp > 9 ? strTmp : "0" + strTmp).toString().substr(0, 1);
+		}
+		iptLcsKey.setValue(strMacKey);
+	};
+
+	/*
+	 ** MAC ADDRESS 발급 데이터 검증 함수
+	 * 
+	 * @function scwin.validateMacAddrData
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.validateMacAddrData = function(e) {
+		//MAC Address 확인
+		var checkCnt = 0;
+
+		for (var i = 1; i < 7; i++) {
+			//var comObj = WebSquare.util.getComponentById("iptAddr" + i);
+			var comObj = scwin.$w.getComponentById(scwin.$w.getFrameId() + "_iptAddr" + i);
+
+			if (comObj.getValue() == "") {
+				comObj.focus();
+				alert("MAC Address를 입력하세요.");
+				return;
+			}
+			if (comObj.getValue().length > 0) {
+				if (comObj.getValue().length != 2) {
+					comObj.focus();
+					alert("MAC Address를 2자리 입력하세요.");
+					return;
+				}
+			}
+			checkCnt += 1;
+		}
+
+		if (checkCnt == 6) {
+			//조건에 맞을 경우 라이센스 키 발급
+			scwin.issueLcs();
+		}
+	};
+
+	/*
+	 ** 데이터 검증 함수
+	 * 
+	 * @function scwin.validateRegistData
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.validateRegistData = function(e) {
+		if (iptLcsKey.getValue() == "") {
+			alert("라이센스를 발급하세요.");
+			iptLcsKey.focus();
+			return;
+		}
+		if (iptPrjName.getValue() == "") {
+			alert("프로젝트명을 입력하세요.");
+			iptPrjName.focus();
+			return;
+		}
+		if (iptSvName.getValue() == "") {
+			alert("서버명을 입력하세요.");
+			iptSvName.focus();
+			return;
+		}
+		if (iptEntName.getValue() == "") {
+			alert("회사명을 입력하세요.");
+			iptEntName.focus();
+			return;
+		}
+		if (iptReqName.getValue() == "") {
+			alert("요청자명을 입력하세요.");
+			iptReqName.focus();
+			return;
+		}
+		return true;
+	};
+
+	/*
+	 ** inpubox 초기화 함수
+	 * 
+	 * @function scwin.initValue
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.initValue = function(e) {
+		for (var i = 1; i < 7; i++) {
+			var comObj = scwin.$w.getComponentById(scwin.$w.getFrameId() + "_iptAddr" + i);
+			comObj.setValue("");
+		}
+		iptPrjName.setValue("");
+		iptSvName.setValue("");
+		iptEntName.setValue("");
+		iptReqName.setValue("");
+		iptLcsKey.setValue("");
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 inputbox 초기화 및 목록 조회 버튼 click 이벤트 발생
+	 * 
+	 * @function scwin.subLcsKeyRegist_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subLcsKeyRegist_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.code == "ok") {
+			alert(result.msg);
+			scwin.initValue();
+			scwin.btnSearch_onclick();
+		} else if (result.code == "error") {
+			alert(result.msg);
+		}
+	};
+
+	/*
+	 ** 조회 버튼 click 이벤트
+	 * 라이센스 키 목록 조회 submission 생성 및 submit
+	 * 
+	 * @function scwin.btnSearch_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSearch_onclick = function(e) {
+		//목록 조회
+		scwin.mk_subLcsKeyList(iptsearchPrjName.getValue(), iptSearchSvNm.getValue(),
+			iptDateFrom.getValue(), iptDateTo.getValue());
+		$p.executeSubmission("subLcsKeyList");
+	};
+
+	/*
+	 ** 저장 버튼 click 이벤트
+	 * 등록 submit 실행
+	 * 
+	 * @function scwin.btnSave_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSave_onclick = function(e) {
+		//저장
+		if (scwin.validateRegistData()) {
+			var strMacAddr = "";
+
+			strMacAddr += iptAddr1.getValue() + ":";
+			for (var i = 1; i < 6; i++) {
+				strMacAddr += scwin.$w.getComponentById(scwin.$w.getFrameId() + "_iptAddr" + i).getValue() + ":";
+			}
+			strMacAddr += iptAddr6.getValue();
+			lcsKeyRegist.set("mac_addr", strMacAddr);
+
+			$p.executeSubmission("subLcsKeyRegist");
+		}
+	};
+
+	/*
+	 ** 엑셀 버튼 click 이벤트
+	 * 그리드 뷰 데이터 엑셀 파일로 다운로드
+	 * 
+	 * @function scwin.btnExcel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnExcel_onclick = function(e) {
+		//그리드 데이터 엑셀 파일 다운로드
+		var excelOptions = {};
+		excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_라이센스키.xls";
+		excelOptions.removeColumns = "6"; //hidden column 삭제
+
+		grdIssue.advancedExcelDownload(excelOptions);
+	};
+
+	/*
+	 ** 발급 버튼 click 이벤트
+	 * MAC Address 데이터 체크
+	 * 
+	 * @function scwin.btnIssue_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnIssue_onclick = function(e) {
+		scwin.validateMacAddrData();
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="MAC Address 입력"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptAddr1" class="ibx w_Mac" adjustMaxLength="false" maxlength="2"></xf:input>
+						<w2:span label=""></w2:span>
+						<xf:input id="iptAddr2" class="ibx w_Mac" adjustMaxLength="false" maxlength="2"></xf:input>
+						<w2:span label=""></w2:span>
+						<xf:input id="iptAddr3" class="ibx w_Mac" adjustMaxLength="false" maxlength="2"></xf:input>
+						<w2:span label=""></w2:span>
+						<xf:input id="iptAddr4" class="ibx w_Mac" adjustMaxLength="false" maxlength="2"></xf:input>
+						<w2:span label=""></w2:span>
+						<xf:input id="iptAddr5" class="ibx w_Mac" adjustMaxLength="false" maxlength="2"></xf:input>
+						<w2:span label=""></w2:span>
+						<xf:input id="iptAddr6" class="ibx w_Mac" adjustMaxLength="false" maxlength="2"></xf:input>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnIssue" class="btn btn-border-100" tagname="button" ev:onclick="scwin.btnIssue_onclick">
+							<w2:span label="발급" class="btn-text"></w2:span>
+						</xf:group>
+						<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+							<xf:group class="icon-save-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="저장"></w2:span>
+						</xf:group>
+					</xf:group>
+					<!-- </xf:group>
+						<xf:group tagname="dl"> -->
+					<xf:group tagname="dt">
+						<w2:span label="프로젝트명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptPrjName" class="ibx" adjustMaxLength="false" ref="data:lcsKeyRegist.prj_name"></xf:input>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="서버명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptSvName" class="ibx w140p" adjustMaxLength="false" ref="data:lcsKeyRegist.svr_name"></xf:input>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="회사명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptEntName" class="ibx w140p" adjustMaxLength="false" ref="data:lcsKeyRegist.cpn_name"></xf:input>
+					</xf:group>
+					<!-- </xf:group>
+						<xf:group tagname="dl"> -->
+					<xf:group tagname="dt">
+						<w2:span label="요청자명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptReqName" class="ibx w140p" adjustMaxLength="false" ref="data:lcsKeyRegist.req_usr"></xf:input>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="발급된 라이센스 키"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptLcsKey" class="ibx" adjustMaxLength="false" ref="data:lcsKeyRegist.lics_issu" readOnly="true"></xf:input>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box">
+			<xf:group class="sub-search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="발행일" class="margin-r-5p"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="iptDateFrom" class="ica" calendarValueType="yearMonthDate"
+							focusOnDateSelect="false" footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar id="iptDateTo" class="ica" calendarValueType="yearMonthDate"
+							focusOnDateSelect="false" footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="프로젝트명" class="margin-l-10p"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptsearchPrjName" class="ibx" adjustMaxLength="false"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="서버명" class="margin-l-10p"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptSearchSvNm" class="ibx w140p" adjustMaxLength="false"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group>
+				<w2:gridView id="grdIssue" class="width-100" readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false" dataList="data:lcsKeyList"
+					autoFit="allColumn" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column removeBorderStyle="false" width="115" inputType="text" id="column1" blockSelect="false" displayMode="label"
+								value="프로젝트명">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="140" inputType="text" id="column3" value="서버명" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="column5" value="회사명" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="column7" value="요청자" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="65" inputType="text" id="column9" value="발행일" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="100" inputType="text" id="column11" value="MAC_ADDRESS" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="column12" blockSelect="false" displayMode="label"
+								hidden="true">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column removeBorderStyle="false" width="115" inputType="text" id="prj_name" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="140" inputType="text" id="svr_name" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="cpn_name" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="req_usr" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="65" inputType="text" id="lics_ymd" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="100" inputType="text" id="mac_addr" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" id="lics_issu" blockSelect="false" displayMode="label">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

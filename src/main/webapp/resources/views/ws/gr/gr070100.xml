@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- <?xml-stylesheet href="/resources/css/gr/gr07.css" type="text/css"?> -->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="menuLvl4" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="MENU_ID" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="MENU_NAME" dataType="text"></w2:column>
+						<w2:column id="menu_desc" name="MENU_DESC" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="MENU_LVL" dataType="text"></w2:column>
+						<w2:column id="upp_menu_id" name="UPP_MENU_ID" dataType="text"></w2:column>
+						<w2:column id="url" name="URL" dataType="text"></w2:column>
+						<w2:column id="roll_code" name="ROLL_CODE" dataType="text"></w2:column>
+						<w2:column id="srt_no" name="SRT_NO" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="DSP_YN" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+				<w2:dataList id="titleName" baseNode="map">
+					<w2:columnInfo>
+						<w2:column id="plantName" name="발전소명" dataType="text"></w2:column>
+						<w2:column id="gbnName" name="구분명" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		wfmStatusSystem.setSrc("/resources/views/ws/gr/" + sbxMenuLvl4.getValue() + ".xml");
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.sbxMenuLvl4_onchange = function() {
+		wfmStatusSystem.setSrc("/resources/views/ws/gr/" + sbxMenuLvl4.getValue() + ".xml");
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="content-top">
+				<w2:span id="title" class="title-top" label="&amp;nbsp;"></w2:span>
+				<xf:group class="title-menu-box">
+					<xf:group class="title-menu">
+						<xf:select1 id="sbxMenuLvl4" class="sbx" visibleRowNum="25" appearance="minimal" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxMenuLvl4_onchange" style="margin-left:11px;">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[합천댐]]></xf:label>
+									<xf:value><![CDATA[gr070101]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[충주댐 1수력]]></xf:label>
+									<xf:value><![CDATA[gr070102]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[충주댐 2수력]]></xf:label>
+									<xf:value><![CDATA[gr070103]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[소양강댐]]></xf:label>
+									<xf:value><![CDATA[gr070104]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[안동댐]]></xf:label>
+									<xf:value><![CDATA[gr070105]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[임하댐]]></xf:label>
+									<xf:value><![CDATA[gr070106]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[대청댐]]></xf:label>
+									<xf:value><![CDATA[gr070107]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[용담댐]]></xf:label>
+									<xf:value><![CDATA[gr070108]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[주암댐]]></xf:label>
+									<xf:value><![CDATA[gr070109]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group id="testCanvas" style="text-align:center;">
+					<w2:wframe style="width:100%;height:500px;" id="wfmStatusSystem"></w2:wframe>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

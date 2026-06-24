@@ -1,0 +1,1029 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BizNexus width="809" height="1891" backColor="16777215" backImage="" valueRequestInterval="0">
+	<rectangle name="" left="0" top="0" width="809" height="1891" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>10</fontSize>
+			<textColor>0</textColor>
+			<fontStyle>0</fontStyle>
+			<textAlignVert>0</textAlignVert>
+			<textAlignHorz>0</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16777215</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text></text>
+			<image>main.png</image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT" left="136" top="102" width="79" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>12</fontSize>
+			<textColor>16777215</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>16777215</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>4955135</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>-</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT_GEN" left="417" top="102" width="82" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>12</fontSize>
+			<textColor>16777215</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>16777215</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>4955135</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>-</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CAP_TOTAL" left="672" top="102" width="80" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>12</fontSize>
+			<textColor>16777215</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>16777215</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>4955135</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>-</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+		<effectByValue>
+			<tagName></tagName>
+			<prefix></prefix>
+			<unit></unit>
+			<decPos>0</decPos>
+			<commaDelimited>1</commaDelimited>
+			<length>0</length>
+		</effectByValue>
+	</rectangle>
+	<rectangle name="CNT2_0" left="224" top="952" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT2_1" left="224" top="987.59998" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT2_2" left="224" top="1023.2" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT2_3" left="224" top="1058.7999" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT2_4" left="224" top="1094.3999" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT2_5" left="224" top="1129.9999" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT_GEN2_0" left="381.66666" top="952" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT_GEN2_1" left="381.66666" top="987.60004" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT_GEN2_2" left="381.66666" top="1023.2001" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT_GEN2_3" left="381.66666" top="1058.8" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT_GEN2_4" left="381.66666" top="1094.4" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CNT_GEN2_5" left="381.66666" top="1130" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CAP_TOTAL2_0" left="554.33331" top="952" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CAP_TOTAL2_1" left="554.33331" top="987.59998" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CAP_TOTAL2_2" left="554.33331" top="1023.2" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CAP_TOTAL2_3" left="554.33331" top="1058.7999" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CAP_TOTAL2_4" left="554.33331" top="1094.3999" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="CAP_TOTAL2_5" left="554.33331" top="1129.9999" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="TOT2_0" left="696" top="952" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="TOT2_1" left="696" top="987.59998" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="TOT2_2" left="696" top="1023.2" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="TOT2_3" left="696" top="1058.7999" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="TOT2_4" left="696" top="1094.3999" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="TOT2_5" left="696" top="1129.9999" width="45" height="22" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>11</fontSize>
+			<textColor>5921370</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>0</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>16711422</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>0</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="" left="136" top="1218" width="79" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>12</fontSize>
+			<textColor>16777215</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>16777215</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>4955135</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>4</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="" left="417" top="1218" width="82" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>12</fontSize>
+			<textColor>16777215</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>16777215</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>4955135</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>16</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+	</rectangle>
+	<rectangle name="" left="672" top="1218" width="80" height="30" rotateAngle="0" flipVert="0" flipHorz="0">
+		<font>
+			<fontFamily>Noto Sans KR Light</fontFamily>
+			<fontSize>12</fontSize>
+			<textColor>16777215</textColor>
+			<fontStyle>1</fontStyle>
+			<textAlignVert>1</textAlignVert>
+			<textAlignHorz>2</textAlignHorz>
+			<textDirection>0</textDirection>
+		</font>
+		<line>
+			<lineColor>16777215</lineColor>
+			<lineOpacity>255</lineOpacity>
+			<lineWidth>0</lineWidth>
+			<lineRadius>0</lineRadius>
+			<lineStyle>0</lineStyle>
+			<lineStartCap>0</lineStartCap>
+			<lineEndCap>0</lineEndCap>
+		</line>
+		<fill>
+			<fillColor>4955135</fillColor>
+			<fillOpacity>255</fillOpacity>
+			<text>662</text>
+			<image></image>
+		</fill>
+		<shadow>
+			<shadowDirection>1</shadowDirection>
+			<shadowColor>13882323</shadowColor>
+			<shadowOffset>0</shadowOffset>
+		</shadow>
+		<effectByValue>
+			<tagName></tagName>
+			<prefix></prefix>
+			<unit></unit>
+			<decPos>0</decPos>
+			<commaDelimited>1</commaDelimited>
+			<length>0</length>
+		</effectByValue>
+	</rectangle>
+	<jsScript><![CDATA[
+	var path = commonSettings.getContextPath() + "/rt/rt-db-tag";
+	var area = globalVariable["ms_gbn"] == null ? "한강" : globalVariable["ms_gbn"];
+	var reg = "";
+
+	$.ajax({
+		url: path, 
+		async: false,
+		type: 'POST',
+		traditional : true,
+		data: JSON.stringify({
+		gubun:1,
+		reg_code:reg
+	}),
+	contentType : "application/json; charset=UTF-8",
+	dataType:"json",
+	success: function(res){
+		var Q1 = res.Q1;
+		var Q2 = res.Q2;
+		var Q3 = res.Q3;
+		var Q4 = res.Q4;
+
+		//main query 1_1
+		setAttr("CNT", "FILLTEXT", Q1.cnt);
+		setAttr("CNT_GEN", "FILLTEXT", Q1.cntGen);
+		setAttr("CAP_TOTAL", "FILLTEXT", Q1.capTotal);
+
+
+		//main query 1_2 전체현황
+		for(var i=0; i < Q2.length; i++){
+			setAttr("CNT2_"+(Number(Q2[i].lvl) - 1), "FILLTEXT", Q2[i].cnt);
+			setAttr("CNT_GEN2_"+(Number(Q2[i].lvl) - 1), "FILLTEXT", Q2[i].cntGen);
+			setAttr("CAP_TOTAL2_"+(Number(Q2[i].lvl) - 1), "FILLTEXT", Q2[i].capTotal);
+			setAttr("TOT2_"+(Number(Q2[i].lvl) - 1), "FILLTEXT", Q2[i].tot2);
+		}
+
+		//main query 1_4 9개댐 발전상태
+		for(var i=0; i < Q4.length; i++){
+			var code =  Q4[i].code;
+			if(Q4[i].state == "0"){
+				setAttr("STATE_ON_"+code, "SHOW", false);
+			} else {
+				setAttr("STATE_ON_"+code, "SHOW", true);
+			}
+		}
+	}
+});
+
+	]]></jsScript>
+</BizNexus>

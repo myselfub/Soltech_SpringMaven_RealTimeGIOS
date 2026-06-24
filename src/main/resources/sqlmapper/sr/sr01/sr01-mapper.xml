@@ -1,0 +1,262 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.sr.sr01.mapper.Sr01Mapper">
+	<select id="selectSr00PlantCodeList" parameterType="sr00DTO" resultType="sr00DTO">
+		SELECT TRIM(GR_CODE) plant_code_char
+			, DAM_CD as plant_code
+			, NAME as plant_name
+		<if test='gb_code == "09" '>
+			FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_ANA_GROUP
+		</if>
+		<if test='gb_code != "09" '>
+			FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_ANA_GROUP
+			WHERE GB_CODE = #{gb_code}
+			ORDER BY code
+		</if>
+	</select>
+
+	<select id="selectSr00TabList" parameterType="sr00DTO" resultType="sr00DTO">
+		SELECT gr_code AS plant_code_char
+			,sub_code	AS tab_code
+			,name AS tab_name
+		<if test='gb_code == "09" '>
+			FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_ANA_SUBGROUP
+			WHERE GR_CODE = #{plant_code_char}
+		</if>
+		<if test='gb_code != "09" '>
+			FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_ANA_SUBGROUP
+			WHERE GR_CODE = #{plant_code_char}
+		</if>
+		ORDER BY code
+	</select>
+
+	<!-- Min List -->
+	<select id="selectSr0101MList" parameterType="sr00DTO" resultType="sr01DTO">
+		SELECT M.gr_code											"plant_code_char"
+			, M.sub_code											"tab_code" 
+			, DECODE(M.gr_code, 'SY', '소양강수력', 'CJ', '충주1수력',
+							'DC', '대청수력',	'AD', '안동수력',
+							'HC', '합천수력',	'IH', '임하수력',
+							'JA', '주암조정지', 'YD', '용담1수력',
+							'NK', '남강수력',	'CJ2', '충주2수력',
+							'DC2', '대청조정지', 'AD2', '안동조정지',
+							'HC2', '합천조정지', 'IH2', '임하조정지',
+							'JA2', '주암본댐',	'JA3', '주암역조정지',
+							'YD2', '용담본댐',	'CJ3', '충주3수력')||'-'||
+			DECODE(M.sub_code, 'G01', '1호기',	'G02', '2호기',
+							'G03', '3호기',	'G04', '4호기',
+							'ETC', '공통설비', 'DAP', '물관리')||'-'||
+			d_name ||'&lt;BR&gt;'									"NAME"
+			, TIPTEXT														"TAG"
+			, M.d_table														"table_name"
+			, M.sortno											"ORDER"
+		FROM RGIOS.T_ANA_GDETAIL M
+		WHERE 1=1
+			AND M.h_table IS NOT NULL
+		<if test="plant_code_char != null and plant_code_char != ''">
+			AND M.gr_code = #{plant_code_char}
+		</if>
+		<if test="tab_code != null and tab_code != ''">
+			AND M.sub_code = #{tab_code}
+		</if>
+		ORDER BY M.sortno
+	</select>
+
+	<!-- Hour List -->
+	<select id="selectSr0101HList" parameterType="sr00DTO" resultType="sr01DTO">
+		SELECT M.gr_code											"plant_code_char"
+			, M.sub_code											"tab_code" 
+			, DECODE(M.gr_code, 'SY', '소양강수력', 'CJ', '충주1수력',
+							'DC', '대청수력',	'AD', '안동수력',
+							'HC', '합천수력',	'IH', '임하수력',
+							'JA', '주암조정지', 'YD', '용담1수력',
+							'NK', '남강수력',	'CJ2', '충주2수력',
+							'DC2', '대청조정지', 'AD2', '안동조정지',
+							'HC2', '합천조정지', 'IH2', '임하조정지',
+							'JA2', '주암본댐',	'JA3', '주암역조정지',
+							'YD2', '용담본댐',	'CJ3', '충주3수력')||'-'||
+			DECODE(M.sub_code, 'G01', '1호기',	'G02', '2호기',
+							'G03', '3호기',	'G04', '4호기',
+							'ETC', '공통설비', 'DAP', '물관리')||'-'||
+			d_name ||'&lt;BR&gt;'									"NAME"
+			, NVL(M.h_tag, h_field)										"TAG"
+			, M.d_table														"table_name"
+			, M.sortno											"ORDER"
+		FROM RGIOS.T_ANA_GDETAIL M
+		WHERE 1=1
+			AND M.h_table IS NOT NULL
+		<if test="plant_code_char != null and plant_code_char != ''">
+			AND M.gr_code = #{plant_code_char}
+		</if>
+		<if test="tab_code != null and tab_code != ''">
+			AND M.sub_code = #{tab_code}
+		</if>
+		ORDER BY M.sortno
+	</select>
+
+	<!-- Day List -->
+	<select id="selectSr0101DList" parameterType="sr00DTO" resultType="sr01DTO">
+		SELECT M.gr_code															"plant_code_char"
+			, M.sub_code															"tab_code" 
+			, DECODE(M.gr_code, 'SY', '소양강수력', 'CJ', '충주1수력',
+							'DC', '대청수력',	'AD', '안동수력',
+							'HC', '합천수력',	'IH', '임하수력',
+							'JA', '주암조정지', 'YD', '용담1수력',
+							'NK', '남강수력',	'CJ2', '충주2수력',
+							'DC2', '대청조정지', 'AD2', '안동조정지',
+							'HC2', '합천조정지', 'IH2', '임하조정지',
+							'JA2', '주암본댐',	'JA3', '주암역조정지',
+							'YD2', '용담본댐',	'CJ3', '충주3수력')||'-'||
+			DECODE(M.sub_code, 'G01', '1호기',	'G02', '2호기',
+							'G03', '3호기',	'G04', '4호기',
+							'ETC', '공통설비', 'DAP', '물관리')||'-'||
+			d_name ||'&lt;BR&gt;'												"NAME"
+			, LOWER(REPLACE(CASE WHEN M.d_table IN ('T_G10005','T_G20001')
+									THEN replace(M.d_field,':','') <!-- || '_' || M.d_hoggi -->
+								ELSE replace(M.d_field,':','') END, '||''''||', '__'))	"TAG"
+			, M.d_table																		"table_name"
+			, M.sortno															"ORDER"
+		FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_ANA_GDETAIL M
+		WHERE 1=1
+			AND M.d_table IS NOT NULL
+	<if test="plant_code_char != null and plant_code_char != ''">
+			AND M.gr_code = #{plant_code_char}
+		</if>
+	<if test="tab_code != null and tab_code != ''">
+			AND M.sub_code = #{tab_code}
+		</if>
+		ORDER BY M.sortno
+	</select>
+
+	<!-- 22.09.01 보안 취약점 떄문에 Service에서 처리 -> 사용X -->
+	<!--
+	<select id="selectSr0101HourList" parameterType="sr01DTO" resultType="java.util.Map">
+		SELECT MIN(id) over() first_cnt 
+		, MAX(id) over() last_cnt
+		, B.*
+		FROM(
+		select * from
+		(select max(ROWNUM) over() total_cnt, ROWNUM as id, A.*
+			FROM 
+			( 
+			SELECT *
+			FROM DUAL T0
+			CROSS
+		<if test="tab_code != 'DAP'">
+		JOIN (
+			SELECT TO_CHAR(f_date,'YYYYMMDDHH24') AS 시간,
+			<foreach collection="sqlList" item="sqlItem" separator=",">
+				<include refid="sqlItem"></include>
+			</foreach>
+			FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_RAW_TABLE
+			WHERE F_ITEM IN 
+				<foreach collection="tagList" item="tagItem" open="(" close=")" separator=",">
+					#{tagItem}
+				</foreach>
+				AND f_date BETWEEN TO_DATE(#{searchFrom},'YYYYMMDDHH24')
+							AND TO_DATE(#{searchTo},'YYYYMMDDHH24')
+				AND f_dam = #{plant_code_char}
+				GROUP BY TO_CHAR(f_date,'YYYYMMDDHH24')
+			) T1
+		</if>
+		<if test="tab_code == 'DAP'">
+		JOIN (
+			SELECT CASE WHEN SUBSTR(obsdh,-2) = '24'
+				THEN TO_CHAR(TO_DATE(SUBSTR(obsdh,1,8),'YYYYMMDD')+1,'YYYYMMDDHH24')
+				ELSE obsdh END	AS 시간,
+				<foreach collection="sqlList" item="sqlItem" separator=",">
+					<include refid="sqlItem"></include>
+				</foreach>
+				FROM EXTGIOS.DUBHRDAMIF
+				WHERE 1=1
+				AND obsdh BETWEEN (CASE WHEN SUBSTR(#{searchFrom},-2) = '00'
+									THEN TO_CHAR(TO_DATE(SUBSTR(#{searchFrom},1,8),'YYYYMMDD')-1,'YYYYMMDD')||'24'
+									ELSE #{searchFrom} END)
+							AND #{searchTo}
+				AND damcd = #{plant_code}
+			) T2
+		</if>
+		ORDER BY 1,2
+			)A 
+		)
+		WHERE id BETWEEN #{pageNo} * 30 - 29 AND #{pageNo} * 30
+	) B
+	</select> -->
+
+	<!-- 22.09.01 보안 취약점 떄문에 Service에서 처리 -> 사용X -->
+	<!--
+	<select id="selectSr0101DayList" parameterType="sr01DTO" resultType="java.util.Map">
+		<if test="tab_code == 'DAP'">
+			SELECT first_cnt, last_cnt, total_cnt, id, 시간, ymd, 
+			<foreach collection="sqlList" item="sqlItem" separator=",">
+				<include refid="sqlItem"></include>
+			</foreach>
+			FROM(
+				SELECT
+					MIN(id) over() first_cnt, MAX(id) over() last_cnt , B.*
+				FROM
+					(SELECT * FROM
+						( SELECT MAX(ROWNUM) OVER() total_cnt, ROWNUM as id, A.*
+							FROM (
+								SELECT * FROM (
+								SELECT TO_CHAR(TO_DATE(#{searchFrom}, 'YYYYMMDD') + level - 1, 'YYYYMMDD') as 시간
+								FROM dual
+								CONNECT BY LEVEL &lt;= TO_DATE(#{searchTo}, 'YYYYMMDD') - TO_DATE(#{searchFrom}, 'YYYYMMDD')+ 1) x
+								LEFT OUTER
+								JOIN(
+								SELECT
+								OBSYMD AS YMD,
+								<foreach collection="tagList" item="tagItem" separator=",">
+									[DBSCHEMA].FN_SET_FM(<include refid="sqlItem"></include>, 2) AS 
+										<include refid="tagItem"></include>
+							</foreach>
+								FROM
+								SGIOS.DUADTDAMIF
+								WHERE 1=1
+									AND OBSYMD 
+									BETWEEN #{searchFrom} AND #{searchTo}
+										<if test="plant_code == '1012110'">
+											AND DAMCD = '4204612'
+										</if>
+										<if test="plant_code != '1012110'">
+											AND DAMCD = #{plant_code}
+										</if>
+								) y
+								ON x.시간=y.ymd
+								order by x.시간
+							)A
+						)
+					WHERE id BETWEEN #{pageNo} * 30 - 29 AND #{pageNo} * 30 ) B
+				)
+		</if>
+		<if test="tab_code != 'DAP'">
+			<include refid="sql"></include>
+		</if>
+	</select> -->
+
+	<select id="selectSr0102List" parameterType="sr00DTO" resultType="sr01DTO">
+		SELECT T1.gr_code AS plant_code_char,
+			T2.sub_code AS tab_code,
+				T1.name||'-'||T2.name||'-'||T3.name||'&lt;BR&gt;' AS name,
+				T3.item_cd AS tag,
+				T3.table_nm table_name,
+				T3.sortno AS "order"
+		FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_ANA_GROUP	T1
+		JOIN <include refid="mapper.CommonSQL.common_schema_name"></include>T_ANA_SUBGROUP T2
+			ON T1.gr_code = T2.gr_code
+		JOIN <include refid="mapper.CommonSQL.common_schema_name"></include>T_ANA_GDETAIL T3
+			ON T2.gr_code = T3.gr_code
+			AND T2.sub_code = T3.sub_code
+			AND T3.dt_gbn	= #{time} <!-- 타임설정 -->
+		WHERE 1=1
+			AND T1.GB_CODE = #{gb_code}
+	<if test="plant_code_char != null and plant_code_char != ''">
+			AND T2.gr_code = #{plant_code_char}
+		</if>
+	<if test="tab_code != null and tab_code != ''">
+			AND T2.sub_code = #{tab_code}
+		</if>
+			ORDER BY T3.SORTNO
+	</select>
+
+</mapper>

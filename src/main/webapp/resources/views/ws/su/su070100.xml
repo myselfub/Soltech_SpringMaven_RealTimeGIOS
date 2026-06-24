@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="dataList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="ymd" name="일시" dataType="text"></w2:key>
+						<w2:key id="plant_char" name="댐" dataType="text"></w2:key>
+						<w2:key id="spillway" name="여수로" dataType="text"></w2:key>
+						<w2:key id="water_gate" name="수문" dataType="text"></w2:key>
+						<w2:key id="low_water" name="저수위" dataType="text"></w2:key>
+						<w2:key id="opening" name="개도" dataType="text"></w2:key>
+						<w2:key id="amt" name="수문 방류량" dataType="text"></w2:key>
+						<w2:key id="emg_amt" name="비상 방류량" dataType="text"></w2:key>
+						<w2:key id="tot_amt" name="총방류량" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="registAmt" ref="data:json,dataList" action="/su//su070100-insert" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.registAmt_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/su/quickList.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		//scwin.observeClassName();
+		scwin.sbxDam_onchange();
+		//$p.getParameter("rowJSON").url, $p.getParameter("rowJSON").usr_id);
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId());
+					grdList.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.sbxDam_onchange = function() {
+		if (sbxDam.getValue() == "YD" || sbxDam.getValue() == "HC" ||
+			sbxDam.getValue() == "NK" || sbxDam.getValue() == "CJ") {
+			sbxGbn.removeAll(false);
+			sbxGbn.addItem("0", "여수로");
+			sbxGbn.setSelectedIndex(0);
+		} else {
+			sbxGbn.removeAll(false);
+			sbxGbn.addItem("0", "여수로");
+			sbxGbn.addItem("1", "보조여수로");
+			sbxGbn.setSelectedIndex(0);
+		}
+	};
+
+	scwin.sbxGbn_onchange = function() {
+		var dam = sbxDam.getValue();
+		var spillway = sbxGbn.getValue();
+		if (spillway != null) {
+			switch(dam) {
+				case "SY" :
+					sbxWaterGate.removeAll(false);
+					if (spillway == 0) {
+						for (var i = 1; i <= 5;i++) {
+							sbxWaterGate.addItem(i, i);
+						}
+					} else {
+						for (var i = 1; i <= 4; i++) {
+							sbxWaterGate.addItem(i, i);
+						}
+					}
+					sbxWaterGate.setSelectedIndex(0);
+					break;
+				case "DC" :
+					sbxWaterGate.removeAll(false);
+					if (spillway == 0) {
+						for (var i = 1; i <= 6;i++) {
+							sbxWaterGate.addItem(i, i);
+						}
+					} else {
+						for (var i = 1; i <= 5; i++) {
+							sbxWaterGate.addItem(i, i);
+						}
+					}
+					sbxWaterGate.setSelectedIndex(0);
+					break;
+				case "YD" :
+					sbxWaterGate.removeAll(false);
+					for (var i = 1; i <= 5;i++) {
+						sbxWaterGate.addItem(i, i);
+					}
+					sbxWaterGate.setSelectedIndex(0);
+					break;
+				case "AD" :
+					sbxWaterGate.removeAll(false);
+					for (var i = 1; i <= 4;i++) {
+						sbxWaterGate.addItem(i, i);
+					}
+					sbxWaterGate.setSelectedIndex(0);
+					break;
+				case "IH" :
+					sbxWaterGate.removeAll(false);
+					if (spillway == 0) {
+						for (var i = 1; i <= 4;i++) {
+							sbxWaterGate.addItem(i, i);
+						}
+					} else {
+						for (var i = 1; i <= 6; i++) {
+							sbxWaterGate.addItem(i, i);
+						}
+					}
+					sbxWaterGate.setSelectedIndex(0);
+					break;
+				case "HC" :
+					sbxWaterGate.removeAll(false);
+					for (var i = 1; i <= 5;i++) {
+						sbxWaterGate.addItem(i, i);
+					}
+					sbxWaterGate.setSelectedIndex(0);
+					break;
+				case "JA" :
+					sbxWaterGate.removeAll(false);
+					if (spillway == 0) {
+						for (var i = 1; i <= 5;i++) {
+							sbxWaterGate.addItem(i, i);
+						}
+					} else {
+						for (var i = 1; i <= 2; i++) {
+							sbxWaterGate.addItem(i, i);
+						}
+					}
+					sbxWaterGate.setSelectedIndex(0);
+					break;
+				case "NK" :
+					sbxWaterGate.removeAll(false);
+					for (var i = 1; i <= 3;i++) {
+						sbxWaterGate.addItem(i, i);
+					}
+					sbxWaterGate.setSelectedIndex(0);
+					break;
+				case "CJ" :
+					sbxWaterGate.removeAll(false);
+					for (var i = 1; i <= 6;i++) {
+						sbxWaterGate.addItem(i, i);
+					}
+					sbxWaterGate.setSelectedIndex(0);
+					break;
+			}
+		}
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		if (ibxTotAmt.getValue() != "" && ibxTotAmt.getValue() != "NaN") {
+			dataList.set("ymd", icaYmd.getValue());
+			dataList.set("plant_char", sbxDam.getValue());
+			dataList.set("spillway", sbxGbn.getValue());
+			dataList.set("water_gate", sbxWaterGate.getValue());
+			dataList.set("low_water", ibxLowWater.getValue());
+			dataList.set("opening", ibxOpening.getValue());
+			dataList.set("amt", ibxAmt.getValue());
+			dataList.set("tot_amt", ibxTotAmt.getValue());
+
+			if (ibxEmgAmt.getValue() == "") {
+				dataList.set("emg_amt", 0);
+			} else {
+				dataList.set("emg_amt", ibxEmgAmt.getValue());
+			}
+
+			$p.executeSubmission(registAmt);
+		} else {
+			alert("저수위 / 개도 / 비상방류량 값을 확인해주세요.");
+		}
+	};
+
+	scwin.registAmt_submitdone = function(e) {
+		alert("저장되었습니다.");
+		$w.closePopup();
+	};
+
+	scwin.ibxLowWater_oneditkeyup = function(info) {
+		if (ibxLowWater.getValue() != "" && ibxOpening.getValue() != "") {
+			var amtData;
+			var dam = sbxDam.getValue();
+			var spillway = sbxGbn.getValue();
+			var wg = sbxWaterGate.getValue();
+			var op = ibxOpening.getValue();
+			var lw = ibxLowWater.getValue();
+			var ea = ibxEmgAmt.getValue();
+			if (ea == "") ea = 0;
+
+			amtData = AmtCal(dam, spillway, op, lw);
+			ibxAmt.setValue(amtData);
+			ibxTotAmt.setValue(amtData * wg + Number(ea));
+		} else {
+			ibxAmt.setValue("");
+			ibxTotAmt.setValue("");
+		}
+	};
+
+	scwin.ibxOpening_oneditkeyup = function(info) {
+		scwin.ibxLowWater_oneditkeyup();
+	};
+
+	scwin.sbxWaterGate_onchange = function() {
+		scwin.ibxLowWater_oneditkeyup();
+	};
+
+	scwin.ibxEmgAmt_oneditkeyup = function(info) {
+		scwin.ibxLowWater_oneditkeyup();
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="수문조작내역 등록"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="search-box">
+				<xf:group class="btn-wrap float-r">
+					<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+						<xf:group class="icon-regist-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="등록"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:35.00%;"></xf:group>
+						<xf:group tagname="col" style="width:65.00%;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							일시
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<w2:inputCalendar id="icaYmd" calendarValueType="yearMonthDateTime" placeholder="선택" renderDiv="true" renderType="component"
+								setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							댐
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:select1 id="sbxDam" class="sbx" ev:onchange="scwin.sbxDam_onchange" visibleRowNum="25">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[소양강댐]]></xf:label>
+										<xf:value><![CDATA[SY]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[대청댐]]></xf:label>
+										<xf:value><![CDATA[DC]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[용담댐]]></xf:label>
+										<xf:value><![CDATA[YD]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[안동댐]]></xf:label>
+										<xf:value><![CDATA[AD]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[임하댐]]></xf:label>
+										<xf:value><![CDATA[IH]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[합천댐]]></xf:label>
+										<xf:value><![CDATA[HC]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[주암댐]]></xf:label>
+										<xf:value><![CDATA[JA]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[남강댐]]></xf:label>
+										<xf:value><![CDATA[NK]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[충주댐]]></xf:label>
+										<xf:value><![CDATA[CJ]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							구분
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="sbxGbn" class="sbx" ev:onchange="scwin.sbxGbn_onchange" visibleRownum="25">
+								<xf:choices></xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							수문
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:select1 id="sbxWaterGate" class="sbx" ev:onchange="scwin.sbxWaterGate_onchange" visibleRownum="25">
+								<xf:choices></xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							저수위
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="ibxLowWater" class="ibx" ev:oneditkeyup="scwin.ibxLowWater_oneditkeyup"></xf:input>
+							<w2:span label="&amp;ensp;"></w2:span>
+							<w2:span label="EL.m"></w2:span>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							개도
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="ibxOpening" class="ibx" ev:oneditkeyup="scwin.ibxOpening_oneditkeyup"></xf:input>
+							<w2:span label="&amp;ensp;"></w2:span>
+							<w2:span label="M"></w2:span>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							수문 방류량
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="ibxAmt" class="ibx" readOnly="true"></xf:input>
+							<w2:span label="&amp;ensp;CMS"></w2:span>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							비상 방류량
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="ibxEmgAmt" class="ibx" ev:oneditkeyup="scwin.ibxEmgAmt_oneditkeyup"></xf:input>
+							<w2:span label="&amp;ensp;CMS"></w2:span>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							총방류량
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="ibxTotAmt" class="ibx" readOnly="true"></xf:input>
+							<w2:span label="&amp;ensp;CMS"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.common.menu.mapper.MenuMapper">
+
+	<select id="selectUrlValid" parameterType="String" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id,
+			url, view_name, roll_code, srt_no, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			UPPER(srt_no) != 'POPUP'
+			AND UPPER(del_yn) = 'N'
+			AND UPPER(url) LIKE UPPER('%'||#{url}||'%')
+		ORDER BY
+			srt_no DESC
+	</select>
+
+	<select id="selectTopMenuList" parameterType="giosMenuDTO" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, replace(url, '/gios') url, view_name, roll_code, srt_no, dsp_yn, 'N' islast
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			NOT UPPER(srt_no) = 'POPUP'
+			AND UPPER(del_yn) = 'N'
+			AND UPPER(menu_id) IN(
+				SELECT
+					UPPER(upp_menu_id)
+				FROM
+					RGIOS.t_gios_menu
+				WHERE
+					NOT UPPER(srt_no) = 'POPUP'
+					AND UPPER(del_yn) = 'N'
+					AND UPPER(menu_id) NOT LIKE 'MB%'
+			)
+			AND UPPER(menu_id) NOT LIKE 'MB%'
+			AND (roll_code &lt;= #{roll_code} OR UPPER(upp_menu_id) = 'TOPMENU')
+		UNION (
+			SELECT
+				menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, replace(url, '/gios') url, view_name, roll_code, srt_no, dsp_yn, 'Y' islast
+			FROM
+				RGIOS.t_gios_menu
+			WHERE
+				NOT UPPER(srt_no) = 'POPUP'
+				AND UPPER(del_yn) = 'N'
+				AND NOT UPPER(menu_id) IN(
+					SELECT
+						UPPER(upp_menu_id)
+					FROM
+						RGIOS.t_gios_menu
+					WHERE
+						NOT UPPER(srt_no) = 'POPUP'
+						AND UPPER(del_yn) = 'N'
+						AND UPPER(menu_id) NOT LIKE 'MB%'
+				)
+				AND UPPER(menu_id) NOT LIKE 'MB%'
+				AND (roll_code &lt;= #{roll_code} OR UPPER(upp_menu_id) = 'TOPMENU')
+		)
+		ORDER BY
+			menu_lvl ASC, srt_no ASC
+	</select>
+
+	<select id="selectSubMenuList" parameterType="giosMenuDTO" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, replace(url, '/gios') url, view_name, roll_code, srt_no, dsp_yn, 'N' islast
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			UPPER(menu_id) LIKE UPPER(#{menu_id}||'%')
+			AND NOT UPPER(srt_no) = 'POPUP'
+			AND UPPER(del_yn) = 'N'
+			AND UPPER(menu_id) IN(
+				SELECT
+					UPPER(upp_menu_id)
+				FROM
+					RGIOS.t_gios_menu
+				WHERE
+					NOT UPPER(srt_no) = 'POPUP'
+					AND UPPER(del_yn) = 'N'
+					AND UPPER(menu_id) LIKE UPPER(#{menu_id}||'%')
+			)
+		UNION (
+			SELECT
+				menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, replace(url, '/gios') url, view_name, roll_code, srt_no, dsp_yn, 'Y' islast
+			FROM
+				RGIOS.t_gios_menu
+			WHERE
+				UPPER(menu_id) LIKE UPPER(#{menu_id}||'%')
+				AND NOT UPPER(srt_no) = 'POPUP'
+				AND UPPER(del_yn) = 'N'
+				AND NOT UPPER(menu_id) IN(
+					SELECT
+						UPPER(upp_menu_id)
+					FROM
+						RGIOS.t_gios_menu
+					WHERE
+						NOT UPPER(srt_no) = 'POPUP'
+						AND UPPER(del_yn) = 'N'
+						AND UPPER(menu_id) LIKE UPPER(#{menu_id}||'%')
+				)
+		)
+		<if test='menu_id != null and menu_id == "GI05"'>
+		UNION (
+			SELECT
+				SUBSTR(menu_id, 0, LENGTH(menu_id) - 3)||RPAD(custom_no, 3, '0') menu_id,
+				custom_name menu_name, menu_desc, TO_CHAR(menu_lvl + 1) menu_lvl, menu_id AS upp_menu_id,
+				SUBSTR(url, 0, LENGTH(url) - 3)||RPAD(custom_no, 3, '0') url, view_name, roll_code,
+				SUBSTR(srt_no, 0, LENGTH(srt_no) - 3)||RPAD(custom_no, 3, '0') srt_no, MENU.dsp_yn, 'Y' islast
+			FROM (
+				SELECT
+					menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, url, view_name, roll_code, srt_no, dsp_yn
+				FROM
+					(SELECT
+						menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, url, view_name, roll_code, srt_no, dsp_yn
+					FROM
+						RGIOS.t_gios_menu
+					WHERE
+						UPPER(menu_id) LIKE 'GI05%'
+					ORDER BY
+						srt_no)
+				WHERE
+					ROWNUM &lt;= 1
+			) MENU
+			JOIN
+				(SELECT
+					custom_no + 1 AS custom_no, custom_name, 'Y' dsp_yn
+				FROM
+					RGIOS.t_gios_gridview_custom
+				WHERE
+					usr_id = #{usr_id}
+				) CUSTOM
+			ON
+				UPPER(MENU.dsp_yn) = UPPER(CUSTOM.dsp_yn)
+		)
+		</if>
+		<if test='menu_id != null and menu_id == "RT05"'>
+		UNION (
+			SELECT
+				SUBSTR(menu_id, 0, LENGTH(menu_id) - 3)||RPAD(custom_no, 3, '0') menu_id,
+				custom_name menu_name, (menu_lvl + 1)||substr(menu_desc||' - '||custom_name, 2), TO_CHAR(menu_lvl + 1) menu_lvl, menu_id AS upp_menu_id,
+				SUBSTR(url, 0, LENGTH(url) - 3)||RPAD(custom_no, 3, '0') url, view_name, roll_code,
+				SUBSTR(srt_no, 0, LENGTH(srt_no) - 3)||RPAD(custom_no, 3, '0') srt_no, MENU.dsp_yn, 'Y' islast
+			FROM (
+				SELECT
+					menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, replace(url, '/gios') url, view_name, roll_code, srt_no, dsp_yn
+				FROM
+					(SELECT
+						menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, url, view_name, roll_code, srt_no, dsp_yn
+					FROM
+						RGIOS.t_gios_menu
+					WHERE
+						UPPER(menu_id) LIKE 'RT05%'
+					ORDER BY
+						srt_no)
+				WHERE
+					ROWNUM &lt;= 1
+			) MENU
+			JOIN
+				(SELECT
+					custom_no + 1 AS custom_no, custom_name, 'Y' dsp_yn
+				FROM
+					RGIOS.t_gios_rt_custom
+				WHERE
+					usr_id = #{usr_id}
+				) CUSTOM
+			ON
+				UPPER(MENU.dsp_yn) = UPPER(CUSTOM.dsp_yn)
+		)
+		</if>
+		ORDER BY
+			srt_no
+	</select>
+
+	<select id="selectMenuListByUrl" parameterType="String" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, url, view_name, roll_code, srt_no, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			UPPER(url) LIKE UPPER('%'||#{url}||'%')
+			AND UPPER(del_yn) = 'N'
+		ORDER BY
+			srt_no DESC
+	</select>
+
+	<select id="selectFirstChildByMenuId" parameterType="giosMenuDTO" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, replace(url, '/gios') url, view_name, roll_code, srt_no, dsp_yn, del_yn
+		FROM (
+			SELECT
+				menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, replace(url, '/gios') url, view_name, roll_code, srt_no, dsp_yn, del_yn
+			FROM
+				RGIOS.t_gios_menu
+			WHERE
+				UPPER(upp_menu_id) = #{menu_id}
+				AND UPPER(del_yn) = 'N'
+			ORDER BY
+				srt_no ASC
+		)
+		WHERE
+			ROWNUM = 1
+	</select>
+
+	<select id="selectMTopMenuList" parameterType="giosMenuDTO" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, replace(url, '/gios') url, view_name, roll_code, srt_no, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			NOT UPPER(srt_no) = 'POPUP'
+			AND UPPER(del_yn) = 'N'
+			AND UPPER(upp_menu_id) = 'TOPMENU'
+			AND UPPER(menu_id) LIKE 'MB%'
+			AND roll_code &lt;= #{roll_code}
+		ORDER BY
+			menu_lvl ASC, srt_no ASC
+	</select>
+
+	<select id="selectMSubMenuList" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, replace(url, '/gios') url, view_name, roll_code, srt_no, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			NOT UPPER(srt_no) = 'POPUP'
+			AND UPPER(del_yn) = 'N'
+			AND UPPER(upp_menu_id) != 'TOPMENU'
+			AND UPPER(upp_menu_id) IN (
+				SELECT
+					menu_id
+				FROM
+					RGIOS.t_gios_menu
+				WHERE
+					NOT UPPER(srt_no) = 'POPUP'
+					AND UPPER(del_yn) = 'N'
+					AND UPPER(upp_menu_id) = 'TOPMENU'
+					AND UPPER(menu_id) LIKE SUBSTR(#{menu_id}, 0, 4)||'%'
+			)
+		ORDER BY
+			menu_lvl ASC, srt_no ASC
+	</select>
+</mapper>

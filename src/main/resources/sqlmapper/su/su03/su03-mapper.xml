@@ -1,0 +1,636 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.su.su03.mapper.Su03Mapper">
+
+	<sql id="su030000Where">
+		WHERE
+			a.cre_dt BETWEEN TO_DATE(#{searchReqFromDate}||'0100', 'YYYYMMDDHH24') AND ADD_MONTHS(TO_DATE(#{searchReqToDate}, 'YYYYMM'), 1)
+		<if test="searchRequestor != null and searchRequestor != ''">
+			AND a.faq_usr_id LIKE replace(replace(#{searchRequestor}, '*', '%'), '?', '_')
+		</if>
+		<if test="searchWrkFnlGbnCd != null and searchWrkFnlGbnCd != ''">
+			<if test="searchWrkFnlGbnCd == '01'">
+			AND a.wrk_fnl_gbn_cd IN ('00', '01', '02', '04', '06')
+			</if>
+			<if test="searchWrkFnlGbnCd == '02'">
+			AND a.wrk_fnl_gbn_cd IN ('03', '05')
+			</if>
+		</if>
+		<if test="searchWorker != null and searchWorker != ''">
+			AND b.wrk_nm LIKE replace(replace(#{searchWorker}, '*', '%'), '?', '_')
+		</if>
+		<if test="searchWrkFnlGbnCdDetail != null and searchWrkFnlGbnCdDetail != ''">
+			AND a.wrk_fnl_gbn_cd = #{searchWrkFnlGbnCdDetail}
+		</if>
+		<if test="searchMjrReqClCode != null and searchMjrReqClCode != ''">
+			AND a.mjr_req_code_id = #{searchMjrReqClCode}
+		</if>
+		<if test="searchMdlReqClCode != null and searchMdlReqClCode != ''">
+			AND a.mdl_req_code_id = #{searchMdlReqClCode}
+		</if>
+		<if test="searchMnrReqClCode != null and searchMnrReqClCode != ''">
+			AND a.mnr_req_code_id = #{searchMnrReqClCode}
+		</if>
+		<if test="searchMjrEqpClCode != null and searchMjrEqpClCode != ''">
+			AND a.mjr_eqp_code_id = #{searchMjrEqpClCode}
+		</if>
+		<if test="searchMdlEqpClCode != null and searchMdlEqpClCode != ''">
+			AND a.mdl_eqp_code_id = #{searchMdlEqpClCode}
+		</if>
+		<if test="searchMnrEqpClCode != null and searchMnrEqpClCode != ''">
+			AND a.mnr_eqp_code_id = #{searchMnrEqpClCode}
+		</if>
+		<if test="searchCompDtType != null and searchCompDtType != ''">
+			<if test="searchCompDtType == '01'">
+			AND c.wrk_dt BETWEEN TO_DATE(#{searchCompFromDate}||'0100', 'YYYYMMDDHH24') AND ADD_MONTHS(TO_DATE(#{searchCompToDate}, 'YYYYMM'), 1)
+			</if>
+		</if>
+	</sql>
+
+	<select id="selectSu00CdList" parameterType="su00DTO" resultType="su00DTO">
+		SELECT
+			code_id,
+			code_nm
+		FROM
+			RGIOS.t_gios_code
+		WHERE
+			cl_code = #{searchClCode}
+		ORDER BY
+			code_id
+	</select>
+
+	<select id="selectSu030000List" parameterType="su03DTO" resultType="su03DTO">
+		SELECT
+			ROW_NUMBER() OVER(ORDER BY a.cre_dt, a.faq_usr_id) AS faq_num,
+			a.faq_id,
+			a.faq_nm,
+			y1.code_nm || nvl2(y2.code_nm, ' > ' || y2.code_nm, '') || nvl2(y3.code_nm, ' > ' || y3.code_nm, '') AS req_nm,
+			a.dday_gbn_cd,
+			x2.code_nm AS dday_gbn_nm,
+			a.faq_usr_id,
+			TO_CHAR(a.cre_dt, 'YYYY-MM-DD hh24:mi:ss') AS cre_dt,
+			TO_CHAR(a.faq_dt, 'YYYY-MM-DD hh24:mi:ss') AS faq_dt,
+			d.wrk_nm,
+			TO_CHAR(b.wrk_dt, 'YYYY-MM-DD') AS wrk_start_date,
+			<!--
+			CASE
+				WHEN b.wrk_dt is null THEN null
+				ELSE NVL(a.due_dt, DECODE(a.dday_gbn_cd,
+									'01', b.wrk_dt + 7,
+									'02', b.wrk_dt + 14,
+									'03', b.wrk_dt + 30,
+									'04', b.wrk_dt + 90,
+									'05', b.wrk_dt + 180,
+								''))
+			END  AS due_dt,
+			-->
+			NVL(a.due_dt, DECODE(a.dday_gbn_cd,
+									'01', a.faq_dt + 7,
+									'02', a.faq_dt + 14,
+									'03', a.faq_dt + 30,
+									'04', a.faq_dt + 90,
+									'05', a.faq_dt + 180,
+								'')) AS due_dt,
+			TO_CHAR(c.wrk_dt, 'YYYY-MM-DD') AS wrk_end_date,
+			(CASE
+				WHEN a.req_attch_pth_nm IS NULL
+					THEN ''
+				ELSE
+					'내려받기'
+			END)	AS attch_yn,
+			a.wrk_fnl_gbn_cd,
+			DECODE(x1.code_nm, NULL, '완료 요청', x1.code_nm) AS wrk_fnl_gbn_nm,
+			a.req_attch_pth_nm,
+			a.req_attch_nm,
+			a.rst_attch_pth_nm,
+			a.rst_attch_nm
+		FROM
+			RGIOS.t_gios_faqs	a
+		LEFT OUTER
+		JOIN (
+				SELECT
+					faq_id,
+					MAX(wrk_dt) AS wrk_dt
+					<if test="searchWorker != null and searchWorker != ''">
+					, wrk_nm
+					</if>
+				FROM
+					RGIOS.t_gios_faqs_stat
+				WHERE
+					<!-- wrk_gbn_cd IN ('02', '04', '06') -->
+					wrk_gbn_cd IN ('02', '04', '05')
+				GROUP BY
+					faq_id
+					<if test="searchWorker != null and searchWorker != ''">
+					, wrk_nm
+					</if>
+			) b
+		ON a.faq_id = b.faq_id
+		LEFT OUTER
+		JOIN (
+				SELECT
+					faq_id,
+					MAX(wrk_dt) AS wrk_dt
+				FROM
+					RGIOS.t_gios_faqs_stat
+				WHERE
+					wrk_gbn_cd IN ('03', '05')
+				GROUP BY
+					faq_id
+			) c
+		ON a.faq_id = c.faq_id
+		LEFT OUTER
+		JOIN RGIOS.t_gios_faqs_stat d
+		ON a.faq_id = d.faq_id
+		AND a.wrk_fnl_gbn_cd = d.wrk_gbn_cd
+		LEFT OUTER
+		JOIN RGIOS.t_gios_code x1
+		ON a.wrk_fnl_gbn_cd = x1.code_id
+		AND x1.cl_code = 'C10000'
+		LEFT OUTER
+		JOIN RGIOS.t_gios_code x2
+		ON a.dday_gbn_cd = x2.code_id
+		AND x2.cl_code = 'C20000'
+		LEFT OUTER
+		JOIN RGIOS.t_gios_code y1
+		ON a.mjr_req_cl_code = y1.cl_code
+		AND a.mjr_req_code_id = y1.code_id
+		LEFT OUTER
+		JOIN RGIOS.t_gios_code y2
+		ON a.mdl_req_cl_code = y2.cl_code
+		AND a.mdl_req_code_id = y2.code_id
+		LEFT OUTER
+		JOIN RGIOS.t_gios_code y3
+		ON a.mnr_req_cl_code = y3.cl_code
+		AND a.mnr_req_code_id = y3.code_id
+		<include refid="su030000Where" />
+		ORDER BY cre_dt desc
+	</select>
+
+	<select id="selectSu03FaqUsrInfo" resultType="su03DTO" parameterType="su03DTO">
+		SELECT
+			U.usr_id AS USR_ID,
+			U.faq_alarm_yn AS F_FAQ_ALARM_YN,
+			W.f_worker_role AS F_WORKER_ROLE,
+			DECODE(W.f_worker_role, '', '', W.f_worker_no) AS F_WORKER_NO
+		FROM
+			RGIOS.t_gios_user U
+		LEFT JOIN
+			RGIOS.t_gios_worker W
+		ON
+			U.usr_id = W.f_worker_nm
+		WHERE
+			usr_id = #{usr_id}
+	</select>
+
+	<select id="selectSu030001Detail" parameterType="su03DTO" resultType="HashMap">
+		SELECT
+			a.faq_id,
+			a.faq_usr_id,
+			a.cre_id AS faq_usr_no,
+			a.faq_nm,
+			a.faq_cnts,
+			dbms_lob.substr(a.clob_faq_cont, 30000, 1) AS faq_cont1,
+			dbms_lob.substr(a.clob_faq_cont, 30000, 30001) AS faq_cont2,
+			dbms_lob.substr(a.clob_faq_cont, 30000, 60001) AS faq_cont3,
+			dbms_lob.substr(a.clob_faq_cont, 30000, 90001) AS faq_cont4,
+			dbms_lob.substr(a.clob_faq_cont, 30000, 120001) AS faq_cont5,
+			dbms_lob.substr(a.clob_faq_cont, 30000, 150001) AS faq_cont6,
+			dbms_lob.substr(a.clob_faq_cont, 30000, 180001) AS faq_cont7,
+			dbms_lob.substr(a.clob_faq_cont, 30000, 210001) AS faq_cont8,
+			dbms_lob.substr(a.clob_faq_cont, 30000, 240001) AS faq_cont9,
+			dbms_lob.substr(a.clob_faq_cont, 30000, 270001) AS faq_cont10,
+			TO_CHAR(a.cre_dt, 'YYYY-MM-DD') AS cre_dt,
+			TO_CHAR(a.faq_dt, 'YYYY-MM-DD') AS faq_dt,
+			a.wrk_fnl_gbn_cd,
+			<!-- a.due_dt,-->
+			<!--
+			TO_CHAR(NVL(a.due_dt, DECODE(a.dday_gbn_cd,
+				'01', b.wrk_dt + 7,
+				'02', b.wrk_dt + 14,
+				'03', b.wrk_dt + 30,
+				'04', b.wrk_dt + 90,
+				'05', b.wrk_dt + 180,
+				'')), 'YYYY-MM-DD') AS due_dt,
+			-->
+			TO_CHAR(NVL(a.due_dt, DECODE(a.dday_gbn_cd,
+				'01', a.faq_dt + 7,
+				'02', a.faq_dt + 14,
+				'03', a.faq_dt + 30,
+				'04', a.faq_dt + 90,
+				'05', a.faq_dt + 180,
+				'')), 'YYYY-MM-DD') AS due_dt,
+			x1.code_nm AS wrk_fnl_gbn_nm,
+			a.dday_gbn_cd,
+			x2.code_nm AS dday_gbn_nm,
+			<!-- DECODE(a.wrk_fnl_gbn_cd, '01', '', b.wrk_nm)	AS wrk_nm, -->
+			b.wrk_nm	AS wrk_nm,
+			TO_CHAR(b.wrk_dt, 'YYYY-MM-DD') AS wrk_dt,
+			a.mjr_req_cl_code,
+			a.mjr_req_code_id,
+			a.mdl_req_cl_code,
+			a.mdl_req_code_id,
+			a.mnr_req_cl_code,
+			a.mnr_req_code_id,
+			a.mjr_eqp_cl_code,
+			a.mjr_eqp_code_id,
+			a.mdl_eqp_cl_code,
+			a.mdl_eqp_code_id,
+			a.mnr_eqp_cl_code,
+			a.mnr_eqp_code_id,
+			a.rslt_cnts,
+			dbms_lob.substr(a.clob_rslt_cont, 30000, 1) AS rslt_cont1,
+			dbms_lob.substr(a.clob_rslt_cont, 30000, 30001) AS rslt_cont2,
+			dbms_lob.substr(a.clob_rslt_cont, 30000, 60001) AS rslt_cont3,
+			dbms_lob.substr(a.clob_rslt_cont, 30000, 90001) AS rslt_cont4,
+			dbms_lob.substr(a.clob_rslt_cont, 30000, 120001) AS rslt_cont5,
+			dbms_lob.substr(a.clob_rslt_cont, 30000, 150001) AS rslt_cont6,
+			dbms_lob.substr(a.clob_rslt_cont, 30000, 180001) AS rslt_cont7,
+			dbms_lob.substr(a.clob_rslt_cont, 30000, 210001) AS rslt_cont8,
+			dbms_lob.substr(a.clob_rslt_cont, 30000, 240001) AS rslt_cont9,
+			dbms_lob.substr(a.clob_rslt_cont, 30000, 270001) AS rslt_cont10,
+			a.req_attch_pth_nm,
+			a.req_attch_nm,
+			a.rst_attch_pth_nm,
+			a.rst_attch_nm
+		FROM
+			RGIOS.t_gios_faqs a
+		LEFT OUTER
+		JOIN 
+			(select * from RGIOS.t_gios_faqs_stat where wrk_gbn_cd = '02')
+		/*RGIOS.t_gios_faqs_stat*/ b
+		ON a.faq_id = b.faq_id
+		/*AND a.wrk_fnl_gbn_cd = b.wrk_gbn_cd*/
+		LEFT OUTER
+		JOIN RGIOS.t_gios_code x1
+		ON a.wrk_fnl_gbn_cd = x1.code_id
+		AND x1.cl_code = 'C10000'
+		LEFT OUTER
+		JOIN RGIOS.t_gios_code x2
+		ON a.dday_gbn_cd = x2.code_id
+		AND x2.cl_code = 'C20000'
+		WHERE
+			a.faq_id = #{searchFaqId}
+	</select>
+
+	<select id="selectFaqId" resultType="Integer">
+		SELECT
+			NVL(MAX(faq_id), '0') + 1
+		FROM
+			RGIOS.t_gios_faqs
+	</select>
+
+	<insert id="insertSu030001Faq" parameterType="su03DTO">
+		INSERT INTO RGIOS.t_gios_faqs
+		(
+			faq_id,
+			faq_nm,
+			faq_cnts,
+			faq_dt,
+			faq_usr_id,
+			dday_gbn_cd,
+			due_dt,
+			wrk_fnl_gbn_cd,
+			mjr_req_cl_code,
+			mjr_req_code_id,
+			mdl_req_cl_code,
+			mdl_req_code_id,
+			mnr_req_cl_code,
+			mnr_req_code_id,
+			mjr_eqp_cl_code,
+			mjr_eqp_code_id,
+			mdl_eqp_cl_code,
+			mdl_eqp_code_id,
+			mnr_eqp_cl_code,
+			mnr_eqp_code_id,
+		<if test="ischangedreqfile != null and ischangedreqfile != ''">
+			req_attch_pth_nm,
+			req_attch_nm,
+		</if>
+			cre_id,
+			cre_dt,
+			mod_id,
+			mod_dt,
+			clob_faq_cont
+		)
+		VALUES(
+			#{faq_id},
+			#{faq_nm},
+			'new CLOB Content Column',<!-- #{faq_cnts}, -->
+			SYSDATE,
+			#{faq_usr_id},
+			#{dday_gbn_cd},
+			#{due_dt},
+			#{wrk_fnl_gbn_cd},
+			<!-- '01', -->
+			'K10000',
+			#{mjr_req_code_id},
+			#{mjr_req_code_id},
+			#{mdl_req_code_id},
+			#{mdl_req_code_id},
+			#{mnr_req_code_id},
+			'M10000',
+			#{mjr_eqp_code_id},
+			#{mjr_eqp_code_id},
+			#{mdl_eqp_code_id},
+			#{mdl_eqp_code_id},
+			#{mnr_eqp_code_id},
+		<if test="ischangedreqfile != null and ischangedreqfile != ''">
+			#{req_attch_pth_nm},
+			#{req_attch_nm},
+		</if>
+			#{ins_id},
+			SYSDATE,
+			#{upd_id},
+			SYSDATE,
+			TO_CLOB(#{faq_cont1}) || TO_CLOB(#{faq_cont2}) || TO_CLOB(#{faq_cont3}) || TO_CLOB(#{faq_cont4}) || TO_CLOB(#{faq_cont5}) ||
+			TO_CLOB(#{faq_cont6}) || TO_CLOB(#{faq_cont7}) || TO_CLOB(#{faq_cont8}) || TO_CLOB(#{faq_cont9}) || TO_CLOB(#{faq_cont10})
+		)
+	</insert>
+
+	<insert id="insertFaqComCode" parameterType="su03DTO">
+		<selectKey keyProperty="gen_code_id" resultType="String" order="BEFORE">
+			SELECT
+				SUBSTR(MAX(code_id),1,3)||LPAD(SUBSTR(MAX(code_id),-3)+1,3,'0') AS gen_code_id
+			FROM
+				RGIOS.t_gios_code
+			WHERE
+				cl_code = #{mdl_eqp_code_id}
+		</selectKey>
+		INSERT INTO RGIOS.t_gios_code
+		(
+			cl_code,
+			code_id,
+			code_nm,
+			use_yn,
+			cre_id,
+			cre_dt
+		)
+		VALUES
+		(
+			#{mdl_eqp_code_id},
+			#{gen_code_id},
+			#{default_code_nm},
+			'Y',
+			'SYSTEM',
+			SYSDATE
+		)
+	</insert>
+
+	<insert id="insertFaqStatHistory" parameterType="su03DTO">
+		MERGE INTO RGIOS.t_gios_faqs_stat a
+		USING (
+			SELECT
+				#{faq_id} AS faq_id,
+				#{wrk_fnl_gbn_cd} AS wrk_fnl_gbn_cd,
+				#{wrk_nm} AS wrk_nm,
+				SYSDATE AS wrk_dt
+			<!--
+			<if test="wrk_dt != null and wrk_dt != ''">
+				TO_DATE(#{wrk_dt} || ' ' || TO_CHAR(SYSDATE, 'HH24:MI:SS'), 'YYYY-MM-DD HH24:MI:SS') AS wrk_dt
+			</if>
+			<if test="wrk_dt == null or wrk_dt == ''">
+				NULL AS wrk_dt
+			</if>
+			 -->
+			FROM DUAL
+		) b
+		ON (a.faq_id = b.faq_id AND a.wrk_gbn_cd = b.wrk_fnl_gbn_cd)
+		WHEN NOT MATCHED THEN
+			INSERT VALUES (b.faq_id, b.wrk_fnl_gbn_cd, b.wrk_nm, b.wrk_dt)
+		WHEN MATCHED THEN
+			UPDATE SET a.wrk_nm = b.wrk_nm
+			<if test="wrk_fnl_gbn_cd != '02'">
+				, a.wrk_dt = b.wrk_dt
+			</if>
+			<!-- , a.wrk_dt = b.wrk_dt -->
+	</insert>
+
+	<insert id="insertFaqAlarm" parameterType="su03DTO">
+		INSERT INTO RGIOS.t_gios_faqs_alarm
+		(
+			faq_id,
+			usr_id
+		)
+		SELECT
+			#{faq_id} AS faq_id,
+			usr_id
+		FROM
+			RGIOS.t_gios_user
+		WHERE
+			faq_alarm_yn = 'Y'
+	</insert>
+
+	<insert id="insertFaqSmsToManager" parameterType="su03DTO">
+		INSERT INTO SGIOS.arreo_sms
+		(
+			cmp_msg_id,
+			rcv_phn_id, 
+			snd_msg, 
+			rsrvd_id, 
+			rsrvd_wd, 
+			callback
+		)
+		SELECT
+			a.cmp_msg_pre||LPAD(a.cnt+b.rn, 10, '0') AS cmp_msg_id,
+			b.mobile_phone	AS rcv_phn_id,
+			'[기술지원 요청]'||CHR(32)||#{faq_nm}||CHR(32)||'등록되었습니다.' AS snd_msg,
+			'FQ'	AS rsrvd_id,
+			b.usr_nm	AS rsrvd_wd,
+			'0426292045' AS callback
+		FROM (
+			SELECT
+				(CASE WHEN COUNT(*) = 0
+					THEN TO_CHAR(SYSDATE, 'YYYYMMDD')||'08'
+				ELSE
+					SUBSTR(MAX(cmp_msg_id), 1, 8)||'08'
+				END)	AS cmp_msg_pre,
+				COUNT(*)	AS cnt
+			FROM
+				SGIOS.arreo_sms
+			WHERE
+				cmp_msg_id LIKE TO_CHAR(SYSDATE, 'YYYYMMDD')||'08'||'%'
+			) a
+		CROSS JOIN
+			(
+			SELECT
+				usr_nm,
+				mobile_phone,
+				rownum AS rn
+			FROM (
+				SELECT
+					usr_nm,
+					REPLACE(mobile_phone, CHR(32), '') AS mobile_phone,
+					TRANSLATE(mobile_phone, '0'||TRANSLATE(mobile_phone, 'x0123456789', 'x'), '0') AS trans_phone
+				FROM
+					RGIOS.t_gios_user
+				WHERE
+					faq_alarm_yn = 'Y'
+					AND mobile_phone IS NOT NULL
+				)
+			WHERE
+				LENGTH(trans_phone) > 0
+				AND trans_phone LIKE '010'||'%'
+				AND trans_phone != '0101234567'
+				AND LENGTH(mobile_phone) - LENGTH(REPLACE(mobile_phone, '-', '')) = 2
+			)b
+	</insert>
+
+	<delete id="deleteFaqStatHistory" parameterType="su03DTO">
+		DELETE
+			RGIOS.t_gios_faqs_stat
+		WHERE
+			faq_id = #{faq_id}
+	</delete>
+
+	<delete id="deleteFaqAlarm" parameterType="su03DTO">
+		DELETE
+			RGIOS.t_gios_faqs_alarm
+		WHERE
+			faq_id = #{faq_id}
+	</delete>
+
+	<delete id="deleteSu030001Faq" parameterType="su03DTO">
+		DELETE
+			RGIOS.t_gios_faqs
+		WHERE
+			faq_id = #{faq_id}
+	</delete>
+
+	<update id="updateSu030001FaqState" parameterType="su03DTO">
+		UPDATE
+			RGIOS.t_gios_faqs
+		SET
+			wrk_fnl_gbn_cd = #{wrk_fnl_gbn_cd},
+			rslt_cnts = 'new CLOB Content Column',
+			clob_rslt_cont = TO_CLOB(#{rslt_cont1}) || TO_CLOB(#{rslt_cont2}) || TO_CLOB(#{rslt_cont3}) ||
+							TO_CLOB(#{rslt_cont4}) || TO_CLOB(#{rslt_cont5}) || TO_CLOB(#{rslt_cont6}) ||
+							TO_CLOB(#{rslt_cont7}) || TO_CLOB(#{rslt_cont8}) || TO_CLOB(#{rslt_cont9}) || TO_CLOB(#{rslt_cont10}),
+		<if test="ischangedrstfile != null and ischangedrstfile != ''">
+			rst_attch_pth_nm = #{rst_attch_pth_nm},
+			rst_attch_nm = #{rst_attch_nm},
+		</if>
+			mod_id = #{upd_id},
+			mod_dt = SYSDATE
+		WHERE
+			faq_id = #{faq_id}
+	</update>
+
+	<update id="updateSu030001FaqFile" parameterType="su03DTO">
+		UPDATE
+			RGIOS.t_gios_faqs
+		SET
+		<if test="rst_attch_pth_nm != null and rst_attch_pth_nm != ''">
+			rst_attch_pth_nm = NULL,
+			rst_attch_nm = NULL
+		</if>
+		<if test="req_attch_pth_nm != null and req_attch_pth_nm != ''">
+			req_attch_pth_nm = NULL,
+			req_attch_nm = NULL
+		</if>
+		WHERE
+			faq_id = #{faq_id}
+	</update>
+
+	<insert id="insertFaqSmsToReqUser" parameterType="su03DTO">
+		INSERT INTO [DBSCHEMA].arreo_sms(cmp_msg_id, rcv_phn_id, snd_msg, rsrvd_id, rsrvd_wd, callback)
+		SELECT
+			a.cmp_msg_pre||LPAD(a.cnt+b.rn,10,'0') AS cmp_msg_id,
+			b.mobile_phone AS rcv_phn_id,
+			'기술지원 요청이'||CHR(32)||CHR(91)||b.wrk_fnl_gbn_nm||CHR(93)||CHR(32)||'되었습니다. RealtimeGIOS 에서 내용을 확인해 주십시요.' AS snd_msg,
+			'FQ'		AS rsrvd_id,
+			b.usr_nm	AS rsrvd_wd,
+			'0426292045'	AS callback
+		FROM (
+			SELECT
+				CASE WHEN COUNT(*) = 0 THEN TO_CHAR(SYSDATE, 'YYYYMMDD')||'08'
+					ELSE SUBSTR(MAX(cmp_msg_id), 1, 8)||'08'
+				END		AS cmp_msg_pre,
+				COUNT(*)	AS cnt
+			FROM
+				SGIOS.arreo_sms
+			WHERE
+				cmp_msg_id LIKE TO_CHAR(SYSDATE, 'YYYYMMDD')||'08'||'%'
+			) a
+		CROSS JOIN
+			(
+			SELECT
+				rownum AS rn,
+				a.usr_nm,
+				a.mobile_phone,
+				b.wrk_fnl_gbn_cd,
+				c.code_nm AS wrk_fnl_gbn_nm
+			FROM
+				RGIOS.t_gios_user a
+			JOIN RGIOS.t_gios_faqs b
+			ON a.usr_id = b.faq_usr_id
+			AND b.faq_id = #{faq_id}
+			AND wrk_fnl_gbn_cd IN ('03', '04', '05')
+			JOIN RGIOS.t_gios_code c
+			ON b.wrk_fnl_gbn_cd = c.code_id
+			AND c.cl_code = 'C10000'
+			WHERE a.mobile_phone > CHR(32)
+			) b
+	</insert>
+
+	<update id="updateSu030001Faq" parameterType="su03DTO">
+		UPDATE
+			RGIOS.t_gios_faqs
+		SET
+			faq_nm = #{faq_nm}
+			<!-- ,faq_cnts = 'new CLOB Content Column' -->
+			,clob_faq_cont = TO_CLOB(#{faq_cont1}) || TO_CLOB(#{faq_cont2}) || TO_CLOB(#{faq_cont3}) || TO_CLOB(#{faq_cont4}) || TO_CLOB(#{faq_cont5}) ||
+			TO_CLOB(#{faq_cont6}) || TO_CLOB(#{faq_cont7}) || TO_CLOB(#{faq_cont8}) || TO_CLOB(#{faq_cont9}) || TO_CLOB(#{faq_cont10}) 
+			,dday_gbn_cd = #{dday_gbn_cd}
+			,due_dt = #{due_dt}
+			,mjr_req_cl_code = 'K10000'
+			,mjr_req_code_id = #{mjr_req_code_id}
+			,mdl_req_cl_code = #{mjr_req_code_id}
+			,mdl_req_code_id = #{mdl_req_code_id}
+			,mnr_req_cl_code = #{mdl_req_cl_code}
+			,mnr_req_code_id = #{mnr_req_code_id}
+			,mjr_eqp_cl_code = 'M10000'
+			,mjr_eqp_code_id = #{mjr_eqp_code_id}
+			,mdl_eqp_cl_code = #{mjr_eqp_code_id}
+			,mdl_eqp_code_id = #{mdl_eqp_code_id}
+			,mnr_eqp_cl_code = #{mdl_eqp_code_id}
+			,mnr_eqp_code_id = #{mnr_eqp_code_id}
+			,mod_id = #{upd_id}
+			,mod_dt = SYSDATE
+			<if test="ischangedreqfile != null and ischangedreqfile != ''">
+			,req_attch_pth_nm = #{req_attch_pth_nm},
+			req_attch_nm = #{req_attch_nm}
+			</if>
+			<if test="ischangedrstfile != null and ischangedrstfile != ''">
+			,rst_attch_pth_nm = #{rst_attch_pth_nm},
+			rst_attch_nm = #{rst_attch_nm}
+			</if>
+		WHERE faq_id = #{faq_id}
+	</update>
+
+	<update id="updateSu030001FaqDt" parameterType="su03DTO">
+		UPDATE
+			RGIOS.t_gios_faqs
+		SET
+			due_dt = 
+			<if test="dday_gbn_cd == '00'">
+			#{due_dt}
+			</if>
+			<if test="dday_gbn_cd == '01'">
+			SYSDATE + 7
+			</if>
+			<if test="dday_gbn_cd == '02'">
+			SYSDATE + 14
+			</if>
+			<if test="dday_gbn_cd == '03'">
+			SYSDATE + 30
+			</if>
+			<if test="dday_gbn_cd == '04'">
+			SYSDATE + 90
+			</if>
+			<if test="dday_gbn_cd == '05'">
+			SYSDATE + 180
+			</if>
+		WHERE faq_id = #{faq_id}
+	</update>
+</mapper>

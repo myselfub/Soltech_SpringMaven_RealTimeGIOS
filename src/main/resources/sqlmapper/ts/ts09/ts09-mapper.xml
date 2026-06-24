@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.ts.ts09.mapper.Ts09Mapper">
+	<select id="selectTs09" parameterType="tsDemandResponseDTO" resultType="tsDemandResponseDTO">
+		SELECT 
+			(SELECT
+				DISTINCT area_name
+			FROM
+				RGIOS.t_gbn_code
+			WHERE
+				area_code = DR.gbn_code) AS gbn_code
+			, dr_date
+			, dr_starttime
+			, dr_endtime
+			, dr_content
+			, ins_date
+			, upd_date
+			, dr_plant
+		FROM 
+			RGIOS.T_GIOS_DR DR
+		WHERE  
+			1=1 
+			AND gbn_code = #{gbn_code} 
+			AND dr_date = #{dr_date}
+	</select>
+
+	<select id="getPlant" parameterType="tsDemandResponseDTO" resultType="tsDemandResponseDTO">
+		SELECT
+			DISTINCT area_code_no, gbn_code_no, plant_code, plant_code_char AS dr_plant, plant_name
+		FROM
+			RGIOS.t_gbn_code
+		WHERE
+			gbn_code = '09'
+			<if test="gbn_code != '09'">
+			AND area_code_no = #{gbn_code}
+			</if>
+		ORDER BY
+			area_code_no, gbn_code_no, plant_code, plant_code_char
+	</select>
+
+	<select id="selectTs09List" parameterType="tsDemandResponseDTO" resultType="tsDemandResponseDTO">
+		SELECT 
+			(SELECT
+				DISTINCT area_name
+			FROM
+				RGIOS.t_gbn_code
+			WHERE
+				area_code = DR.gbn_code) AS gbn_code
+			, dr_date
+			, dr_starttime
+			, dr_endtime
+			, dr_content
+			, TO_CHAR(TRUNC(ins_date), 'yyyy-mm-dd ') AS ins_date 
+			, TO_CHAR(TRUNC(upd_date), 'yyyy-mm-dd ') AS upd_date 
+			, dr_plant
+		FROM 
+			RGIOS.T_GIOS_DR DR
+		WHERE  
+			1=1  
+			<if test="searchDtType != 'all'">
+				AND TO_DATE(dr_date,'yyyymmdd') BETWEEN TO_DATE(#{searchFromDate},'yyyymmdd') AND TO_DATE()#{searchToDate},'yyyymmdd')
+			</if>
+			<if test="gbn_code != null and gbn_code != ''">
+				AND gbn_code = #{gbn_code}
+			</if>
+	</select>
+	
+	<update id="upsertTs09" parameterType="tsDemandResponseDTO">
+		MERGE INTO RGIOS.T_GIOS_DR dr_
+		USING (
+			SELECT
+				#{gbn_code} GBN_CODE, #{dr_date} DR_DATE, #{dr_starttime} DR_STARTTIME,
+				#{dr_endtime} DR_ENDTIME, #{dr_content} DR_CONTENT,
+				SYSDATE INS_DATE, SYSDATE UPD_DATE, #{dr_plant} DR_PLANT
+			FROM
+				DUAL
+		) dual_
+		ON (
+			dr_.gbn_code = dual_.gbn_code
+			AND dr_.dr_date = dual_.dr_date 
+		)
+		WHEN MATCHED THEN UPDATE SET
+			dr_.dr_starttime = dual_.dr_starttime
+			, dr_.dr_endtime = dual_.dr_endtime
+			, dr_.dr_content = dual_.dr_content
+			, dr_.upd_date = dual_.upd_date
+			, dr_.dr_plant = dual_.dr_plant
+		WHEN NOT MATCHED THEN
+			INSERT (
+				dr_.gbn_code
+				, dr_.dr_date
+				, dr_.dr_starttime
+				, dr_.dr_endtime
+				, dr_.dr_content
+				, dr_.ins_date
+				, dr_.upd_date
+				, dr_.dr_plant
+			) VALUES(
+				dual_.gbn_code
+				, dual_.dr_date
+				, dual_.dr_starttime
+				, dual_.dr_endtime
+				, dual_.dr_content
+				, dual_.ins_date
+				, ''
+				, dual_.dr_plant
+			)
+	</update>
+
+	<select id ="selectTs09Day" resultType="tsDemandResponseDTO" parameterType="tsDemandResponseDTO">
+			SELECT TO_CHAR(b.dt, 'YYYYMMDD') AS dr_date, NVL(SUM(a.cnt), 0) AS cnt
+			FROM (SELECT TO_CHAR(dr_date,'YYYYMMDD') AS dr_date,
+			COUNT(*) AS cnt
+			FROM
+			(SELECT TO_DATE(dr_date, 'YYYY-MM-DD') dr_date FROM RGIOS.T_GIOS_DR)
+			WHERE
+			dr_date BETWEEN TO_DATE(#{searchFromDate}, 'YYYYMMDD')
+			AND TO_DATE(#{searchToDate}, 'YYYYMMDD')
+			GROUP BY DR_DATE
+			) a
+			, (
+			SELECT TO_DATE(#{searchFromDate}, 'YYYYMMDD') + LEVEL - 1 AS dt
+			FROM dual
+			CONNECT BY LEVEL &lt;= (TO_DATE(#{searchToDate}, 'YYYYMMDD') -
+			TO_DATE(#{searchFromDate}, 'YYYYMMDD') + 1 )
+			) b
+			WHERE b.dt = a.DR_DATE(+)
+			GROUP BY b.dt
+			ORDER BY b.dt
+	</select>
+
+	<select id ="selectTs09Month" resultType="tsDemandResponseDTO" parameterType="tsDemandResponseDTO">
+		SELECT dr_date, cnt
+		FROM
+			(
+			SELECT TO_CHAR(b.dt, 'YYYYMM') AS DR_DATE
+					, NVL(SUM(a.cnt), 0) AS cnt
+				FROM (SELECT TO_CHAR(DR_DATE,'YYYYMMDD') AS DR_DATE
+						,COUNT(*) AS cnt
+					FROM
+						(SELECT TO_DATE(DR_DATE, 'YYYY-MM-DD') DR_DATE FROM  RGIOS.T_GIOS_DR)
+					WHERE
+						DR_DATE BETWEEN TO_DATE(SUBSTRING(#{searchFromDate},1,4)||'0101', 'YYYYMMDD')
+									AND TO_DATE(LAST_DAY(TO_DATE(#{searchToDate},'YYYYMM')), 'YYYY-MM-DD')
+					GROUP BY DR_DATE
+					) a
+					, ( SELECT TO_DATE(SUBSTRING(#{searchFromDate},1,4)||'0101', 'YYYYMMDD') + LEVEL - 1 AS dt
+						FROM dual
+					CONNECT BY LEVEL &lt;= (TO_DATE(LAST_DAY(TO_DATE(SUBSTRING(#{searchToDate},1,4)||'12' ,'YYYYMM')), 'YYYY-MM-DD') 
+										 - TO_DATE(SUBSTRING(#{searchFromDate},1,4)||'0101', 'YYYYMMDD') + 1)
+					) b
+				WHERE b.dt = a.DR_DATE(+)
+				GROUP BY TO_CHAR(b.dt,'YYYYMM')
+				ORDER BY TO_CHAR(b.dt,'YYYYMM')
+			)
+		WHERE dr_date BETWEEN #{searchFromDate} AND #{searchToDate}
+	</select>
+
+	<select id ="selectTs09Plant" resultType="tsDemandResponseDTO" parameterType="tsDemandResponseDTO">
+		<foreach collection="plant_list" item="item" index="index" open="" close="" separator="UNION ALL">
+		SELECT
+			#{item} AS plant_name, COUNT(dr_plant) AS cnt
+			FROM
+			RGIOS.t_gios_dr
+			WHERE
+			dr_plant LIKE replace(replace(#{item}, '*', '%'), '?', '_')
+		</foreach>
+	</select>
+</mapper>

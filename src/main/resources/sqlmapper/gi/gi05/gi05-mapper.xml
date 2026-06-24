@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gi.gi05.mapper.Gi05Mapper">
+
+	<select id="selectGi05SbxList" parameterType="gridCustomDTO" resultType="gridCustomDTO">
+		SELECT
+			DISTINCT gbn_code_no, gbn_code, gbn_name
+			<if test='"%" neq gbn_code'>
+			, plant_code, plant_name
+			</if>
+			<if test='"%" neq plant_code'>
+			, menu_code, menu_name
+			</if>
+			<if test='"%" neq menu_code'>
+			, table_code, dsp_name
+			</if>
+		FROM (
+			SELECT
+				DISTINCT gbn_code_no, GRIDVIEW.gbn_code, GBNCODE.gbn_name,
+				GRIDVIEW.plant_code, GBNCODE.plant_name, menu_code, table_code, dsp_name
+			FROM
+				RGIOS.t_gios_gridview_column GRIDVIEW
+			JOIN (
+				SELECT
+					DISTINCT gbn_code, gbn_code_no, gbn_name, plant_code, plant_name
+				FROM
+					RGIOS.t_gbn_code
+				) GBNCODE
+			ON
+				GRIDVIEW.gbn_code = GBNCODE.gbn_code
+				AND GRIDVIEW.plant_code = GBNCODE.plant_code
+			WHERE
+				UPPER(dsp_yn) = 'Y'
+				AND UPPER(rowheader_yn) = 'N'
+				AND
+			<choose>
+				<when test='"%" eq menu_code'>
+				UPPER(column_id) LIKE '%'
+				</when>
+				<otherwise>
+				UPPER(column_id) LIKE (
+					SELECT
+						CASE WHEN COUNT(DISTINCT TABLE_CODE) != 1 THEN 'TABLE_NAME' ELSE '%' END
+					FROM
+						RGIOS.t_gios_gridview_column
+					WHERE 
+						UPPER(dsp_yn) = 'Y'
+						AND UPPER(dsp_name) = 'TABLE_NAME'
+						AND UPPER(rowheader_yn) = 'N'
+						AND gbn_code LIKE #{gbn_code}
+						AND plant_code LIKE #{plant_code}
+						AND menu_code LIKE #{menu_code}
+					)
+				</otherwise>
+			</choose>
+				AND GRIDVIEW.gbn_code LIKE #{gbn_code}
+				AND GRIDVIEW.plant_code LIKE #{plant_code}
+				AND GRIDVIEW.menu_code IN (
+					SELECT
+						DISTINCT menu_code
+					FROM
+						RGIOS.t_gios_gridview_column
+					WHERE
+						gbn_code LIKE #{gbn_code}
+						AND plant_code LIKE #{plant_code}
+						AND dsp_name LIKE '%구분%시간%'
+					AND NOT menu_code||table_code IN (
+						SELECT
+							menu_code||table_code
+						FROM
+							RGIOS.t_gios_gridview_column
+						WHERE
+							gbn_code LIKE #{gbn_code}
+							AND plant_code LIKE #{plant_code}
+							AND rowheader_yn = 'Y'
+						GROUP BY
+							menu_code, table_code
+						)
+				)
+		) GRID
+		JOIN (
+			SELECT
+				menu_id, menu_name
+			FROM
+				RGIOS.t_gios_menu
+			WHERE
+				UPPER(dsp_yn) = 'Y'
+				AND UPPER(menu_id) LIKE 'GI%'
+		) MENU
+		ON UPPER(menu_id) = 'GI'||LPAD(gbn_code_no + 1, 2, '0')||plant_code||menu_code
+		ORDER BY
+			gbn_code_no
+			<if test='"%" neq gbn_code'>
+			, plant_code
+			</if>
+			<if test='"%" neq plant_code'>
+			, menu_code
+			</if>
+			<if test='"%" neq menu_code'>
+			, table_code
+			</if>
+	</select>
+
+	<select id="selectGi05MaxColumnSrtY" parameterType="gridCustomDTO" resultType="int">
+		SELECT
+			NVL(MAX(column_srt_y), 0) max_column_srt_y
+		FROM
+			RGIOS.t_gios_gridview_column
+		WHERE
+			UPPER(dsp_yn) = 'Y'
+			AND UPPER(column_id) != 'TABLE_NAME'
+			AND dsp_name NOT LIKE '%구분%'
+			AND UPPER(rowheader_yn) = 'N'
+			AND gbn_code = #{gbn_code}
+			AND plant_code = #{plant_code}
+			AND menu_code = #{menu_code}
+			AND table_code LIKE #{table_code}
+	</select>
+
+	<select id="selectGi05GridColumnList" parameterType="gridCustomDTO" resultType="gridCustomDTO">
+		<choose>
+			<when test="0 eq max_column_srt_y">
+			SELECT
+				gbn_code, plant_code, menu_code, table_code, column_id GRIDVIEW2_COLUMN_ID,
+				col_span GRIDVIEW2_COL_SPAN, row_span GRIDVIEW2_ROW_SPAN,
+				column_srt_y GRIDVIEW2_COLUMN_SRT_Y, column_srt_x GRIDVIEW2_COLUMN_SRT_X,
+				dsp_name AS DSP_NAMES
+			FROM
+				RGIOS.t_gios_gridview_column
+			WHERE
+				UPPER(dsp_yn) = 'Y'
+				AND UPPER(column_id) != 'TABLE_NAME'
+				AND dsp_name NOT LIKE '%구분%'
+				AND UPPER(rowheader_yn) = 'N'
+				AND gbn_code = #{gbn_code}
+				AND plant_code = #{plant_code}
+				AND menu_code = #{menu_code}
+				AND table_code LIKE #{table_code}
+			</when>
+			<otherwise>
+			SELECT
+				GRIDVIEW1.gbn_code, GRIDVIEW1.plant_code, GRIDVIEW1.menu_code, GRIDVIEW1.table_code, GRIDVIEW1.column_id,
+				GRIDVIEW1.dsp_name, GRIDVIEW1.col_span, GRIDVIEW1.row_span, GRIDVIEW1.column_srt_y, GRIDVIEW1.column_srt_x,
+				NVL(TRIM(GRIDVIEW2.column_id), 'CUSTOM_' ||
+				NVL(TRIM(GRIDVIEW2.column_srt_y), GRIDVIEW1.column_srt_y) || '_' ||
+				NVL(TRIM(GRIDVIEW2.column_srt_x), GRIDVIEW1.column_srt_x)) GRIDVIEW2_COLUMN_ID,
+				GRIDVIEW2.dsp_name GRIDVIEW2_DSP_NAME, GRIDVIEW2.col_span GRIDVIEW2_COL_SPAN, GRIDVIEW2.row_span GRIDVIEW2_ROW_SPAN,
+				GRIDVIEW2.column_srt_y GRIDVIEW2_COLUMN_SRT_Y, GRIDVIEW2.column_srt_x GRIDVIEW2_COLUMN_SRT_X,
+				(CASE WHEN
+					GRIDVIEW1.dsp_name = GRIDVIEW2.dsp_name
+					OR GRIDVIEW2.dsp_name IS NULL
+				THEN
+					GRIDVIEW1.dsp_name
+				ELSE
+					GRIDVIEW1.dsp_name || '_' || GRIDVIEW2.dsp_name END) DSP_NAMES
+			FROM (
+				SELECT
+					gbn_code, plant_code, menu_code, table_code, column_id,
+					col_span, row_span, column_srt_y, column_srt_x, dsp_name
+				FROM
+					RGIOS.t_gios_gridview_column
+				WHERE
+					UPPER(dsp_yn) = 'Y'
+					AND UPPER(column_id) != 'TABLE_NAME'
+					AND dsp_name NOT LIKE '%구분%'
+					AND UPPER(rowheader_yn) = 'N'
+					AND gbn_code = #{gbn_code}
+					AND plant_code = #{plant_code}
+					AND menu_code = #{menu_code}
+					AND table_code LIKE #{table_code}
+					AND column_srt_y != #{max_column_srt_y}
+					<if test="max_column_srt_y gte 2">
+					AND column_srt_x IN (
+						SELECT
+							column_srt_x
+						FROM
+							RGIOS.t_gios_gridview_column
+						WHERE
+							UPPER(dsp_yn) = 'Y'
+							AND TRIM(column_id) IS NOT NULL
+							AND UPPER(column_id) != 'TABLE_NAME'
+							AND dsp_name NOT LIKE '%구분%'
+							AND UPPER(rowheader_yn) = 'N'
+							AND gbn_code = #{gbn_code}
+							AND plant_code = #{plant_code}
+							AND menu_code = #{menu_code}
+							AND table_code LIKE #{table_code}
+					)
+					</if>
+				) GRIDVIEW1
+			LEFT JOIN (
+					SELECT
+						gbn_code, plant_code, menu_code, table_code, column_id,
+						col_span, row_span, column_srt_y, column_srt_x, dsp_name
+					FROM
+						RGIOS.t_gios_gridview_column
+					WHERE
+						UPPER(dsp_yn) = 'Y'
+						AND UPPER(column_id) != 'TABLE_NAME'
+						AND dsp_name NOT LIKE '%구분%'
+						AND UPPER(rowheader_yn) = 'N'
+						AND gbn_code = #{gbn_code}
+						AND plant_code = #{plant_code}
+						AND menu_code = #{menu_code}
+						AND table_code LIKE #{table_code}
+					) GRIDVIEW2
+			ON (
+				GRIDVIEW1.table_code = GRIDVIEW2.table_code
+				AND (
+					GRIDVIEW2.column_srt_x BETWEEN GRIDVIEW1.column_srt_x
+					AND (
+						(CASE WHEN
+							GRIDVIEW1.col_span = 0
+						THEN
+							'1'
+						ELSE
+							GRIDVIEW1.col_span
+						END) +
+						GRIDVIEW1.column_srt_x - 1
+					)
+				)
+				AND (
+				<choose>
+					<when test="1 eq max_column_srt_y">
+					TRIM(GRIDVIEW2.column_id) IS NOT NULL
+					</when>
+					<otherwise>
+					GRIDVIEW2.column_srt_y - GRIDVIEW1.column_srt_y > 0
+					</otherwise>
+				</choose>
+				)
+				AND (
+					GRIDVIEW1.column_srt_y != GRIDVIEW2.column_srt_y -
+					(SELECT
+						CASE WHEN
+							MAX(COLUMN_SRT_Y) = 1
+						THEN
+							'2'
+						ELSE
+							MAX(COLUMN_SRT_Y)
+						END
+					FROM
+						RGIOS.t_gios_gridview_column
+					WHERE
+						UPPER(dsp_yn) = 'Y'
+						AND UPPER(column_id) != 'TABLE_NAME'
+						AND dsp_name NOT LIKE '%구분%'
+						AND UPPER(rowheader_yn) = 'N'
+						AND gbn_code = #{gbn_code}
+						AND plant_code = #{plant_code}
+						AND menu_code = #{menu_code}
+						AND table_code LIKE #{table_code}
+					)
+				)
+				<if test="max_column_srt_y gte 2">
+				AND (
+					GRIDVIEW2.column_srt_y != <!-- 하위메뉴 확인시 여기 반전 -->
+					#{max_column_srt_y}
+				)
+				</if>
+			)
+			WHERE
+				GRIDVIEW1.ROW_SPAN = (
+					SELECT
+						MAX(COLUMN_SRT_Y + ROW_SPAN)
+					FROM
+						RGIOS.t_gios_gridview_column
+					WHERE
+						UPPER(dsp_yn) = 'Y'
+						AND UPPER(column_id) != 'TABLE_NAME'
+						AND dsp_name NOT LIKE '%구분%'
+						AND UPPER(rowheader_yn) = 'N'
+						AND gbn_code = #{gbn_code}
+						AND plant_code = #{plant_code}
+						AND menu_code = #{menu_code}
+						AND table_code LIKE #{table_code}
+				)
+				OR (GRIDVIEW2.column_srt_y IS NOT NULL
+				AND GRIDVIEW2.dsp_name IS NOT NULL)
+			ORDER BY
+				column_srt_y, column_srt_x, gridview2_column_srt_y, gridview2_column_srt_x
+			</otherwise>
+		</choose>
+	</select>
+
+	<select id="selectGi05GridColumnSubList" parameterType="gridCustomDTO" resultType="gridCustomDTO">
+		SELECT
+			gbn_code, plant_code, menu_code, table_code, column_id,
+			col_span, row_span, column_srt_y, column_srt_x, dsp_name, rowheader_yn,
+			column_id AS gridview2_column_id, row_span AS gridview2_row_span,
+			column_srt_y AS gridview2_column_srt_y,
+			column_srt_x AS gridview2_column_srt_x
+		FROM
+			RGIOS.t_gios_gridview_column
+		WHERE
+			UPPER(dsp_yn) = 'Y'
+			AND UPPER(rowheader_yn) = 'N'
+			AND gbn_code = #{gbn_code}
+			AND plant_code = #{plant_code}
+			AND menu_code = #{menu_code}
+			AND table_code = #{table_code}
+			AND column_srt_y = #{column_srt_y}
+			AND column_srt_x = #{column_srt_x}
+		<if test='"gi" neq column_id'>
+		UNION ALL
+		SELECT
+			gbn_code, plant_code, menu_code, table_code, column_id,
+			col_span, row_span, column_srt_y, column_srt_x, dsp_name, rowheader_yn,
+			column_id AS gridview2_column_id, row_span AS gridview2_row_span,
+			column_srt_y AS gridview2_column_srt_y,
+			column_srt_x AS gridview2_column_srt_x
+		FROM
+			RGIOS.t_gios_gridview_column
+		WHERE
+			UPPER(dsp_yn) = 'Y'
+			AND UPPER(rowheader_yn) = 'N'
+			AND gbn_code = #{gbn_code}
+			AND plant_code = #{plant_code}
+			AND menu_code = #{menu_code}
+			AND table_code = #{table_code}
+			AND column_srt_y = (
+				SELECT
+					column_srt_y +
+					DECODE(row_span, 1, 0, row_span) +
+					1 AS COLUMN_SRT_Y
+				FROM
+					RGIOS.t_gios_gridview_column
+				WHERE
+					UPPER(dsp_yn) = 'Y'
+					AND UPPER(rowheader_yn) = 'N'
+					AND gbn_code = #{gbn_code}
+					AND plant_code = #{plant_code}
+					AND menu_code = #{menu_code}
+					AND table_code = #{table_code}
+					AND column_srt_y = #{column_srt_y}
+					AND column_srt_x = #{column_srt_x}
+			)
+			AND column_srt_x BETWEEN #{column_srt_x} AND (
+				SELECT
+					column_srt_x +
+					DECODE(col_span, 1, 0, col_span) -
+					1 AS COLUMN_SRT_X
+				FROM
+					RGIOS.t_gios_gridview_column
+				WHERE
+					UPPER(dsp_yn) = 'Y'
+					AND UPPER(rowheader_yn) = 'N'
+					AND gbn_code = #{gbn_code}
+					AND plant_code = #{plant_code}
+					AND menu_code = #{menu_code}
+					AND table_code = #{table_code}
+					AND column_srt_y = #{column_srt_y}
+					AND column_srt_x = #{column_srt_x}
+			)
+		</if>
+	</select>
+
+	<select id="selectGi05CustomList" parameterType="gridCustomDTO" resultType="gridCustomDTO">
+		SELECT
+			usr_id, custom_no, custom_name, column_bundle, gbn_code, plant_code, menu_code,
+			table_code, column_id, dsp_name, col_span, row_span, column_srt_y,
+			column_srt_x, ref_column_id, rowheader_yn, ref_column_id AS gridview2_column_id
+		FROM
+			RGIOS.t_gios_gridview_custom
+		WHERE
+			usr_id = #{usr_id}
+			AND custom_no = #{custom_no}
+		ORDER BY
+			column_id
+	</select>
+
+	<select id="selectGi05MenuId" parameterType="gridCustomDTO" resultType="gridCustomDTO">
+		SELECT
+			SUBSTR(menu_id, 3, 2) AS gbn_code
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			UPPER(menu_id) LIKE 'GI%'
+			AND menu_name = (
+				SELECT
+					DISTINCT gbn_name
+				FROM
+					RGIOS.t_gbn_code
+				WHERE
+					gbn_code = #{gbn_code}
+			)
+	</select>
+
+	<select id="selectGi05CustomCount" parameterType="gridCustomDTO" resultType="gridCustomDTO">
+		SELECT
+			COUNT(DISTINCT custom_no) AS custom_no
+		FROM
+			RGIOS.t_gios_gridview_custom
+		WHERE
+			usr_id = #{usr_id};
+	</select>
+
+	<insert id="insertGi05" parameterType="List">
+		<selectKey resultType="string" keyProperty="cNo" order="BEFORE">
+			SELECT NVL(MAX(custom_no) + 1, 1) FROM RGIOS.t_gios_gridview_custom WHERE usr_id = #{list[0].usr_id}
+		</selectKey>
+		INSERT INTO
+			RGIOS.t_gios_gridview_custom(usr_id, custom_no, custom_name,
+			column_bundle, gbn_code, plant_code, menu_code, table_code, column_id,
+			dsp_name, col_span, row_span, column_srt_y, column_srt_x,
+			ref_column_id, rowheader_yn)
+		<foreach collection="list" item="dto" separator="UNION ALL ">
+			SELECT
+				#{dto.usr_id} AS usr_id, 
+			<choose>
+				<when test='#{list[0].custom_no != null and "" neq list[0].custom_no}'>
+					#{cNo} AS custom_no
+				</when>
+				<otherwise>
+					#{dto.custom_no} AS custom_no
+				</otherwise>
+			</choose>
+				, #{dto.custom_name} AS custom_name, #{dto.column_bundle} AS column_bundle,
+				#{dto.gbn_code} AS gbn_code, #{dto.plant_code} AS plant_code,
+				#{dto.menu_code} AS menu_code, #{dto.table_code} AS table_code,
+				#{dto.column_id} AS column_id, #{dto.dsp_name} AS dsp_name,
+				#{dto.col_span} AS col_span, #{dto.row_span} AS row_span,
+				#{dto.column_srt_y} AS column_srt_y,
+				#{dto.column_srt_x} AS column_srt_x,
+				#{dto.ref_column_id} AS ref_column_id,
+				#{dto.rowheader_yn} AS rowheader_yn
+			FROM dual
+		</foreach>
+	</insert>
+
+	<delete id="deleteGi05" parameterType="gridCustomDTO">
+		DELETE FROM
+			RGIOS.t_gios_gridview_custom
+		WHERE
+			usr_id = #{usr_id}
+			AND custom_no = #{custom_no}
+	</delete>
+
+</mapper>

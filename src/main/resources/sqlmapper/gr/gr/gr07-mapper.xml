@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr07.mapper.Gr07Mapper">
+	<select id="selectGr070102List" parameterType="gr07DTO" resultType="gr07DTO">
+		SELECT
+			b.f_tagname					AS f_tagname,
+			MAX(TO_NUMBER(b.f_max_value))	AS f_max_value
+		FROM
+			(
+			SELECT
+				f_ymdh
+			FROM
+				RGIOS.t_raw_statusdiag
+			WHERE
+			f_tagname = #{flagTagName} 
+			AND f_ymdh BETWEEN SUBSTR(#{searchFromDate}, 0, 10) AND SUBSTR(#{searchToDate}, 0, 10)
+			AND NOT (f_min_value &lt;&gt; f_max_value AND f_min_time &lt; f_max_time) 
+			) a
+		LEFT OUTER 
+		JOIN (
+			SELECT
+				f_ymdh,
+				f_max_value,
+				f_tagname
+			FROM
+				RGIOS.t_raw_statusdiag
+			WHERE
+				f_ymdh BETWEEN SUBSTR(#{searchFromDate}, 0, 10) and SUBSTR(#{searchToDate}, 0, 10)
+			) b
+		ON
+			a.f_ymdh = b.f_ymdh
+		GROUP BY
+			b.f_tagname
+		ORDER BY
+			1
+	</select>
+
+	<select id="selectGr070105List" parameterType="gr07DTO" resultType="gr07DTO">
+		SELECT
+			f_tagname					AS f_tagname,
+			ROUND(AVG(TO_NUMBER(f_average_value)), 2)	AS avg_value,
+			ROUND(MAX(TO_NUMBER(f_max_value)), 2)	AS f_max_value, <!-- 출력 값 가져오기 위함 -->
+			MAX(f_max_time) KEEP(dense_rank FIRST ORDER BY f_max_value desc) AS f_max_time
+		FROM
+			RGIOS.t_raw_statusdiag
+		WHERE
+			<!-- f_ymdh BETWEEN SUBSTR(#{searchFromDate}, 0, 10) AND SUBSTR(#{searchToDate}, 0, 10) -->
+			f_ymdh BETWEEN #{searchFromDate} || '010000' AND TO_CHAR(TO_DATE(#{searchToDate}, 'YYYYMMDD') + 1, 'YYYYMMDD') || '000000'
+		GROUP BY
+			f_tagname
+		ORDER BY
+			1
+	</select>
+
+	<select id="selectGr070107List" parameterType="gr07DTO" resultType="gr07DTO">
+		SELECT
+			f_tagname					AS f_tagname,
+			ROUND(AVG(TO_NUMBER(f_average_value)), 2)	AS avg_value,
+			ROUND(MAX(TO_NUMBER(f_max_value)), 2)	AS f_max_value, <!-- 출력 값 가져오기 위함 -->
+			MAX(f_max_time) KEEP(dense_rank FIRST ORDER BY f_max_value desc) AS f_max_time
+		FROM
+			RGIOS.t_raw_statusdiag_acti
+		WHERE
+			<!-- f_ymdh BETWEEN SUBSTR(#{searchFromDate}, 0, 10) AND SUBSTR(#{searchToDate}, 0, 10) -->
+			f_ymdh BETWEEN #{searchFromDate} || '010000' AND TO_CHAR(TO_DATE(#{searchToDate}, 'YYYYMMDD') + 1, 'YYYYMMDD') || '000000'
+		GROUP BY
+			f_tagname
+		ORDER BY
+			1
+	</select>
+
+	<select id="selectGr070202List" parameterType="gr07DTO" resultType="gr07DTO">
+		SELECT
+			f_tagname					AS f_tagname,
+			MAX(TO_NUMBER(f_max_value))	AS f_max_value
+		FROM
+			RGIOS.t_raw_statusdiag
+		WHERE
+			f_ymdh BETWEEN SUBSTR(#{searchFromDate}, 0, 10) AND SUBSTR(#{searchToDate}, 0, 10)
+		GROUP BY
+			f_tagname
+		ORDER BY
+			1
+	</select>
+
+	<select id="selectGr070302List" parameterType="gr07DTO" resultType="gr07DTO">
+		SELECT
+			f_tagname											AS f_tagname,
+			SUM(TO_NUMBER(f_sum_value)) / (COUNT(f_sum_value) * 60) AS avg_value
+		FROM
+			RGIOS.t_raw_statusdiag
+		WHERE
+			f_ymdh BETWEEN SUBSTR(#{searchFromDate}, 0, 10) and SUBSTR(#{searchToDate}, 0, 10)
+		GROUP BY
+			f_tagname
+		ORDER BY
+			1
+	</select>
+
+	<select id="selectGr070303List" parameterType="gr07DTO" resultType="gr07DTO">
+		SELECT
+			f_tagname											AS f_tagname,
+			AVG(TO_NUMBER(f_average_value))						AS avg_value
+		FROM
+			RGIOS.t_raw_statusdiag
+		WHERE
+			f_ymdh BETWEEN SUBSTR(#{searchFromDate}, 0, 10) and SUBSTR(#{searchToDate}, 0, 10)
+		GROUP BY
+			f_tagname
+		ORDER BY
+			1
+	</select>
+
+	<select id="selectGr070401List" parameterType="gr07DTO" resultType="gr07DTO">
+		SELECT
+			f_tagname					AS f_tagname,
+			MAX(TO_NUMBER(f_max_value)) AS f_max_value
+		FROM
+			RGIOS.t_raw_statusdiag
+		WHERE
+			f_ymdh BETWEEN SUBSTR(#{searchFromDate}, 0, 10) and SUBSTR(#{searchToDate}, 0, 10)
+		GROUP BY
+			f_tagname
+		ORDER BY 1
+	</select>
+</mapper>

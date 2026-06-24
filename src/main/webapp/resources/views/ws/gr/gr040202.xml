@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><?xml-stylesheet href="/resources/css/commons.css" type="text/css"?><?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" id="yeabiList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="f_spare_name" name="f_spare_name" />
+						<w2:column dataType="text" id="f_product_category" name="f_product_category" />
+						<w2:column dataType="text" id="f_model_name" name="f_model_name" />
+						<w2:column dataType="text" id="f_standard" name="f_standard" />
+						<w2:column dataType="text" id="f_input_date" name="f_input_date" />
+						<w2:column dataType="text" id="f_output_date" name="f_output_date" />
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection />
+		</xf:model>
+		<script src="/resources/js/gr/grCommon.js" type="module" />
+		<script lazy="false" type="text/javascript"><![CDATA[
+	var initSbxYn = "";
+	var changeBySelect = "";
+
+	scwin.onpageload = function() {
+		grComm.selectGbList("1", scwin.$w.getFrameId() + "_sbxSiteGbn");
+		sbxSiteGbn.setSelectedIndex(0);
+
+		initSbxYn = "Y";
+		grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGbn",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePlant",
+			scwin.$w.getFrameId() + "_sbxMjCat",
+			scwin.$w.getFrameId() + "_sbxSubCat",
+			scwin.$w.getFrameId() + "_sbxHost", 1);
+		initSbxYn = "N";
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	/*
+	 ** 예비품 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subYeabiList
+	 * @param {string} searchSiteGbn : 현장분류-(댐/보)
+	 * @param {string} searchSiteArea : 현장분류-(권역)
+	 * @param {string} searchSitePlant : 현장분류-(발전소)
+	 * @param {string} searchMjCat : 장비분류-(대분류)
+	 * @param {string} searchSubCat : 장비분류-(소분류)
+	 * @param {string} searchEquipHost : 장비분류-(호스트명)
+	 * @param {string} searchProdCat : 제품분루
+	 * @param {string} searchModelName : 모델명
+	 * @param {string} searchSpareName : 예비품 번호
+	 * @returns {}
+	 */
+	scwin.mk_subYeabiList = function(searchSiteGbn, searchSiteArea,
+			searchSitePlant, searchMjCat, searchSubCat, searchEquipHost,
+			searchProdCat, searchModelName, searchSpareName) {
+		let submissionObj = {
+			id : "subYeabiList",
+			target : "data:json,yeabiList",
+			action : "/gr/gr040300?" + "searchSiteGbn=" + searchSiteGbn
+				+ "&searchSiteArea=" + searchSiteArea
+				+ "&searchSitePlant=" + searchSitePlant
+				+ "&searchMjCat=" + searchMjCat
+				+ "&searchSubCat=" + searchSubCat
+				+ "&searchEquipHost=" + searchEquipHost
+				+ "&searchProdCat=" + searchProdCat
+				+ "&searchModelName=" + searchModelName
+				+ "&searchSpareName=" + (searchSpareName == "" ? 0 : searchSpareName),
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.sbxSiteGbn_onchange = function() {
+		if (initSbxYn == "N") {
+			changeBySelect = "Y";
+
+			grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGbn",
+				scwin.$w.getFrameId() + "_sbxSiteArea",
+				scwin.$w.getFrameId() + "_sbxSitePlant",
+				scwin.$w.getFrameId() + "_sbxMjCat",
+				scwin.$w.getFrameId() + "_sbxSubCat",
+				scwin.$w.getFrameId() + "_sbxHost", 1);
+
+			changeBySelect = "N";
+		}
+	};
+
+	scwin.sbxSiteArea_onchange = function() {
+		if (initSbxYn == "N") {
+			if (changeBySelect == "N") {
+				changeBySelect = "Y";
+
+				grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGbn",
+					scwin.$w.getFrameId() + "_sbxSiteArea",
+					scwin.$w.getFrameId() + "_sbxSitePlant",
+					scwin.$w.getFrameId() + "_sbxMjCat",
+					scwin.$w.getFrameId() + "_sbxSubCat",
+					scwin.$w.getFrameId() + "_sbxHost", 2);
+				changeBySelect = "N";
+			}
+		}
+	};
+
+	scwin.sbxSitePlant_onchange = function() {
+		if (initSbxYn == "N") {
+			if (changeBySelect == "N") {
+				changeBySelect = "Y";
+				grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGbn",
+					scwin.$w.getFrameId() + "_sbxSiteArea",
+					scwin.$w.getFrameId() + "_sbxSitePlant",
+					scwin.$w.getFrameId() + "_sbxMjCat",
+					scwin.$w.getFrameId() + "_sbxSubCat",
+					scwin.$w.getFrameId() + "_sbxHost", 3);
+				changeBySelect = "N";
+			}
+		}
+	};
+
+	scwin.sbxMjCat_onchange = function() {
+		if (initSbxYn == "N") {
+			if (changeBySelect == "N") {
+				changeBySelect = "Y";
+				grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGbn",
+					scwin.$w.getFrameId() + "_sbxSiteArea",
+					scwin.$w.getFrameId() + "_sbxSitePlant",
+					scwin.$w.getFrameId() + "_sbxMjCat",
+					scwin.$w.getFrameId() + "_sbxSubCat",
+					scwin.$w.getFrameId() + "_sbxHost", 4);
+				changeBySelect = "N";
+			}
+		}
+	};
+
+	scwin.sbxSubCat_onchange = function() {
+		if (initSbxYn == "N") {
+			if (changeBySelect == "N") {
+				changeBySelect = "Y";
+				grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGbn",
+					scwin.$w.getFrameId() + "_sbxSiteArea",
+					scwin.$w.getFrameId() + "_sbxSitePlant",
+					scwin.$w.getFrameId() + "_sbxMjCat",
+					scwin.$w.getFrameId() + "_sbxSubCat",
+					scwin.$w.getFrameId() + "_sbxHost", 5);
+				changeBySelect = "N";
+			}
+		}
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_subYeabiList(sbxSiteGbn.getValue(), sbxSiteArea.getValue(),
+			sbxSitePlant.getValue(), sbxMjCat.getValue(), sbxSubCat.getValue(),
+			sbxHost.getValue(), ibxProdCat.getValue(), ibxModelName.getValue(), ibxSpareName.getValue());
+		$p.executeSubmission("subYeabiList");
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	/*
+	 ** grdYeabiList 그리드 뷰 oncellclick 이벤트
+	 * 부모창에 파라미터 전달 후 팝업 닫기
+	 * 제품분류, 모델명, 예비품 번호
+	 * 
+	 * @function scwin.grdYeabiList_oncellclick
+	 * @param {number} row : 선택한 셀의 row 인덱스
+	 * @param {number} col : 선택한 셀의 col 인덱스
+	 * @param {string} colId : 선택한 셀의 colId
+	 * @returns {}
+	 */
+	scwin.grdYeabiList_oncellclick = function(row, col, colId) {
+		//$w.parent().ibxYeabi0.setValue("test");
+		var yeabiIdx = $p.getParameter("paramJson").yeabiIdx;
+		var sendData = "제품분류 : " + grdYeabiList.getCellDisplayData(row, 1)
+			+ " / 모델명 : " + grdYeabiList.getCellDisplayData(row, 2)
+			+ " / 예비품 번호 : " + grdYeabiList.getCellDisplayData(row, 0);
+
+		switch (yeabiIdx) {
+			case 0 :
+				$w.parent().ibxYeabi0.setValue(sendData);
+				break;
+			case 1 :
+				$w.parent().ibxYeabi1.setValue(sendData);
+				break;
+			case 2 :
+				$w.parent().ibxYeabi2.setValue(sendData);
+				break;
+			case 3 :
+				$w.parent().ibxYeabi3.setValue(sendData);
+				break;
+			case 4 :
+				$w.parent().ibxYeabi4.setValue(sendData);
+				break;
+			case 5 :
+				$w.parent().ibxYeabi5.setValue(sendData);
+				break;
+			case 6 :
+				$w.parent().ibxYeabi6.setValue(sendData);
+				break;
+			case 7 :
+				$w.parent().ibxYeabi7.setValue(sendData);
+				break;
+			case 8 :
+				$w.parent().ibxYeabi8.setValue(sendData);
+				break;
+			case 9 :
+				$w.parent().ibxYeabi9.setValue(sendData);
+				break;
+			default :
+				break;
+		}
+
+		$w.closePopup();
+	};
+
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span class="title-top" label="&amp;nbsp;&amp;#9632;&amp;nbsp;예비품 현황 조회" />
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box-border">
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary />
+					</w2:attributes>
+					<xf:group tagname="caption" />
+					<xf:group tagname="colgroup">
+						<xf:group class="multi_th" tagname="col" style="width:17%;" />
+						<xf:group tagname="col" style="width:33%;" />
+						<xf:group class="multi_th" tagname="col" style="width:17%;" />
+						<xf:group tagname="col" style="width:33%;" />
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							현장&amp;nbsp;분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxSiteGbn" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxSiteGbn_onchange" style="width:100%;" submenuSize="auto">
+								<xf:choices />
+							</xf:select1>
+							<xf:select1 id="sbxSiteArea" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxSiteArea_onchange" style="width:100%;" submenuSize="auto">
+								<xf:choices />
+							</xf:select1>
+							<xf:select1 id="sbxSitePlant" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxSitePlant_onchange" style="width:100%;" submenuSize="auto">
+								<xf:choices />
+							</xf:select1>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							장비&amp;nbsp;분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxMjCat" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxMjCat_onchange" style="width:100%;" submenuSize="auto">
+								<xf:choices />
+							</xf:select1>
+							<xf:select1 id="sbxSubCat" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxSubCat_onchange" style="width:100%;" submenuSize="auto">
+								<xf:choices />
+							</xf:select1>
+							<xf:select1 id="sbxHost" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" style="width:100%;" submenuSize="auto">
+								<xf:choices />
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							제품&amp;nbsp;분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="ibxProdCat" class="ibx" adjustMaxLength="false" style="width:100%;" />
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							모델명
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="ibxModelName" class="ibx" adjustMaxLength="false" style="width:100%;" />
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">예비품&amp;nbsp;번호
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="ibxSpareName" class="ibx" adjustMaxLength="false" dataType="number" readOnly="" style="width:100%;">
+							</xf:input>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+								<w2:colspan>2</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:group class="btn-wrap float-r" tagname="dd">
+								<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+									<xf:group class="icon-search-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="조회"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box-border">
+				<w2:span label="예비품 현황" />
+				<w2:gridView id="grdYeabiList" class="width-100" readOnly="true" autoFit="allColumn" dataList="data:yeabiList"
+					ev:oncellclick="scwin.grdYeabiList_oncellclick" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" scrollByColumn="false"
+					scrollByColumnAdaptive="false" style="height:150px;">
+					<w2:caption id="caption1" value="this is a grid caption." />
+					<w2:header>
+						<w2:row>
+							<w2:column blockSelect="false" displayMode="label" hidden="false" id="column26" inputType="text" removeBorderStyle="false"
+								value="예비품 번호" width="50">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column11" inputType="text" removeBorderStyle="false" value="제품분류"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column24" inputType="text" removeBorderStyle="false" value="모델명"
+								width="90">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column13" inputType="text" removeBorderStyle="false" value="규격"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column15" inputType="text" removeBorderStyle="false" value="입고일"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column17" inputType="text" removeBorderStyle="false" value="출고일"
+								width="70">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column blockSelect="false" displayMode="label" id="f_spare_name" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_product_category" inputType="text" removeBorderStyle="false"
+								width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_model_name" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_standard" inputType="text" removeBorderStyle="false" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="f_input_date" inputType="text" removeBorderStyle="false" width="70">
+								<w2:choices>
+									<w2:item>
+										<w2:label><![CDATA[H/W고장]]></w2:label>
+										<w2:value><![CDATA[01]]></w2:value>
+									</w2:item>
+									<w2:item>
+										<w2:label><![CDATA[통신이상]]></w2:label>
+										<w2:value><![CDATA[02]]></w2:value>
+									</w2:item>
+									<w2:item>
+										<w2:label><![CDATA[기타 에러]]></w2:label>
+										<w2:value><![CDATA[03]]></w2:value>
+									</w2:item>
+								</w2:choices>
+							</w2:column>
+							<w2:column id="f_output_date" readOnly="false" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false"
+								width="70">
+								<w2:choices>
+									<w2:item>
+										<w2:label><![CDATA[긴급출동(원격)]]></w2:label>
+										<w2:value><![CDATA[01]]></w2:value>
+									</w2:item>
+									<w2:item>
+										<w2:label><![CDATA[긴급출동(현장)]]></w2:label>
+										<w2:value><![CDATA[02]]></w2:value>
+									</w2:item>
+									<w2:item>
+										<w2:label><![CDATA[일과(원격)]]></w2:label>
+										<w2:value><![CDATA[03]]></w2:value>
+									</w2:item>
+									<w2:item>
+										<w2:label><![CDATA[일과(현장)]]></w2:label>
+										<w2:value><![CDATA[04]]></w2:value>
+									</w2:item>
+								</w2:choices>
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-grs">
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="eventList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="no" name="NO" dataType="text"></w2:column>
+						<w2:column id="date_last" name="일시" dataType="text"></w2:column>
+						<w2:column id="msg" name="메시지" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="paging" baseNode="map">
+					<w2:columnInfo>
+						<w2:column id="pageNo" name="페이지번호" dataType="text"></w2:column>
+						<w2:column id="totalCount" name="총게시물개수" dataType="text"></w2:column>
+						<w2:column id="pagePerPage" name="페이지항목수" dataType="text"></w2:column>
+						<w2:column id="rowPerPage" name="표시게시물수" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="excelList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="date_last" name="일시" dataType="text"></w2:column>
+						<w2:column id="msg" name="메시지" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.radGbnVal = "";
+	scwin.fromVal = "";
+	scwin.toVal = "";
+	scwin.msgVal = "";
+	scwin.excel = false;
+
+	scwin.onpageload = function() {
+		radGbn.click(0);
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId());
+					grdEvent.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_searchEventList = function(radGbn, from, to, msg, pageNo) {
+		msg = encodeURIComponent(msg);
+		var submissionObj = {
+			id : "searchEventList",
+			target : "data:json,eventList",
+			action : "/al/al020200?searchFrom=" + from + "&searchTo=" + to
+				+ "&radGbn=" + radGbn + "&msg=" + msg + "&pageNo=" + pageNo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.excel = true;
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_excelDown = function(radGbn, from, to, msg) {
+		msg = encodeURIComponent(msg);
+		var submissionObj = {
+			id : "excelDown",
+			target : "data:json,excelList",
+			action : "/al/excelEvent?searchFrom=" + from + "&searchTo=" + to
+				+ "&radGbn=" + radGbn + "&msg=" + msg,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			submitDoneHandler : function(e) {
+				var excelOptions = {};
+				excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_이벤트과거이력.xls";
+				excelGridList.advancedExcelDownload(excelOptions);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_resCount = function(radGbn, from, to, msg) {
+		msg = encodeURIComponent(msg);
+		var submissionObj = {
+			id : "resCount",
+			target : "data:json,paging",
+			action : "/al/alEventCount?searchFrom=" + from + "&searchTo=" + to
+				+ "&radGbn=" + radGbn + "&msg=" + msg,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var count = paging.getAllJSON();
+				pgEvent.setCount(Math.ceil(count[0].totalCount / count[0].rowPerPage));
+				var pageNo = pgEvent.getSelectedIndex();
+				scwin.mk_searchEventList(scwin.radGbnVal, scwin.fromVal,
+						scwin.toVal, scwin.msgVal, pageNo);
+				$p.executeSubmission("searchEventList");
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.radGbnVal = radGbn.getValue();
+		scwin.fromVal = searchFrom.getFormattedValue();
+		scwin.toVal = searchTo.getFormattedValue();
+		scwin.msgVal = msg.getValue();
+		scwin.mk_resCount(scwin.radGbnVal, scwin.fromVal, scwin.toVal,
+				scwin.msgVal);
+		$p.executeSubmission("resCount");
+	};
+
+	scwin.pgEvent_onchange = function(current, before) {
+		var pageNo = pgEvent.getSelectedIndex();
+		scwin.mk_searchEventList(scwin.radGbnVal, scwin.fromVal, scwin.toVal,
+				scwin.msgVal, pageNo);
+		$p.executeSubmission("searchEventList");
+	};
+
+	scwin.btnExcel_onclick = function(e) {
+		if (scwin.excel == true) {
+			scwin.mk_excelDown(scwin.radGbnVal, scwin.fromVal, scwin.toVal, scwin.msgVal);
+			$p.executeSubmission("excelDown");
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="search-box">
+			<xf:group tagname="dl">
+				<xf:group tagname="dt">
+					<w2:span label="구분"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:select1 id="radGbn" appearance="full" renderType="radiogroup" rows="1" selectedIndex="-1">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[9개댐]]></xf:label>
+								<xf:value><![CDATA[09]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[16개보/중소규모댐]]></xf:label>
+								<xf:value><![CDATA[04]]></xf:value>
+							</xf:item>
+<!--							<xf:item>-->
+<!--								<xf:label><![CDATA[중소규모댐]]></xf:label>-->
+<!--								<xf:value><![CDATA[06]]></xf:value>-->
+<!--							</xf:item>-->
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+				<xf:group tagname="dt">
+					<w2:span label="조회일"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<w2:inputCalendar id="searchFrom" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+						renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+					</w2:inputCalendar>
+					<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+					<w2:inputCalendar id="searchTo" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+						renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+					</w2:inputCalendar>
+				</xf:group>
+				<xf:group tagname="dt">
+					<w2:span label="메세지"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:input id="msg" class="ibx w352p"></xf:input>
+					<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+				</xf:group>
+				<xf:group class="btn-wrap float-r" tagname="dd">
+					<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+						<xf:group class="icon-search-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="조회"></w2:span>
+					</xf:group>
+					<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+						<xf:group class="icon-excel-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="엑셀"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box">
+			<w2:gridView id="grdEvent" class="width-100" readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false" dataList="data:eventList"
+				autoFit="allColumn" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF">
+				<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header>
+					<w2:row>
+						<w2:column id="h_no" value="NO" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="h_date_last" value="일시" inputType="text" width="100" removeBorderStyle="false" blockSelect="false"
+							displayMode="label">
+						</w2:column>
+						<w2:column id="h_msg" value="메시지" inputType="text" width="500" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody>
+					<w2:row>
+						<w2:column id="no" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="date_last" inputType="text" width="200" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="msg" inputType="text" width="300" removeBorderStyle="false" blockSelect="false" displayMode="label"
+							textAlign="left">
+						</w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+		</xf:group>
+		<w2:pageList id="pgEvent" pageSize="10" displayButtonType="display" displayFormat="#" displaySearchbox="true"
+			ev:onchange="scwin.pgEvent_onchange" renderType="list">
+		</w2:pageList>
+		<w2:gridView id="excelGridList" class="display-none" readOnly="true" dataList="data:excelList" evenRowBackgroundColor="#F8F8F8"
+			rowMouseOverColor="#FAFCFF" scrollByColumn="false" scrollByColumnAdaptive="false">
+			<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+			<w2:header>
+				<w2:row>
+					<w2:column id="h_date_last" value="일시" inputType="text" width="200" blockSelect="false" displayMode="label"
+						removeBorderStyle="false">
+					</w2:column>
+					<w2:column id="h_msg" value="메시지" inputType="text" width="300" blockSelect="false" displayMode="label" removeBorderStyle="false"
+						textAlign="left">
+					</w2:column>
+				</w2:row>
+			</w2:header>
+			<w2:gBody>
+				<w2:row>
+					<w2:column id="date_last" inputType="text" width="200" blockSelect="false" displayMode="label" removeBorderStyle="false">
+					</w2:column>
+					<w2:column id="msg" inputType="text" width="300" blockSelect="false" displayMode="label" removeBorderStyle="false">
+					</w2:column>
+				</w2:row>
+			</w2:gBody>
+		</w2:gridView>
+	</body>
+</html>

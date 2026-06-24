@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gi.gi01.mapper.Gi0105Mapper">
+	<select id="selectGiData010500_01_01" parameterType="gridDataDTO" resultType="egovMap">
+		SELECT
+			IDX AS NO
+			, B AS C
+			, C AS D
+			, D AS G
+		FROM (
+			SELECT CASE
+				WHEN damcd = '3008110' THEN 'DC1'
+				WHEN damcd = '3008611' THEN 'DC2'
+				WHEN damcd = '3001110' THEN 'YD'
+				WHEN damcd = '2018110' THEN 'NK'
+				WHEN damcd = '2001110' THEN 'AD'
+				WHEN damcd = '2002110' THEN 'IH'
+				WHEN damcd = '1012110' THEN 'SY'
+				WHEN damcd = '1003110' THEN 'CJ1'
+				WHEN damcd = '1003611' THEN 'CJ2'
+				WHEN damcd = '2015110' THEN 'HC1'
+				WHEN damcd = '2018611' THEN 'HC2'
+				WHEN damcd = '4007110' THEN 'JA1'
+				WHEN damcd = '4104610' THEN 'JA2'
+				WHEN damcd = '2001611' THEN 'AD2'
+				WHEN damcd = '2002610' THEN 'IH2'
+			END								AS damcd
+			, CASE
+				WHEN damcd = '1012110' THEN 0
+				WHEN damcd = '1003110' THEN 2
+				WHEN damcd = '1003611' THEN 3
+				WHEN damcd = '2001110' THEN 6
+				WHEN damcd = '2001611' THEN 7
+				WHEN damcd = '2015110' THEN 8
+				WHEN damcd = '2018611' THEN 9
+				WHEN damcd = '2002110' THEN 10
+				WHEN damcd = '2002610' THEN 11
+				WHEN damcd = '2018110' THEN 12
+				WHEN damcd = '3008110' THEN 13
+				WHEN damcd = '3008611' THEN 14
+				WHEN damcd = '3001110' THEN 15
+				WHEN damcd = '4007110' THEN 17
+				WHEN damcd = '4104610' THEN 18
+			END								AS idx
+			, SGIOS.FN_SET_FM(rwl, 2)		AS B
+			, SGIOS.FN_SET_FM(iqty, 1)		AS C
+			, SGIOS.FN_SET_FM(spdqty, 1)	AS D
+			FROM
+				SGIOS.duadtdamif
+			WHERE
+				obsymd = #{searchDate}
+				AND damcd IN (
+					'3008110', '3008611', '3001110', '2018110', '2001110',
+					'2002110', '1012110', '1003110', '1003611', '2015110',
+					'2018611', '4007110', '4104610', '2001611', '2002610'
+				)
+			/* 충주3수력 추가 */
+			UNION ALL
+			SELECT
+				TB1.DAMCD
+				, TB1.IDX
+				, NVL(TB2.B, 0)
+				, TB2.C
+				, TB2.D
+			FROM (
+				SELECT
+					'CJ3'	AS DAMCD,
+					4		AS IDX,
+					NULL	AS B,
+					NULL	AS C,
+					NULL	AS D
+				FROM
+					DUAL
+			) TB1
+			LEFT OUTER
+			JOIN (
+				SELECT
+					'CJ3'									AS DAMCD
+					, 4										AS IDX
+					, SGIOS.FN_SET_FM(NVL(f_value, 0), 2)	AS B
+					, NULL AS C
+					, NULL AS D
+				FROM
+					SGIOS.T_RAW_TABLE
+				WHERE
+					f_date = TO_DATE(#{searchDate} + 1, 'YYYYMMDD')
+					AND f_dam IN ('CJ')
+					AND f_item IN ('0381990101')
+			) TB2
+			ON
+				TB1.DAMCD = TB2.DAMCD
+			ORDER BY
+				2
+		)
+		UNION ALL
+		SELECT
+			1		AS NO
+			, NULL	AS C
+			, NULL	AS D
+			, NULL	AS G
+		FROM
+			DUAL
+		UNION ALL
+		SELECT
+			5		AS NO
+			, NULL	AS C
+			, NULL	AS D
+			, NULL	AS G
+		FROM
+			DUAL
+		UNION ALL
+		SELECT
+			16		AS NO
+			, NULL	AS C
+			, NULL	AS D
+			, NULL	AS G
+		FROM
+			DUAL
+		ORDER BY
+			NO
+	</select>
+
+	<select id="selectGiData010500_01_02" parameterType="gridDataDTO" resultType="egovMap">
+		SELECT
+			IDX AS NO
+			, E
+		FROM (
+			SELECT
+				CASE
+					WHEN damcd = '3008110' THEN 'DC'
+					WHEN damcd = '3001110' THEN 'YD'
+					WHEN damcd = '2018110' THEN 'NK'
+					WHEN damcd = '2001110' THEN 'AD'
+					WHEN damcd = '2002110' THEN 'IH'
+					WHEN damcd = '1012110' THEN 'SY'
+					WHEN damcd = '1003110' THEN 'CJ1'
+					WHEN damcd = '1003611' THEN 'CJ2'
+					WHEN damcd = '2015110' THEN 'HC1'
+					WHEN damcd = '2018611' THEN 'HC2'
+					WHEN damcd = '4007110' THEN 'JA1'
+					WHEN damcd = '4104610' THEN 'JA2'
+			END							AS damcd
+			, CASE
+				WHEN damcd = '1012110' THEN 0
+				WHEN damcd = '1003110' THEN 2
+				WHEN damcd = '1003611' THEN 3
+				WHEN damcd = '2001110' THEN 6
+				WHEN damcd = '2015110' THEN 8
+				WHEN damcd = '2018611' THEN 9
+				WHEN damcd = '2002110' THEN 10
+				WHEN damcd = '2018110' THEN 12
+				WHEN damcd = '3008110' THEN 13
+				WHEN damcd = '3001110' THEN 15
+				WHEN damcd = '4007110' THEN 17
+				WHEN damcd = '4104610' THEN 18
+			END							AS idx
+			, SGIOS.FN_SET_FM(rf, 1)	AS E
+			FROM
+				SGIOS.duadtdamif
+			WHERE
+				obsymd =#{searchDate}
+				AND damcd IN (
+					'3008110', '3001110', '2018110', '2001110', '2002110',
+					'1012110', '1003110', '1003611', '2015110', '2018611',
+					'4007110', '4104610')
+			ORDER BY
+				2
+		)
+		UNION ALL
+		SELECT
+			1 AS NO
+			, NULL AS E
+		FROM
+			DUAL
+		UNION ALL
+		SELECT
+			4 AS NO
+			, NULL AS E
+		FROM
+			DUAL
+		UNION ALL
+		SELECT
+			5 AS NO
+			, NULL AS E
+		FROM
+			DUAL
+		UNION ALL
+		SELECT
+			7 AS NO
+			, NULL AS E
+		FROM
+			DUAL
+		UNION ALL
+		SELECT
+			11 AS NO
+			, NULL AS E
+		FROM
+			DUAL
+		UNION ALL
+		SELECT
+			14 AS NO
+			, NULL AS E
+		FROM
+			DUAL
+		UNION ALL
+		SELECT
+			16 AS NO
+			, NULL AS E
+		FROM
+			DUAL
+		ORDER BY
+			NO
+	</select>
+
+	<select id="selectGiData010500_01_03" parameterType="gridDataDTO" resultType="egovMap">
+		SELECT
+			IDX AS NO
+			, F
+		FROM (
+			SELECT
+				dam_cd									AS damcd
+				, CASE
+					WHEN dam_cd = 'SY' THEN 0
+					WHEN dam_cd = 'CJ' THEN 2
+					WHEN dam_cd = 'AD' THEN 6
+					WHEN dam_cd = 'HC' THEN 8
+					WHEN dam_cd = 'IH' THEN 10
+					WHEN dam_cd = 'NK' THEN 12
+					WHEN dam_cd = 'DC' THEN 13
+					WHEN dam_cd = 'YD' THEN 15
+					WHEN dam_cd = 'JA' THEN 17
+				END										AS idx
+				, SGIOS.FN_SET_FM(AVG(use_level), 1)	AS F
+			FROM
+				SGIOS.T_G10004
+			WHERE
+				ymd = #{searchDate}
+				AND gubun = '1'
+			GROUP BY
+				dam_cd
+			UNION ALL
+			SELECT
+				dam_cd									AS damcd
+				, CASE
+					WHEN dam_cd = 'CJ' THEN 3
+					WHEN dam_cd = 'AD' THEN 7
+					WHEN dam_cd = 'HC' THEN 9
+					WHEN dam_cd = 'IH' THEN 11
+					WHEN dam_cd = 'DC' THEN 14
+					WHEN dam_cd = 'YD' THEN 16
+					WHEN dam_cd = 'JA' THEN 18
+				END										AS idx
+				, SGIOS.FN_SET_FM(AVG(use_level), 1)	AS use
+			FROM
+				SGIOS.T_G10004
+			WHERE
+				ymd = #{searchDate}
+				AND gubun = '2'
+			GROUP BY
+				dam_cd
+			UNION ALL
+			SELECT
+				dam_cd									AS damcd
+				, CASE
+					WHEN dam_cd = 'CJ' THEN 4
+				END										AS idx
+				, SGIOS.FN_SET_FM(AVG(use_level), 1)	AS use
+			FROM
+				SGIOS.T_G10004
+			WHERE
+				ymd = #{searchDate}
+				AND gubun = '3'
+				AND dam_cd IN ('CJ')
+			GROUP BY
+				dam_cd
+			ORDER BY
+				2
+		)
+		UNION ALL
+		SELECT
+			5		AS NO
+			, NULL	AS F
+		FROM
+			DUAL
+		ORDER BY
+			NO
+	</select>
+
+	<select id="selectGiData010500_01_04" parameterType="gridDataDTO" resultType="egovMap">
+		SELECT
+			IDX AS NO
+			, I
+		FROM (
+			SELECT
+				A.DAMCD,
+				A.IDX,
+				SGIOS.FN_SET_FM(NVL(A.USE, 0) + NVL(B.SPDQTY, 0), 1) AS I
+			FROM (
+				SELECT
+					dam_cd AS damcd
+					, CASE
+						WHEN dam_cd = 'SY' THEN 0
+						WHEN dam_cd = 'CJ' THEN 2
+						WHEN dam_cd = 'AD' THEN 6
+						WHEN dam_cd = 'HC' THEN 8
+						WHEN dam_cd = 'IH' THEN 10
+						WHEN dam_cd = 'NK' THEN 12
+						WHEN dam_cd = 'DC' THEN 13
+						WHEN dam_cd = 'YD' THEN 15
+						WHEN dam_cd = 'JA' THEN 17
+					END AS idx
+					, NVL(AVG(use_level), 0) AS use
+				FROM
+					SGIOS.T_G10004
+				WHERE
+					ymd = #{searchDate}
+					AND gubun = '1'
+				GROUP BY
+					dam_cd
+				UNION ALL
+				SELECT
+					dam_cd						AS damcd 
+					, CASE
+						WHEN dam_cd = 'SY' THEN 1
+						WHEN dam_cd = 'CJ' THEN 3
+						WHEN dam_cd = 'AD' THEN 7
+						WHEN dam_cd = 'HC' THEN 9
+						WHEN dam_cd = 'IH' THEN 11
+						WHEN dam_cd = 'DC' THEN 14
+						WHEN dam_cd = 'YD' THEN 16
+						WHEN dam_cd = 'JA' THEN 18
+					END							AS idx
+					, NVL(AVG(use_level), 0)	AS use
+				FROM
+					SGIOS.T_G10004
+				WHERE
+					ymd = #{searchDate}
+					AND gubun = '2'
+				GROUP BY
+					dam_cd
+				UNION ALL
+				SELECT
+					dam_cd						AS damcd
+					, CASE
+						WHEN dam_cd = 'CJ' THEN 4
+					END							AS idx
+					, NVL(AVG(use_level), 0)	AS use
+				FROM
+					SGIOS.T_G10004
+				WHERE
+					ymd = #{searchDate}
+					AND gubun = '3'
+					AND dam_cd IN ('CJ')
+				GROUP BY
+					dam_cd
+			) A
+			LEFT OUTER JOIN
+			(
+				SELECT
+					CASE
+						WHEN damcd = '3008110' THEN 'DC1'
+						WHEN damcd = '3008611' THEN 'DC2'
+						WHEN damcd = '3001110' THEN 'YD'
+						WHEN damcd = '2018110' THEN 'NK'
+						WHEN damcd = '2001110' THEN 'AD'
+						WHEN damcd = '2002110' THEN 'IH'
+						WHEN damcd = '1012110' THEN 'SY'
+						WHEN damcd = '1003110' THEN 'CJ1'
+						WHEN damcd = '1003611' THEN 'CJ2'
+						WHEN damcd = '2015110' THEN 'HC1'
+						WHEN damcd = '2018611' THEN 'HC2'
+						WHEN damcd = '4007110' THEN 'JA1'
+						WHEN damcd = '4104610' THEN 'JA2'
+						WHEN damcd = '2001611' THEN 'AD2'
+						WHEN damcd = '2002610' THEN 'IH2'
+					END					AS damcd
+					, CASE
+						WHEN damcd = '3008110' THEN 13
+						WHEN damcd = '3008611' THEN 14
+						WHEN damcd = '3001110' THEN 15
+						WHEN damcd = '2018110' THEN 12
+						WHEN damcd = '2001110' THEN 6
+						WHEN damcd = '2002110' THEN 10
+						WHEN damcd = '1012110' THEN 0
+						WHEN damcd = '1003110' THEN 2
+						WHEN damcd = '1003611' THEN 3
+						WHEN damcd = '2015110' THEN 8
+						WHEN damcd = '2018611' THEN 9
+						WHEN damcd = '4007110' THEN 17
+						WHEN damcd = '4104610' THEN 18
+						WHEN damcd = '2001611' THEN 7
+						WHEN damcd = '2002610' THEN 11
+					END					AS idx
+					, NVL(spdqty, 0)	AS spdqty
+				FROM
+					SGIOS.duadtdamif
+				WHERE
+					obsymd = #{searchDate}
+					AND damcd IN (
+						'3008110', '3008611', '3001110', '2018110', '2001110',
+						'2002110', '1012110', '1003110', '1003611', '2015110',
+						'2018611', '4007110', '4104610', '2001611', '2002610'
+					)
+			) B
+			ON
+				A.IDX = B.IDX
+			ORDER BY
+				2
+		)
+		UNION ALL
+		SELECT
+			1		AS NO
+			, NULL	AS I
+		FROM
+			DUAL
+		UNION ALL
+		SELECT
+			5		AS NO
+			, NULL	AS I
+		FROM
+			DUAL
+		ORDER BY
+			NO
+	</select>
+</mapper>

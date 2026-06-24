@@ -1,0 +1,2680 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="statusReport" baseNode="list" repeatNode="map" saveRemovedData="true"></w2:dataList>
+				<w2:dataMap id="reqData" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="searchFromDate" name="name1" dataType="text"></w2:key>
+						<w2:key id="searchToDate" name="name2" dataType="text"></w2:key>
+						<w2:key id="compFromDate" name="name3" dataType="text"></w2:key>
+						<w2:key id="compToDate" name="name4" dataType="text"></w2:key>
+						<w2:key id="mnId" name="name5" dataType="text"></w2:key>
+						<w2:key id="tagList" name="name6" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subStatusReport" ref="data:json,reqData" target="data:json,statusReport" action="/gr/gr070101" method="post"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="조회 중입니다.">
+			</xf:submission>
+		</xf:model>
+		<script src="/resources/js/gr/grCommon.js" type="module" />
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.userTabID = "";
+	scwin.toDay = "";
+	scwin.toMw = "";
+
+	/*
+	 ** 태그 정보 셋팅
+	 * 
+	 * @function scwin.setTagInfo
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.setTagInfo = function() {
+		scwin.tag_A = [];
+		scwin.tag_S = [];
+		scwin.tag_B = [];
+		//--- tab A 태그 ---
+		tbxA_tagData1.setUserData("taginfo", "YDD1AISP4LEVE01");
+		tbxA_tagData2.setUserData("taginfo", "YDD3AIGC1LEVE01");
+		tbxA_tagData3.setUserData("taginfo", "PASO01"); //스피드 총진동
+		tbxA_tagData4.setUserData("taginfo", "RELI05"); //총진동
+		tbxA_tagData5.setUserData("taginfo", "RELI15"); //1X
+		tbxA_tagData6.setUserData("taginfo", "RELI21"); //위상각
+		tbxA_tagData7.setUserData("taginfo", "TEMP12"); //temp
+		tbxA_tagData8.setUserData("taginfo", "RELI06"); //총진동
+		tbxA_tagData9.setUserData("taginfo", "RELI16"); //1X
+		tbxA_tagData10.setUserData("taginfo", "RELI22"); //위상각
+		tbxA_tagData11.setUserData("taginfo", "RELI03"); //총진동
+		tbxA_tagData12.setUserData("taginfo", "RELI13"); //1X
+		tbxA_tagData13.setUserData("taginfo", "RELI19"); //위상각
+		tbxA_tagData14.setUserData("taginfo", "TEMP17"); //temp
+		tbxA_tagData15.setUserData("taginfo", "RELI04"); //총진동
+		tbxA_tagData16.setUserData("taginfo", "RELI14"); //1X
+		tbxA_tagData17.setUserData("taginfo", "RELI20"); //위상각
+		tbxA_tagData18.setUserData("taginfo", "RELI01"); //총진동
+		tbxA_tagData19.setUserData("taginfo", "RELI11"); //1X
+		tbxA_tagData20.setUserData("taginfo", "RELI17"); //위상각
+		tbxA_tagData21.setUserData("taginfo", "TEMP14"); //temp
+		tbxA_tagData22.setUserData("taginfo", "RELI02"); //총진동
+		tbxA_tagData23.setUserData("taginfo", "RELI12"); //1X
+		tbxA_tagData24.setUserData("taginfo", "RELI18"); //위상각
+		tbxA_tagData25.setUserData("taginfo", "RELI07"); //총진동
+		tbxA_tagData26.setUserData("taginfo", "RELI10"); //총진동
+		tbxA_tagData27.setUserData("taginfo", "RELI09"); //총진동
+		tbxA_tagData28.setUserData("taginfo", "RELI08"); //총진동
+		tbxA_tagData29.setUserData("taginfo", "CAVI01"); //총진동
+
+		//--- tab A, status 태그 ---
+		tbxS_tagData1.setUserData("taginfo", "RELI05"); //A_tagData4
+		tbxS_tagData2.setUserData("taginfo", "RELI06"); //A_tagData8
+		tbxS_tagData3.setUserData("taginfo", "RELI03"); //A_tagData11
+		tbxS_tagData4.setUserData("taginfo", "RELI04"); //A_tagData15
+		tbxS_tagData5.setUserData("taginfo", "RELI01"); //A_tagData18
+		tbxS_tagData6.setUserData("taginfo", "RELI02"); //A_tagData22
+		tbxS_tagData7.setUserData("taginfo", "RELI07"); //A_tagData25
+		tbxS_tagData8.setUserData("taginfo", "RELI10"); //A_tagData26
+		tbxS_tagData9.setUserData("taginfo", "RELI09"); //A_tagData27
+		tbxS_tagData10.setUserData("taginfo", "RELI08"); //A_tagData28
+		tbxS_tagData11.setUserData("taginfo", "CAVI01"); //A_tagData29
+		tbxS_tagData12.setUserData("taginfo", "RELI21"); //A_tagData6
+		tbxS_tagData13.setUserData("taginfo", "RELI22"); //A_tagData10
+		tbxS_tagData14.setUserData("taginfo", "RELI19"); //A_tagData13
+		tbxS_tagData15.setUserData("taginfo", "RELI20"); //A_tagData17
+		tbxS_tagData16.setUserData("taginfo", "RELI17"); //A_tagData20
+		tbxS_tagData17.setUserData("taginfo", "RELI18"); //A_tagData24
+
+		scwin.mappingObj_s_a = {
+			"1" : "4",
+			"2" : "8",
+			"3" : "11",
+			"4" : "15",
+			"5" : "18",
+			"6" : "22",
+			"7" : "25",
+			"8" : "26",
+			"9" : "27",
+			"10" : "28",
+			"11" : "29",
+			"12" : "6",
+			"13" : "10",
+			"14" : "13",
+			"15" : "17",
+			"16" : "20",
+			"17" : "24"
+		};
+
+		scwin.mappingObj_ss_a = {
+			"1" : "4",
+			"2" : "8",
+			"3" : "11",
+			"4" : "15",
+			"5" : "18",
+			"6" : "22",
+			"7" : "25",
+			"8" : "26",
+			"9" : "27",
+			"10" : "28",
+			"11" : "29"
+		};
+
+		scwin.tag_A.push("YDD3AIG0" + sbxHo.getValue() + "ACTI01"); //YDD3AIG //YDD3AIG01ACTI01
+		for (var i = 1; i < 30; i++) {
+			var strData = $p.getFrameId() + "_tbxA_tagData" + i;
+			if ($p.getComponentById(strData) && $p.getComponentById(strData).getUserData("taginfo") != undefined) {
+				if (i == 1 || i == 2) {
+					scwin.tag_A.push($p.getComponentById(strData).getUserData("taginfo"));
+				} else if ([7, 14, 21].includes(i)) {
+					scwin.tag_A.push("YDD3AIG0" + sbxHo.getValue()
+						+ $p.getComponentById(strData).getUserData("taginfo"));
+				} else { // YDD1AIG
+					scwin.tag_A.push("YDD1AIG0" + sbxHo.getValue()
+						+ $p.getComponentById(strData).getUserData("taginfo"));
+				}
+			}
+		}
+
+		for (var i = 1; i < 18; i++) {
+			var strData = $p.getFrameId() + "_tbxS_tagData" + i;
+			if ($p.getComponentById(strData) && $p.getComponentById(strData).getUserData("taginfo") != undefined) { //YDD1AIG
+				scwin.tag_S.push("YDD1AIG0" + sbxHo.getValue()
+					+ $p.getComponentById(strData).getUserData("taginfo"));
+			}
+		}
+
+		//--- tab B 태그 ---
+		tbxB_tagData1.setUserData("taginfo", "THRU01");
+		tbxB_tagData2.setUserData("taginfo", "THRU02");
+		tbxB_tagData3.setUserData("taginfo", "AGAP01");
+		tbxB_tagData4.setUserData("taginfo", "AGAP02");
+		tbxB_tagData5.setUserData("taginfo", "AGAP03");
+		tbxB_tagData6.setUserData("taginfo", "AGAP04");
+
+		scwin.tag_B.push("YDD3AIG0" + sbxHo.getValue() + "ACTI01"); //YDD3AIG
+		for (var i = 1; i < 7; i++) {
+			var strData = $p.getFrameId() + "_tbxB_tagData" + i;
+			if ($p.getComponentById(strData) && $p.getComponentById(strData).getUserData("taginfo") != undefined) { //YDD1AIG
+				scwin.tag_B.push("YDD1AIG0" + sbxHo.getValue()
+					+ $p.getComponentById(strData).getUserData("taginfo"));
+			}
+		}
+	};
+
+	/*
+	 ** 데이터 검증 함수
+	 * 
+	 * @function scwin.validateRegistData
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.validateData = function() {
+		var strSearchDate1 = icaSearchFromDate.getValue().substr(0, 4) + "-"
+				+ icaSearchFromDate.getValue().substr(4, 2) + "-"
+				+ icaSearchFromDate.getValue().substr(6, 2);
+		var strSearchDate2 = icaSearchToDate.getValue().substr(0, 4) + "-"
+				+ icaSearchToDate.getValue().substr(4, 2) + "-"
+				+ icaSearchToDate.getValue().substr(6, 2);
+		var searchDate1 = new Date(strSearchDate1);
+		var searchDate2 = new Date(strSearchDate2);
+
+		var strCompDate1 = icaCompFromDate.getValue().substr(0, 4) + "-"
+				+ icaCompFromDate.getValue().substr(4, 2) + "-"
+				+ icaCompFromDate.getValue().substr(6, 2);
+		var strCompDate2 = icaCompToDate.getValue().substr(0, 4) + "-"
+				+ icaCompToDate.getValue().substr(4, 2) + "-"
+				+ icaCompToDate.getValue().substr(6, 2);
+		var compDate1 = new Date(strCompDate1);
+		var compDate2 = new Date(strCompDate2);
+
+		if (Math.floor((searchDate2.getTime() - searchDate1.getTime())
+				/ (1000 * 60 * 60 * 24)) > 6) {
+			alert("조회기간은 7일 범위만 검색이 가능합니다.");
+			return;
+		}
+		if (Math.floor((compDate2.getTime() - compDate1.getTime())
+				/ (1000 * 60 * 60 * 24)) > 6) {
+			alert("비교기간은 7일 범위만 검색이 가능합니다.");
+			return;
+		}
+		//		if (sbxDam.getValue() == "") {
+		//			alert("댐을 선택해주세요.");
+		//			return;
+		//		}
+		if (sbxHo.getValue() == "") {
+			alert("호기를 선택해주세요.");
+			return;
+		}
+		return true;
+	};
+
+	scwin.mk_subStatusReport = function(searchFromDate, searchToDate,
+			compFromDate, compToDate, tagList) {
+		let submissionObj = {
+			id : "subStatusReport",
+			target : "data:json,statusReport",
+			action : "/gr/gr070101?searchFromDate=" + searchFromDate
+					+ "&searchToDate=" + searchToDate + "&compFromDate="
+					+ compFromDate + "&compToDate=" + compToDate
+					+ "&mnId=G040101" + "&tagList=" + tagList,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (statusReport.getRowCount() > 0) {
+					btnExcel.setDisabled(false);
+				} else {
+					btnExcel.setDisabled(true);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.onpageload = function() {
+		scwin.toDay = icaSearchToDate.getFormattedValue();
+
+		var today = new Date();
+		today.setDate(today.getDate()-21 + (0 - 1 - today.getDay() + 7) % 7 + 1);
+		icaCompFromDate.setValue(common_js.parseDateFormat(today, "yyyyMMdd"));
+		today.setDate(today.getDate() + 6);
+		icaCompToDate.setValue(common_js.parseDateFormat(today, "yyyyMMdd"));
+		today.setDate(today.getDate() + 1);
+		icaSearchFromDate.setValue(common_js.parseDateFormat(today, "yyyyMMdd"));
+		today.setDate(today.getDate() + 6);
+		icaSearchToDate.setValue(common_js.parseDateFormat(today, "yyyyMMdd"));
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		if (scwin.validateData()) {
+			scwin.setTagInfo();
+			//scwin.tableDataClean();
+			scwin.mk_subStatusReport_A();
+//			setTimeout(function() {
+//				scwin.tableDataSearch();
+//			}, 100);
+		}
+	};
+
+	/*
+	 ** 엑셀 버튼 click 이벤트
+	 * 기존 엑셀 템플릿에 맞게 데이터 삽입하여 엑셀 다운로드
+	 * 
+	 * @function scwin.btnExcel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnExcel_onclick = function(e) {
+		var dataAList = "";
+		var dataBList = "";
+		var otherList = "";
+		var searchFromDt = icaSearchFromDate.getValue().substr(0, 4) + "-"
+				+ icaSearchFromDate.getValue().substr(4, 2) + "-"
+				+ icaSearchFromDate.getValue().substr(6, 2);
+		var searchToDt = icaSearchToDate.getValue().substr(0, 4) + "-"
+				+ icaSearchToDate.getValue().substr(4, 2) + "-"
+				+ icaSearchToDate.getValue().substr(6, 2);
+		var searchDt = searchFromDt + " ~ " + searchToDt;
+
+		for (var i = 1; i <= 29; i++) {
+			var tbxA_tagDatas = $p.getComponentById($p.getFrameId() + "_tbxA_tagData" + i);
+			if (tbxA_tagDatas) {
+				dataAList += tbxA_tagDatas.getValue();
+			}
+			if (i < 29) {
+				dataAList += ",";
+			}
+		}
+
+		for (var i = 1; i <= 6; i++) {
+			var tbxB_tagDatas = $p.getComponentById($p.getFrameId() + "_tbxB_tagData" + i);
+			if (tbxB_tagDatas) {
+				dataBList += tbxB_tagDatas.getValue() + ",";
+			}
+			var tbxBS_tagDatas = $p.getComponentById($p.getFrameId() + "_tbxBS_tagData" + i);
+			if (tbxB_tagDatas) {
+				dataBList += tbxBS_tagDatas.getValue() + ",";
+			}
+			var tbxBSS_tagDatas = $p.getComponentById($p.getFrameId() + "_tbxBSS_tagData" + i);
+			if (tbxB_tagDatas) {
+				dataBList += tbxBSS_tagDatas.getValue();
+			}
+			if (i < 6) {
+				dataBList += ",";
+			}
+		}
+
+		otherList += scwin.toMw + ",";
+		for (var i = 1; i <= 11; i++) {
+			if (i < 7) {
+				otherList += $p.getComponentById($p.getFrameId() + "_tbxS_tagData" + i).getValue() + ",";
+				otherList += $p.getComponentById($p.getFrameId() + "_tbxS_tagData" + (i + 11)).getValue() + ",";
+				otherList += $p.getComponentById($p.getFrameId() + "_tbxSS_tagData" + i).getValue() + ",";
+			} else {
+				otherList += $p.getComponentById($p.getFrameId() + "_tbxS_tagData" + i).getValue() + ",";
+				otherList += $p.getComponentById($p.getFrameId() + "_tbxSS_tagData" + i).getValue();
+				if (i < 11) {
+					otherList += ",";
+				}
+			}
+		}
+
+		location.href = "/gr/gr-excel-file-down?"
+			+ "unit=" + sbxHo.getValue()
+			+ "&searchDate=" + searchDt
+			+ "&dataAList=" + dataAList
+			+ "&dataBList=" + dataBList
+			+ "&otherList=" + otherList
+			+ "&excelFileName=GR070108_ko_KR"
+			+ "&downFileName=용담댐 상태진단시스템 보고서";
+	};
+
+	scwin.tacGrReport_onchange = function(tabID, idx, userTabID) {
+		scwin.userTabId = userTabID;
+	};
+
+	// 총진동, 1X, 위상각 조회
+	scwin.mk_subStatusReport_A_acti = function() {
+		let submissionObj = {
+			id : "subStatusReport_A",
+			action : "/gr/gr070107?searchFromDate=" + icaSearchFromDate.getValue()
+					+ "&searchToDate=" + icaSearchToDate.getValue()
+					+ "&tagList=" + scwin.tag_A,
+			method : "GET",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var data = e.responseJSON;
+
+				/*
+				document.getElementById($p.getFrameId()
+					+ "_insert_date").innerHTML = "&nbsp;"
+					+ scwin.toDay + "&nbsp;";
+				*/
+
+				//데이터 Set
+				for (var i = 0; i < data.length; i++) {
+					if ([0, 1, 2, 7, 14, 21].includes(i)) {
+						continue;
+					} else {
+						if (i == 4) {
+							if (data[i].item_value != "-") {
+								scwin.mk_subStatusDate(data.find(obj => obj.item_name.endsWith("RELI05")));
+							}
+						}
+						var str = "tbxA_tagData" + i;
+						if ($p.getComponentById(str) && ($p.getComponentById(str).getUserData("taginfo") == undefined || data[i].item_value == "-")) {
+							$p.getComponentById(str).setLabel("-");
+						}
+						if ($p.getComponentById(str) && $p.getComponentById(str).getUserData("taginfo")) { // == data[i].name.substr(9)
+							$p.getComponentById(str).setLabel(Number(data[i].item_value));
+						}
+					}
+				}
+				scwin.mk_subStatusReport_S();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("subStatusReport_A");
+	};
+
+	// METAL 조회
+	scwin.mk_subStatusReport_A = function() {
+		let submissionObj = {
+			id : "subStatusReport_A",
+			action : "/gr/gr070105?searchFromDate=" + icaSearchFromDate.getValue()
+					+ "&searchToDate=" + icaSearchToDate.getValue()
+					+ "&tagList=" + scwin.tag_A,
+			method : "GET",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var data = e.responseJSON;
+
+				//데이터 Set
+				for (var i = 0; i < data.length; i++) {
+					if ([0, 1, 2, 7, 14, 21].includes(i)) {
+						if (i == 0) {
+							// 출력
+							/*
+							document.getElementById($p.getFrameId()
+									+ "_insert_mw").innerHTML = "&nbsp;"
+									+ data[0].item_value
+									+ "&nbsp;MW";
+							scwin.toMw = data[0].item_value;
+							*/
+						} else if ([1, 2].includes(i)) {
+							// 저수위, 방수위
+						} else {
+							var str = "tbxA_tagData" + i;
+							if ($p.getComponentById(str) && ($p.getComponentById(str).getUserData("taginfo") == undefined || data[i].item_value == "-")) {
+								$p.getComponentById(str).setLabel("-");
+							}
+							if ($p.getComponentById(str) && $p.getComponentById(str).getUserData("taginfo")) { // == data[i].name.substr(9)
+								if ([7, 14, 21].includes(i)) {
+									$p.getComponentById(str).setLabel((Number(data[i].item_value) / 10).toFixed(1));
+								} else {
+									$p.getComponentById(str).setLabel(Number(data[i].item_value));
+								}
+							}
+						}
+					} else {
+						continue;
+					}
+				}
+				scwin.mk_subStatusReport_A_acti();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("subStatusReport_A");
+	};
+
+	scwin.mk_subStatusReport_S = function() {
+		//비교기간 조회
+		let submissionObj = {
+			id : "subStatusReport_S",
+			action : "/gr/gr070107?searchFromDate=" + icaCompFromDate.getValue()
+					+ "&searchToDate=" + icaCompToDate.getValue()
+					+ "&tagList=" + scwin.tag_S,
+			method : "GET",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var data = e.responseJSON;
+				//조회된 히스토리안 데이터 Max값 저장
+				//총진동 추이
+				for (var j = 0; j < 11; j++) {
+					var str = "tbxA_tagData" + scwin.mappingObj_s_a[j + 1];
+					var s_str = "tbxS_tagData" + (j + 1);
+					if (!$p.getComponentById(str) || !$p.getComponentById(s_str)) {
+						continue;
+					}
+					var labelValue = $p.getComponentById(str).getLabel();
+					if (isNaN(Number(labelValue))) {
+						$p.getComponentById(s_str).setLabel("-");
+						continue;
+					}
+					var itemValue = data[j].item_value;
+					if (Number(labelValue) == Number(itemValue)) {
+						$p.getComponentById(s_str).setLabel("X");
+					} else if (Number(labelValue) <= Number(itemValue) * 1.1) {
+						$p.getComponentById(s_str).setLabel("◎");
+					} else if (Number(labelValue) > Number(itemValue) * 1.1
+						&& Number(labelValue) <= Number(itemValue) * 1.2) {
+						$p.getComponentById(s_str).setLabel("△");
+					} else if (!Number(labelValue) || !Number(itemValue)) {
+						$p.getComponentById(s_str).setLabel("-");
+					} else {
+						$p.getComponentById(s_str).setLabel("-");
+					}
+				}
+				//위상각 추이
+				for (j = 11; j < 17; j++) {
+					var str = "tbxA_tagData" + scwin.mappingObj_s_a[j + 1];
+					var s_str = "tbxS_tagData" + (j + 1);
+					if (!$p.getComponentById(str) || !$p.getComponentById(s_str)) {
+						continue;
+					}
+					var labelValue = $p.getComponentById(str).getLabel();
+					if (isNaN(Number(labelValue))) {
+						$p.getComponentById(s_str).setLabel("-");
+						continue;
+					}
+					var itemValue = data[j].item_value;
+					if (Number(labelValue) == Number(itemValue)) {
+						$p.getComponentById(s_str).setLabel("X");
+					} else if (Number(labelValue) <= Number(itemValue) + 5) {
+						$p.getComponentById(s_str).setLabel("◎");
+					} else if (Number(labelValue) > Number(itemValue) + 5
+						&& Number(labelValue) <= Number(itemValue) + 10) {
+						$p.getComponentById(s_str).setLabel("△");
+					} else if (!Number(labelValue) || !Number(itemValue)) {
+						$p.getComponentById(s_str).setLabel("-");
+					} else {
+						$p.getComponentById(s_str).setLabel("-");
+					}
+				}
+				//종합 판정
+				for (j = 0; j < 11; j++) {
+					var str = "tbxA_tagData" + scwin.mappingObj_ss_a[j + 1];
+					var s_str = "tbxSS_tagData" + (j + 1);
+					if (!$p.getComponentById(str) || !$p.getComponentById(s_str)) {
+						continue;
+					}
+					var itemValue = $p.getComponentById(str).getLabel();
+					if (j < 7) {
+						if (Number(itemValue) >= 565) {
+							$p.getComponentById(s_str).setLabel("허용불가");
+						} else if (Number(itemValue) < 565
+							&& Number(itemValue) >= 280) {
+							$p.getComponentById(s_str).setLabel("보수필요");
+						} else if (!Number(itemValue)
+							&& Number(itemValue) != 0) {
+							$p.getComponentById(s_str).setLabel("-");
+						} else {
+							$p.getComponentById(s_str).setLabel("양호");
+						}
+					} else {
+						if (Number(itemValue) >= 4) {
+							$p.getComponentById(s_str).setLabel("허용불가");
+						} else if (Number(itemValue) < 4
+							&& Number(itemValue) >= 2.5) {
+							$p.getComponentById(s_str).setLabel("보수필요");
+						} else if (!Number(itemValue)
+							&& Number(itemValue) != 0) {
+							$p.getComponentById(s_str).setLabel("-");
+						} else {
+							$p.getComponentById(s_str).setLabel("양호");
+						}
+					}
+				}
+				scwin.mk_subStatusReport_B();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("subStatusReport_S");
+	};
+
+	scwin.mk_subStatusReport_B = function() {
+		let submissionObj = {
+			id : "subStatusReport_B",
+			action : "/gr/gr070105?searchFromDate=" + icaSearchFromDate.getValue()
+					+ "&searchToDate=" + icaSearchToDate.getValue()
+					+ "&tagList=" + scwin.tag_B,
+			method : "GET",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var data = e.responseJSON;
+				for (var i = 1; i < data.length; i++) {
+					var str = "tbxB_tagData" + i;
+					var itemValue = data[i].item_value;
+					if ($p.getComponentById(str) && ($p.getComponentById(str).getUserData("taginfo") == undefined || itemValue == "-")) {
+						$p.getComponentById(str).setLabel("-");
+						continue;
+					}
+					if ($p.getComponentById(str) && $p.getComponentById(str).getUserData("taginfo") ) { //== data[i].name.substr(9)
+						$p.getComponentById(str).setLabel(Number(itemValue));
+					}
+				}
+				scwin.mk_subStatusReport_BS();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("subStatusReport_B");
+	};
+
+	scwin.mk_subStatusReport_BS = function() {
+		//비교기간 조회
+		let submissionObj = {
+			id : "subStatusReport_BS",
+			action : "/gr/gr070105?searchFromDate=" + icaCompFromDate.getValue()
+					+ "&searchToDate=" + icaCompToDate.getValue()
+					+ "&tagList=" + scwin.tag_B,
+			method : "GET",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var data = e.responseJSON;
+				//조회된 히스토리안 데이터 Max값 저장
+				//변화 추이
+				for (var j = 0; j < 7; j++) {
+					var str = "tbxB_tagData" + (j + 1);
+					var s_str = "tbxBS_tagData" + (j + 1);
+					if (!$p.getComponentById(str) || !$p.getComponentById(s_str)) {
+						continue;
+					}
+					var labelValue = $p.getComponentById(str).getLabel();
+					if (isNaN(Number(labelValue))) {
+						$p.getComponentById(s_str).setLabel("-");
+						continue;
+					}
+					var itemValue = data[j].item_value;
+					if (Number(labelValue) == Number(itemValue)) {
+						$p.getComponentById(s_str).setLabel("X");
+					} else if (Number(labelValue) <= Number(itemValue) * 1.1) {
+						$p.getComponentById(s_str).setLabel("◎");
+					} else if (Number(labelValue) > Number(itemValue) * 1.1
+						&& Number(labelValue) <= Number(itemValue) * 1.2) {
+						$p.getComponentById(s_str).setLabel("△");
+					} else if (!Number(labelValue) || !Number(itemValue)) {
+						$p.getComponentById(s_str).setLabel("-");
+					} else {
+						$p.getComponentById(s_str).setLabel("-");
+					}
+				}
+				//종합 판정
+				for (j = 0; j < 6; j++) {
+					var str = "tbxB_tagData" + (j + 1);
+					var s_str = "tbxBSS_tagData" + (j + 1);
+					if (!$p.getComponentById(str) || !$p.getComponentById(s_str)) {
+						continue;
+					}
+					var itemValue = $p.getComponentById(str).getLabel();
+					if (j < 7) {
+						if (Number(itemValue) >= 565) {
+							$p.getComponentById(s_str).setLabel("허용불가");
+						} else if (Number(itemValue) < 565
+							&& Number(itemValue) >= 280) {
+							$p.getComponentById(s_str).setLabel("보수필요");
+						} else if (!Number(itemValue)
+							&& Number(itemValue) != 0) {
+							$p.getComponentById(s_str).setLabel("-");
+						} else {
+							$p.getComponentById(s_str).setLabel("양호");
+						}
+					} else {
+						if (Number(itemValue) >= 4) {
+							$p.getComponentById(s_str).setLabel("허용불가");
+						} else if (Number(itemValue) < 4
+							&& Number(itemValue) >= 2.5) {
+							$p.getComponentById(s_str).setLabel("보수필요");
+						} else if (!Number(itemValue)
+							&& Number(itemValue) != 0) {
+							$p.getComponentById(s_str).setLabel("-");
+						} else {
+							$p.getComponentById(s_str).setLabel("양호");
+						}
+					}
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("subStatusReport_BS");
+	};
+
+	scwin.mk_subStatusDate = function(obj) {
+		var itemName = "YDD3AIG0" + sbxHo.getValue() + "ACTI01"; //obj.item_name;
+		var itemTime = obj.item_time;
+
+		document.getElementById($p.getFrameId()
+			+ "_insert_date").innerHTML = "&nbsp;";
+		document.getElementById($p.getFrameId()
+				+ "_insert_mw").innerHTML = "&nbsp;MW";
+
+		document.getElementById($p.getFrameId()
+			+ "_insert_date").innerHTML = "&nbsp;"
+			+ itemTime + "&nbsp;";
+		scwin.toDay = itemTime;
+
+		var reqData = {};
+		reqData.cmd = "fetchValues";
+		var reqTagList = [itemName];
+		reqTagList.push(tbxA_tagData1.getUserData("taginfo"));
+		reqTagList.push(tbxA_tagData2.getUserData("taginfo"));
+
+		reqData.param = {
+			fit : true,
+			start : itemTime,
+			end : itemTime,
+			tagList : reqTagList
+		};
+
+		let submissionObj = {
+			id : "subStatusDate",
+			action : "/req-hdr-process?param=" + JSON.stringify(reqData),
+			method : "GET",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			timeout : "5000",
+			submitDoneHandler : function(e) {
+				var obj = e.responseJSON;
+				var data = obj.param;
+				if (data) {
+					var itemMW = (data.find(paramObj => paramObj.name == itemName) || {}).values;
+					var itemDWL = (data.find(paramObj => paramObj.name == tbxA_tagData1.getUserData("taginfo")) || {}).values;
+					var itemTWL = (data.find(paramObj => paramObj.name == tbxA_tagData2.getUserData("taginfo")) || {}).values;
+					document.getElementById($p.getFrameId()
+					+ "_insert_mw").innerHTML = "&nbsp;"
+					+ Number(itemMW[0].val).toFixed(2)
+					+ "&nbsp;MW";
+					scwin.toMw = itemMW[0].val;
+
+					tbxA_tagData1.setLabel(Number(itemDWL[0].val));
+					tbxA_tagData2.setLabel(Number(itemTWL[0].val));
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("subStatusDate");
+	};
+
+	scwin.tableDataClean = function() {
+		for (var i = 0; i < scwin.tag_A.length; i++) {
+			if (i == 0) {
+				document.getElementById($p.getFrameId()
+					+ "_insert_date").innerHTML = "&nbsp;";
+				document.getElementById($p.getFrameId()
+						+ "_insert_mw").innerHTML = "&nbsp;MW";
+			} else {
+				$p.getComponentById("tbxA_tagData" + i).setLabel("-");
+			}
+		}
+		for (var i = 1; i < scwin.tag_B.length; i++) {
+			$p.getComponentById("tbxB_tagData" + i).setLabel("-");
+		}
+		for (var i = 1; i <= 11; i++) {
+			$p.getComponentById("tbxS_tagData" + i).setLabel("-");
+			if (i <= 7) {
+				$p.getComponentById("tbxSS_tagData" + i).setLabel("-");
+			}
+		}
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="조회기간"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="icaSearchFromDate" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+							renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar id="icaSearchToDate" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+							renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="비교기간"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="icaCompFromDate" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+							calendarValueType="yearMonthDate" rightAlign="false" renderType="component" setCurrentDate="true">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar id="icaCompToDate" footerDiv="false" renderDiv="true" focusOnDateSelect="false" calendarValueType="yearMonthDate"
+							rightAlign="false" renderType="component" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<!-- </xf:group>
+						<xf:group tagname="dl"> -->
+					<xf:group tagname="dd">
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="호기"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxHo" class="sbx" visibleRowNum="25" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+							submenuSize="auto">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[선택]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[1호기]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[2호기]]></xf:label>
+									<xf:value><![CDATA[2]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group style="position: relative;">
+					<w2:tabControl useTabKeyOnly="true" useMoveNextTabFocus="false" useConfirmMessage="false" confirmTrueAction="exist"
+						confirmFalseAction="new" alwaysDraw="false" style="width:100%;height:720px;" id="tacGrReport" ev:onchange="scwin.tacGrReport_onchange">
+						<w2:tabs id="tabs1" disabled="false" style="width:70px;height:30px;" label="A"></w2:tabs>
+						<w2:tabs id="tabs2" disabled="false" style="width:70px;height:30px" label="B"></w2:tabs>
+						<w2:content id="content1" alwaysDraw="false" style="height:690px;">
+							<xf:group class="w2tb" tagname="table" style="width:100%;">
+								<w2:attributes>
+									<w2:summary></w2:summary>
+								</w2:attributes>
+								<xf:group tagname="caption"></xf:group>
+								<xf:group tagname="colgroup">
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_th" tagname="th">
+										측정위치
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										단위
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										ALERT
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										구분
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										총진동
+										<br></br>
+										(DIRECT)
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">1X&amp;nbsp;&lt;&amp;nbsp;위상각
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">총진동&amp;nbsp;추이
+										<br></br>일정&amp;nbsp;:&amp;nbsp;◎
+										<br></br>약간상승&amp;nbsp;:&amp;nbsp;△
+										<br></br>변화&amp;nbsp;:&amp;nbsp;X
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">위상각&amp;nbsp;추이
+										<br></br>일정&amp;nbsp;:&amp;nbsp;◎
+										<br></br>약간상승&amp;nbsp;:&amp;nbsp;△
+										<br></br>변화&amp;nbsp;:&amp;nbsp;X
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										ALARM
+										<br></br>
+										초과진동
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										METAL
+										<br></br>
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										온도(℃)
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										종합판정
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										REMARK
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										Turbine
+										<br></br>
+										Speed
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;overflow:visible;height:auto;">
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										rpm
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width: 100%;overflow: visible;height: auto;">
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width: 100%;overflow: visible;height: auto;">
+										-
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData3" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										-
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										DWL
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData1" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										TWL
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData2" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">TBN&amp;nbsp;BRG
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										㎛pp
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										280
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										Vib-X
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData4" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData5" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData6" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData1" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData12" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData7" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData1" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">지배성분&amp;nbsp;및&amp;nbsp;크기
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											12㎐&amp;emsp;11.60㎛pp
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										Vib-Y
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData8" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData9" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData10" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData2" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData13" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData2" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">지배성분&amp;nbsp;및&amp;nbsp;크기
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+										12㎐&amp;emsp;1.831㎛pp
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										Upper
+										<br></br>GEN&amp;nbsp;BRG
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										㎛pp
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										280
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										Vib-X
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData11" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData12" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData13" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData3" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData14" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData14" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData3" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">지배성분&amp;nbsp;및&amp;nbsp;크기
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											12㎐&amp;emsp;37.84㎛pp
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										Vib-Y
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData15" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData16" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData17" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData4" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData15" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData4" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">지배성분&amp;nbsp;및&amp;nbsp;크기
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											12㎐&amp;emsp;36.93㎛pp
+										</xf:group>
+									</xf:group>
+								</xf:group>
+
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										Lower
+										<br></br>GEN&amp;nbsp;BRG
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										㎛pp
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										280
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										Vib-X
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData18" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData19" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData20" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData5" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData16" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData21" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData5" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">지배성분&amp;nbsp;및&amp;nbsp;크기
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											12㎐&amp;emsp;93.08㎛pp
+										</xf:group>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">
+										Vib-Y
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData22" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData23" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData24" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData6" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData17" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData6" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">지배성분&amp;nbsp;및&amp;nbsp;크기
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											12㎐&amp;emsp;116.9㎛pp
+										</xf:group>
+									</xf:group>
+								</xf:group>
+
+								<xf:group tagname="tr" style="">
+									<xf:group class="w2tb_td" tagname="td">
+										Stator
+										<br></br>
+										frame
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										mm/s
+										<br></br>
+										rms
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										2.5
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData25" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData7" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData7" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr" style="">
+									<xf:group class="w2tb_td" tagname="td">TBN&amp;nbsp;BRG
+										<br></br>
+										Bracket
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										mm/s
+										<br></br>
+										rms
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										2.5
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData26" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData8" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData8" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr" style="">
+									<xf:group class="w2tb_td" tagname="td">
+										Upper&amp;nbsp;GEN
+										<br></br>
+										BRG&amp;nbsp;Bracket
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										mm/s
+										<br></br>
+										rms
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										2.5
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData27" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData9" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData9" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr" style="">
+									<xf:group class="w2tb_td" tagname="td">
+										Lower&amp;nbsp;GEN
+										<br></br>
+										BRG&amp;nbsp;Bracket
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										mm/s
+										<br></br>
+										rms
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										2.5
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData28" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData10" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData10" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr" style="">
+									<xf:group class="w2tb_td" tagname="td">
+										Cavitation
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										g
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										10
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxA_tagData29" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxS_tagData11" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxSS_tagData11" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:colspan>2</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+								</xf:group>
+							</xf:group>
+						</w2:content>
+						<w2:content alwaysDraw="false" style="height:590px;" id="content2">
+							<xf:group tagname="table" style="width:100%;" class="w2tb">
+								<w2:attributes>
+									<w2:summary></w2:summary>
+								</w2:attributes>
+								<xf:group tagname="caption"></xf:group>
+								<xf:group tagname="colgroup">
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+									<xf:group tagname="col" style="width:25%;"></xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_th" tagname="th">
+										측정위치
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										단위
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										ALERT
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+										GAP
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">변화&amp;nbsp;추이
+										<br></br>일정&amp;nbsp;:&amp;nbsp;◎
+										<br></br>약간상승&amp;nbsp;:&amp;nbsp;△
+										<br></br>변화&amp;nbsp;:&amp;nbsp;X
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										ALARM
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										종합판정
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_th" tagname="th">
+										REMARK
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>2</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_th" tagname="th">
+										초과공극
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">Thrust&amp;nbsp;Position<br></br>(A)
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										mm
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxB_tagData1" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBS_tagData1" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBSS_tagData1" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">Thrust&amp;nbsp;Position<br></br>(B)
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										mm
+										<w2:attributes>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxB_tagData2" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBS_tagData2" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBSS_tagData2" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">Air&amp;nbsp;Gap&amp;nbsp;UP&amp;nbsp;0
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										mm
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxB_tagData3" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBS_tagData3" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBSS_tagData3" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">Air&amp;nbsp;Gap&amp;nbsp;UP&amp;nbsp;90
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										mm
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxB_tagData4" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBS_tagData4" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBSS_tagData4" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">Air&amp;nbsp;Gap&amp;nbsp;UP&amp;nbsp;180
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										mm
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxB_tagData5" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBS_tagData5" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBSS_tagData5" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_td" tagname="td">Air&amp;nbsp;Gap&amp;nbsp;UP&amp;nbsp;270
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										mm
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxB_tagData6" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBS_tagData6" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxBSS_tagData6" label="-" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										-
+										<w2:attributes></w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr" style="">
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxB_tagData7" label="" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr" style="">
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxB_tagData8" label="" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr" style="">
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxB_tagData9" label="" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr" style="">
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+											<w2:colspan>1</w2:colspan>
+											<w2:rowspan>1</w2:rowspan>
+										</w2:attributes>
+										<xf:group style="width:100%;height:auto;">
+											<w2:textbox id="tbxB_tagData10" label="" style="width:100%;height:100%;"></w2:textbox>
+										</xf:group>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:attributes></w2:attributes>
+									</xf:group>
+								</xf:group>
+							</xf:group>
+						</w2:content>
+					</w2:tabControl>
+					<xf:group style="position:absolute;height:21px;top:8px;right:5px;">
+						<w2:span label="측정일시 : "></w2:span>
+						<w2:span id="insert_date" label="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;"></w2:span>
+						<w2:span label="출력 : "></w2:span>
+						<w2:span id="insert_mw" label="&amp;nbsp;MW"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

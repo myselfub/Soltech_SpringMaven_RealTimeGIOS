@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="scheduleRegist">
+					<w2:keyInfo>
+						<w2:key id="schedule_id" name="일정아이디" dataType="text"></w2:key>
+						<w2:key id="schedule_title" name="일정 제목" dataType="text"></w2:key>
+						<w2:key id="schedule_content" name="일정 내용" dataType="text"></w2:key>
+						<w2:key id="schedule_from_dt" name="일정시작 날짜" dataType="text"></w2:key>
+						<w2:key id="schedule_to_dt" name="일정종료 날짜" dataType="text"></w2:key>
+						<w2:key id="schedule_disclosure" name="일정 공개" dataType="text"></w2:key>
+						<w2:key id="file_name" name="파일명" dataType="text"></w2:key>
+						<w2:key id="file_path_name" name="파일경로명" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbmScheduleRegist" ref="data:json,scheduleRegist" action="/su/su050100" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.sbmScheduleRegist_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	let strFile = "";
+	let strFileName = "";
+
+	scwin.onpageload = function() {
+		radPeriodSetting.setSelectedIndex(0);
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.validateRegistData = function() {
+		var strUpdFile = "";
+		var updFileTmp = "";
+		var updFileName = "";
+		var updFileExt = "";
+
+		if (updFile.getValue() != "") {
+			strUpdFile = updFile.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileExt = updFileName.split(".")[1].toString();
+
+			if (updFileName.split(".")[1] != "xls"
+					&& updFileName.split(".")[1] != "xlsx"
+					&& updFileName.split(".")[1] != "hwp"
+					&& updFileName.split(".")[1] != "png"
+					&& updFileName.split(".")[1] != "pdf") {
+				alert("보안 상 첨부파일은 hwp/xls/xlsx/png/pdf 관련 파일만 가능합니다.");
+				return;
+			}
+		}
+		if (ibxScheduleTitle.getValue() == null || ibxScheduleTitle.getValue() == "") {
+			alert("제목을 입력하세요.");
+			return;
+		}
+		if (txaScheduleContent.getValue() == null || txaScheduleContent.getValue() == "") {
+			alert("내용을 입력하세요.");
+			return;
+		}
+		if (icaFromDt.getValue() =="" || icaToDt.getValue()=="") {
+			alert("날짜를 입력하세요.");
+			return;
+		}
+		if (icaToDt.getValue() - icaFromDt.getValue() < 0) {
+			alert("종료일이 시작일보다 먼저입니다.");
+			return;
+		}
+
+		return true;
+	};
+
+	scwin.sbmScheduleRegist_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert(result.msg);
+			$p.parent().tac1_contents_SU050000_body.setSrc("/resources/views/ws/su/su050000.xml");
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.updFile_ondone = function(retXml) {
+		strFile = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		scheduleRegist.set("file_name", strFile);
+		scheduleRegist.set("file_path_name", strFileName);
+		$p.executeSubmission("sbmScheduleRegist");
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		updFile.reset();
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			strFileName = updFile.getValue().toString();
+			updFile.submit();
+		}
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	scwin.radPeriodSetting_onchange = function() {
+		if ($p.getParameter("paramJson") == "") {
+			if (radPeriodSetting.getValue() == "0") {
+				icaFromDt.setCalendarValueType("yearMonthDate");
+				icaToDt.setCalendarValueType("yearMonthDate");
+				icaFromDt.setValue(WebSquare.date.getFormattedDate($p.getCurrentServerDate("yyyyMMdd"),
+					"yyyyMMdd"));
+				icaToDt.setValue(WebSquare.date.getFormattedDate($p.getCurrentServerDate("yyyyMMdd"),
+					"yyyyMMdd"));
+			} else if (radPeriodSetting.getValue() == "1") {
+				icaFromDt.setCalendarValueType("yearMonthDateTime");
+				icaToDt.setCalendarValueType("yearMonthDateTime");
+				icaFromDt.setValue(WebSquare.date.getFormattedDate($p.getCurrentServerDate("yyyyMMddhhmm"),
+					"yyyyMMddhhmm"));
+				icaToDt.setValue(WebSquare.date.getFormattedDate($p.getCurrentServerDate("yyyyMMddhhmm"),
+					"yyyyMMddhhmm"));
+			}
+		} else {
+			if (radPeriodSetting.getValue() == "0") {
+				icaFromDt.setCalendarValueType("yearMonthDate");
+				icaToDt.setCalendarValueType("yearMonthDate");
+
+				icaFromDt.setValue(WebSquare.date.getFormattedDate($p.getParameter("paramJson").start,
+					"yyyyMMdd"));
+				icaToDt.setValue(WebSquare.date.getFormattedDate($p.getParameter("paramJson").end,
+					"yyyyMMdd"));
+			} else if (radPeriodSetting.getValue() == "1") {
+				icaFromDt.setCalendarValueType("yearMonthDateTime");
+				icaToDt.setCalendarValueType("yearMonthDateTime");
+				icaFromDt.setValue(WebSquare.date.getFormattedDate($p.getParameter("paramJson").start,
+					"yyyyMMddhhmm"));
+				icaToDt.setValue(WebSquare.date.getFormattedDate($p.getParameter("paramJson").end,
+					"yyyyMMddhhmm"));
+			}
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="일정추가"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group style="contents-box">
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group style="width:15%;" tagname="col"></xf:group>
+						<xf:group style="width:85%;" tagname="col"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							일정&amp;nbsp;제목
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="ibxScheduleTitle" class="ibx width-100" adjustMaxLength="false" ref="data:scheduleRegist.schedule_title">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							일정&amp;nbsp;내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:textarea id="txaScheduleContent" class="width-100" style="height:250px;" ref="data:scheduleRegist.schedule_content">
+							</xf:textarea>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							첨부&amp;nbsp;파일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<w2:upload id="updFile" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+								inputStyle="vertical-align:middle;word-wrap:break-word" subDir="su/g1503" ev:ondone="scwin.updFile_ondone">
+							</w2:upload><!-- subDir="su" -->
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick" style="margin-left:10px;">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							일정&amp;nbsp;날짜
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:select1 id="radPeriodSetting" class="sbx" appearance="full" cols="1" ev:onchange="scwin.radPeriodSetting_onchange"
+								ref="data:scheduleRegist.schedule_periodsetting" renderType="radiogroup" selectedIndex="-1">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[일일 일정]]></xf:label>
+										<xf:value><![CDATA[0]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[시간 일정]]></xf:label>
+										<xf:value><![CDATA[1]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+							<xf:group>
+								<w2:inputCalendar id="icaFromDt" class="ica" ref="data:scheduleRegist.schedule_from_dt" footerDiv="false"
+									rightAlign="false" focusOnDateSelect="false" renderType="component" renderDiv="true" calendarValueType="yearMonthDateTime">
+								</w2:inputCalendar>
+								<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+								<w2:inputCalendar id="icaToDt" class="ica" ref="data:scheduleRegist.schedule_to_dt" footerDiv="false" rightAlign="false"
+									focusOnDateSelect="false" renderType="component" renderDiv="true" calendarValueType="yearMonthDateTime">
+								</w2:inputCalendar>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							일정&amp;nbsp;공개
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 class="sbx" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" ref="data:scheduleRegist.schedule_disclosure">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[공개]]></xf:label>
+										<xf:value><![CDATA[1]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[비공개]]></xf:label>
+										<xf:value><![CDATA[0]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-auto">
+				<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+					<xf:group class="icon-regist-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="등록"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.rt.rt01to04.mapper.Rt01To04Mapper">
+	
+	<select id="selectRt01To04UrlValid" parameterType="String" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			UPPER(menu_id) = 'RT'||#{gbn}
+			AND UPPER(del_yn) = 'N'
+		UNION ALL
+			SELECT 
+				menu_id, menu_name, dsp_yn
+				FROM
+				RGIOS.t_gios_menu
+			WHERE
+				UPPER(menu_id) = 'RT'||SUBSTRING(#{gbn},1,4)||'00'
+				AND UPPER(del_yn) = 'N'
+		UNION ALL
+			SELECT 
+				menu_id, menu_name, dsp_yn
+			FROM
+				RGIOS.t_gios_menu
+			WHERE
+				UPPER(menu_id) = 'RT'||SUBSTRING(#{gbn},1,2)||'0000'
+				AND UPPER(del_yn) = 'N'
+	</select>
+
+	<select id="selectRt01To04MenuList" parameterType="String" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, replace(url, '/gios/') url, view_name, menu_lvl, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			UPPER(upp_menu_id) = 'RT'||#{gbn}||'00'
+			AND UPPER(del_yn) = 'N'
+		ORDER BY
+			srt_no
+	</select>
+
+</mapper>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/commons.css" type="text/css"?>
+<?xml-stylesheet href="/resources/css/login.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="loginData" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="usr_id" name="아이디" dataType="text"></w2:key>
+						<w2:key id="usr_pw" name="비밀번호" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap id="resultMsg" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="code" name="오류 코드" dataType="text"></w2:key>
+						<w2:key id="msg" name="메세지" dataType="text"></w2:key>
+						<w2:key id="check" name="password check" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap id="updatePass" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="usr_id" name="아이디" dataType="text"></w2:key>
+						<w2:key id="usr_pw" name="비밀번호" dataType="text"></w2:key>
+						<w2:key id="pre_pw" name="이전 비밀번호" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="updatePw" ref="data:json,updatePass" action="/login-pw-change" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정중입니다." ev:submitdone="scwin.updatePw_submitdone"
+				ev:submiterror="" abortTrigger="" target="" instance="" replace="" errorHandler="" customHandler="" ev:submit="">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		//2024.07.23 가끔 로그인시 포커스 안되는 현상이 있어 추가. 추후 같은 내용 발생하는지 확인 필요
+		//autoFocus 관련 문제로 보이며, 자동 로그아웃시 웹스퀘워관련 오류 gcm defined? 이후 발생
+		//콘솔 autoFocus processing was blocked because a document already has a focused element 출력됨
+		ibxId.focus();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.btnLogin_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			scwin.mk_sbmLogin();
+		}
+	};
+
+	scwin.validateRegistData = function(e) {
+		if (ibxId.getValue() == "") {
+			alert("아이디을 입력하세요.");
+			ibxId.focus();
+			return;
+		}
+		if (ibxPwd.getValue() == "") {
+			alert("비밀번호을 입력하세요.");
+			ibxPwd.focus();
+			return;
+		}
+		return true;
+	};
+
+	scwin.ibxId_onkeyup = function(e) {
+		if (e.keyCode == 13) {
+			ibxPwd.focus();
+		}
+	};
+
+	scwin.ibxPwd_onkeyup = function(e) {
+		if (e.keyCode == 13) {
+			if (updatePass.get("pre_pw") == "") {
+				btnLogin.focus();
+				scwin.btnLogin_onclick();
+			} else {
+				btnUpdatePw.focus();
+				scwin.btnUpdatePw_onclick();
+			}
+		} else if (e.getModifierState("CapsLock")) {
+			tbxPwd.setLabel("비밀번호 (Caps Lock이 켜져 있습니다.)");
+		} else {
+			tbxPwd.setLabel("비밀번호");
+		}
+	};
+
+	scwin.mk_sbmLogin = function() {
+		var loginJSON = loginData.getJSON();
+		loginJSON["usr_pw"] = encodeURIComponent(loginJSON["usr_pw"]);
+		var reqData = "usr_id=" + loginJSON["usr_id"] + "&" + "usr_pw=" + loginJSON["usr_pw"];
+		var ajaxObj = {
+			requestData : reqData,
+			action : "/login",
+			method : "post",
+			mediatype : commonSettings.FORM_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			success : function(e) {
+				resultMsg.setJSON(e.responseJSON.resultMsg);
+				if (resultMsg.get("code") == "01") {
+					// && ibxId.getValue() != "test"  개발팀 패스워드 변경 제외 임시사용
+					if (resultMsg.get("check") == "Y" && ibxId.getValue() != "test") {
+						//비밀번호 90일 경과
+						alert(resultMsg.get("msg"));
+						updatePass.set("pre_pw", ibxPwd.getValue());
+						//scwin.prePw = ibxPwd.getValue();
+						ibxPwd.setValue("");
+						ibxPwd.focus();
+						document.querySelector(".login-title").innerText = "비밀번호 변경";
+						document.querySelector(".login-box-id").classList.add("display-none");
+						document.querySelectorAll(".login-box-pw")[1].classList.remove("display-none");
+						document.querySelector(".btn-login-on").classList.add("display-none");
+						document.querySelectorAll(".btn-login-on")[1].classList.remove("display-none");
+					} else {
+						//정상 로그인
+						$p.top().$p.url("/login", null);
+						//location.href = "/login";
+						$p.top().scwin.loginToLogout();
+						$w.closePopup();
+					}
+				} else {
+					if (resultMsg.get("code") == "02") {
+						ibxId.focus();
+					} else if (resultMsg.get("code") == "03") {
+						ibxPwd.setValue("");
+						ibxPwd.focus();
+					}
+					alert(resultMsg.get("msg"));
+				}
+			},
+			error : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.ajax(ajaxObj);
+	};
+
+	scwin.isEmpty = function(value) {
+		if ((typeof value === "undefined") || (value === null)
+				|| (value === "")) {
+			return true;
+		} else {
+			return false;
+		}
+	};
+
+	scwin.btnUpdatePw_onclick = function(e) {
+		if (ibxPwd.getValue().length != 0) {
+			if (false === commonSettings.pwRegex.test(ibxPwd.getValue())) {
+				alert("비밀번호는 9자 이상이어야 하며, 특수문자를 포함해야 합니다.");
+				ibxPwd.focus();
+			} else if (ibxPwd.getValue() != ibxPwdCheck.getValue()) {
+				alert("비밀번호, 비밀번호확인 불일치!");
+			} else if (updatePass.get("pre_pw") == ibxPwd.getValue()) {
+				alert("이전 비밀번호와 같습니다.");
+				ibxPwd.focus();
+			} else {
+				updatePass.set("usr_id", ibxId.getValue());
+				updatePass.set("usr_pw", ibxPwd.getValue());
+				$p.executeSubmission("updatePw");
+			}
+		} else {
+			ibxPwd.focus();
+		}
+	};
+
+	scwin.updatePw_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			//정상 로그인
+			alert(result.msg);
+			$p.top().$p.url("/login", null);
+			//location.href = "/login";
+			$p.top().scwin.loginToLogout();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="login-wrap">
+			<xf:group class="login">
+				<w2:span class="login-title" label="Log-in"></w2:span>
+				<xf:group class="login-box-id">
+					<w2:span class="login-sub-title" label="사 번"></w2:span><!-- 아 이 디 -->
+					<xf:input id="ibxId" class="login-id ibx" placeholder="ID" ev:onkeyup="scwin.ibxId_onkeyup" ref="data:loginData.usr_id" autocomplete="off">
+<!--						<w2:attributes>-->
+<!--							<w2:autofocus>autofocus</w2:autofocus>-->
+<!--						</w2:attributes>-->
+					</xf:input>
+				</xf:group>
+				<xf:group class="login-box-pw">
+					<w2:span id="tbxPwd" class="login-sub-title" label="비밀번호"></w2:span>
+					<xf:secret id="ibxPwd" class="login-pw ibx" type="password" placeholder="PASSWORD" ev:onkeyup="scwin.ibxPwd_onkeyup"
+						ref="data:loginData.usr_pw">
+					</xf:secret>
+				</xf:group>
+				<xf:group class="login-box-pw display-none">
+					<w2:span id="tbxPwdCheck" class="login-sub-title" label="비밀번호 확인"></w2:span>
+					<xf:secret id="ibxPwdCheck" class="login-pw ibx" type="password" placeholder="PASSWORD" ev:onkeyup="scwin.ibxPwd_onkeyup"
+						ref="">
+					</xf:secret>
+				</xf:group>
+				<xf:group class="text-center login-bottom" tagname="p" text="관리자 : 수자원운영처 전력계획부 (내선:3540, 3539)">
+				</xf:group>
+				<xf:group class="submit">
+					<xf:group id="btnLogin" class="btn btn-login-on" tagname="button" ev:onclick="scwin.btnLogin_onclick">
+						<xf:group class="icon-login-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="LOGIN"></w2:span>
+					</xf:group>
+					<xf:group class="btn btn-login-on display-none" ev:onclick="scwin.btnUpdatePw_onclick" id="btnUpdatePw" tagname="button" style="">
+						<xf:group class="icon-login-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="변경"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+	<typeAliases>
+		<typeAlias alias="list" type="java.util.List" />
+		<typeAlias alias="map" type="java.util.Map" />
+		<typeAlias alias="egovMap" type="egovframework.rte.psl.dataaccess.util.EgovMap" />
+
+		<!-- common -->
+		<typeAlias alias="giosMenuDTO" type="or.kwater.gios.web.common.dto.GiosMenuDTO" />
+		<typeAlias alias="gbnCodeDTO" type="or.kwater.gios.web.common.dto.GbnCodeDTO" />
+		<typeAlias alias="logAopDTO" type="or.kwater.gios.web.common.dto.LogAopDTO" />
+		<typeAlias alias="loginDTO" type="or.kwater.gios.web.common.dto.LoginDTO" />
+		<typeAlias alias="emailDTO" type="or.kwater.gios.web.common.dto.EmailDTO" />
+		<typeAlias alias="paymentDTO" type="or.kwater.gios.web.common.dto.PaymentDTO" />
+
+		<!-- al -->
+		<typeAlias alias="al01DTO" type="or.kwater.gios.al.dto.Al01DTO" />
+		<typeAlias alias="al02DTO" type="or.kwater.gios.al.dto.Al02DTO" />
+		<typeAlias alias="al03DTO" type="or.kwater.gios.al.dto.Al03DTO" />
+		<typeAlias alias="al04DTO" type="or.kwater.gios.al.dto.Al04DTO" />
+
+		<!-- gi -->
+		<typeAlias alias="gridDataDTO" type="or.kwater.gios.gi.dto.GridDataDTO" />
+		<typeAlias alias="gridCustomDTO" type="or.kwater.gios.gi.dto.GridCustomDTO" />
+
+		<!-- gr -->
+		<typeAlias alias="gr00DTO" type="or.kwater.gios.gr.dto.Gr00DTO" />
+		<typeAlias alias="gr01DTO" type="or.kwater.gios.gr.dto.Gr01DTO" />
+		<typeAlias alias="gr02DTO" type="or.kwater.gios.gr.dto.Gr02DTO" />
+		<typeAlias alias="gr03DTO" type="or.kwater.gios.gr.dto.Gr03DTO" />
+		<typeAlias alias="gr04DTO" type="or.kwater.gios.gr.dto.Gr04DTO" />
+		<typeAlias alias="gr05DTO" type="or.kwater.gios.gr.dto.Gr05DTO" />
+		<typeAlias alias="gr06DTO" type="or.kwater.gios.gr.dto.Gr06DTO" />
+		<typeAlias alias="gr07DTO" type="or.kwater.gios.gr.dto.Gr07DTO" />
+		<typeAlias alias="gr08DTO" type="or.kwater.gios.gr.dto.Gr08DTO" />
+		<typeAlias alias="gr09DTO" type="or.kwater.gios.gr.dto.Gr09DTO" />
+		<typeAlias alias="gr10DTO" type="or.kwater.gios.gr.dto.Gr10DTO" />
+
+		<!-- mn -->
+		<typeAlias alias="mn01DTO" type="or.kwater.gios.mn.dto.Mn01DTO" />
+		<typeAlias alias="mn02DTO" type="or.kwater.gios.mn.dto.Mn02DTO" />
+
+		<!-- ms -->
+		<typeAlias alias="ms03DTO" type="or.kwater.gios.ms.dto.Ms03DTO" />
+		<typeAlias alias="ms03DqtyDTO" type="or.kwater.gios.ms.dto.Ms03DqtyDTO" />
+		<typeAlias alias="ms03RecDTO" type="or.kwater.gios.ms.dto.Ms03RecDTO" />
+		<typeAlias alias="ms03RemarkDTO" type="or.kwater.gios.ms.dto.Ms03RemarkDTO" />
+
+		<!-- rt -->
+		<typeAlias alias="rtDbDTO" type="or.kwater.gios.rt.dto.RtDbDTO" />
+		<typeAlias alias="rt05DTO" type="or.kwater.gios.rt.dto.Rt05DTO" />
+
+		<!-- sr -->
+		<typeAlias alias="sr00DTO" type="or.kwater.gios.sr.dto.Sr00DTO" />
+		<typeAlias alias="sr01DTO" type="or.kwater.gios.sr.dto.Sr01DTO" />
+		<typeAlias alias="sr02DTO" type="or.kwater.gios.sr.dto.Sr02DTO" />
+
+		<!-- su -->
+		<typeAlias alias="su00DTO" type="or.kwater.gios.su.dto.Su00DTO" />
+		<typeAlias alias="su01DTO" type="or.kwater.gios.su.dto.Su01DTO" />
+		<typeAlias alias="su02DTO" type="or.kwater.gios.su.dto.Su02DTO" />
+		<typeAlias alias="su03DTO" type="or.kwater.gios.su.dto.Su03DTO" />
+		<typeAlias alias="su04DTO" type="or.kwater.gios.su.dto.Su04DTO" />
+		<typeAlias alias="su05DTO" type="or.kwater.gios.su.dto.Su05DTO" />
+		<typeAlias alias="su06DTO" type="or.kwater.gios.su.dto.Su06DTO" />
+		<typeAlias alias="su07DTO" type="or.kwater.gios.su.dto.Su07DTO" />
+
+		<!-- sy -->
+		<typeAlias alias="sy01DTO" type="or.kwater.gios.sy.dto.Sy01DTO" />
+		<typeAlias alias="sy03DTO" type="or.kwater.gios.sy.dto.Sy03DTO" />
+		<typeAlias alias="sy04DTO" type="or.kwater.gios.sy.dto.Sy04DTO" />
+
+		<!-- tm -->
+		<typeAlias alias="tmTagListDTO" type="or.kwater.gios.tm.dto.TmTagListDTO" />
+
+		<!-- ts -->
+		<typeAlias alias="tsWorkChgHistoryDTO" type="or.kwater.gios.ts.dto.TsWorkChgHistoryDTO" />
+		<typeAlias alias="tsGiosMntnDTO" type="or.kwater.gios.ts.dto.TsGiosMntnDTO" />
+		<typeAlias alias="tsWorkSetDTO" type="or.kwater.gios.ts.dto.TsWorkSetDTO" />
+		<typeAlias alias="tsWorkBoardDTO" type="or.kwater.gios.ts.dto.TsWorkBoardDTO" />
+		<typeAlias alias="tsDownloadDTO" type="or.kwater.gios.ts.dto.TsDownloadDTO" />
+		<typeAlias alias="tsMemoDTO" type="or.kwater.gios.ts.dto.TsMemoDTO" />
+		<typeAlias alias="tsAlarmDTO" type="or.kwater.gios.ts.dto.TsAlarmDTO" />
+		<typeAlias alias="tsDemandResponseDTO" type="or.kwater.gios.ts.dto.TsDemandResponseDTO" />
+	</typeAliases>
+</configuration>

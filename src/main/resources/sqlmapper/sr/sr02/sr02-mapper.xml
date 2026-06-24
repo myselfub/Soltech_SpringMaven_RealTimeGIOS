@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.sr.sr02.mapper.Sr02Mapper">
+
+	<select id="selectPlantList" parameterType="sr00DTO" resultType="sr00DTO">
+		SELECT 
+		<if test="gbn_code == '09'">
+			'09' as gbn_code, '01' as gbn_code_no, '9개 댐' as gbn_name, '00' as plant_code, '전체' as plant_name, '' as plant_code_char
+		</if>
+		<if test="gbn_code == '06'">
+			'06' as gbn_code, '03' as gbn_code_no, '중소규모 댐' as gbn_name, '00' as plant_code, '전체' as plant_name, '' as plant_code_char
+		</if>
+		<if test="gbn_code == '04'">
+			'04' as gbn_code, '02' as gbn_code_no, '16개 보' as gbn_name, '00' as plant_code, '전체' as plant_name, '' as plant_code_char
+		</if>
+		FROM dual
+		UNION ALL
+		SELECT DISTINCT 
+			gbn_code, gbn_code_no, gbn_name, plant_code, plant_name,plant_code_char
+		FROM
+			RGIOS.t_gbn_code
+		WHERE 
+			GBN_CODE = #{gbn_code}
+		ORDER BY 4
+	</select>
+
+	<!-- 태그종류,태그명,태그설명,디바이스명,디바이스주소,입력범위하한값,입력범위상한값,단위,알람설정,LOLO하한치, LO하한치, HI상한치, HIH상한치, 알람중요도, 알람영역1(댐설정), 알람영역2(고장통보설정), 알람영역3(SMS설정) -->
+	<select id="selectSr02_AI" parameterType="sr02DTO" resultType="sr02DTO">
+		<if test= "excelDown == 0">
+		SELECT MIN(id) over() first_cnt
+			, MAX(id) over() last_cnt
+			, y.*
+		FROM (
+				SELECT *
+				FROM (
+				</if>
+					SELECT max(ROWNUM) OVER() total_cnt, ROWNUM AS id, x.*
+						FROM (
+							SELECT
+								a_name
+								, a_tag	
+								, a_desc
+								, a_iodv
+								, a_ioad
+								, SGIOS.FN_SET_FM(a_elo,1) a_elo
+								, SGIOS.FN_SET_FM(a_ehi,1) a_ehi
+								, a_egudesc
+								, a_ienab
+								, SGIOS.FN_SET_FM(a_lolo,2) a_lolo
+								, SGIOS.FN_SET_FM(a_lo,2)	a_lo
+								, SGIOS.FN_SET_FM(a_hi,2)	a_hi
+								, SGIOS.FN_SET_FM(a_hihi,2) a_hihi
+								, a_pri
+								, a_area1
+								, a_area2
+								, a_area3
+					<if test="gbncode == '09'">
+							FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_TAG_AI
+						</if> 
+					<if test="gbncode != '09'">
+							FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_TAG_AI
+						</if>
+							WHERE 1=1
+					<if test="damlist != null and damlist != ''">
+							AND A_TAG LIKE UPPER(#{damlist})||'%'
+						</if>
+					<if test="damlist != null and damlist == ''">
+						<if test="gbncode == '04'">
+							AND (A_TAG LIKE UPPER('YJ')||'%'
+							OR A_TAG LIKE UPPER('IP')||'%'
+							OR A_TAG LIKE UPPER('GC')||'%'
+							OR A_TAG LIKE UPPER('BJ')||'%'
+							OR A_TAG LIKE UPPER('GJ')||'%'
+							OR A_TAG LIKE UPPER('SE')||'%'
+							OR A_TAG LIKE UPPER('SC')||'%'
+							OR A_TAG LIKE UPPER('JS')||'%'
+							OR A_TAG LIKE UPPER('SJ')||'%'
+							OR A_TAG LIKE UPPER('ND')||'%'
+							OR A_TAG LIKE UPPER('GM')||'%'
+							OR A_TAG LIKE UPPER('CG')||'%'
+							OR A_TAG LIKE UPPER('GG')||'%'
+							OR A_TAG LIKE UPPER('DS')||'%'
+							OR A_TAG LIKE UPPER('CH')||'%'
+							OR A_TAG LIKE UPPER('HA')||'%'
+							)
+						</if>
+						<if test="gbncode == '06'">
+							AND (A_TAG LIKE UPPER('GB')||'%'
+							OR A_TAG LIKE UPPER('BH')||'%'
+							OR A_TAG LIKE UPPER('SG')||'%'
+							OR A_TAG LIKE UPPER('SD')||'%'
+							OR A_TAG LIKE UPPER('GW')||'%'
+							OR A_TAG LIKE UPPER('YU')||'%'
+							)
+						</if>
+						</if>
+						<!--  2025.02.05 조건 변경 -->
+						<if test="tagname != null and tagname != ''">
+							<!-- AND A_TAG LIKE replace(replace(#{tagname}, '*', '%'), '?', '_')  -->
+							AND A_TAG LIKE upper(replace(replace(#{tagname}, '*', '%'), '?', '_'))
+						</if>
+						<if test="description != null and description != ''">
+							<!-- AND A_DESC LIKE replace(replace(#{description}, '*', '%'), '?', '_') -->
+							AND A_DESC LIKE upper(replace(replace(#{description}, '*', '%'), '?', '_'))
+						</if>
+							ORDER BY 2
+							) x
+					<if test= "excelDown == 0">
+					)
+				WHERE id BETWEEN #{startnum} AND #{endnum}
+			) y
+		ORDER BY 6
+		</if>
+	</select>
+
+	<!-- 태그종류,태그명,태그설명,디바이스명,디바이스주소,입력범위하한값,입력범위상한값,단위,알람설정,LOLO하한치, LO하한치, HI상한치, HIH상한치, 알람중요도, 알람영역1(댐설정), 알람영역2(고장통보설정), 알람영역3(SMS설정) -->
+	<select id="selectSr02_AO" parameterType="sr02DTO" resultType="sr02DTO">
+				<if test= "excelDown == 0">
+		SELECT MIN(id) over() first_cnt
+			, MAX(id) over() last_cnt
+			, y.*
+		FROM (
+				SELECT *
+				FROM (
+				</if>
+					SELECT max(ROWNUM) OVER() total_cnt, ROWNUM AS id, x.*
+						FROM (
+							SELECT 
+								a_name
+								, a_tag
+								, a_desc
+								, a_iodv
+								, a_ioad
+								, a_elo
+								, a_ehi
+								, a_egudesc
+								, a_event
+								, SGIOS.FN_SET_FM(a_lolim,1) a_lolim
+								, SGIOS.FN_SET_FM(a_hilim,1) a_hilim
+								, a_ienab
+								, a_area1
+								, a_area2
+								, a_area3
+					<if test="gbncode == '09'">
+							FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_TAG_AO
+						</if> 
+					<if test="gbncode != '09'">
+							FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_TAG_AO
+						</if> 
+							WHERE 1=1
+					<if test="damlist != null and damlist != ''">
+							AND A_TAG LIKE UPPER(#{damlist})||'%'	
+						</if>
+					<if test="damlist != null and damlist == ''">
+						<if test="gbncode == '04'">
+							AND (A_TAG LIKE UPPER('YJ')||'%'
+							OR A_TAG LIKE UPPER('IP')||'%'
+							OR A_TAG LIKE UPPER('GC')||'%'
+							OR A_TAG LIKE UPPER('BJ')||'%'
+							OR A_TAG LIKE UPPER('GJ')||'%'
+							OR A_TAG LIKE UPPER('SE')||'%'
+							OR A_TAG LIKE UPPER('SC')||'%'
+							OR A_TAG LIKE UPPER('JS')||'%'
+							OR A_TAG LIKE UPPER('SJ')||'%'
+							OR A_TAG LIKE UPPER('ND')||'%'
+							OR A_TAG LIKE UPPER('GM')||'%'
+							OR A_TAG LIKE UPPER('CG')||'%'
+							OR A_TAG LIKE UPPER('GG')||'%'
+							OR A_TAG LIKE UPPER('DS')||'%'
+							OR A_TAG LIKE UPPER('CH')||'%'
+							OR A_TAG LIKE UPPER('HA')||'%'
+							)
+						</if>
+						<if test="gbncode == '06'">
+							AND (A_TAG LIKE UPPER('GB')||'%'
+							OR A_TAG LIKE UPPER('BH')||'%'
+							OR A_TAG LIKE UPPER('SG')||'%'
+							OR A_TAG LIKE UPPER('SD')||'%'
+							OR A_TAG LIKE UPPER('GW')||'%'
+							OR A_TAG LIKE UPPER('YU')||'%'
+							)
+						</if>
+						</if>
+						<!--  2025.02.05 조건 변경 -->
+						<if test="tagname != null and tagname != ''">
+							<!-- AND A_TAG LIKE replace(replace(#{tagname}, '*', '%'), '?', '_')  -->
+							AND A_TAG LIKE upper(replace(replace(#{tagname}, '*', '%'), '?', '_'))
+						</if>
+						<if test="description != null and description != ''">
+							<!-- AND A_DESC LIKE replace(replace(#{description}, '*', '%'), '?', '_') -->
+							AND A_DESC LIKE upper(replace(replace(#{description}, '*', '%'), '?', '_'))
+						</if>
+							ORDER BY 2
+							) x
+					<if test= "excelDown == 0">
+					)
+				WHERE id BETWEEN #{startnum} AND #{endnum}
+			) y
+		ORDER BY 6
+						</if>
+	</select>
+	
+	<!-- 태그종류,태그명,태그설명,디바이스명,디바이스주소,입력범위하한값,입력범위상한값,단위,알람설정,LOLO하한치, LO하한치, HI상한치, HIH상한치, 알람중요도, 알람영역1(댐설정), 알람영역2(고장통보설정), 알람영역3(SMS설정) -->
+	<select id="selectSr02_DI" parameterType="sr02DTO" resultType="sr02DTO">
+					<if test= "excelDown == 0">
+		SELECT MIN(id) over() first_cnt
+			, MAX(id) over() last_cnt
+			, y.*
+		FROM (
+				SELECT *
+				FROM (
+						</if>
+					SELECT max(ROWNUM) OVER() total_cnt, ROWNUM AS id, x.*
+						FROM (
+							SELECT 
+								a_name
+							, a_tag
+							, a_desc
+							, a_iodv
+							, a_ioad
+							, a_opendesc
+							, a_closedesc
+							, a_ienab
+							, a_pri
+							, a_almck
+							, a_event
+							, a_area1
+							, a_area2
+							, a_area3
+					<if test="gbncode == '09'">
+							FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_TAG_DI
+						</if>
+					<if test="gbncode != '09'">
+							FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_TAG_DI
+						</if>
+							WHERE 1=1
+					<if test="damlist != null and damlist != ''">
+							AND A_TAG LIKE UPPER(#{damlist})||'%'	
+						</if>
+						<if test="damlist != null and damlist == ''">
+						<if test="gbncode == '04'">
+							AND (A_TAG LIKE UPPER('YJ')||'%'
+							OR A_TAG LIKE UPPER('IP')||'%'
+							OR A_TAG LIKE UPPER('GC')||'%'
+							OR A_TAG LIKE UPPER('BJ')||'%'
+							OR A_TAG LIKE UPPER('GJ')||'%'
+							OR A_TAG LIKE UPPER('SE')||'%'
+							OR A_TAG LIKE UPPER('SC')||'%'
+							OR A_TAG LIKE UPPER('JS')||'%'
+							OR A_TAG LIKE UPPER('SJ')||'%'
+							OR A_TAG LIKE UPPER('ND')||'%'
+							OR A_TAG LIKE UPPER('GM')||'%'
+							OR A_TAG LIKE UPPER('CG')||'%'
+							OR A_TAG LIKE UPPER('GG')||'%'
+							OR A_TAG LIKE UPPER('DS')||'%'
+							OR A_TAG LIKE UPPER('CH')||'%'
+							OR A_TAG LIKE UPPER('HA')||'%'
+							)
+						</if>
+						<if test="gbncode == '06'">
+							AND (A_TAG LIKE UPPER('GB')||'%'
+							OR A_TAG LIKE UPPER('BH')||'%'
+							OR A_TAG LIKE UPPER('SG')||'%'
+							OR A_TAG LIKE UPPER('SD')||'%'
+							OR A_TAG LIKE UPPER('GW')||'%'
+							OR A_TAG LIKE UPPER('YU')||'%'
+							)
+						</if>
+						</if>
+						<!--  2025.02.05 조건 변경 -->
+						<if test="tagname != null and tagname != ''">
+							<!-- AND A_TAG LIKE replace(replace(#{tagname}, '*', '%'), '?', '_')  -->
+							AND A_TAG LIKE upper(replace(replace(#{tagname}, '*', '%'), '?', '_'))
+						</if>
+						<if test="description != null and description != ''">
+							<!-- AND A_DESC LIKE replace(replace(#{description}, '*', '%'), '?', '_') -->
+							AND A_DESC LIKE upper(replace(replace(#{description}, '*', '%'), '?', '_'))
+						</if>
+							ORDER BY 2
+							) x
+					<if test= "excelDown == 0">
+					)
+				WHERE id BETWEEN #{startnum} AND #{endnum}
+			) y
+		ORDER BY 6
+						</if>
+	</select>
+
+	<!-- 태그종류,태그명,태그설명,디바이스명,디바이스주소,입력범위하한값,입력범위상한값,단위,알람설정,LOLO하한치, LO하한치, HI상한치, HIH상한치, 알람중요도, 알람영역1(댐설정), 알람영역2(고장통보설정), 알람영역3(SMS설정) -->
+	<select id="selectSr02_DO" parameterType="sr02DTO" resultType="sr02DTO">
+					<if test= "excelDown == 0">
+		SELECT MIN(id) over() first_cnt
+			, MAX(id) over() last_cnt
+			, y.*
+		FROM (
+				SELECT *
+				FROM (
+						</if>
+					SELECT max(ROWNUM) OVER() total_cnt, ROWNUM AS id, x.*
+						FROM (
+							SELECT
+								a_name
+							, a_tag
+							, a_desc
+							, a_iodv
+							, a_ioad
+							, a_opendesc
+							, a_closedesc
+							, a_event
+							, a_ienab
+							, a_area1
+							, a_area2
+							, a_area3
+					<if test="gbncode == '09'">
+							FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_TAG_DO
+						</if> 
+					<if test="gbncode != '09'">
+							FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_TAG_DO
+						</if>
+							WHERE 1=1
+					<if test="damlist != null and damlist != ''">
+							AND A_TAG LIKE UPPER(#{damlist})||'%'	
+						</if>
+							<if test="damlist != null and damlist == ''">
+							<if test="gbncode == '04'">
+							AND (A_TAG LIKE UPPER('YJ')||'%'
+							OR A_TAG LIKE UPPER('IP')||'%'
+							OR A_TAG LIKE UPPER('GC')||'%'
+							OR A_TAG LIKE UPPER('BJ')||'%'
+							OR A_TAG LIKE UPPER('GJ')||'%'
+							OR A_TAG LIKE UPPER('SE')||'%'
+							OR A_TAG LIKE UPPER('SC')||'%'
+							OR A_TAG LIKE UPPER('JS')||'%'
+							OR A_TAG LIKE UPPER('SJ')||'%'
+							OR A_TAG LIKE UPPER('ND')||'%'
+							OR A_TAG LIKE UPPER('GM')||'%'
+							OR A_TAG LIKE UPPER('CG')||'%'
+							OR A_TAG LIKE UPPER('GG')||'%'
+							OR A_TAG LIKE UPPER('DS')||'%'
+							OR A_TAG LIKE UPPER('CH')||'%'
+							OR A_TAG LIKE UPPER('HA')||'%'
+							)
+						</if>
+						<if test="gbncode == '06'">
+							AND (A_TAG LIKE UPPER('GB')||'%'
+							OR A_TAG LIKE UPPER('BH')||'%'
+							OR A_TAG LIKE UPPER('SG')||'%'
+							OR A_TAG LIKE UPPER('SD')||'%'
+							OR A_TAG LIKE UPPER('GW')||'%'
+							OR A_TAG LIKE UPPER('YU')||'%'
+							)
+						</if>
+						</if>
+						<!--  2025.02.05 조건 변경 -->
+						<if test="tagname != null and tagname != ''">
+							<!-- AND A_TAG LIKE replace(replace(#{tagname}, '*', '%'), '?', '_')  -->
+							AND A_TAG LIKE upper(replace(replace(#{tagname}, '*', '%'), '?', '_'))
+						</if>
+						<if test="description != null and description != ''">
+							<!-- AND A_DESC LIKE replace(replace(#{description}, '*', '%'), '?', '_') -->
+							AND A_DESC LIKE upper(replace(replace(#{description}, '*', '%'), '?', '_'))
+						</if>
+							ORDER BY 2
+							) x
+					<if test= "excelDown == 0">
+					)
+				WHERE id BETWEEN #{startnum} AND #{endnum}
+			) y
+		ORDER BY 6
+		</if>
+	</select>
+
+	<!-- 태그종류,태그명,태그설명,디바이스명,디바이스주소,입력범위하한값,입력범위상한값,단위,알람설정,LOLO하한치, LO하한치, HI상한치, HIH상한치, 알람중요도, 알람영역1(댐설정), 알람영역2(고장통보설정), 알람영역3(SMS설정) -->
+	<select id="selectSr02_CA" parameterType="sr02DTO" resultType="sr02DTO">
+					<if test= "excelDown == 0">
+		SELECT MIN(id) over() first_cnt
+			, MAX(id) over() last_cnt
+			, y.*
+		FROM (
+				SELECT *
+				FROM (
+						</if>
+					SELECT max(ROWNUM) OVER() total_cnt, ROWNUM AS id, x.*
+						FROM (
+							SELECT 
+								a_name
+							, a_tag
+							, a_desc
+							, a_get2
+							, a_get3
+							, a_get4
+							, a_get5
+							, a_get6
+							, a_get7
+							, a_get8
+							, a_exp
+							, SGIOS.FN_SET_FM(a_elo,1) a_elo
+							, SGIOS.FN_SET_FM(a_ehi,1) a_ehi
+							, a_egudesc
+							, a_ienab
+							, a_area1
+							, a_area2
+							, a_area3 
+					<if test="gbncode == '09'">
+							FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_TAG_CA
+						</if>
+					<if test="gbncode != '09'">
+							FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_TAG_CA
+						</if>
+							WHERE 1=1
+					<if test="damlist != null and damlist != ''">
+							AND A_TAG LIKE UPPER(#{damlist})||'%'
+						</if>
+							<if test="damlist != null and damlist == ''">
+							<if test="gbncode == '04'">
+							AND (A_TAG LIKE UPPER('YJ')||'%'
+							OR A_TAG LIKE UPPER('IP')||'%'
+							OR A_TAG LIKE UPPER('GC')||'%'
+							OR A_TAG LIKE UPPER('BJ')||'%'
+							OR A_TAG LIKE UPPER('GJ')||'%'
+							OR A_TAG LIKE UPPER('SE')||'%'
+							OR A_TAG LIKE UPPER('SC')||'%'
+							OR A_TAG LIKE UPPER('JS')||'%'
+							OR A_TAG LIKE UPPER('SJ')||'%'
+							OR A_TAG LIKE UPPER('ND')||'%'
+							OR A_TAG LIKE UPPER('GM')||'%'
+							OR A_TAG LIKE UPPER('CG')||'%'
+							OR A_TAG LIKE UPPER('GG')||'%'
+							OR A_TAG LIKE UPPER('DS')||'%'
+							OR A_TAG LIKE UPPER('CH')||'%'
+							OR A_TAG LIKE UPPER('HA')||'%'
+							)
+						</if>
+						<if test="gbncode == '06'">
+							AND (A_TAG LIKE UPPER('GB')||'%'
+							OR A_TAG LIKE UPPER('BH')||'%'
+							OR A_TAG LIKE UPPER('SG')||'%'
+							OR A_TAG LIKE UPPER('SD')||'%'
+							OR A_TAG LIKE UPPER('GW')||'%'
+							OR A_TAG LIKE UPPER('YU')||'%'
+							)
+						</if>
+						</if>
+						<!--  2025.02.05 조건 변경 -->
+						<if test="tagname != null and tagname != ''">
+							<!-- AND A_TAG LIKE replace(replace(#{tagname}, '*', '%'), '?', '_')  -->
+							AND A_TAG LIKE upper(replace(replace(#{tagname}, '*', '%'), '?', '_'))
+						</if>
+						<if test="description != null and description != ''">
+							<!-- AND A_DESC LIKE replace(replace(#{description}, '*', '%'), '?', '_') -->
+							AND A_DESC LIKE upper(replace(replace(#{description}, '*', '%'), '?', '_'))
+						</if>
+							ORDER BY 2
+							) x
+					<if test= "excelDown == 0">
+					)
+				WHERE id BETWEEN #{startnum} AND #{endnum}
+			) y
+		ORDER BY 6
+		</if>
+	</select>
+
+</mapper>

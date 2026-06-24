@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="list" repeatNode="map" id="commuteRegist" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="f_work_date" name="F_WORK_DATE" dataType="text"></w2:key>
+						<w2:key id="f_worker_no" name="F_WORKER_NO" dataType="text"></w2:key>
+						<w2:key id="f_work_code" name="F_WORK_CODE" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data></w2:data>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subCommuteRegist" ref="data:json,commuteRegist" action="/gr/gr030100" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.subCommuteRegist_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.initWorker("sbxWkNm", "DJ");
+		scwin.initWorker("sbxRplWkNm", "SE");
+		scwin.sbxWkType_onchange();
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	/*
+	 ** component disabled 설정
+	 * 
+	 * @function scwin.setCompOption
+	 * @param {component} comp1 : component 1
+	 * @param {component} comp2 : component 2
+	 * @param {component} disComp1 : component 3
+	 * @param {component} disComp2 : component 4
+	 * @returns {}
+	 */
+	scwin.setCompOption = function(comp1, comp2, disComp1, disComp2) {
+		comp1.setDisabled(false);
+		comp2.setDisabled(false);
+		disComp1.setDisabled(true);
+		disComp2.setDisabled(true);
+		disComp1.setSelectedIndex(0);
+	}
+
+	/*
+	 ** 근태분류 selectbox change 이벤트
+	 * 구분에 따른 component disabled 설정 함수 실행
+	 * "정상" : 이름, 근무일
+	 * "대체" : 대체근무자, 대체근무일
+	 * 
+	 * @function sbxWkType_onchange
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxWkType_onchange = function() {
+		var wkTypeValue = sbxWkType.getValue();
+		if (wkTypeValue == "1") {
+			//근태분류 "정상"일 경우
+			scwin.setCompOption(sbxWkNm, icaWkDt, sbxRplWkNm, icaRplWkDt);
+		} else if (wkTypeValue == "2") {
+			//근태분류 "대체"일 경우
+			scwin.setCompOption(sbxRplWkNm, icaRplWkDt, sbxWkNm, icaWkDt);
+		}
+	};
+
+	/*
+	 ** 저장 버튼 click 이벤트
+	 * 데이터 검증 후 등록 submit 실행
+	 * 
+	 * @function scwin.btnSave_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSave_onclick = function(e) {
+		if (sbxWkNm.getValue() == "" && sbxRplWkNm.getValue() == "") {
+			alert("이름을 선택해주세요.");
+			return;
+		} else {
+			var wkTypeValue = sbxWkType.getValue();
+
+			if (wkTypeValue == "1") {
+				//근태분류 "정상"일 경우
+				commuteRegist.set("f_work_date", icaWkDt.getValue());
+				commuteRegist.set("f_worker_no", sbxWkNm.getValue());
+				commuteRegist.set("f_work_code", "정상");
+			} else if (wkTypeValue == "2") {
+				//근태분류 "대체"일 경우
+				commuteRegist.set("f_work_date", icaRplWkDt.getValue());
+				commuteRegist.set("f_worker_no", sbxRplWkNm.getValue());
+				commuteRegist.set("f_work_code", "대체");
+			}
+			$p.executeSubmission("subCommuteRegist");
+		}
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subCommuteRegist_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subCommuteRegist_submitdone = function(e) {
+		var opener = parent.opener || parent;
+
+		alert("출/퇴근이 등록되었습니다.");
+		opener.closePopup("ilboCommuteRegist");
+	};
+
+	/*
+	 ** 취소 버튼 click 이벤트
+	 * 팝업창 닫기
+	 * 
+	 * @function scwin.btnCancel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span class="" label="출퇴근 등록"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btnBox">
+				<xf:group class="btn-wrap float-r" tabIndex="">
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box-border">
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group class="multi_th" tagname="col" style="width:16%;"></xf:group>
+						<xf:group tagname="col" style="width:34%;"></xf:group>
+						<xf:group class="multi_th" tagname="col" style="width:16%;"></xf:group>
+						<xf:group tagname="col" style="width:34%;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							이름
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxWkNm" class="sbx width-100" submenuSize="auto" visibleRowNum="25" disabled="false" direction="auto"
+								appearance="minimal" disabledClass="w2selectbox_disabled">
+								<xf:choices></xf:choices>
+							</xf:select1>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							근무일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:inputCalendar id="icaWkDt" class="ica width-100" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+								calendarValueType="yearMonthDate" rightAlign="false" renderType="component" setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							근태분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxWkType" class="sbx width-100" submenuSize="auto" visibleRowNum="25" disabled="false" direction="auto"
+								appearance="minimal" disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxWkType_onchange">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[정상]]></xf:label>
+										<xf:value><![CDATA[1]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[대체]]></xf:label>
+										<xf:value><![CDATA[2]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							대체근무일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:inputCalendar id="icaRplWkDt" class="ica" footerDiv="false" style="width:100%;" renderDiv="true"
+								focusOnDateSelect="false" calendarValueType="yearMonthDate" rightAlign="false" renderType="component" setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							대체근무자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxRplWkNm" class="sbx width-100" submenuSize="auto" visibleRowNum="25" disabled="false" direction="auto"
+								appearance="minimal" disabledClass="w2selectbox_disabled">
+								<xf:choices></xf:choices>
+							</xf:select1>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td"></xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-gr">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

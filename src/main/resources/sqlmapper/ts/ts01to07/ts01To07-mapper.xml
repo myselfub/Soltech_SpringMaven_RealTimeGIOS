@@ -1,0 +1,1337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.ts.ts01to07.mapper.Ts01To07Mapper">
+
+	<select id="selectTs01To07AreaCode" parameterType="String" resultType="String">
+		SELECT
+			NVL(
+				(SELECT
+					area_code
+				FROM (
+					SELECT
+						DISTINCT area_code
+					FROM
+						RGIOS.t_gbn_code
+					WHERE
+						area_name = 
+						(SELECT
+							SUBSTR(menu_name, 0, INSTR(menu_name, '일지') - 2)
+						FROM
+							RGIOS.t_gios_menu
+						WHERE
+							menu_id LIKE 'TS'||#{gbn_code}||'0000'
+						)
+					UNION ALL (
+						SELECT NULL AS AREA_CODE FROM DUAL
+					)
+				)
+				WHERE
+					area_code IS NOT NULL
+					AND ROWNUM = 1
+				),
+				(SELECT
+					DISTINCT plant_code
+				FROM
+					RGIOS.t_gbn_code
+				WHERE
+					area_name = 
+					(SELECT
+						DECODE(SUBSTR(menu_name, 0, INSTR(menu_name, '일지') - 2),
+						'시화조력',
+						SUBSTR(menu_name, 0, INSTR(menu_name, '일지') - 4),
+						SUBSTR(menu_name, 0, INSTR(menu_name, '일지') - 2))
+					FROM
+						RGIOS.t_gios_menu
+					WHERE
+						menu_id LIKE 'TS'||#{gbn_code}||'0000'
+					) AND ROWNUM = 1
+				)
+			) AS area_code
+		FROM
+			DUAL
+	</select>
+
+	<select id="selectTs01To07Title" parameterType="String" resultType="String">
+		SELECT
+			SUBSTR(menu_name, 0, INSTR(menu_name, '일지') - 2) AS MENU_NAME
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			menu_id LIKE 'TS'||#{gbn_code}||'0000'
+	</select>
+
+	<select id="selectTs01To07History" parameterType="tsWorkChgHistoryDTO" resultType="tsWorkChgHistoryDTO">
+	<!--	SELECT
+			ins_ymd, work_grp_id, chg_gb, chg_trm, work_nm,
+			task_cont, add_file_1, add_file_2, add_file_3, ins_usr_id,
+			ins_usr_ip, ins_date, upd_usr_id, upd_usr_ip, upd_date
+			FROM (
+				SELECT
+					ins_ymd, work_grp_id, chg_gb, chg_trm, work_nm,
+					task_cont, add_file_1, add_file_2, add_file_3, ins_usr_id,
+					ins_usr_ip, ins_date, upd_usr_id, upd_usr_ip, upd_date
+				FROM
+					RGIOS.T_WORK_CHG_HISTORY
+				WHERE
+					part_gbn = #{part_gbn}
+				ORDER BY
+					ABS(TO_DATE(ins_ymd, 'YYYYMMDD') - TO_DATE(#{ins_ymd}, 'YYYYMMDD')),
+					ins_ymd DESC
+			)
+		WHERE
+			ROWNUM &lt; 3 -->
+		SELECT MAX(PRE_INS_YMD_DIS) PRE_INS_YMD_DIS
+			, MAX(PRE_INS_YMD	) PRE_INS_YMD
+			, MAX(PRE_WORK_GRP_ID) PRE_WORK_GRP_ID
+			, MAX(PRE_CHG_GB	) PRE_CHG_GB
+			, MAX(PRE_CHG_TRM	) PRE_CHG_TRM
+			, MAX(PRE_WORK_NM	) PRE_WORK_NM
+			, MAX(PRE_TASK_CONT ) PRE_TASK_CONT
+			, MAX(PRE_ADD_FILE_1 ) PRE_ADD_FILE_1
+			, MAX(PRE_ADD_FILE_2 ) PRE_ADD_FILE_2
+			, MAX(PRE_ADD_FILE_3 ) PRE_ADD_FILE_3
+			, MAX(INS_YMD_DIS	) INS_YMD_DIS
+			, MAX(INS_YMD		) INS_YMD
+			, MAX(WORK_GRP_ID	) WORK_GRP_ID
+			, MAX(CHG_GB		) CHG_GB
+			, MAX(CHG_TRM		) CHG_TRM
+			, MAX(WORK_NM		) WORK_NM
+			, MAX(TASK_CONT	) TASK_CONT
+			, MAX(ADD_FILE_1	) ADD_FILE_1
+			, MAX(ADD_FILE_2	) ADD_FILE_2
+			, MAX(ADD_FILE_3	) ADD_FILE_3
+		FROM (
+				SELECT TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+					|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+						,'A' ,' 저녁'
+						,'N' ,' 새벽'
+						,'AN',' 야간') PRE_INS_YMD_DIS
+					, INS_YMD	PRE_INS_YMD
+					, WORK_GRP_ID PRE_WORK_GRP_ID
+					, CHG_GB	PRE_CHG_GB
+					, CHG_TRM	PRE_CHG_TRM
+					, WORK_NM	PRE_WORK_NM
+					, TASK_CONT	PRE_TASK_CONT
+					, ADD_FILE_1	PRE_ADD_FILE_1
+					, ADD_FILE_2	PRE_ADD_FILE_2
+					, ADD_FILE_3	PRE_ADD_FILE_3
+					, '' INS_YMD_DIS
+					, '' INS_YMD
+					, '' WORK_GRP_ID
+					, 0 CHG_GB
+					, '' CHG_TRM
+					, '' WORK_NM
+					, '' TASK_CONT
+					, '' ADD_FILE_1
+					, '' ADD_FILE_2
+					, '' ADD_FILE_3
+					FROM
+					(
+				SELECT
+					ins_ymd, work_grp_id, chg_gb, chg_trm, work_nm,
+					task_cont, add_file_1, add_file_2, add_file_3, ins_usr_id,
+					ins_usr_ip, ins_date, upd_usr_id, upd_usr_ip, upd_date
+				FROM
+					RGIOS.T_WORK_CHG_HISTORY
+				WHERE
+					part_gbn = #{part_gbn}
+				ORDER BY
+					ABS(TO_DATE(ins_ymd, 'YYYYMMDD') - TO_DATE(#{ins_ymd}, 'YYYYMMDD')),
+					ins_ymd DESC,
+					CHG_TRM 
+			)
+		WHERE
+			1 &lt;	ROWNUM AND ROWNUM &lt; 2
+				UNION ALL
+				SELECT '' PRE_INS_YMD_DIS
+					, '' PRE_INS_YMD
+					, '' PRE_WORK_GRP_ID
+					, 0 PRE_CHG_GB
+					, '' PRE_CHG_TRM
+					, '' PRE_WORK_NM
+					, '' PRE_TASK_CONT
+					, '' PRE_ADD_FILE_1
+					, '' PRE_ADD_FILE_2
+					, '' PRE_ADD_FILE_3
+					, TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+					|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+						,'A' ,' 저녁'
+						,'N' ,' 새벽'
+						,'AN',' 야간') INS_YMD_DIS
+					, INS_YMD
+					, WORK_GRP_ID
+					, CHG_GB
+					, CHG_TRM
+					, WORK_NM
+					, TASK_CONT
+					, ADD_FILE_1
+					, ADD_FILE_2
+					, ADD_FILE_3
+					FROM
+					(
+				SELECT
+					ins_ymd, work_grp_id, chg_gb, chg_trm, work_nm,
+					task_cont, add_file_1, add_file_2, add_file_3, ins_usr_id,
+					ins_usr_ip, ins_date, upd_usr_id, upd_usr_ip, upd_date
+				FROM
+					RGIOS.T_WORK_CHG_HISTORY
+				WHERE
+					part_gbn = #{part_gbn}
+				ORDER BY
+					ABS(TO_DATE(ins_ymd, 'YYYYMMDD') - TO_DATE(#{ins_ymd}, 'YYYYMMDD')),
+					ins_ymd DESC,
+					CHG_TRM 
+			)
+		WHERE
+			ROWNUM = 1 
+				)
+	</select>
+
+	<select id="selectTs01To07History2" parameterType="tsWorkChgHistoryDTO" resultType="tsWorkChgHistoryDTO">
+		<!--
+		SELECT
+			ins_ymd, work_grp_id, chg_gb, chg_trm, work_nm,
+			task_cont, add_file_1, add_file_2, add_file_3, ins_usr_id,
+			ins_usr_ip, ins_date, upd_usr_id, upd_usr_ip, upd_date
+			FROM (
+				SELECT
+					ins_ymd, work_grp_id, chg_gb, chg_trm, work_nm,
+					task_cont, add_file_1, add_file_2, add_file_3, ins_usr_id,
+					ins_usr_ip, ins_date, upd_usr_id, upd_usr_ip, upd_date
+				FROM
+					RGIOS.T_WORK_CHG_HISTORY
+				WHERE
+					part_gbn = #{part_gbn}
+				AND
+					ins_ymd = #{ins_ymd}
+				ORDER BY
+					ins_ymd DESC
+			)
+		WHERE
+			ROWNUM &lt; 3
+		-->
+		SELECT MAX(PRE_INS_YMD_DIS) PRE_INS_YMD_DIS
+			, MAX(PRE_INS_YMD	) PRE_INS_YMD
+			, MAX(PRE_WORK_GRP_ID) PRE_WORK_GRP_ID
+			, MAX(PRE_CHG_GB	) PRE_CHG_GB
+			, MAX(PRE_CHG_TRM	) PRE_CHG_TRM
+			, MAX(PRE_WORK_NM	) PRE_WORK_NM
+			, MAX(PRE_TASK_CONT ) PRE_TASK_CONT
+			, MAX(PRE_ADD_FILE_1 ) PRE_ADD_FILE_1
+			, MAX(PRE_ADD_FILE_2 ) PRE_ADD_FILE_2
+			, MAX(PRE_ADD_FILE_3 ) PRE_ADD_FILE_3
+			, MAX(INS_YMD_DIS	) INS_YMD_DIS
+			, MAX(INS_YMD		) INS_YMD
+			, MAX(WORK_GRP_ID	) WORK_GRP_ID
+			, MAX(CHG_GB		) CHG_GB
+			, MAX(CHG_TRM		) CHG_TRM
+			, MAX(WORK_NM		) WORK_NM
+			, MAX(TASK_CONT	) TASK_CONT
+			, MAX(ADD_FILE_1	) ADD_FILE_1
+			, MAX(ADD_FILE_2	) ADD_FILE_2
+			, MAX(ADD_FILE_3	) ADD_FILE_3
+		FROM (
+				SELECT TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+					|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+						,'A' ,' 저녁'
+						,'N' ,' 새벽'
+						,'AN',' 야간') PRE_INS_YMD_DIS
+					, INS_YMD	PRE_INS_YMD
+					, WORK_GRP_ID PRE_WORK_GRP_ID
+					, CHG_GB	PRE_CHG_GB
+					, CHG_TRM	PRE_CHG_TRM
+					, WORK_NM	PRE_WORK_NM
+					, TASK_CONT	PRE_TASK_CONT
+					, ADD_FILE_1	PRE_ADD_FILE_1
+					, ADD_FILE_2	PRE_ADD_FILE_2
+					, ADD_FILE_3	PRE_ADD_FILE_3
+					, '' INS_YMD_DIS
+					, '' INS_YMD
+					, '' WORK_GRP_ID
+					, 0 CHG_GB
+					, '' CHG_TRM
+					, '' WORK_NM
+					, '' TASK_CONT
+					, '' ADD_FILE_1
+					, '' ADD_FILE_2
+					, '' ADD_FILE_3
+					FROM
+					(
+				SELECT
+					ins_ymd, work_grp_id, chg_gb, chg_trm, work_nm,
+					task_cont, add_file_1, add_file_2, add_file_3, ins_usr_id,
+					ins_usr_ip, ins_date, upd_usr_id, upd_usr_ip, upd_date
+				FROM
+					RGIOS.T_WORK_CHG_HISTORY
+				WHERE
+					part_gbn = #{part_gbn}
+				AND
+					ins_ymd = #{ins_ymd}
+				ORDER BY
+					ins_ymd DESC
+			)
+		WHERE
+			ROWNUM = 1 
+
+				UNION ALL
+
+				SELECT '' PRE_INS_YMD_DIS
+					, '' PRE_INS_YMD
+					, '' PRE_WORK_GRP_ID
+					, 0 PRE_CHG_GB
+					, '' PRE_CHG_TRM
+					, '' PRE_WORK_NM
+					, '' PRE_TASK_CONT
+					, '' PRE_ADD_FILE_1
+					, '' PRE_ADD_FILE_2
+					, '' PRE_ADD_FILE_3
+					, TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+					|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+						,'A' ,' 저녁'
+						,'N' ,' 새벽'
+						,'AN',' 야간') INS_YMD_DIS
+					, INS_YMD
+					, WORK_GRP_ID
+					, CHG_GB
+					, CHG_TRM
+					, WORK_NM
+					, TASK_CONT
+					, ADD_FILE_1
+					, ADD_FILE_2
+					, ADD_FILE_3
+					FROM
+					(
+				SELECT
+					ins_ymd, work_grp_id, chg_gb, chg_trm, work_nm,
+					task_cont, add_file_1, add_file_2, add_file_3, ins_usr_id,
+					ins_usr_ip, ins_date, upd_usr_id, upd_usr_ip, upd_date
+				FROM
+					RGIOS.T_WORK_CHG_HISTORY
+				WHERE
+					part_gbn = #{part_gbn}
+				AND
+					ins_ymd = #{ins_ymd}
+				ORDER BY
+					ins_ymd DESC
+			)
+		WHERE
+			1 &lt;	ROWNUM AND ROWNUM &lt; 2
+				)
+	</select>
+
+	<update id="upsertTs01To07History" parameterType="tsWorkChgHistoryDTO">
+		MERGE INTO RGIOS.T_WORK_CHG_HISTORY work_
+		USING (
+			SELECT
+				#{part_gbn} PART_GBN, #{ins_ymd} INS_YMD, #{work_grp_id} WORK_GRP_ID,
+				#{chg_gb} chg_gb, #{chg_trm} CHG_TRM, REPLACE(#{work_nm}, CHR(32)) work_nm,
+				#{task_cont} task_cont, #{add_file_1} ADD_FILE_1, #{add_file_2} ADD_FILE_2,
+				#{add_file_3} ADD_FILE_3, #{ins_usr_id} INS_USR_ID, #{ins_usr_ip} INS_USR_IP,
+				SYSDATE INS_DATE, #{upd_usr_id} UPD_USR_ID, #{upd_usr_ip} UPD_USR_IP,
+				SYSDATE UPD_DATE
+			FROM
+				DUAL
+		) dual_
+		ON (
+			work_.part_gbn = dual_.part_gbn
+			AND work_.ins_ymd = dual_.ins_ymd 
+			AND work_.work_grp_id = dual_.work_grp_id
+			AND work_.chg_gb = dual_.chg_gb
+			AND work_.chg_trm = dual_.chg_trm
+		)
+		WHEN MATCHED THEN UPDATE SET
+			work_.work_nm = dual_.work_nm, work_.task_cont = dual_.task_cont,
+			work_.add_file_1 = dual_.add_file_1, work_.add_file_2 = dual_.add_file_2,
+			work_.add_file_3 = dual_.add_file_3, work_.upd_usr_id = dual_.upd_usr_id,
+			work_.upd_usr_ip = dual_.upd_usr_ip, work_.upd_date = dual_.upd_date
+		WHEN NOT MATCHED THEN
+			INSERT (
+				work_.part_gbn, work_.ins_ymd, work_.work_grp_id, work_.chg_gb,
+				work_.chg_trm, work_.work_nm, work_.task_cont, work_.add_file_1,
+				work_.add_file_2, work_.add_file_3, work_.ins_usr_id, work_.ins_usr_ip,
+				work_.ins_date, work_.upd_usr_id, work_.upd_usr_ip, work_.upd_date
+			) VALUES(
+				dual_.part_gbn, dual_.ins_ymd, dual_.work_grp_id, dual_.chg_gb,
+				dual_.chg_trm, dual_.work_nm, dual_.task_cont, dual_.add_file_1,
+				dual_.add_file_2, dual_.add_file_3, dual_.ins_usr_id,
+				dual_.ins_usr_ip, dual_.ins_date, '', '', ''
+			)
+	</update>
+
+	<select id="selectTs01To07Board" parameterType="tsWorkBoardDTO" resultType="tsWorkBoardDTO">
+		SELECT
+			ins_ymd, big_note, sml_note, slu_note, etc_note
+		FROM
+			RGIOS.t_work_board
+		WHERE
+			ins_ymd = #{ins_ymd}
+	</select>
+	<!-- SELECT * FROM RGIOS.T_WORK_CHG_HISTORY ORDER BY abs(to_date(INS_YMD, 'yyyyMMdd') - CURRENT_DATE) -->
+
+	<update id="upsertTs01To07Board" parameterType="tsWorkBoardDTO">
+		MERGE INTO RGIOS.T_WORK_BOARD work_
+		USING (
+			SELECT
+				#{ins_ymd} INS_YMD
+				, #{big_note} BIG_NOTE
+				, #{sml_note} SML_NOTE
+				, #{slu_note} SLU_NOTE
+				, #{etc_note} ETC_NOTE
+			FROM
+				DUAL
+		) dual_
+		ON (
+			Trim(work_.ins_ymd) = dual_.ins_ymd
+		)
+		WHEN MATCHED THEN UPDATE SET
+			work_.big_note = dual_.big_note,
+			work_.sml_note = dual_.sml_note, work_.slu_note = dual_.slu_note,
+			work_.etc_note = dual_.etc_note
+		WHEN NOT MATCHED THEN
+			INSERT (
+				work_.ins_ymd, work_.big_note, work_.sml_note, work_.slu_note,
+				work_.etc_Note
+			) VALUES(
+				dual_.ins_ymd, dual_.big_note, dual_.sml_note, dual_.slu_note,
+				dual_.etc_note
+			)
+	</update>
+
+	<select id="selectTs01To07Mntn" parameterType="tsGiosMntnDTO" resultType="tsGiosMntnDTO">
+		SELECT
+			mntn_nm AS MNTN_NM,
+			REPLACE(mntn_cnts,CHR(10),CHR(60)||'br'||CHR(62)) AS MNTN_CNTS,
+			TO_CHAR(TO_DATE(fr_ymd),'YYYY.MM.DD') AS FR_YMD,
+			TO_CHAR(TO_DATE(to_ymd),'YYYY.MM.DD') AS TO_YMD
+		FROM
+			RGIOS.t_gios_mntn
+		WHERE
+			UPPER(disp_yn) = 'Y'
+			AND part_gbn = #{part_gbn}
+			AND #{fr_ymd} BETWEEN fr_ymd AND to_ymd
+		ORDER BY
+			fr_ymd, to_ymd
+	</select>
+
+	<update id="upsertTs01To07Mntn" parameterType="tsGiosMntnDTO">
+
+	</update>
+
+	<select id="selectTsHistoryPrev" parameterType="tsWorkSetDTO" resultType="tsWorkSetDTO">
+		SELECT CASE WHEN A.TRM1 IN ('D','N') AND B.TRM2 IN ('A','AN')
+					THEN TO_CHAR(TO_DATE(#{ins_ymd},'YYYYMMDD')-1 ,'YYYYMMDD')
+					ELSE TO_CHAR(TO_DATE(#{ins_ymd},'YYYYMMDD'),'YYYYMMDD') END AS pre_ins_ymd
+			, B.WORK_GRP_ID		AS pre_work_grp_id
+			, SUBSTR(GB2,1,1)	AS pre_chg_gbn
+			, TRM2				AS pre_chg_trm
+			, TO_CHAR(TO_DATE(#{ins_ymd},'YYYYMMDD'),'YYYYMMDD') AS ins_ymd
+			, A.WORK_GRP_ID		AS work_grp_id
+			, SUBSTR(GB1,1,1)	AS CHG_GBN
+			, TRM1				AS CHG_TRM
+		FROM (
+				SELECT ROWNUM A1, WORK_GRP_ID, CHG_GBN GB1, CHG_TRM TRM1
+				FROM (SELECT WORK_GRP_ID
+						, chg_gbn||DECODE(TRIM(CHG_TRM),'D','1'
+							,'A','2'
+							,'N','3'
+							,'AN','4') CHG_GBN
+						, chg_trm
+						FROM RGIOS.t_work_set
+						WHERE part_gbn = #{part_gbn}
+						AND TRIM(chg_trm) != 'X'
+						ORDER BY CHG_GBN
+					)
+			) A,
+			(
+				SELECT ROWNUM B1, WORK_GRP_ID, DECODE(CHG_GBN,'00',GB1,CHG_GBN) GB2, CHG_TRM TRM2
+				FROM (
+					SELECT DECODE(CHG_GBN,MAX(CHG_GBN) OVER (ORDER BY 1),'00',CHG_GBN) CHG_GBN
+							, WORK_GRP_ID
+							, MAX(CHG_GBN) OVER (ORDER BY 1) GB1
+							, CHG_TRM
+					FROM (
+						select chg_gbn || DECODE(TRIM(CHG_TRM),'D','1'
+									,'A','2'
+									,'N','3'
+									,'AN','4') CHG_GBN
+								, CHG_TRM
+								, WORK_GRP_ID
+							FROM RGIOS.t_work_set
+							WHERE part_gbn = #{part_gbn}
+							AND TRIM(chg_trm) != 'X'
+					)
+					ORDER BY CHG_GBN
+					)
+			) B
+		WHERE A.A1 = B.B1
+		AND SUBSTR(A.GB1,1,1) = #{chg_gbn}
+		AND A.TRM1 = #{chg_trm}
+	</select>
+
+	<select id="selectTsHistoryNext" parameterType="tsWorkSetDTO" resultType="tsWorkSetDTO">
+		SELECT TO_CHAR(TO_DATE(#{ins_ymd},'YYYYMMDD'),'YYYYMMDD') AS PRE_INS_YMD
+			, A.WORK_GRP_ID		PRE_WORK_GRP_ID
+			, SUBSTR(GB1,1,1)		PRE_CHG_GBN
+			, TRM1				PRE_CHG_TRM
+			, CASE WHEN B.TRM2 IN ('D','N') AND A.TRM1 IN ('A','AN')
+					THEN TO_CHAR(TO_DATE(#{ins_ymd},'YYYYMMDD')+1 ,'YYYYMMDD')
+					ELSE TO_CHAR(TO_DATE(#{ins_ymd},'YYYYMMDD'),'YYYYMMDD') END INS_YMD
+			, B.WORK_GRP_ID		WORK_GRP_ID
+			, SUBSTR(GB2,1,1)		CHG_GBN
+			, TRM2				CHG_TRM
+		FROM (
+				SELECT ROWNUM A1, WORK_GRP_ID, CHG_GBN GB1, CHG_TRM TRM1
+				FROM (select WORK_GRP_ID
+							, chg_gbn || DECODE(TRIM(CHG_TRM),'D','1'
+								,'A','2'
+								,'N','3'
+								,'AN','4') CHG_GBN
+							, CHG_TRM
+						from RGIOS.t_work_set
+					WHERE part_gbn = #{part_gbn}
+						AND TRIM(CHG_TRM) != 'X'
+					ORDER BY CHG_GBN
+					)
+			) A,
+			(
+				SELECT ROWNUM B1, WORK_GRP_ID, DECODE(CHG_GBN,'99','11',CHG_GBN) GB2, CHG_TRM TRM2
+				FROM (
+					SELECT WORK_GRP_ID, DECODE(CHG_GBN,'11','99',CHG_GBN) CHG_GBN, CHG_TRM
+					FROM (
+						select WORK_GRP_ID
+								, chg_gbn || DECODE(TRIM(CHG_TRM),'D','1'
+									,'A','2'
+									,'N','3'
+									,'AN','4') CHG_GBN
+								, CHG_TRM
+							FROM RGIOS.t_work_set
+						WHERE part_gbn = #{part_gbn}
+							AND TRIM(CHG_TRM) != 'X'
+					)
+					ORDER BY CHG_GBN
+					)
+			) B
+		WHERE A.A1=B.B1
+		AND SUBSTR(A.GB1,1,1) = #{chg_gbn}
+		AND A.TRM1			= #{chg_trm}
+	</select>
+
+	<select id="selectHistory" parameterType="tsWorkSetDTO" resultType="tsWorkChgHistoryDTO">
+		SELECT MAX(PRE_INS_YMD_DIS) PRE_INS_YMD_DIS
+			, MAX(PRE_INS_YMD	) PRE_INS_YMD
+			, MAX(PRE_WORK_GRP_ID) PRE_WORK_GRP_ID
+			, MAX(PRE_CHG_GB	) PRE_CHG_GB
+			, MAX(PRE_CHG_TRM	) PRE_CHG_TRM
+			, MAX(PRE_WORK_NM	) PRE_WORK_NM
+			, MAX(PRE_TASK_CONT ) PRE_TASK_CONT
+			, MAX(PRE_ADD_FILE_1 ) PRE_ADD_FILE_1
+			, MAX(PRE_ADD_FILE_2 ) PRE_ADD_FILE_2
+			, MAX(PRE_ADD_FILE_3 ) PRE_ADD_FILE_3
+			, MAX(INS_YMD_DIS	) INS_YMD_DIS
+			, MAX(INS_YMD		) INS_YMD
+			, MAX(WORK_GRP_ID	) WORK_GRP_ID
+			, MAX(CHG_GB		) CHG_GB
+			, MAX(CHG_TRM		) CHG_TRM
+			, MAX(WORK_NM		) WORK_NM
+			, MAX(TASK_CONT	) TASK_CONT
+			, MAX(ADD_FILE_1	) ADD_FILE_1
+			, MAX(ADD_FILE_2	) ADD_FILE_2
+			, MAX(ADD_FILE_3	) ADD_FILE_3
+		FROM (
+				SELECT TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+					|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+						,'A' ,' 저녁'
+						,'N' ,' 새벽'
+						,'AN',' 야간') PRE_INS_YMD_DIS
+					, INS_YMD	PRE_INS_YMD
+					, WORK_GRP_ID PRE_WORK_GRP_ID
+					, CHG_GB	PRE_CHG_GB
+					, CHG_TRM	PRE_CHG_TRM
+					, WORK_NM	PRE_WORK_NM
+					, TASK_CONT	PRE_TASK_CONT
+					, ADD_FILE_1	PRE_ADD_FILE_1
+					, ADD_FILE_2	PRE_ADD_FILE_2
+					, ADD_FILE_3	PRE_ADD_FILE_3
+					, '' INS_YMD_DIS
+					, '' INS_YMD
+					, '' WORK_GRP_ID
+					, 0 CHG_GB
+					, '' CHG_TRM
+					, '' WORK_NM
+					, '' TASK_CONT
+					, '' ADD_FILE_1
+					, '' ADD_FILE_2
+					, '' ADD_FILE_3
+				FROM RGIOS.T_WORK_CHG_HISTORY
+				WHERE TRIM(part_gbn) = TRIM(#{part_gbn})
+				AND TRIM(INS_YMD)	= TRIM(#{pre_ins_ymd})
+				AND TRIM(WORK_GRP_ID) = TRIM(#{pre_work_grp_id})
+				AND CHG_GB	= #{pre_chg_gbn}
+				AND TRIM(CHG_TRM)	= TRIM(#{pre_chg_trm})
+
+				UNION ALL
+
+				SELECT '' PRE_INS_YMD_DIS
+					, '' PRE_INS_YMD
+					, '' PRE_WORK_GRP_ID
+					, 0 PRE_CHG_GB
+					, '' PRE_CHG_TRM
+					, '' PRE_WORK_NM
+					, '' PRE_TASK_CONT
+					, '' PRE_ADD_FILE_1
+					, '' PRE_ADD_FILE_2
+					, '' PRE_ADD_FILE_3
+					, TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+					|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+						,'A' ,' 저녁'
+						,'N' ,' 새벽'
+						,'AN',' 야간') INS_YMD_DIS
+					, INS_YMD
+					, WORK_GRP_ID
+					, CHG_GB
+					, CHG_TRM
+					, WORK_NM
+					, TASK_CONT
+					, ADD_FILE_1
+					, ADD_FILE_2
+					, ADD_FILE_3
+				FROM RGIOS.T_WORK_CHG_HISTORY
+				WHERE TRIM(part_gbn) = TRIM(#{part_gbn})
+				AND TRIM(INS_YMD)	= TRIM(#{ins_ymd})
+				AND TRIM(WORK_GRP_ID) = TRIM(#{work_grp_id})
+				AND CHG_GB	= #{chg_gbn}
+				AND TRIM(CHG_TRM)	= TRIM(#{chg_trm})
+				)
+	</select>
+
+	<select id="selectMemoList" parameterType="tsMemoDTO" resultType="tsMemoDTO">
+		SELECT
+			memo_division, memo_date, memo_writer, memo_group
+			, memo_contents, memo_id , memo_user , memo_gb
+			, memo_groupmember
+		FROM (
+				SELECT DISTINCT
+						'송신' memo_division
+					, TO_CHAR(M.memo_ins_date,'YYYY-MM-DD HH24:MI') AS memo_date
+					<!--, B.usr_id -->
+					, B.usr_nm AS memo_writer	<!-- "작성자"-->
+					, TRIM(M.work_grp_id) || '과' AS memo_group
+					, M.memo_cont	AS memo_contents
+					, M.memo_id
+					, M.memo_ins_id AS memo_user
+					<!--, C.usr_id AS memo_user -->
+					, N.memo_conf_yn AS memo_gb
+					, N.work_nm	AS memo_groupmember
+				FROM RGIOS.T_GIOS_MEMO M
+				JOIN (
+						SELECT memo_id
+							, memo_gb
+							, MIN(memo_conf_yn) memo_conf_yn
+							, RTRIM(MAX(CASE WHEN RK=1 THEN USR_ID END) || ', ' ||
+									MAX(CASE WHEN RK=2 THEN USR_ID END) || ', ' ||
+									MAX(CASE WHEN RK=3 THEN USR_ID END) || ', ' ||
+									MAX(CASE WHEN RK=4 THEN USR_ID END), ', ') work_id
+							, RTRIM(MAX(CASE WHEN RK=1 THEN USR_NM END) || ', ' ||
+									MAX(CASE WHEN RK=2 THEN USR_NM END) || ', ' ||
+									MAX(CASE WHEN RK=3 THEN USR_NM END) || ', ' ||
+									MAX(CASE WHEN RK=4 THEN USR_NM END), ', ') work_nm
+						FROM (
+								SELECT A.memo_id
+									, A.memo_gb
+									, A.usr_id
+									, C.usr_nm
+									, A.memo_conf_yn
+									, RANK() OVER(PARTITION BY A.memo_gb, A.memo_id ORDER BY A.usr_id) RK
+								FROM RGIOS.T_GIOS_MEMO A
+								JOIN RGIOS.T_GIOS_USER C
+									ON A.usr_id	= C.usr_id
+								WHERE A.memo_ins_id = #{memo_user}
+									AND A.memo_gb	= '2'
+								)
+						GROUP BY memo_id, memo_gb
+						) N
+					ON M.memo_id = N.memo_id
+					AND M.memo_gb = N.memo_gb
+				JOIN RGIOS.T_GIOS_USER B
+					ON M.memo_ins_id = B.usr_id
+				JOIN RGIOS.T_GIOS_USER C
+					ON M.usr_id	= C.usr_id
+				WHERE M.memo_ins_id = #{memo_user}
+					AND M.memo_gb	= '2'
+
+				UNION ALL
+				SELECT '수신' memo_division
+					, TO_CHAR(A.memo_ins_date,'YYYY-MM-DD HH24:MI') AS memo_date
+					<!-- , A.memo_ins_id -->
+					, B.usr_nm AS memo_writer <!-- "작성자" -->
+					, TRIM(A.work_grp_id) || '과' AS memo_group
+					, A.memo_cont	AS memo_contents
+					, A.memo_id
+					, C.usr_id AS memo_user
+					, A.memo_conf_yn AS memo_gb
+					, C.usr_nm AS memo_groupmember <!-- "수신자" -->
+				FROM RGIOS.T_GIOS_MEMO A
+				JOIN RGIOS.T_GIOS_USER B
+					ON A.memo_ins_id = B.usr_id
+				JOIN RGIOS.T_GIOS_USER C
+					ON A.usr_id	= C.usr_id
+				WHERE 1=1
+					AND A.usr_id = #{memo_user}
+					AND A.memo_gb = '2'
+				)
+		ORDER BY TO_NUMBER(MEMO_ID) DESC, MEMO_GB
+	</select>
+
+	<select id="selectMemoDetail" parameterType="tsMemoDTO" resultType="tsMemoDTO">
+		SELECT
+			memo_division, memo_date, memo_writer, memo_group
+			, memo_contents, memo_id , memo_user , memo_gb
+			, memo_groupmember
+		FROM (
+				SELECT DISTINCT
+						'송신' memo_division
+					, TO_CHAR(M.memo_ins_date,'YYYY-MM-DD HH24:MM') AS memo_date
+					<!--, B.usr_id -->
+					, B.usr_nm AS memo_writer	<!-- "작성자"-->
+					, TRIM(M.work_grp_id) || '과' AS memo_group
+					, M.memo_cont	AS memo_contents
+					, M.memo_id
+					, M.memo_ins_id AS memo_user
+					<!--, C.usr_id AS memo_user -->
+					, N.memo_conf_yn AS memo_gb
+					, N.work_nm	AS memo_groupmember
+				FROM RGIOS.T_GIOS_MEMO M
+				JOIN (
+						SELECT memo_id
+							, memo_gb
+							, MIN(memo_conf_yn) memo_conf_yn
+							, RTRIM(MAX(CASE WHEN RK=1 THEN USR_ID END) || ', ' ||
+									MAX(CASE WHEN RK=2 THEN USR_ID END) || ', ' ||
+									MAX(CASE WHEN RK=3 THEN USR_ID END) || ', ' ||
+									MAX(CASE WHEN RK=4 THEN USR_ID END), ', ') work_id
+							, RTRIM(MAX(CASE WHEN RK=1 THEN USR_NM END) || ', ' ||
+									MAX(CASE WHEN RK=2 THEN USR_NM END) || ', ' ||
+									MAX(CASE WHEN RK=3 THEN USR_NM END) || ', ' ||
+									MAX(CASE WHEN RK=4 THEN USR_NM END), ', ') work_nm
+						FROM (
+								SELECT A.memo_id
+									, A.memo_gb
+									, A.usr_id
+									, C.usr_nm
+									, A.memo_conf_yn
+									, RANK() OVER(PARTITION BY A.memo_gb, A.memo_id ORDER BY A.usr_id) RK
+								FROM RGIOS.T_GIOS_MEMO A
+								JOIN RGIOS.T_GIOS_USER C
+									ON A.usr_id	= C.usr_id
+								WHERE A.memo_ins_id = #{memo_user}
+									AND A.memo_gb	= '2'
+								)
+						GROUP BY memo_id, memo_gb
+						) N
+					ON M.memo_id = N.memo_id
+					AND M.memo_gb = N.memo_gb
+				JOIN RGIOS.T_GIOS_USER B
+					ON M.memo_ins_id = B.usr_id
+				JOIN RGIOS.T_GIOS_USER C
+					ON M.usr_id	= C.usr_id
+				WHERE M.memo_ins_id = #{memo_user}
+					AND M.memo_gb	= '2'
+
+				UNION ALL
+
+				SELECT '수신' memo_division
+					, TO_CHAR(A.memo_ins_date,'YYYY-MM-DD HH24:MM') AS memo_date
+					<!-- , A.memo_ins_id -->
+					, B.usr_nm AS memo_writer <!-- "작성자" -->
+					, TRIM(A.work_grp_id) || '과' AS memo_group
+					, A.memo_cont	AS memo_contents
+					, A.memo_id
+					, C.usr_id AS memo_user
+					, A.memo_conf_yn AS memo_gb
+					, C.usr_nm AS memo_groupmember <!-- "수신자" -->
+				FROM RGIOS.T_GIOS_MEMO A
+				JOIN RGIOS.T_GIOS_USER B
+					ON A.memo_ins_id = B.usr_id
+				JOIN RGIOS.T_GIOS_USER C
+					ON A.usr_id	= C.usr_id
+				WHERE 1=1
+					AND A.usr_id = #{memo_user}
+					AND A.memo_gb = '2'
+				)
+		WHERE memo_id = #{memo_id}
+		ORDER BY TO_NUMBER(MEMO_ID) DESC, MEMO_GB
+	</select>
+
+	<select id="selectMemoId" resultType="tsMemoDTO">
+		SELECT TO_CHAR(NVL(MAX(TO_NUMBER(memo_id)),0)+1) memo_id
+		FROM RGIOS.T_GIOS_MEMO
+	</select>
+
+	<select id="selectWorkGroupMember" parameterType="tsMemoDTO" resultType="tsMemoDTO">
+			SELECT WORK_GRP_ID
+				, RTRIM(MAX(CASE WHEN RK=1 THEN USR_ID END) || ', ' ||
+					MAX(CASE WHEN RK=2 THEN USR_ID END) || ', ' ||
+					MAX(CASE WHEN RK=3 THEN USR_ID END) || ', ' ||
+					MAX(CASE WHEN RK=4 THEN USR_ID END), ', ') group_memid
+				, RTRIM(MAX(CASE WHEN RK=1 THEN USR_NM END) || ', ' ||
+					MAX(CASE WHEN RK=2 THEN USR_NM END) || ', ' ||
+					MAX(CASE WHEN RK=3 THEN USR_NM END) || ', ' ||
+					MAX(CASE WHEN RK=4 THEN USR_NM END), ', ') group_member
+			FROM (
+					SELECT X.*, ROW_NUMBER() OVER (PARTITION BY WORK_GRP_ID ORDER BY KEY) RK
+					FROM (
+						SELECT WORK_GRP_ID, USR_NM, USR_ID, KEY
+							FROM (
+								SELECT A.WORK_GRP_ID
+									, B.USR_NM
+									, A.USR_ID
+									, B.duty
+									, DECODE(TRIM(B.duty),'차장',1,'과장',2,'대리',3,'사원',4,5) KEY
+								FROM RGIOS.T_WORK_USER A
+								, RGIOS.T_GIOS_USER B
+								WHERE A.USR_ID = B.USR_ID
+								AND A.part_gbn = #{part_gbn}
+								)
+						ORDER BY work_grp_id, KEY, USR_NM
+						) X
+				)
+				WHERE WORK_GRP_ID = #{work_grp_id}
+			GROUP BY WORK_GRP_ID
+			HAVING WORK_GRP_ID IS NOT NULL
+	</select>
+
+	<insert id="insertMemo" parameterType="tsMemoDTO">
+		INSERT INTO RGIOS.T_GIOS_MEMO (
+		USR_ID
+		, MEMO_ID
+		, MEMO_GB
+		, MEMO_INS_DATE
+		, MEMO_INS_ID
+		, WORK_GRP_ID
+		, MEMO_CONT
+		, MEMO_CONF_YN
+		) VALUES (
+		#{usr_id}
+		, #{memo_id}
+		, #{memo_gb}
+		, SYSDATE
+		, #{memo_ins_id}
+		, #{work_grp_id}
+		, #{memo_cont}
+		, #{memo_conf_yn}
+		)
+	</insert>
+	
+	<update id="checkupdateMemo" parameterType="tsMemoDTO">
+		UPDATE RGIOS.T_GIOS_MEMO
+			SET MEMO_CONF_YN = 'Y'
+		WHERE USR_ID	= #{memo_user}
+			AND MEMO_ID	= #{memo_id}
+		<if test="memo_division == '송신'">
+			AND MEMO_GB	= 1
+			</if>
+			<if test="memo_division == '수신'">
+			AND MEMO_GB	= 2
+			</if>
+			<!-- AND MEMO_CONF_YN= 'N' -->
+	</update>
+	
+	<update id="updateMemo" parameterType="tsMemoDTO">
+		UPDATE RGIOS.T_GIOS_MEMO
+			SET MEMO_CONT	= #{memo_contents}
+		WHERE MEMO_ID	= #{memo_id}
+	</update>
+	
+	<delete id="deleteMemo" parameterType="tsMemoDTO">
+		/* deleteMemo */
+		DELETE RGIOS.T_GIOS_MEMO
+		WHERE USR_ID	= #{memo_groupmember}
+			AND MEMO_INS_ID = #{memo_user}
+			AND MEMO_ID	= #{memo_id}
+			<!-- 
+			<if test="memo_division == '송신'">
+			AND MEMO_GB	= 1
+			</if>
+			<if test="memo_division == '수신'">
+			AND MEMO_GB	= 2
+			</if>
+			 -->
+	</delete>
+	
+	<select id="selectCountData" parameterType="tsWorkChgHistoryDTO" resultType="tsWorkChgHistoryDTO">
+		SELECT SUM(HIS_TOT_CNT) HIS_TOT_CNT
+			, SUM(SCH_DT_CNT) SCH_DT_CNT
+			, SUM(MEMO_YN)	MEMO_YN
+			, SUM(NEXT_CNT)	NEXT_CNT
+		FROM (
+				SELECT COUNT(*) HIS_TOT_CNT
+					, 0		SCH_DT_CNT
+					, 0		MEMO_YN
+					, 0		NEXT_CNT
+				FROM RGIOS.T_WORK_CHG_HISTORY
+				WHERE part_gbn = #{part_gbn}
+				UNION ALL
+				SELECT 0		HIS_TOT_CNT
+					, COUNT(*) SCH_DT_CNT
+					, 0		MEMO_YN
+					, 0		NEXT_CNT
+				FROM RGIOS.T_WORK_CHG_HISTORY
+				WHERE part_gbn = #{part_gbn}
+				<if test = "search_date != null and search_date != ''" >		
+				AND	INS_YMD = #{search_date}
+				</if>	
+				UNION ALL
+				SELECT 0		HIS_TOT_CNT
+					, 0		SCH_DT_CNT
+					, COUNT(*) MEMO_YN
+					, 0		NEXT_CNT
+				FROM RGIOS.T_GIOS_MEMO
+				WHERE MEMO_CONF_YN = 'N'
+				AND	USR_ID = '이대규'
+				UNION ALL
+				SELECT 0		HIS_TOT_CNT
+					, 0		SCH_DT_CNT
+					, 0		MEMO_YN
+					, COUNT(*) NEXT_CNT
+				FROM RGIOS.T_WORK_CHG_HISTORY
+				WHERE 1=1
+				AND part_gbn = #{part_gbn}
+				<if test = "work_grp_id != null and work_grp_id != ''" >		
+				AND	TRIM(WORK_GRP_ID) = TRIM(#{work_grp_id})
+				</if>	
+				<if test = "chg_gb != null and chg_gb != ''" >		
+				AND	TRIM(CHG_GB) = TRIM(#{chg_gb})
+				</if>	
+				<if test = "chg_trm != null and chg_trm != ''" >		
+				AND	TRIM(CHG_TRM) = TRIM(#{chg_trm})
+				</if>	
+				<if test = "ins_ymd != null and ins_ymd != ''" >		
+				AND	TRIM(INS_YMD) = TRIM(#{ins_ymd})
+				</if>	
+				)
+	</select>
+	
+	<select id="selectTsData2" parameterType="tsWorkChgHistoryDTO" resultType="tsWorkChgHistoryDTO">
+		SELECT '' PRE_INS_YMD_DIS
+			, '' PRE_INS_YMD
+			, '' PRE_WORK_GRP_ID
+			, '' PRE_CHG_GB
+			, '' PRE_CHG_TRM
+			, '' PRE_WORK_NM
+			, '' PRE_TASK_CONT
+			, '' PRE_ADD_FILE_1
+			, '' PRE_ADD_FILE_2
+			, '' PRE_ADD_FILE_3
+			, TO_CHAR(TO_DATE(#searchDate#,'YYYYMMDD'),'YYYY-MM-DD')
+			 || DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+				 ,'A' ,' 저녁'
+				 ,'N' ,' 새벽'
+				 ,'AN',' 야간') INS_YMD_DIS
+			, TO_CHAR(TO_DATE(#{search_date},'YYYYMMDD'), 'YYYYMMDD') INS_YMD
+			, A.WORK_GRP_ID	AS WORK
+			, A.CHG_GBN		AS GB
+			, TRIM(A.CHG_TRM) AS TRM
+			, B.WORK_NM		AS WORKER
+			, '' CONTENTS
+			, '' ADD_FILE1
+			, '' ADD_FILE2
+			, '' ADD_FILE3
+		 FROM RGIOS.T_WORK_SET A
+			, (
+				SELECT X.work_grp_id, X.work_nm
+				FROM RGIOS.T_WORK_CHG_HISTORY X
+				JOIN (
+					SELECT work_grp_id, MAX(ins_ymd) AS ins_ymd
+					 FROM RGIOS.T_WORK_CHG_HISTORY
+					WHERE 1=1
+					 AND part_gbn = #{part_gbn}
+					 AND work_nm IS NOT NULL
+					GROUP BY work_grp_id
+					) Y
+				ON X.work_grp_id = Y.work_grp_id
+				AND X.ins_ymd	= Y.ins_ymd
+			 WHERE 1=1
+				AND X.part_gbn = #{part_gbn}
+			 ) B
+		 WHERE A.part_gbn = #{part_gbn}
+			AND A.CHG_GBN || DECODE(TRIM(A.CHG_TRM),'D','1'
+				,'A','2'
+				,'N','3'
+				,'AN','4') = '11'
+			AND A.WORK_GRP_ID = B.WORK_GRP_ID
+			AND A.CHG_TRM != 'X'
+	</select>
+
+	<select id="selectTsData3" parameterType="tsWorkChgHistoryDTO" resultType="tsWorkChgHistoryDTO">
+		SELECT PRE_INS_YMD_DIS PRE_INS_YMD_DIS
+			, PRE_INS_YMD	PRE_INS_YMD
+			, PRE_WORK_GRP_ID PRE_WORK_GRP_ID
+			, PRE_CHG_GB	PRE_CHG_GB
+			, PRE_CHG_TRM	PRE_CHG_TRM
+			, PRE_WORK_NM	PRE_WORK_NM
+			, PRE_TASK_CONT	PRE_TASK_CONT
+			, PRE_ADD_FILE_1 PRE_ADD_FILE_1
+			, PRE_ADD_FILE_2 PRE_ADD_FILE_2
+			, PRE_ADD_FILE_3 PRE_ADD_FILE_3
+			, INS_YMD_DIS
+				|| DECODE(TRIM(B.CHG_TRM2),'D' ,' 주간'
+					,'A' ,' 저녁'
+					,'N' ,' 새벽'
+					,'AN',' 야간') INS_YMD_DIS
+			, INS_YMD		INS_YMD
+			, B.WORK_GRP_ID	WORK_GRP_ID
+			, SUBSTR(GB2,1,1) CHG_GB
+			, B.CHG_TRM2	CHG_TRM
+			, C.WORK_NM	WORK_NM
+			, TASK_CONT	TASK_CONT
+			, ADD_FILE_1	ADD_FILE_1
+			, ADD_FILE_2	ADD_FILE_2
+			, ADD_FILE_3	ADD_FILE_3
+			FROM (
+				SELECT TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+					|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+						,'A' ,' 저녁'
+						,'N' ,' 새벽'
+						,'AN',' 야간') PRE_INS_YMD_DIS
+					, INS_YMD		PRE_INS_YMD
+					, WORK_GRP_ID	PRE_WORK_GRP_ID
+					, CHG_GB		PRE_CHG_GB
+					, CHG_TRM		PRE_CHG_TRM
+					, WORK_NM		PRE_WORK_NM
+					, TASK_CONT		PRE_TASK_CONT
+					, ADD_FILE_1	PRE_ADD_FILE_1
+					, ADD_FILE_2	PRE_ADD_FILE_2
+					, ADD_FILE_3	PRE_ADD_FILE_3
+					, CASE WHEN CHG_TRM IN ('AN','A')
+						THEN TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD')+1 ,'YYYY-MM-DD')
+						ELSE TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD') END	INS_YMD_DIS
+					, CASE WHEN CHG_TRM IN ('AN','A') THEN TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD')+1 ,'YYYYMMDD')
+						ELSE TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYYMMDD')	END	INS_YMD
+					, '' WORK_GRP_ID
+					, '' CHG_GB
+					, '' CHG_TRM
+					, '' WORK_NM
+					, '' TASK_CONT
+					, '' ADD_FILE_1
+					, '' ADD_FILE_2
+					, '' ADD_FILE_3
+					, CHG_GB || DECODE(TRIM(CHG_TRM) ,'D','1'
+						,'A','2'
+						,'N','3'
+						,'AN','4') CGB
+				FROM (
+					SELECT INS_YMD || DECODE(TRIM(CHG_TRM),'D','1'
+							,'A','2'
+							,'N','3'
+							,'AN','4') GB
+						, INS_YMD
+						, WORK_GRP_ID
+						, CHG_GB
+						, CHG_TRM
+						, WORK_NM
+						, TASK_CONT
+						, ADD_FILE_1
+						, ADD_FILE_2
+						, ADD_FILE_3
+					FROM RGIOS.T_WORK_CHG_HISTORY
+					WHERE part_gbn = #{part_gbn}
+					ORDER BY 1 DESC
+				)
+				WHERE
+					ROWNUM &lt;= 1
+				<!-- ROWNUM &lt;= (CASE WHEN TO_CHAR(SYSDATE, 'HH24') BETWEEN '08' AND '17' THEN 2 ELSE 1 END) -->
+				) A
+			,(
+				SELECT GB1, GB2, B.WORK_GRP_ID, B.CHG_TRM2
+				FROM (
+						SELECT ROWNUM A1, WORK_GRP_ID, GB GB1, CHG_TRM CHG_TRM1
+						FROM (select WORK_GRP_ID
+								, CHG_GBN || DECODE(TRIM(CHG_TRM),'D','1'
+									,'A','2'
+									,'N','3'
+									,'AN','4') GB
+								, CHG_TRM
+							FROM RGIOS.T_WORK_SET
+							WHERE CHG_TRM != 'X'
+							AND part_gbn = #{part_gbn}
+							ORDER BY GB
+						)
+					) A,
+					(
+						SELECT ROWNUM B1, WORK_GRP_ID, DECODE(GB,'99','11',GB) GB2, CHG_TRM CHG_TRM2
+						FROM (
+							SELECT WORK_GRP_ID, DECODE(GB,'11','99',GB) GB, CHG_TRM
+							FROM (
+								SELECT WORK_GRP_ID
+									, CHG_GBN || DECODE(TRIM(CHG_TRM),'D','1'
+										,'A','2'
+										,'N','3'
+										,'AN','4') GB
+									, CHG_TRM
+								from RGIOS.T_WORK_SET
+								WHERE CHG_TRM != 'X'
+								AND part_gbn = #{part_gbn}
+							)
+							ORDER BY GB
+						)
+					) B
+				WHERE A1=B1
+				) B
+			, (
+			SELECT X.work_grp_id, X.work_nm
+				FROM RGIOS.T_WORK_CHG_HISTORY X
+				JOIN (
+					SELECT work_grp_id, MAX(ins_ymd) AS ins_ymd
+					FROM RGIOS.T_WORK_CHG_HISTORY
+					WHERE 1=1
+						AND part_gbn = #{part_gbn}
+						AND work_nm IS NOT NULL
+					GROUP BY work_grp_id
+					) Y
+				ON X.work_grp_id = Y.work_grp_id
+				AND X.ins_ymd	= Y.ins_ymd
+				WHERE 1=1
+				AND X.part_gbn = #{part_gbn}
+				) C
+		WHERE A.CGB = B.GB1
+			AND B.WORK_GRP_ID = C.WORK_GRP_ID
+			AND ROWNUM = 1
+	</select>
+
+	<select id="selectTsData4" parameterType="tsWorkChgHistoryDTO" resultType="tsWorkChgHistoryDTO">
+		<choose>
+			<when test="flag == null or flag == ''">
+		SELECT MAX(CASE WHEN GB1!=GB2
+				THEN TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+					|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+						,'A' ,' 저녁'
+						,'N' ,' 새벽'
+						,'AN',' 야간')
+				ELSE '' END) PRE_INS_YMD_DIS
+			, MAX(CASE WHEN GB1!=GB2 THEN TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYYMMDD')	ELSE '' END) PRE_INS_YMD
+			, MAX(CASE WHEN GB1!=GB2 THEN WORK_GRP_ID ELSE '' END) PRE_WORK_GRP_ID
+			, MAX(CASE WHEN GB1!=GB2 THEN CHG_GB	ELSE 0 END) PRE_CHG_GB
+			, MAX(CASE WHEN GB1!=GB2 THEN CHG_TRM	ELSE '' END) PRE_CHG_TRM
+			, MAX(CASE WHEN GB1!=GB2 THEN WORK_NM	ELSE '' END) PRE_WORK_NM
+			, MAX(CASE WHEN GB1!=GB2 THEN TASK_CONT	ELSE '' END) PRE_TASK_CONT
+			, MAX(CASE WHEN GB1!=GB2 THEN ADD_FILE_1 ELSE '' END) PRE_ADD_FILE1
+			, MAX(CASE WHEN GB1!=GB2 THEN ADD_FILE_2 ELSE '' END) PRE_ADD_FILE2
+			, MAX(CASE WHEN GB1!=GB2 THEN ADD_FILE_3 ELSE '' END) PRE_ADD_FILE3
+			, MAX(CASE WHEN GB1 =GB2
+				THEN TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+					|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+						,'A' ,' 저녁'
+						,'N' ,' 새벽'
+						,'AN',' 야간')
+				ELSE '' END) INS_YMD_DIS
+			, MAX(CASE WHEN GB1 =GB2 THEN TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYYMMDD')	ELSE '' END) INS_YMD
+			, MAX(CASE WHEN GB1 =GB2 THEN WORK_GRP_ID ELSE '' END) WORK_GRP_ID
+			, MAX(CASE WHEN GB1 =GB2 THEN CHG_GB	ELSE 0 END) CHG_GB
+			, MAX(CASE WHEN GB1 =GB2 THEN CHG_TRM	ELSE '' END) CHG_TRM
+			, MAX(CASE WHEN GB1 =GB2 THEN WORK_NM	ELSE '' END) WORK_NM
+			, MAX(CASE WHEN GB1 =GB2 THEN TASK_CONT	ELSE '' END) TASK_CONT
+			, MAX(CASE WHEN GB1 =GB2 THEN ADD_FILE_1 ELSE '' END) ADD_FILE_1
+			, MAX(CASE WHEN GB1 =GB2 THEN ADD_FILE_2 ELSE '' END) ADD_FILE_2
+			, MAX(CASE WHEN GB1 =GB2 THEN ADD_FILE_3 ELSE '' END) ADD_FILE_3
+		FROM (
+			SELECT INS_YMD
+				, WORK_GRP_ID
+				, CHG_GB
+				, CHG_TRM
+				, WORK_NM
+				, TASK_CONT
+				, ADD_FILE_1
+				, ADD_FILE_2
+				, ADD_FILE_3
+				, MAX(DECODE(TRIM(CHG_TRM),'D','1'
+					,'A','2'
+					,'N','3'
+					,'AN','4')) OVER (ORDER BY 1) GB1
+				, DECODE(TRIM(CHG_TRM),'D','1'
+					,'A','2'
+					,'N','3'
+					,'AN','4') GB2
+			FROM (
+				SELECT INS_YMD || DECODE(TRIM(CHG_TRM),'D','1'
+						,'A','2'
+						,'N','3'
+						,'AN','4') GB
+					, INS_YMD
+					, WORK_GRP_ID
+					, CHG_GB
+					, CHG_TRM
+					, WORK_NM
+					, TASK_CONT
+					, ADD_FILE_1
+					, ADD_FILE_2
+					, ADD_FILE_3
+				FROM RGIOS.T_WORK_CHG_HISTORY
+				WHERE part_gbn = #{part_gbn}
+				AND INS_YMD = #{search_date}
+				ORDER BY 1 DESC
+			)
+			WHERE ROWNUM &lt;= 2
+		)
+			</when>
+			<otherwise>
+				SELECT MAX(CASE WHEN GB1!=GB2
+						THEN TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+							|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+								,'A' ,' 저녁'
+								,'N' ,' 새벽'
+								,'AN',' 야간')
+						ELSE '' END) PRE_INS_YMD_DIS
+					, MAX(CASE WHEN GB1!=GB2 THEN TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYYMMDD')	ELSE '' END) PRE_INS_YMD
+					, MAX(CASE WHEN GB1!=GB2 THEN WORK_GRP_ID ELSE '' END) PRE_WORK_GRP_ID
+					, MAX(CASE WHEN GB1!=GB2 THEN CHG_GB	ELSE 0 END) PRE_CHG_GB
+					, MAX(CASE WHEN GB1!=GB2 THEN CHG_TRM	ELSE '' END) PRE_CHG_TRM
+					, MAX(CASE WHEN GB1!=GB2 THEN WORK_NM	ELSE '' END) PRE_WORK_NM
+					, MAX(CASE WHEN GB1!=GB2 THEN TASK_CONT	ELSE '' END) PRE_TASK_CONT
+					, MAX(CASE WHEN GB1!=GB2 THEN ADD_FILE_1 ELSE '' END) PRE_ADD_FILE1
+					, MAX(CASE WHEN GB1!=GB2 THEN ADD_FILE_2 ELSE '' END) PRE_ADD_FILE2
+					, MAX(CASE WHEN GB1!=GB2 THEN ADD_FILE_3 ELSE '' END) PRE_ADD_FILE3
+					, MAX(CASE WHEN GB1 =GB2
+						THEN TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYY-MM-DD')
+							|| DECODE(TRIM(CHG_TRM) ,'D' ,' 주간'
+								,'A' ,' 저녁'
+								,'N' ,' 새벽'
+								,'AN',' 야간')
+						ELSE '' END) INS_YMD_DIS
+					, MAX(CASE WHEN GB1 =GB2 THEN TO_CHAR(TO_DATE(INS_YMD,'YYYYMMDD'),'YYYYMMDD')	ELSE '' END) INS_YMD
+					, MAX(CASE WHEN GB1 =GB2 THEN WORK_GRP_ID ELSE '' END) WORK_GRP_ID
+					, MAX(CASE WHEN GB1 =GB2 THEN CHG_GB	ELSE 0 END) CHG_GB
+					, MAX(CASE WHEN GB1 =GB2 THEN CHG_TRM	ELSE '' END) CHG_TRM
+					, MAX(CASE WHEN GB1 =GB2 THEN WORK_NM	ELSE '' END) WORK_NM
+					, MAX(CASE WHEN GB1 =GB2 THEN TASK_CONT	ELSE '' END) TASK_CONT
+					, MAX(CASE WHEN GB1 =GB2 THEN ADD_FILE_1 ELSE '' END) ADD_FILE_1
+					, MAX(CASE WHEN GB1 =GB2 THEN ADD_FILE_2 ELSE '' END) ADD_FILE_2
+					, MAX(CASE WHEN GB1 =GB2 THEN ADD_FILE_3 ELSE '' END) ADD_FILE_3
+				FROM (
+					SELECT INS_YMD
+						, WORK_GRP_ID
+						, CHG_GB
+						, CHG_TRM
+						, WORK_NM
+						, TASK_CONT
+						, ADD_FILE_1
+						, ADD_FILE_2
+						, ADD_FILE_3
+						, MAX(DECODE(TRIM(CHG_TRM),'D','4'
+							,'A','3'
+							,'N','2'
+							,'AN','1')) OVER (ORDER BY 1) GB1
+						, DECODE(TRIM(CHG_TRM),'D','4'
+							,'A','3'
+							,'N','2'
+							,'AN','1') GB2
+					FROM (
+						SELECT INS_YMD || DECODE(TRIM(CHG_TRM),'D','1'
+								,'A','2'
+								,'N','3'
+								,'AN','4') GB
+							, INS_YMD
+							, WORK_GRP_ID
+							, CHG_GB
+							, CHG_TRM
+							, WORK_NM
+							, TASK_CONT
+							, ADD_FILE_1
+							, ADD_FILE_2
+							, ADD_FILE_3
+						FROM RGIOS.T_WORK_CHG_HISTORY
+						WHERE part_gbn = #{part_gbn}
+						AND INS_YMD = TO_DATE(#{search_date}) - 1
+						AND TRIM(CHG_TRM) = 'AN'
+						UNION
+						SELECT INS_YMD || DECODE(TRIM(CHG_TRM),'D','1'
+								,'A','2'
+								,'N','3'
+								,'AN','4') GB
+							, INS_YMD
+							, WORK_GRP_ID
+							, CHG_GB
+							, CHG_TRM
+							, WORK_NM
+							, TASK_CONT
+							, ADD_FILE_1
+							, ADD_FILE_2
+							, ADD_FILE_3
+						FROM RGIOS.T_WORK_CHG_HISTORY
+						WHERE part_gbn = #{part_gbn}
+						AND INS_YMD = #{search_date}
+						AND TRIM(CHG_TRM) = 'D'
+						ORDER BY 1 DESC
+					)
+					WHERE ROWNUM &lt;= 2
+				)
+			</otherwise>
+		</choose>
+	</select>
+	
+	<select id="selectAlarmList" parameterType="tsAlarmDTO" resultType="tsAlarmDTO">
+	SELECT 
+		MIN(no) OVER() AS first_cnt, MAX(no) OVER() AS last_cnt, y.*,
+		#{rowPerPage} AS rowPerPage, #{pagePerPage} AS pagePerPage
+	FROM (
+		SELECT
+			*
+		FROM (
+			SELECT
+				MAX(ROWNUM) OVER() totalCount, ROWNUM AS no, x.*
+			FROM (
+				SELECT
+					date_in, date_last, node_name, tag_no, value, state, msg, priority
+				FROM (
+					SELECT
+						date_in, date_last, node_name, tag_no, value, state, msg, priority
+					FROM
+						SGIOS_F.t_alarm_hist
+					WHERE
+						SUBSTRING(tag_no, 0, 2) IN (
+							SELECT
+								DISTINCT plant_code_char
+							FROM
+								RGIOS.t_gbn_code
+							WHERE area_code = #{area_code}
+						)
+					UNION ALL
+					SELECT
+						date_in, date_last, node_name, tag_no, value, state, msg, priority
+					FROM
+						SGIOS_F.t_alarm_hist_so
+					WHERE
+						SUBSTRING(tag_no, 0, 2) IN (
+							SELECT
+								DISTINCT plant_code_char
+							FROM RGIOS.t_gbn_code
+							WHERE
+								area_code = #{area_code}
+						)
+					UNION ALL
+					SELECT
+						date_in, date_last, node_name, tag_no, value, state, msg, priority
+					FROM
+						SGIOS.t_alarm_hist
+					WHERE
+						SUBSTRING(tag_no, 0, 2) IN (
+							SELECT
+								DISTINCT plant_code_char
+							FROM
+								RGIOS.t_gbn_code
+							WHERE area_code = #{area_code}
+						)
+				)
+				WHERE
+					date_last BETWEEN TO_CHAR(TO_DATE(#{search_date}, 'YYYYMMDD'), 'YYYY-MM-DD')
+					AND TO_CHAR(TO_DATE(#{search_date} , 'YYYYMMDD') + 1, 'YYYY-MM-DD')
+					AND state &lt;&gt; 'OK'
+				ORDER BY
+					date_last
+			) x
+		)
+		WHERE
+			no &lt;= #{pageNo} * #{rowPerPage}
+			AND no > (#{pageNo} - 1) * #{rowPerPage}
+	) y
+	</select>
+</mapper>

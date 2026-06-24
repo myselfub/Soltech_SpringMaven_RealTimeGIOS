@@ -1,0 +1,25 @@
+@CHARSET "UTF-8";
+
+/* header영역 스타일 */
+div[id^="mf_"] thead tr th nobr, div[id^="mf_"] tbody tr td nobr
+	{
+	word-wrap: break-word;
+	white-space: normal;
+	padding: 0px;
+}
+
+#mf_noticeContents.notice-content.ck-editor__editable {
+	min-height: 520px;
+	max-height: 520px;
+	max-width: calc(98% - var(--ck-spacing-standard) - 1px);
+}
+
+@media ( min-width : 450px) and (max-width: 1200px) {
+	#mf_noticeContents.notice-content.ck-editor__editable {
+		max-width: calc(98% - var(--ck-spacing-standard) - 1px);
+	}
+}
+
+.search-box {
+	margin-top: 0rem;
+}

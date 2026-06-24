@@ -1,0 +1,98 @@
+ï»??xml version="1.0" encoding="UTF-8"?>
+<websquare>
+	<upload>
+		<imgUpload>
+			<baseDir value="[UPLOAD_PATH]"/>
+		</imgUpload>
+		<baseDir value="[UPLOAD_PATH]">
+			<test value="[UPLOAD_SUBDIR]"/>
+		</baseDir>
+		<encoding value="UTF-8" />
+		<maxUploadSize value="200000000" />
+		<uploadMode value="session" />
+		<folderName value="up"/>
+		<duplicatedFilePostFix value="yyyy-MM-dd(HH mm ss)"></duplicatedFilePostFix>
+		<allowedExtension>
+			gif, jpg, doc, xls, ppt, pdf, txt, xlsx, png, pptx, xml, docx
+		</allowedExtension>
+		<deniedExtension>
+			exe
+		</deniedExtension>
+		<callback>
+      		<removeKeyPath value="true" />
+    	</callback>
+	</upload>
+	<dispatcher>
+		<post>
+			<encoding value="ISO8859-1"></encoding>
+		</post>
+	</dispatcher>
+	<excel>
+		<read>
+			<displayType value="number" />
+		</read>
+	</excel>
+	<!--
+		?¼ì´?¼ìŠ¤ ?•ë³´ë¥?ë³????ˆëŠ” IP ?€???¤ì •
+	-->
+	<!--
+	<licenseInfoView>
+		<allowedIP value="[ALLOWED_IP]" />
+	</licenseInfoView>
+	-->
+	<!--
+	1 : ê¸°ì¡´ ?”ì§„ - ê¸°ë³¸ê°?	2 : ê¸°ì¡´ ?”ì§„(debug?•ë³´ ?œê±°)
+	3 : ? ê·œ ?”ì§„
+	4 : ? ê·œ ?”ì§„(debug?•ë³´ ?œê±°)
+	ì§ì ‘ ì§€?•í•˜??ê²½ìš° : w2xType
+
+  etag
+    support : etagê°’ì„ ë¹„êµ?˜ì—¬ ?¼ì¹˜?˜ë©´ ?íƒœì½”ë“œë¥?304ë¡?ë°˜í™˜ (ê¸°ë³¸ê°?
+    notsupport : etagê°?ë¹„êµ ì§€???ˆí•¨
+	deprecated
+		1?´ìƒ???•ìˆ˜, ALL, NONEë¥??…ë ¥?????ˆë‹¤.
+		ALL???…ë ¥??ê²½ìš° deprecatedê°€ ?¤ì •??ëª¨ë“  ?¨ìˆ˜ë¥??¬ìš©?????†ë‹¤.
+		?•ìˆ˜ê°€ ?…ë ¥??ê²½ìš° ?•ìˆ˜ë³´ë‹¤ ?‘ê±°??ê°™ì? ë²„ì „?¼ë¡œ deprecated???¨ìˆ˜???¬ìš©?????†ë‹¤.
+		?ŒìŠ¤???ˆëŠ” deprecated ë²„ì „ë³´ë‹¤ ??ê°’ì´ ?…ë ¥?˜ì–´???¤ë¥˜ê°€ ë°œìƒ?˜ì????ŠëŠ”??
+		NONEê°€ ?…ë ¥??ê²½ìš° deprecated???¨ìˆ˜ë¥??¬í•¨??ëª¨ë“  ?¨ìˆ˜ë¥??¬ìš©?????ˆë‹¤.
+		?¤ì •???†ëŠ” ê²½ìš° NONE?€ ?™ì¼?˜ë‹¤.
+		?¤ì •???¤ë¥¸ ê°’ì´ ?¤ì–´ê°?ê²½ìš° NONE?€ ?™ì¼?˜ë‹¤.
+
+	 -->
+	<engineType value="6" etag="support" coverage="notsupport" deprecated="NONE"/>
+	
+	<adapter>
+        <request>
+			<convertType server="map" client="json"/>
+			<chartset value="UTF-8"/>
+		</request>
+		<response>
+			<immediateToStream value="true"/>
+			<convertType server="map" client="json"/>
+			<chartset value="UTF-8"/>
+			<qutation value="true"/>
+		</response>
+		<xml>
+			<valueNode use="false"/>
+		</xml>
+		<extends>
+			<autoConvertServerType value="true">
+				<uri-pattern>
+					<bean value="bean" />
+					<map value="map" />
+				</uri-pattern>
+			</autoConvertServerType>
+		</extends>		
+	</adapter>
+<!--
+	<log>
+		<target console="true" description="basic log" dir="[LOG_PATH]" filename="websquare" level="WARNING"
+		lineNumber="true" name="websquare" retentionPeriod="10" thread="true"/>
+		<target console="true" description="error log" dir="[LOG_PATH]" filename="exception" level="WARNING"
+		lineNumber="true" name="exception" retentionPeriod="10" thread="true"/>
+
+	</log>
+-->
+
+
+</websquare>

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="list" id="memoDetail" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="memo_id" name="메모ID" dataType="text"></w2:key>
+						<w2:key id="memo_division" name="메모구분" dataType="text"></w2:key>
+						<w2:key id="memo_contents" name="메모내용" dataType="text"></w2:key>
+						<w2:key id="memo_writer" name="메모작성자" dataType="text"></w2:key>
+						<w2:key id="memo_date" name="메모작성일" dataType="text"></w2:key>
+						<w2:key id="memo_group" name="근무조그룹" dataType="text"></w2:key>
+						<w2:key id="memo_user" name="받는사람" dataType="text"></w2:key>
+						<w2:key id="memo_gb" name="메모구분2" dataType="text"></w2:key>
+						<w2:key id="memo_groupmember" name="근무조멤버" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap baseNode="list" repeatNode="map" id="workGroupMember" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="work_grp_id" name="근무조그룹ID" dataType="text"></w2:key>
+						<w2:key id="group_memid" name="그룹멤버ID" dataType="text"></w2:key>
+						<w2:key id="group_member" name="그룹멤버" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script src="/resources/js/ckeditor5/build/ckeditor.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var grpMemId ;
+	var spliGroupMemId ;
+	var grpMem ;
+	var spliGroupMem ;
+	var spliGroupMem2;
+	var grpMemberNm;
+
+	scwin.onpageload = function() {
+		//scwin.mk_sbmMemoDetail($p.getParameter("paramJson").url,$p.getParameter("paramJson").memoId,$p.getParameter("paramJson").usrId);
+		memoDetail.set("memo_id", $p.getParameter("paramJson").memoId);
+		memoDetail.set("memo_division", $p.getParameter("paramJson").division);
+		memoDetail.set("memo_contents", $p.getParameter("paramJson").contents);
+		memoDetail.set("memo_writer", $p.getParameter("paramJson").usrId);
+		memoDetail.set("memo_date", $p.getParameter("paramJson").date);
+		memoDetail.set("memo_group", $p.getParameter("paramJson").group);
+		memoDetail.set("memo_user", $p.getParameter("paramJson").user);
+		memoDetail.set("memo_gb", $p.getParameter("paramJson").gb);
+		memoDetail.set("memo_groupmember", $p.getParameter("paramJson").groupmember);
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.btnModify_onclick = function(e) {
+		scwin.mk_sbmMemoModify($p.getParameter("paramJson").url);
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		scwin.mk_sbmMemoDelete($p.getParameter("paramJson").url);
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	scwin.mk_sbmMemoDetail = function(url, memoId, memoUser) {
+		var submissionObj = {
+			id : "sbmMemoDetail",
+			target : "data:json,memoDetail",
+			action : url + "-memodetail?memo_id=" + memoId + "&memo_user=" + memoUser,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmMemoDetail");
+	};
+
+	scwin.mk_sbmMemoModify = function(url) {
+		var submissionObj = {
+			id : "sbmMemoModify",
+			ref : "data:json,memoDetail",
+			action : url + "-memo",
+			method : "put",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				alert("메모를 수정했습니다.");
+				$w.closePopup();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmMemoModify");
+	};
+
+	scwin.mk_sbmMemoDelete = function(url) {
+		var grpMemberNm = iptWorkGrpMember.getValue().replace(/ /gi, "").split(",");
+		for (var i = 0; i < grpMemberNm.length; i++) {
+				memoDetail.set("memo_groupmember", grpMemberNm[i]);
+				memoDetail.set("memo_gb", "2");
+				var submissionObj = {
+					id : "sbmMemoDelete",
+					ref : "data:json,memoDetail",
+					action : url + "-memo",
+					method : "delete",
+					mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+					encoding : commonSettings.DEFAULT_ENCODING,
+					mode : commonSettings.DEFAULT_OPTIONS_MODE,
+					processMsg : commonSettings.DEFAULT_DELETE_PROCESSMSG,
+					submitDoneHandler : function(e) {
+						$p.parent().$p.executeSubmission("sbmMemoList");
+						alert("메모를 삭제했습니다.");
+						$w.closePopup();
+					},
+					submitErrorHandler : function(e) {
+						com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+					}
+				};
+				$p.createSubmission(submissionObj);
+				$p.executeSubmission("sbmMemoDelete");
+		}
+	};
+
+	scwin.getTodayStr = function() {
+		var now = common_js.parseDate($p.getParameter("rowJSON").date, "yyyyMMdd");
+		var yyyy = now.getFullYear();
+		var mm = now.getMonth() + 1;
+		mm = (mm < 10) ? "0" + mm : mm;
+		var dd = now.getDate();
+		dd = (dd < 10) ? "0" + dd : dd;
+
+		return yyyy + "-" + mm + "-" + dd;
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="메모"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group>
+				<xf:group class="w2tb" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group style="width:25%;" tagname="col"></xf:group>
+						<xf:group style="width:75%;" tagname="col"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							작성일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<w2:textbox id="tbxInsDate" label="" style="width: 150px;height: 23px;" ref="data:memoDetail.memo_date"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							작성자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<w2:textbox id="tbxUsrId" label="" style="width: 150px;height: 23px;" ref="data:memoDetail.memo_writer"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							수신자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:select1 id="sbxWorkGrpId" class="sbx" appearance="minimal" direction="auto" disabled="true" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" ref="data:workGroupMember.work_grp_id" ev:onchange="scwin.sbxWorkGrpId_onchange">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[1과]]></xf:label>
+										<xf:value><![CDATA[1 ]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[2과]]></xf:label>
+										<xf:value><![CDATA[2 ]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[3과]]></xf:label>
+										<xf:value><![CDATA[3 ]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[4과]]></xf:label>
+										<xf:value><![CDATA[4 ]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+							<xf:input id="iptWorkGrpMember" class="ibx" adjustMaxLength="false" ref="data:memoDetail.memo_groupmember" style="width:330px;" disabled="true">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							메모&amp;nbsp;내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:textarea id="txaMemoContent" class="task-content width-100" ref="data:memoDetail.memo_contents" style="height:250px;" disabled="" readOnly="true">
+							</xf:textarea>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-auto">
+				<xf:group class="btn btn-modify-on" ev:onclick="scwin.btnRegist_onclick" id="btnModify" tagname="button" style="display:none;">
+					<xf:group class="icon-modify-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="수정"></w2:span>
+				</xf:group>
+				<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+					<xf:group class="icon-delete-on" tagname="i" />
+					<w2:span class="btn-text" label="삭제" />
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i" />
+					<w2:span class="btn-text" label="취소" />
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/su/su04.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" id="workerList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_worker_no" name="사번" dataType="text"></w2:column>
+						<w2:column id="f_worker_nm" name="이름" dataType="text"></w2:column>
+						<w2:column id="f_worker_location" name="지역" dataType="text"></w2:column>
+						<w2:column id="f_worker_level" name="기술등급" dataType="text"></w2:column>
+						<w2:column id="f_worker_role" name="역할" dataType="text"></w2:column>
+						<w2:column id="f_worker_pn" name="전화번호" dataType="text"></w2:column>
+						<w2:column id="f_worker_part" name="분야" dataType="text"></w2:column>
+						<w2:column id="f_worker_work" name="업무" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		document.addEventListener("keyup", function(e) {
+			if (e.keyCode == 27) {
+				$w.closePopup();
+			}
+		});
+
+		scwin.mk_searchWorker();
+		$p.executeSubmission("searchWorker");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	/** 근무자 조회 submission
+	 * 
+	 * @function scwin.mk_searchWorker
+	 * @param {string} location : 지역 (DJ, SE)
+	 * @returns {map} workerList : 근무자 리스트
+	*/
+	scwin.mk_searchWorker = function() {
+		let submissionObj = {
+			id : "searchWorker",
+			target : "data:json,workerList",
+			action : "/su/su060400?location=DJ&flag=su04",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-header">
+			<xf:group class="content-top">
+				<w2:span id="lblStatus" label="발전통합운영시스템 비상연락망"></w2:span>
+			</xf:group>
+		</xf:group>
+		<xf:group id="content-box" style="height:585px">
+			<!-- <xf:image id="imgEmergencyNetwork" src="/resources/images/su/emergency-contacts.png" style="width:100%;height:100%;"></xf:image> -->
+			<w2:gridView id="grdWorkerList" class="width-100 height-100" autoFit="allColumn" dataList="data:workerList" readOnly="true" defaultCellHeight="50">
+				<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header id="header1">
+					<w2:row id="row1">
+						<w2:column id="h_worker_nm" inputType="text" value="성명" width="20"></w2:column>
+						<w2:column id="h_worker_role" inputType="text" value="역할" width="20"></w2:column>
+						<w2:column id="h_worker_pn" inputType="text" value="전화번호" width="20"></w2:column>
+						<w2:column id="h_worker_part" inputType="text" value="담당분야" width="20"></w2:column>
+						<w2:column id="h_worker_work" inputType="text" value="업무" width="20"></w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody id="gBody1">
+					<w2:row id="row2">
+						<w2:column id="f_worker_nm" inputType="text" width="20"></w2:column>
+						<w2:column id="f_worker_role" inputType="text" width="20"></w2:column>
+						<w2:column id="f_worker_pn" inputType="text" width="20"></w2:column>
+						<w2:column id="f_worker_part" inputType="text" width="20"></w2:column>
+						<w2:column id="f_worker_work" inputType="text" width="20"></w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+		</xf:group>
+	</body>
+</html>

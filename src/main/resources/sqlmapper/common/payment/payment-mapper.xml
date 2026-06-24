@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.common.payment.mapper.PaymentMapper">
+	<select id="selectDeptList" resultType="paymentDTO">
+		SELECT
+			lvl, dept_id, dept_name, seq, prelvl
+		FROM
+			RGIOS.vw_mirs_dept
+	</select>
+
+	<select id="selectUserList" resultType="paymentDTO">
+		SELECT
+			GIOS.usr_id, GIOS.usr_nm, GIOS.emp_no, OASIS.dept_id, OASIS.dept_name, OASIS.seq
+		FROM
+			RGIOS.t_gios_user GIOS
+		LEFT JOIN 
+			RGIOS.mirs_usr_global OASIS
+		ON
+			GIOS.emp_no = OASIS.emp_code
+		ORDER BY
+			dept_id, seq
+	</select>
+
+	<select id="selectLastLineAppointPayment" parameterType="paymentDTO" resultType="paymentDTO">
+		SELECT
+			payment_receiver, payment_seq
+		FROM
+			RGIOS.t_gios_payment
+		WHERE
+			payment_key = (
+				SELECT
+					payment_key
+				FROM (
+					SELECT
+						payment_key
+					FROM
+						RGIOS.t_gios_payment
+					WHERE
+						payment_status = 'A'
+						AND payment_type = #{payment_type}
+						AND payment_sender = #{payment_sender}
+					ORDER BY
+						ins_date DESC
+				)
+				WHERE
+					ROWNUM = 1
+			)
+		ORDER BY
+			payment_seq
+	</select>
+
+	<select id="selectPaymentStatus" parameterType="paymentDTO" resultType="paymentDTO">
+		SELECT
+			PAY.payment_receiver, PAY.payment_seq, PAY.payment_status, PAY.payment_date, PAY.ins_date, USR.dept_name, USR.name AS usr_nm
+		FROM (
+			SELECT
+				payment_receiver, payment_seq, payment_status, payment_date, ins_date
+			FROM
+				RGIOS.t_gios_payment
+			WHERE
+				payment_key = (
+					SELECT
+						payment_key
+					FROM (
+						SELECT
+							payment_key
+						FROM
+							RGIOS.t_gios_payment
+						WHERE
+							payment_type = #{payment_type}
+							AND payment_status != 'A'
+							AND payment_target_date = #{payment_target_date}
+						ORDER BY
+							ins_date DESC
+					)
+					WHERE
+						ROWNUM = 1
+				)
+		) PAY
+		LEFT JOIN
+			RGIOS.mirs_usr_global USR
+		ON
+			PAY.payment_receiver = USR.emp_code
+		ORDER BY
+			payment_seq
+	</select>
+
+	<select id="selectTargetPayment" parameterType="paymentDTO" resultType="paymentDTO">
+		SELECT
+			payment_key, payment_sender, payment_receiver
+		FROM (
+			SELECT
+				payment_key, payment_sender, payment_receiver
+			FROM
+				RGIOS.t_gios_payment
+			WHERE
+				payment_status = 'B'
+				AND payment_type = #{payment_type}
+				AND payment_target_date = #{payment_target_date}
+				<choose>
+				<when test='payment_sender != null and "" neq payment_sender
+					and payment_receiver != null and "" neq payment_receiver
+					and payment_sender eq payment_receiver'>
+				AND (payment_sender = #{payment_sender} OR payment_receiver = #{payment_receiver}) 
+				</when>
+				<when test='payment_sender != null and "" neq payment_sender'>
+				AND payment_sender = #{payment_sender}
+				</when>
+				<when test='payment_receiver != null and "" neq payment_receiver'>
+				AND payment_receiver = #{payment_receiver}
+				</when>
+				<otherwise>
+				</otherwise>
+				</choose>
+			ORDER BY
+				ins_date DESC, payment_seq
+		)
+		WHERE
+			ROWNUM = 1
+	</select>
+
+	<insert id="insertPayment" parameterType="List">
+		INSERT INTO
+			RGIOS.t_gios_payment (payment_key, payment_type, payment_sender,
+				payment_receiver, payment_seq, payment_target_date
+				<if test='list[0].payment_status != null and "" neq list[0].payment_status'>
+					, payment_status
+				</if>
+				)
+		<foreach collection="list" item="dto" separator="UNION ALL ">
+			SELECT
+				#{dto.payment_key} || TO_CHAR(SYSDATE, 'yyyyMMddHH24MIss') AS payment_key,
+				#{dto.payment_type} AS payment_type,
+				#{dto.payment_sender} AS payment_sender,
+				#{dto.payment_receiver} AS payment_receiver,
+				#{dto.payment_seq} AS payment_seq,
+				#{dto.payment_target_date} AS payment_target_date
+				<if test='list[0].payment_status != null and "" neq list[0].payment_status'>
+					, #{dto.payment_status} AS payment_status
+				</if>
+			FROM
+				dual
+		</foreach>
+	</insert>
+
+	<update id="updatePayment" parameterType="paymentDTO">
+		UPDATE
+			RGIOS.t_gios_payment
+		SET
+			payment_status = #{payment_status},
+			payment_date = SYSDATE
+		WHERE
+			payment_status = 'B'
+			AND payment_key LIKE #{payment_key}
+			<if test='payment_sender != null and "" neq payment_sender'>
+			AND payment_sender = #{payment_sender}
+			</if>
+			<if test='payment_receiver != null and "" neq payment_receiver'>
+			AND payment_receiver = #{payment_receiver}
+			</if>
+	</update>
+
+</mapper>

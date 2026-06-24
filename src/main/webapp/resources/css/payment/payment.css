@@ -1,0 +1,148 @@
+@CHARSET "UTF-8";
+
+:root {
+	--default-dept-indent: 10px;
+}
+
+.payment-dept-list label {
+	font-size: var(--root-font-size);
+}
+
+.payment-dept-list {
+	display: inline-block;
+	overflow-y: scroll;
+	overflow-x: auto;
+	white-space: nowrap;
+}
+
+.payment-dept-list ul li label {
+	margin-left: 0.1rem;
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+.depth-line {
+	width: calc(var(--default-dept-indent) * 2.4);
+	height: calc(var(--default-dept-indent) * 2.4);
+}
+
+.icon-depth-line-branch-open, .icon-depth-line-last-open {
+	cursor: pointer;
+}
+
+.payment-dept-list input.dept-check:not(checked) ~ ul {
+	display: none;
+}
+
+.payment-dept-list input.dept-check:not(checked) ~ label[data-lvl]:hover {
+	font-weight: bold;
+}
+
+.payment-dept-list input.dept-check:checked ~ ul {
+	display: block;
+}
+
+.payment-dept-list input.dept-check:not(checked) ~ img.icon-depth-line-branch-open {
+	content: url("/resources/images/commons/dept/icon_depth_line_branch_open.png");
+}
+
+.payment-dept-list input.dept-check:checked ~ img.icon-depth-line-branch-open {
+	content: url("/resources/images/commons/dept/icon_depth_line_branch_close.png");
+}
+
+.payment-dept-list input.dept-check:not(checked) ~ img.icon-depth-line-last-open {
+	content: url("/resources/images/commons/dept/icon_depth_line_last_open.png");
+}
+
+.payment-dept-list input.dept-check:checked ~ img.icon-depth-line-last-open {
+	content: url("/resources/images/commons/dept/icon_depth_line_last_close.png");
+}
+
+.payment-dept-list .icon-depth-line {
+	content: url("/resources/images/commons/dept/icon_depth_line.png");
+}
+
+.payment-dept-list .icon-depth-line-branch {
+	content: url("/resources/images/commons/dept/icon_depth_line_branch.png");
+}
+
+.payment-dept-list .icon-depth-line-last {
+	content: url("/resources/images/commons/dept/icon_depth_line_last.png");
+}
+
+.payment-dept-list .icon-depth-line-none {
+	content: url("/resources/images/commons/dept/icon_depth_line_none.png");
+}
+
+.payment-dept-list input.dept-check:not(checked) ~ img.icon-depth-open {
+	width: calc(var(--default-dept-indent) * 1.5);
+	height: calc(var(--default-dept-indent) * 1.5);
+	cursor: pointer;
+	content: url("/resources/images/commons/dept/icon_depth_open_15.png");
+}
+
+.payment-dept-list input.dept-check:checked ~ img.icon-depth-open {
+	content: url("/resources/images/commons/dept/icon_depth_close_15.png");
+}
+
+.payment-dept-list input.user-check:not(checked) ~ .user-label {
+	font-size: calc(var(--root-font-size) * 0.9);
+	//color: #28C3E1;
+	color: #2887E1;
+}
+
+.payment-dept-list input.user-check:not(checked) ~ .user-label:hover {
+	font-weight: bold;
+}
+
+.payment-dept-list input.user-check:checked ~ .user-label {
+	//color: #2887E1;
+	color: #87E128;
+	font-weight: bold;
+}
+
+.payment-dept-list label.user-label.searched {
+	background: #FAED7D;
+	padding: 0px 0.2rem 0px 0.2rem;
+}
+
+.payment-line-box {
+	display: inline-block;
+	margin-left: 1%;
+}
+
+.payment-line-box .tbl th.w2tb_th[id$="tblPaymentLineTitle"] {
+	height: 2.7rem;
+	font-size: 1.35rem;
+}
+
+.payment-line-box .tbl td.payment-line-dept {
+	font-size: calc(var(--root-font-size) * 0.85);
+}
+
+.payment-line-box .tbl td.payment-line-user {
+	font-size: 1rem;
+}
+
+.payment-line-box .tbl td.payment-text {
+	writing-mode: vertical-lr;
+	font-size: 1.15rem;
+	font-weight: bold;
+}
+
+.payment-line-box .w2tb .w2group .w2tb_th {
+	text-align: center;
+}
+
+.payment-line-box .w2tb .w2group .w2tb_td {
+	text-align: center;
+	border-style: solid;
+}
+
+.payment-line-box .w2tb .w2group .w2tb_td.payment-line-user {
+	height: 5rem;
+}
+
+.payment-line-box .w2tb .w2group .w2tb_td.payment-line-user[data-emp-no] {
+	cursor: pointer;
+}

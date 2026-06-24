@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.al.al01.mapper.Al01Mapper">
+
+	<select id="selectAl01ArmList" parameterType="al01DTO" resultType="al01DTO">
+		WITH listAL AS 
+		(
+			SELECT
+				date_in, SUBSTR(date_last,1,19) AS date_last, node_name, tag_no, value, state, msg, priority
+			FROM
+				SGIOS.t_alarm_hist
+			WHERE
+				date_last &gt; TO_CHAR(SYSDATE - 2, 'yyyy-mm-dd hh24:mi:ss')
+				AND state &lt;&gt; 'OK'
+			UNION
+				SELECT
+					date_in, SUBSTR(date_last,1,19) AS date_last, node_name, tag_no, value, state, msg, priority
+				FROM
+					SGIOS_F.t_alarm_hist
+				WHERE
+					date_last &gt; TO_CHAR(SYSDATE - 2, 'yyyy-mm-dd hh24:mi:ss')
+					AND state &lt;&gt; 'OK'
+			UNION
+				SELECT
+					date_in, SUBSTR(date_last,1,19) AS date_last, node_name, tag_no, value, state, msg, priority
+				FROM
+					SGIOS_F.t_alarm_hist_so
+				WHERE
+					date_last &gt; TO_CHAR(SYSDATE - 2, 'yyyy-mm-dd hh24:mi:ss')
+					AND state &lt;&gt; 'OK'
+		)
+		SELECT
+			date_last, node_name, tag_no, value, state, msg, priority 
+		FROM (
+			SELECT 
+				date_last, node_name, tag_no, value, state, msg, priority
+			FROM
+				listAL
+			ORDER BY
+				date_last DESC
+		)
+		WHERE
+			rownum &lt;= 30
+	</select>
+
+	<select id="selectAl01ArmList2" parameterType="al01DTO" resultType="al01DTO">
+	<![CDATA[
+		WITH LIST_DAM AS
+		(
+			SELECT 
+				PLANT_CODE_CHAR  AS C_CODE, 
+				MAX(PLANT_NAME) AS C_NAME,
+				DECODE(GBN_CODE, '09','DAM', '04','BO', '06','GDAM', '01', 'SH') AS C_GUBUN
+				, MAX(GEN_CODE) AS C_SORT
+			FROM RGIOS.T_GBN_CODE
+			WHERE GBN_CODE IN ('04','06','09','01')  /*09 : 댐, 04 : 보, 06 : 중소 ,*/
+			GROUP BY PLANT_CODE_CHAR, GBN_CODE
+			UNION
+			SELECT 'HO' AS C_CODE, '댐본사' AS C_NAME, 'DAM' AS C_GUBUN, '000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FO' AS C_CODE, '보본사' AS C_NAME, 'BO' AS C_GUBUN, '000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'SO' AS C_CODE, '중소규모댐본사' AS C_NAME, 'GDAM' AS C_GUBUN, '000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HH' AS C_CODE, '한강유역' AS C_NAME, 'DAM' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HG' AS C_CODE, '금영섬유역' AS C_NAME, 'DAM' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HN' AS C_CODE, '낙동유역' AS C_NAME, 'DAM' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FH' AS C_CODE, '한강유역' AS C_NAME, 'BO' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FG' AS C_CODE, '금영섬유역' AS C_NAME, 'BO' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FN' AS C_CODE, '낙동유역' AS C_NAME, 'BO' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'DR' AS C_CODE, '재해복구센터' AS C_NAME, 'DAM' AS C_GUBUN, '099' AS C_SORT FROM DUAL
+			UNION 
+			SELECT 'HS' AS C_CODE, '횡성댐' AS C_NAME, 'GDAM' AS C_GUBUN, '059' AS C_SORT FROM DUAL
+		), LIST_TAG AS 
+		(
+			SELECT A_TAG, A_EGUDESC, A_HIHI, A_HI, A_LO, A_LOLO 
+			FROM RGIOS.T_TAG_AI 
+			UNION 
+			SELECT A_TAG, A_EGUDESC, '' A_HIHI, '' A_HI, '' A_LO, '' A_LOLO 
+			FROM RGIOS.T_TAG_AO
+			UNION
+			SELECT A_TAG, A_EGUDESC, A_HIHI, A_HI, A_LO, A_LOLO 
+			FROM RGIOS_F.T_TAG_AI 
+			UNION 
+			SELECT A_TAG, A_EGUDESC, '' A_HIHI, '' A_HI, '' A_LO, '' A_LOLO 
+			FROM RGIOS_F.T_TAG_AO
+		), LIST_AL AS
+		(
+			SELECT * FROM SGIOS.T_ALARM_HIST 
+			WHERE DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00.000' AND #{searchTo} || ' 23:59:59.999' AND STATE <> 'OK'
+			UNION ALL
+			SELECT * FROM SGIOS_F.T_ALARM_HIST 
+			WHERE DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00.000' AND #{searchTo} || ' 23:59:59.999' AND STATE <> 'OK'
+			UNION ALL
+			SELECT * FROM SGIOS_F.T_ALARM_HIST_SO
+			WHERE DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00.000' AND #{searchTo} || ' 23:59:59.999' AND STATE <> 'OK'
+		)
+		SELECT * FROM
+		(
+			SELECT A.CNT ACT_CNT, A.DAM DAM_GB, A.TAG_NO TAG_NO, A.STATE STATE, 
+			A.VALUE VALUE, NVL(B.A_EGUDESC, SUBSTR(A.VALUE, INSTR(A.VALUE, ' ') +1, LENGTH(A.VALUE) ) ) A_EGUDESC, 
+			B.A_HIHI A_HIHI, B.A_HI A_HI, B.A_LO A_LO, B.A_LOLO A_LOLO, A.MSG MSG 
+			FROM 
+			( 
+				SELECT 
+				RANK( ) OVER ( ORDER BY COUNT(*) DESC ) RNK, COUNT(*) CNT, 
+				( SELECT C_NAME FROM LIST_DAM WHERE C_CODE = SUBSTR(TAG_NO, 1, 2) ) DAM, 
+				TAG_NO TAG_NO, MAX(STATE) STATE, MAX(VALUE ) VALUE, MAX(MSG) MSG 
+				FROM LIST_AL 
+				GROUP BY TAG_NO
+			) A 
+			LEFT JOIN LIST_TAG B ON (A.TAG_NO = B.A_TAG)	
+			ORDER BY A.CNT DESC
+		)
+		WHERE ROWNUM <= 30
+	]]>
+	</select>
+
+</mapper>

@@ -1,0 +1,548 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="workerList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_worker_no" name="사번" dataType="text"></w2:column>
+						<w2:column id="f_worker_nm" name="이름" dataType="text"></w2:column>
+						<w2:column id="f_worker_location" name="지역" dataType="text"></w2:column>
+						<w2:column id="f_worker_level" name="등급" dataType="text"></w2:column>
+						<w2:column id="f_worker_role" name="역할" dataType="text"></w2:column>
+						<w2:column id="f_worker_pn" name="전화번호" dataType="text"></w2:column>
+						<w2:column id="f_worker_part" name="분야" dataType="text"></w2:column>
+						<w2:column id="f_worker_work" name="업무" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap baseNode="list" id="workerData" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="f_worker_no" name="사번"></w2:key>
+						<w2:key dataType="text" id="f_worker_nm" name="이름"></w2:key>
+						<w2:key dataType="text" id="f_worker_location" name="지역"></w2:key>
+						<w2:key dataType="text" id="f_worker_level" name="등급"></w2:key>
+						<w2:key dataType="text" id="f_worker_role" name="역할"></w2:key>
+						<w2:key dataType="text" id="f_worker_pn" name="전화번호"></w2:key>
+						<w2:key dataType="text" id="f_worker_part" name="분야"></w2:key>
+						<w2:key dataType="text" id="f_worker_work" name="업무"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="insertWorker" ref="data:json,workerData" action="/su/su060400" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.insertWorker_submitdone" abortTrigger="">
+			</xf:submission>
+			<xf:submission id="updateWorker" action="/su/su060400" encoding="UTF-8" ev:submitdone="scwin.insertWorker_submitdone"
+				mediatype="application/json" method="put" mode="asynchronous" processMsg="수정 중입니다." ref="data:json,workerData">
+			</xf:submission>
+			<xf:submission id="deleteWorker" action="/su/su060400" encoding="UTF-8" ev:submitdone="scwin.insertWorker_submitdone"
+				mediatype="application/json" method="delete" mode="asynchronous" processMsg="삭제 중입니다." ref="data:json,workerData">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.location = "DJ";
+	scwin.state = "insert";
+
+	scwin.onpageload = function() {
+		scwin.initWorker("sbxUsrId", sessionStorage.usr_id);
+		scwin.initWorker("sbxRplWkNm", "DJ_SE");
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	//상태 확인 함수 (insert, update)
+	scwin.insertToUpdate = function(state) {
+		scwin.state = state;
+		if (scwin.state == "insert") {
+			lblStatus.setLabel("근무자 관리 등록");
+			btnAdd.addClass("display-none");
+			btnDelete.addClass("display-none");
+			btnCancel.removeClass("display-none");
+		} else {
+			lblStatus.setLabel("근무자 관리 수정");
+			btnAdd.removeClass("display-none");
+			btnDelete.removeClass("display-none");
+			btnCancel.addClass("display-none");
+		}
+	}
+
+	/** 근무자 조회 submission
+		 * 
+		 * @function scwin.mk_searchWorker
+		 * @param {string} location : 지역
+		 * @returns {map} workerList : 근무자 리스트
+	*/
+	scwin.mk_searchWorker = function(location) {
+		let submissionObj = {
+				id : "searchWorker",
+				target : "data:json,workerList",
+				action : "/su/su060400?location=" + location + "&flag=su06",
+				method : "get",
+				mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+				encoding : commonSettings.DEFAULT_ENCODING,
+				mode : commonSettings.DEFAULT_OPTIONS_MODE,
+				//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+				submitDoneHandler : function(e) {
+					scwin.insertToUpdate("insert");
+					ibxWorkerNo.setValue("");
+					ibxWorkerNm.setValue("");
+					sbxWorkerLocation.setValue("DJ");
+					sbxWorkerLevel.setValue("특급");
+					ibxWorkerRole.setValue("");
+					ibxWorkerPn.setValue("");
+					ibxWorkerPart.setValue("");
+					ibxWorkerWork.setValue("");
+				},
+				submitErrorHandler : function(e) {
+					com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+				}
+			};
+			$p.createSubmission(submissionObj);
+			$p.executeSubmission("searchWorker");
+	};
+
+	//탭 이동 시
+	scwin.controlls_onchange = function(tabID, idx, userTabID) {
+		if (idx == 0) {
+			scwin.location = "DJ";
+		} else {
+			scwin.location = "SE";
+		}
+
+		scwin.mk_searchWorker(scwin.location);
+	};
+
+	//셀 선택 시
+	scwin.grdWorkerList_oncellclick = function(row, col, colId) {
+		scwin.insertToUpdate("update");
+		ibxWorkerNo.setValue(grdWorkerListDJ.getCellData(row, "f_worker_no"));
+		ibxWorkerNm.setValue(grdWorkerListDJ.getCellData(row, "f_worker_nm"));
+		sbxWorkerLocation.setValue(grdWorkerListDJ.getCellData(row, "f_worker_location"));
+		sbxWorkerLevel.setValue(grdWorkerListDJ.getCellData(row, "f_worker_level"));
+		ibxWorkerRole.setValue(grdWorkerListDJ.getCellData(row, "f_worker_role"));
+		ibxWorkerPn.setValue(grdWorkerListDJ.getCellData(row, "f_worker_pn"));
+		ibxWorkerPart.setValue(grdWorkerListDJ.getCellData(row, "f_worker_part"));
+		ibxWorkerWork.setValue(grdWorkerListDJ.getCellData(row, "f_worker_work"));
+	};
+
+	scwin.btnAdd_onclick = function(e) {
+		scwin.insertToUpdate("insert");
+		ibxWorkerNo.setValue("");
+		ibxWorkerNm.setValue("");
+		sbxWorkerLocation.setValue("DJ");
+		sbxWorkerLevel.setValue("특급");
+		ibxWorkerRole.setValue("");
+		ibxWorkerPn.setValue("");
+		ibxWorkerPart.setValue("");
+		ibxWorkerWork.setValue("");
+	};
+
+	scwin.btnSave_onclick = function(e) {
+		var save = false;
+		if (scwin.state == "insert") {
+			save = confirm("근무자를 등록하시겠습니까");
+			if (save == true) {
+				workerData.set("f_worker_no", ibxWorkerNo.getValue());
+				workerData.set("f_worker_nm", ibxWorkerNm.getValue());
+				workerData.set("f_worker_location", sbxWorkerLocation.getValue());
+				workerData.set("f_worker_level", sbxWorkerLevel.getValue());
+				workerData.set("f_worker_role", ibxWorkerRole.getValue());
+				workerData.set("f_worker_pn", ibxWorkerPn.getValue());
+				workerData.set("f_worker_part", ibxWorkerPart.getValue());
+				workerData.set("f_worker_work", ibxWorkerWork.getValue());
+				$p.executeSubmission("insertWorker");
+			} else {
+				return;
+			}
+		} else {
+			save = confirm("근무자를 수정하시겠습니까");
+			if (save == true) {
+				workerData.set("f_worker_no", ibxWorkerNo.getValue());
+				workerData.set("f_worker_nm", ibxWorkerNm.getValue());
+				workerData.set("f_worker_location", sbxWorkerLocation.getValue());
+				workerData.set("f_worker_level", sbxWorkerLevel.getValue());
+				workerData.set("f_worker_role", ibxWorkerRole.getValue());
+				workerData.set("f_worker_pn", ibxWorkerPn.getValue());
+				workerData.set("f_worker_part", ibxWorkerPart.getValue());
+				workerData.set("f_worker_work", ibxWorkerWork.getValue());
+				$p.executeSubmission("updateWorker");
+			} else {
+				return;
+			}
+		}
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		ibxWorkerNo.setValue("");
+		ibxWorkerNm.setValue("");
+		sbxWorkerLocation.setValue("DJ");
+		sbxWorkerLevel.setValue("특급");
+		ibxWorkerRole.setValue("");
+		ibxWorkerPn.setValue("");
+		ibxWorkerPart.setValue("");
+		ibxWorkerWork.setValue("");
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		var del = confirm("근무자를 삭제하시겠습니까");
+		if (del == true) {
+			workerData.set("f_worker_no", ibxWorkerNo.getValue());
+			workerData.set("f_worker_nm", ibxWorkerNm.getValue());
+			workerData.set("f_worker_location", sbxWorkerLocation.getValue());
+			workerData.set("f_worker_level", sbxWorkerLevel.getValue());
+			workerData.set("f_worker_role", ibxWorkerRole.getValue());
+			workerData.set("f_worker_pn", ibxWorkerPn.getValue());
+			workerData.set("f_worker_part", ibxWorkerPart.getValue());
+			workerData.set("f_worker_work", ibxWorkerWork.getValue());
+			$p.executeSubmission("deleteWorker");
+		} else {
+			return;
+		}
+	};
+
+	scwin.insertWorker_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			scwin.insertToUpdate("insert");
+			scwin.mk_searchWorker(scwin.location);
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.validation = function() {
+		if (ibxWorkerNo.getValue() == "") {
+			alert("");
+			ibxWorkerNo.focus();
+		}
+
+		return true;
+		workerData.set("f_worker_nm", ibxWorkerNm.getValue());
+		workerData.set("f_worker_location", sbxWorkerLocation.getValue());
+		workerData.set("f_worker_level", sbxWorkerLevel.getValue());
+		workerData.set("f_worker_role", ibxWorkerRole.getValue());
+		workerData.set("f_worker_pn", ibxWorkerPn.getValue());
+		workerData.set("f_worker_part", ibxWorkerPart.getValue());
+		workerData.set("f_worker_work", ibxWorkerWork.getValue());
+	};
+
+	scwin.initWorker = function(componentId, flag) {
+		if (componentId == "sbxUsrId") {
+			$.ajax({
+				url : "/su/su-worker",
+				type : "GET",
+				data : {
+					f_worker_nm : flag
+				},
+				dataType : "json",
+				async : false,
+			}).done(function(data) {
+				if (data.suWorker != null) {
+					scwin.mk_searchWorker(scwin.location);
+				} else {
+					$p.parent().tac1.getWindow().scwin.showAlert("근무자로 등록되어있지 않습니다.");
+					$w.closePopup();
+				}
+			});
+		} else if (componentId == "sbxRplWkNm") {
+			scwin.$w.getComponentById(componentId).addItem("", "없음");
+			scwin.$w.getComponentById(componentId).setSelectedIndex(0);
+			$.ajax({
+				url : "/su/su-workerList",
+				type : "GET",
+				data : {
+					flag : flag
+				},
+				dataType : "json",
+				async : false,
+			}).done(function(data) {
+				for (var i in data.suWorker) {
+					scwin.$w.getComponentById(componentId).addItem(data.suWorker[i].f_worker_no,
+						data.suWorker[i].f_worker_nm);
+				}
+			});
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span id="lblStatus" label="근무자 관리 등록"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group id="content-box">
+				<w2:tabControl id="controlls" class="width-48" useTabKeyOnly="true" useMoveNextTabFocus="false" useConfirmMessage="false"
+					confirmTrueAction="exist" confirmFalseAction="new" alwaysDraw="false" ev:onchange="scwin.controlls_onchange">
+					<w2:tabs id="tabs1" style="width:100px;" disabled="false" label="근무자"></w2:tabs>
+					<w2:tabs id="tabs2" style="width:100px;" disabled="false" label="대체 근무자"></w2:tabs>
+					<w2:content id="content1" class="float-l width-100" style="height:650px" alwaysDraw="false">
+						<w2:gridView id="grdWorkerListDJ" class="width-100 height-100" dataList="data:workerList" readOnly="true" autoFit="allColumn"
+							ev:oncellclick="scwin.grdWorkerList_oncellclick">
+							<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+							<w2:header id="header1">
+								<w2:row id="row1">
+									<w2:column id="h_worker_no" value="사번" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="h_worker_nm" value="성명" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="h_worker_location" value="지역" width="1" inputType="text" hidden="true">
+									</w2:column>
+									<w2:column id="h_worker_level" value="기술등급" width="1" inputType="text" hidden="true">
+									</w2:column>
+									<w2:column id="h_worker_role" value="역할" width="1" inputType="text" hidden="true">
+									</w2:column>
+									<w2:column id="h_worker_pn" value="전화번호" width="1" inputType="text" hidden="true">
+									</w2:column>
+									<w2:column id="h_worker_part" value="담당분야" width="1" inputType="text" hidden="true">
+									</w2:column>
+									<w2:column id="h_worker_work" value="업무" width="1" inputType="text" hidden="true">
+									</w2:column>
+								</w2:row>
+							</w2:header>
+							<w2:gBody id="gBody1">
+								<w2:row id="row2">
+									<w2:column id="f_worker_no" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_nm" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_location" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_level" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_role" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_pn" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_part" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_work" width="1" inputType="text">
+									</w2:column>
+								</w2:row>
+							</w2:gBody>
+						</w2:gridView>
+					</w2:content>
+					<w2:content id="content2" class="float-l width-100" alwaysDraw="false" style="height:650px;">
+						<w2:gridView id="grdWorkerListSE" class="width-100 height-100" dataList="data:workerList" readOnly="true" autoFit="allColumn"
+							ev:oncellclick="scwin.grdWorkerList_oncellclick">
+							<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+							<w2:header id="header1">
+								<w2:row id="row1">
+									<w2:column id="h_worker_no" value="사번" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="h_worker_nm" value="성명" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="h_worker_location" value="지역" width="1" inputType="text" hidden="true">
+									</w2:column>
+									<w2:column id="h_worker_level" value="기술등급" width="1" inputType="text" hidden="true">
+									</w2:column>
+									<w2:column id="h_worker_role" value="역할" width="1" inputType="text" hidden="true">
+									</w2:column>
+									<w2:column id="h_worker_pn" value="전화번호" width="1" inputType="text" hidden="true">
+									</w2:column>
+									<w2:column id="h_worker_part" value="담당분야" width="1" inputType="text" hidden="true">
+									</w2:column>
+									<w2:column id="h_worker_work" value="업무" width="1" inputType="text" hidden="true">
+									</w2:column>
+								</w2:row>
+							</w2:header>
+							<w2:gBody id="gBody1">
+								<w2:row id="row2">
+									<w2:column id="f_worker_no" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_nm" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_location" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_level" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_role" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_pn" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_part" width="1" inputType="text">
+									</w2:column>
+									<w2:column id="f_worker_work" width="1" inputType="text">
+									</w2:column>
+								</w2:row>
+							</w2:gBody>
+						</w2:gridView>
+					</w2:content>
+				</w2:tabControl>
+				<xf:group class="float-r width-48 height-100" style="height:650px;">
+					<xf:group class="w2tb tbl" tagname="table">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="caption"></xf:group>
+						<xf:group tagname="colgroup">
+							<xf:group tagname="col" style="width:35.00%;"></xf:group>
+							<xf:group tagname="col" style="width:65.00%;"></xf:group>
+						</xf:group>
+						<xf:group tagname="tr" class="h45p">
+							<xf:group class="w2tb_th" tagname="th">
+								사번
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>1</w2:rowspan>
+								</w2:attributes>
+								<xf:input id="ibxWorkerNo" class="width-100" adjustMaxLength="false" readOnly="true">
+								</xf:input>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr" class="h45p">
+							<xf:group class="w2tb_th" tagname="th">
+								성명
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>1</w2:rowspan>
+								</w2:attributes>
+								<xf:input id="ibxWorkerNm" class="width-100" adjustMaxLength="false">
+								</xf:input>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr" class="h45p">
+							<xf:group class="w2tb_th" tagname="th">
+								근무지
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes></w2:attributes>
+								<xf:select1 id="sbxWorkerLocation" class="sbx width-100" visibleRowNum="25">
+									<xf:choices>
+										<xf:item>
+											<xf:label><![CDATA[대전]]></xf:label>
+											<xf:value><![CDATA[DJ]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[서울]]></xf:label>
+											<xf:value><![CDATA[SE]]></xf:value>
+										</xf:item>
+									</xf:choices>
+								</xf:select1>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr" class="h45p">
+							<xf:group class="w2tb_th" tagname="th">
+								등급
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>1</w2:rowspan>
+								</w2:attributes>
+								<xf:select1 id="sbxWorkerLevel" class="sbx width-100" visibleRowNum="25">
+									<xf:choices>
+										<xf:item>
+											<xf:label><![CDATA[특급]]></xf:label>
+											<xf:value><![CDATA[특급]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[고급]]></xf:label>
+											<xf:value><![CDATA[고급]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[중급]]></xf:label>
+											<xf:value><![CDATA[중급]]></xf:value>
+										</xf:item>
+										<xf:item>
+											<xf:label><![CDATA[초급]]></xf:label>
+											<xf:value><![CDATA[초급]]></xf:value>
+										</xf:item>
+									</xf:choices>
+								</xf:select1>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr" class="h45p">
+							<xf:group class="w2tb_th" tagname="th">
+								역할
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes></w2:attributes>
+								<xf:input id="ibxWorkerRole" class="width-100"></xf:input>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr" class="h45p">
+							<xf:group class="w2tb_th" tagname="th">
+								전화번호
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes></w2:attributes>
+								<xf:input id="ibxWorkerPn" class="width-100" ev:onkeypress="" ev:onchange=""></xf:input>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr" class="h45p">
+							<xf:group class="w2tb_th" tagname="th">
+								담당분야
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes></w2:attributes>
+								<xf:input id="ibxWorkerPart" class="width-100"></xf:input>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr" class="h45p">
+							<xf:group class="w2tb_th" tagname="th">
+								업무
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes></w2:attributes>
+								<xf:input id="ibxWorkerWork" class="width-100"></xf:input>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="btn-wrap-bottom float-r" style="margin:25px 10px;">
+			<xf:group id="btnAdd" tagname="button" class="btn btn-border-100 display-none" ev:onclick="scwin.btnAdd_onclick">
+				<w2:span class="btn-text" label="등록"></w2:span>
+			</xf:group>
+			<xf:group id="btnSave" tagname="button" class="btn btn-border-100" ev:onclick="scwin.btnSave_onclick">
+				<w2:span class="btn-text" label="저장"></w2:span>
+			</xf:group>
+			<xf:group id="btnDelete" tagname="button" class="btn btn-border-100 display-none" ev:onclick="scwin.btnDelete_onclick">
+				<w2:span class="btn-text" label="삭제"></w2:span>
+			</xf:group>
+			<xf:group id="btnCancel" tagname="button" class="btn btn-border-100" ev:onclick="scwin.btnCancel_onclick">
+				<w2:span class="btn-text" label="초기화"></w2:span>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

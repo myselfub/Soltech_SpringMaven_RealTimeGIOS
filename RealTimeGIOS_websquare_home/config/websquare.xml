@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<websquare>
+    <default_encoding value="UTF-8" />
+    <encodig value="UTF-8" />
+    <dispatcher>
+        <post>
+            <encoding value="UTF-8"></encoding>
+        </post>
+    </dispatcher>
+    <engineType value="6" etag="support" coverage="notsupport" deprecated="NONE" />
+    <upload>
+        <support value="true" />
+        <useFileUpload value="true" />
+        <encoding value="UTF-8" />
+        <baseDir value="[UPLOAD_PATH]">
+            <subDir value="[UPLOAD_FILE_PATH]" />
+        </baseDir>
+        <firstfilePostFix value="false" />
+        <duplicatedFilePostFix value="yyyy-MM-dd(HHmmss)" />
+        <maxUploadSize value="2147483648" /> <!-- 2GB -->
+        <allowedExtension>
+            txt, xml, pdf, hwp, doc, docx, xls, xlsx, xlsm, ppt, pptx, jpg, jpeg, gif, png, bmp, mp4, tiff, ttf, shp, shx, dbf, dxf, dwg, ngi, vi, inp, 7Z, ZIP, ALZ, EGG, GUL, HWX, INI, LSB, LSM, LSX, LZH, MHT, PEG, RAR, TIF, VSD, XLT, XPS, enc, evl, kbid, rpt, inp, rtp
+        </allowedExtension>
+        <deniedExtension>
+            exe, com, html, htm, dhtml, jsp, asp, php, phtm, phar, js, sh, cgi, pl, inc
+        </deniedExtension>
+        <uploadMode value="session" />
+        <folderName value="tempupload" />
+        <removeKeyPath value="true" />
+        <fileDefiner value="egovframework.example.sample.util.FileUploadDefinerImpl" />
+        <decrypt value="" />
+        <decryptTempDir value="" />
+        <imgUpload>
+            <baseDir value="[UPLOAD_PATH]">
+                <multiSubDir value="[UPLOAD_IMAGE_PATH]" />
+            </baseDir>
+            <verifyHeader value="false" />
+            <allowedExtension value="" />
+            <deniedExtension value="" />
+            <imageDefiner value="" />
+        </imgUpload>
+    </upload>
+    <excel>
+        <upload>
+            <maxRowCount value="20000" />
+            <maxCellCount value="100000" />
+            <loadingMode value="POI" />
+            <saxDecimal value="2" />
+            <decrypt value="kwater.gios.web.excel." tempDir="[EXCEL_TEMP_PATH]" />
+            <dataConvertor value="kwater.gios.web.excel." />
+            <validExtension value="false" />
+            <cellDataConvertor value="" />
+            <applyExcelFormat value="" />
+            <dataRefine value="" />
+        </upload>
+        <download>
+            <headerColor value="" />
+            <bodyColor value="" />
+            <footerColor value="" />
+            <subtotalColor value="" />
+            <maxRowCount value="20000" />
+            <allowedExtension value="xls, xlsx, xlsm" />
+            <rowAccessWindowSize value="200" />
+            <encrypt value="kwater.gios.web.excel." />
+            <tempDir value="" />
+            <dataConvertor value="kwater.gios.web.excel." />
+            <dataXMLProvider value="" />
+            <baseDir value="" />
+            <dataTypeDate value="" />
+            <keyMode value="random" preFix="SITE" />
+            <userAgent value="" />
+            <definer value="" />
+        </download>
+    </excel>
+    <csv>
+        <encoding value="UTF-8" />
+        <useBOM value="true" />
+        <opencsv value="false" />
+        <upload>
+            <maxUploadSize value="1073741824" /> <!-- 1GB -->
+            <decrypt value="kwater.gios.web.csv." tempDir="[CSV_TEMP_PATH]" />
+            <checkEncode value="false" />
+        </upload>
+        <download>
+            <keyMode value="random" preFix="SITE" />
+            <userAgent value="" />
+            <dataConvertor value="" />
+            <encrypt value="kwater.gios.web.csv." />
+            <definer value="" />
+        </download>
+    </csv>
+
+    <!--
+	<licenseInfoView>
+		<allowedIP value="[ALLOWED_IP]" />
+	</licenseInfoView>
+	-->
+    <i18n>
+        <baseDir value="/lang/" />
+        <defaultLocale value="ko">
+            <domain name="localhost" locale="kr" />
+            <domain name="[SERVICE_DOMAIN_ALIAS]" locale="kr" />
+            <domain name="[SERVICE_DOMAIN]" locale="kr" />
+        </defaultLocale>
+        <localeParam value="" />
+        <storageType value="0" />
+        <baseDir value="" />
+        <baseUrl value="" />
+        <cache value="false" />
+        <keystorePath value="" />
+        <keystoreType value="" />
+        <keystoreaPass value="" />
+        <xmlInfo storageType="" baseDir="" excludeList="" cache="false" autoReload="true">
+            <web2fileCacheImpl value="kwater.gios.web.util.DefaultWeb2FileCacheImpl" />
+        </xmlInfo>
+        <messageInfo storageType="" baseDir="">
+            <messageImpl value="kwater.gios.web.util.DefaultMessageImpl" />
+        </messageInfo>
+    </i18n>
+
+    <adapter>
+        <request>
+            <convertType server="map" client="json" />
+            <chartset value="UTF-8" />
+        </request>
+        <response>
+            <immediateToStream value="true" />
+            <convertType server="map" client="json" />
+            <chartset value="UTF-8" />
+            <qutation value="true" />
+        </response>
+        <xml>
+            <valueNode use="false" />
+        </xml>
+        <extends>
+            <autoConvertServerType value="true">
+                <uri-pattern>
+                    <bean value="bean" />
+                    <map value="map" />
+                </uri-pattern>
+            </autoConvertServerType>
+        </extends>
+    </adapter>
+    <log>
+        <target console="true" description="basic log" dir="[LOG_INFO_PATH]" filename="info" level="INFO" lineNumber="true" name="info" retentionPeriod="10" thread="true" />
+        <target console="true" description="error log" dir="[LOG_EXCEPTION_PATH]" filename="exception" level="INFO" lineNumber="true" name="exception" retentionPeriod="10" thread="true" />
+    </log>
+
+</websquare>

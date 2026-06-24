@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/sy/sy.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="search" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="searchFrom" name="시작날짜" dataType="text"></w2:key>
+						<w2:key id="searchTo" name="끝날짜" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="logList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="num" name="게시물번호" dataType="text"></w2:column>
+						<w2:column id="ins_date" name="발생일자" dataType="text"></w2:column>
+						<w2:column id="user_id" name="사용자 ID" dataType="text"></w2:column>
+						<w2:column id="login_ip" name="사용자 IP" dataType="text"></w2:column>
+						<w2:column id="browser" name="접속 브라우저" dataType="text"></w2:column>
+						<w2:column id="device" name="접속기기" dataType="text"></w2:column>
+						<w2:column id="uri" name="조회 페이지" dataType="text"></w2:column>
+						<w2:column id="method_name" name="메소드명" dataType="text"></w2:column>
+						<w2:column id="req_data" name="데이터" dataType="text"></w2:column>
+						<w2:column id="console_log" name="로그" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="paging" baseNode="map">
+					<w2:columnInfo>
+						<w2:column id="pageNo" name="페이지번호" dataType="text"></w2:column>
+						<w2:column id="totalCount" name="총게시물개수" dataType="text"></w2:column>
+						<w2:column id="pagePerPage" name="페이지항목수" dataType="text"></w2:column>
+						<w2:column id="rowPerPage" name="표시게시물수" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="logListAll" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="e_num" name="게시물번호" dataType="text"></w2:column>
+						<w2:column id="e_ins_date" name="발생일자" dataType="text"></w2:column>
+						<w2:column id="e_user_id" name="사용자 ID" dataType="text"></w2:column>
+						<w2:column id="e_login_ip" name="사용자 IP" dataType="text"></w2:column>
+						<w2:column id="e_browser" name="접속 브라우저" dataType="text"></w2:column>
+						<w2:column id="e_device" name="접속기기" dataType="text"></w2:column>
+						<w2:column id="e_uri" name="조회 페이지" dataType="text"></w2:column>
+						<w2:column id="e_method_name" name="메소드명" dataType="text"></w2:column>
+						<w2:column id="e_req_data" name="데이터" dataType="text"></w2:column>
+						<w2:column id="e_console_log" name="로그" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.searchFromVal = "";
+	scwin.searchToVal = "";
+	scwin.searchIdVal = "";
+	scwin.excelBool = false;
+
+	scwin.onpageload = function() {
+		var initDate = icaSearchFrom.getValue();
+		icaSearchFrom.setValue(initDate.substr(0, initDate.length - 2) + "00");
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_resLogList = function(searchFrom, searchTo, searchId, pageNo) {
+		var submissionObj = {
+			id : "resLogList",
+			target : "data:json,logList",
+			action : "/sy/sy030000?searchFrom=" + searchFrom
+				+ "&searchTo=" + searchTo + "&searchId=" + searchId + "&pageNo=" + pageNo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.excelBool = true;
+				var list = logList.getAllJSON();
+				scwin.addTableRow(list);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_resLogListAll = function(searchFrom, searchTo, searchId) {
+		var submissionObj = {
+			id : "resLogListAll",
+			target : "data:json,logListAll",
+			action : "/sy/syLogExcel?searchFrom=" + searchFrom + "&searchTo=" + searchTo + "&searchId=" + searchId,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : "엑셀 다운로드 중",
+			submitDoneHandler : function(e) {
+				var excelOptions = {};
+				excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_사이트로그.xls";
+				grdLogListAll.advancedExcelDownload(excelOptions);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_resCount = function(searchFrom, searchTo, searchId) {
+		var submissionObj = {
+			id : "resCount",
+			target : "data:json,paging",
+			action : "/sy/syCount?searchFrom=" + searchFrom + "&searchTo=" + searchTo + "&searchId=" + searchId,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var count = paging.getAllJSON();
+				pgLogTable.setCount(count[0].totalCount / count[0].rowPerPage + 1);
+				var pageNo = pgLogTable.getSelectedIndex();
+				scwin.mk_resLogList(searchFrom, searchTo, searchId, pageNo);
+				$p.executeSubmission("resLogList");
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.addTableRow = function(list) {
+		scwin.deleteTableRow();
+		var rowTable = document.getElementById($p.getFrameId() + "_logTable");
+
+		for (i = 0; i < list.length; i++) {
+			var row = rowTable.insertRow(rowTable.rows.length); // 하단에 추가
+			row.classList.add("log-table");
+
+/*	테이블 클릭시 내용 전체보기
+			row.onclick = function(e) {
+				rows = $(this);
+				e.currentTarget.classList.toggle("log-table-tr");
+			};
+*/
+			var cell0 = row.insertCell(0);
+			var cell1 = row.insertCell(1);
+			var cell2 = row.insertCell(2);
+			var cell3 = row.insertCell(3);
+			var cell4 = row.insertCell(4);
+			var cell5 = row.insertCell(5);
+			var cell6 = row.insertCell(6);
+			//var cell7 = row.insertCell(7);
+
+			cell0.innerHTML = list[i].num;
+			cell1.innerHTML = list[i].ins_date;
+			cell2.innerHTML = list[i].user_id;
+			cell3.innerHTML = list[i].login_ip;
+			cell4.innerHTML = list[i].browser;
+			cell5.innerHTML = list[i].device;
+			cell6.innerHTML = list[i].uri;
+//			cell6.innerHTML = list[i].req_data;
+//			cell7.innerHTML = list[i].console_log;
+		}
+	};
+
+	scwin.deleteTableRow = function() {
+		var rowTable = document.getElementById($p.getFrameId() + "_logTable");
+		for (var i = rowTable.rows.length; i > 1; i--) {
+			//rowTable.deleteRow(0); //상단부터 삭제
+			rowTable.deleteRow(rowTable.rows.length - 1); // 하단부터 삭제
+		}
+	};
+
+	scwin.resLogList_submitdone = function(e) {
+		var list = logList.getAllJSON();
+		scwin.deleteTableRow();
+		scwin.addTableRow(list);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.searchFromVal = icaSearchFrom.getValue();
+		scwin.searchToVal = icaSearchTo.getValue();
+		scwin.searchIdVal = tbxUserId.getValue();
+		scwin.mk_resCount(scwin.searchFromVal, scwin.searchToVal, scwin.searchIdVal);
+		$p.executeSubmission("resCount");
+	};
+
+	scwin.pgLogTable_onchange = function(current, before) {
+		var pageNo = pgLogTable.getSelectedIndex();
+		scwin.mk_resLogList(scwin.searchFromVal, scwin.searchToVal, scwin.searchIdVal, pageNo);
+		$p.executeSubmission("resLogList");
+	};
+
+	scwin.btnExcel_onclick = function(e) {
+		if (scwin.excelBool == true) {
+			scwin.mk_resLogListAll(scwin.searchFromVal, scwin.searchToVal, scwin.searchIdVal);
+			$p.executeSubmission("resLogListAll");
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="조회일"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="icaSearchFrom" class="ica" calendarValueType="yearMonthDateHour" focusOnDateSelect="false"
+							footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" ref="data:search.searchFrom">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar id="icaSearchTo" class="ica" calendarValueType="yearMonthDateHour" focusOnDateSelect="false"
+							footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" ref="data:search.searchTo">
+						</w2:inputCalendar>
+					<xf:group tagname="dt">
+						<w2:span label="사용자 ID"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="tbxUserId" class="w180p margin-l-10p"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group class="btn btn-excel-on" ev:onclick="scwin.btnExcel_onclick" id="btnExcel" tagname="button">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group id="logTable" class="w2tb tbl log-table" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col"></xf:group>
+						<xf:group tagname="col"></xf:group>
+						<xf:group tagname="col"></xf:group>
+						<xf:group tagname="col"></xf:group>
+						<xf:group tagname="col"></xf:group>
+						<xf:group tagname="col"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th grid-top-style" tagname="th" style="width:60px">
+							NO
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th grid-top-style" tagname="th" style="width:250px">
+							발생일자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th grid-top-style" tagname="th" style="width:180px">사용자&amp;nbsp;ID</xf:group>
+						<xf:group class="w2tb_th grid-top-style" tagname="th" style="width:180px">
+							접속&amp;nbsp;IP
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th grid-top-style" tagname="th" style="width:200px">
+							브라우저
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th grid-top-style" tagname="th" style="width:150px">
+							접속장치
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th grid-top-style" tagname="th">
+							조회 페이지
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<w2:pageList id="pgLogTable" pageSize="10" displayButtonType="display" displayFormat="#" renderType="list"
+					ev:onchange="scwin.pgLogTable_onchange" displaySearchbox="true" style="bottom:0px">
+				</w2:pageList>
+			</xf:group>
+			<w2:gridView id="grdLogListAll" class="width-100" readOnly="true" autoFit="allColumn" baseNode="vector" dataList="data:logListAll"
+				evenRowBackgroundColor="#F8F8F8" fixedColumnWithHidden="true" ref="data:userList" repeatNode="data/INFO" rowMouseOverColor="#FAFCFF"
+				useShiftKey="true">
+				<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header>
+					<w2:row>
+						<w2:column id="h_0" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" value="NO" width="100">
+						</w2:column>
+						<w2:column id="h_1" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" value="발생일자" width="100">
+						</w2:column>
+						<w2:column id="h_2" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" value="사용자 ID" width="100">
+						</w2:column>
+						<w2:column id="h_3" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" value="접속 IP" width="100">
+						</w2:column>
+						<w2:column id="h_4" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" value="브라우저" width="100">
+						</w2:column>
+						<w2:column id="h_5" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" value="접속장치" width="100">
+						</w2:column>
+						<w2:column id="h_6" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" value="조회 페이지" width="100">
+						</w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody>
+					<w2:row>
+						<w2:column id="e_num" blockSelect="false" displayMode="label" headers="h_0" inputType="text" removeBorderStyle="false"
+							width="100">
+						</w2:column>
+						<w2:column id="e_ins_date" blockSelect="false" displayMode="label" headers="h_1" inputType="text" removeBorderStyle="false"
+							width="100">
+						</w2:column>
+						<w2:column id="e_user_id" blockSelect="false" displayMode="label" headers="h_2" inputType="text" removeBorderStyle="false"
+							width="100">
+						</w2:column>
+						<w2:column id="e_login_ip" blockSelect="false" displayMode="label" headers="h_3" inputType="text" removeBorderStyle="false"
+							width="100">
+						</w2:column>
+						<w2:column id="e_browser" blockSelect="false" displayMode="label" headers="h_4" inputType="text" removeBorderStyle="false"
+							width="100">
+						</w2:column>
+						<w2:column id="e_device" blockSelect="false" displayMode="label" headers="h_5" inputType="text" removeBorderStyle="false"
+							width="100">
+						</w2:column>
+						<w2:column id="e_uri" blockSelect="false" displayMode="label" headers="h_6" inputType="text" removeBorderStyle="false"
+							width="100">
+						</w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+		</xf:group>
+	</body>
+</html>

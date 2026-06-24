@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr00.mapper.Gr00Mapper">
+
+	<select id="selectGr00PlantCodeList" parameterType="gr00DTO" resultType="gr00DTO">
+		SELECT
+			DISTINCT inst_cd	AS plant_code_char,
+			inst_nm 			AS plant_name,
+			sort_key 			AS srt_no,
+			menu_id				AS menu_id
+		FROM
+			RGIOS.t_gios_instance
+		WHERE
+			del_yn = 'N'
+			AND menu_id = #{menuId}
+		ORDER BY
+			srt_no
+	</select>
+	
+	<select id="selectGr00GbnCodeList" parameterType="gr00DTO" resultType="gr00DTO">
+		SELECT
+			DISTINCT gbn_code,
+			big_gbn
+		FROM (
+			SELECT
+				inst_gb 	AS gbn_code,
+				big_gbn 	AS big_gbn,
+				sort_key	AS srt_no
+			FROM
+				RGIOS.t_gios_instance
+			WHERE
+				del_yn = 'N'
+				AND menu_id = #{menuId}
+			ORDER BY
+				srt_no
+			)
+		ORDER BY 1
+	</select>
+	
+	<select id="selectGr00GbnCodeDetailCode" parameterType="gr00DTO" resultType="gr00DTO">
+		SELECT
+			DISTINCT inst_cd 	AS plant_code_char,
+			inst_nm				AS plant_name,
+			sort_key			AS srt_no
+		FROM
+			RGIOS.t_gios_instance
+		WHERE
+			del_yn			= 'N'
+			AND menu_id		= #{menuId}
+			AND inst_gb		= #{instGbn}
+		ORDER BY
+			srt_no
+	</select>
+	
+	<select id="selectGr00SiteGbn" parameterType="gr00DTO" resultType="gr00DTO">
+		SELECT
+			DISTINCT f_site_gubun	AS f_site_gbn,
+			f_site_gubun_nm			AS f_site_gbn_name
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		WHERE
+			1=1
+			<if test="del_yn == 1">
+			AND f_delyn = 'N'
+			</if>
+			<if test="del_yn == 2 or del_yn == 3">
+			AND f_site_gubun IN (
+				SELECT
+					f_site_gubun
+				FROM
+				<if test="del_yn == 2">
+					RGIOS.t_gios_yeabi
+				</if>
+				<if test="del_yn == 3">
+					<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+				</if>
+				WHERE
+					f_delyn = 'N'
+				GROUP BY
+					f_site_gubun
+			)
+		GROUP BY
+			f_site_gubun,
+			f_site_gubun_nm
+			</if>
+		ORDER BY
+			f_site_gubun_nm ASC
+	</select>
+	
+	<select id="selectGr00ChangedAreaCode" parameterType="gr00DTO" resultType="gr00DTO">
+		SELECT
+			DISTINCT f_site_area,
+			f_site_area_nm AS f_site_area_name
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		WHERE
+			1 = 1
+		<if test="del_yn == 1">
+			AND f_delyn 		= 'N'
+			<if test="f_site_gbn != null and f_site_gbn != ''">
+			AND f_site_gubun 	= #{f_site_gbn}
+			</if>
+		ORDER BY
+			f_site_area ASC
+		</if>
+		<if test="del_yn == 2 or del_yn == 3">
+			AND f_site_area IN (
+				SELECT
+					f_site_area
+				FROM
+				<if test="del_yn == 2">
+					RGIOS.t_gios_yeabi
+				</if>
+				<if test="del_yn == 3">
+					<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+				</if>
+				WHERE
+					f_delyn 		= 'N'
+					<if test="f_site_gbn != null and f_site_area != ''">
+					AND f_site_gubun 	= #{f_site_gbn}
+					</if>
+				GROUP BY
+					f_site_area
+			)
+		GROUP BY
+			f_site_area,
+			f_site_area_nm
+		ORDER BY
+			f_site_area ASC
+		</if>
+	</select>
+	
+	<select id="selectGr00ChangedPwPltCode" parameterType="gr00DTO" resultType="gr00DTO">
+		SELECT
+			DISTINCT f_site_power_plant AS f_site_plant,
+			f_site_power_plant_nm		AS f_site_plant_name
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		WHERE
+			1 = 1
+		<if test="del_yn == 1">
+			AND f_delyn 		= 'N'
+			<if test="f_site_gbn != null and f_site_gbn != ''">
+			AND f_site_gubun 	= #{f_site_gbn}
+			</if>
+			<if test="f_site_area != null and f_site_area != ''">
+			AND f_site_area 	= #{f_site_area}
+			</if>
+		ORDER BY
+			f_site_power_plant_nm ASC
+		</if>
+		<if test="del_yn == 2 or del_yn == 3">
+			AND f_site_power_plant IN (
+				SELECT
+					f_site_power_plant
+				FROM
+					<if test="del_yn == 2">
+					RGIOS.t_gios_yeabi
+					</if>
+					<if test="del_yn == 3">
+					<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+					</if>
+				WHERE
+					f_delyn 		= 'N'
+				<if test="f_site_gbn != null and f_site_gbn != ''">
+					AND f_site_gubun 	= #{f_site_gbn}
+				</if>
+				<if test="f_site_area != null and f_site_area != ''">
+					AND f_site_area = #{f_site_area}
+				</if>
+				GROUP BY
+					f_site_power_plant
+			)
+		GROUP BY
+			f_site_power_plant,
+			f_site_power_plant_nm
+		ORDER BY
+			f_site_power_plant ASC
+		</if>
+	</select>
+	
+	<select id="selectGr00ChangedMjCatCode" parameterType="gr00DTO" resultType="gr00DTO">
+		SELECT
+			DISTINCT f_equip_major_category		AS f_equip_major_category,
+			f_equip_major_category_nm 			AS f_equip_major_category_name
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		WHERE
+			1=1
+		<if test="del_yn == 1">
+			AND f_delyn 		= 'N'
+			<if test="f_site_gbn != null and f_site_gbn != ''">
+			AND f_site_gubun 		= #{f_site_gbn}
+			</if>
+			<if test="f_site_area != null and f_site_area != ''">
+			AND f_site_area 		= #{f_site_area}
+			</if>
+			<if test="f_site_plant != null and f_site_plant != ''">
+			AND f_site_power_plant 	= #{f_site_plant}
+			</if>
+		ORDER BY
+			f_equip_major_category_nm ASC
+		</if>
+		<if test="del_yn == 2 or del_yn ==3">
+			AND f_equip_major_category IN (
+				SELECT
+					f_equip_major_category
+				FROM
+				<if test="del_yn == 2">
+					RGIOS.t_gios_yeabi
+				</if>
+				<if test="del_yn == 3">
+					<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+				</if>
+				WHERE
+					f_delyn 			= 'N'
+				<if test="f_site_gbn != null and f_site_gbn != ''">
+					AND f_site_gubun 		= #{f_site_gbn}
+				</if>
+				<if test="f_site_area != null and f_site_area != ''">
+					AND f_site_area 		= #{f_site_area}
+				</if>
+				<if test="f_site_plant != null and f_site_plant != ''">
+					AND f_site_power_plant 	= #{f_site_plant}
+				</if>
+				GROUP BY
+					f_equip_major_category
+			)
+		GROUP BY
+			f_equip_major_category,
+			f_equip_major_category_nm
+		ORDER BY
+			f_equip_major_category ASC
+		</if>
+	</select>
+	
+	<select id="selectGr00ChangedSbCatCode" parameterType="gr00DTO" resultType="gr00DTO">
+		SELECT
+			DISTINCT f_equip_sub_category,
+			f_equip_sub_category_nm	AS f_equip_sub_category_name
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		WHERE
+			1 = 1
+		<if test="del_yn == 1">
+			AND f_delyn 					= 'N'
+			<if test="f_site_gbn != null and f_site_gbn != ''">
+			AND f_site_gubun				= #{f_site_gbn}
+			</if>
+			<if test="f_site_area != null and f_site_area != ''">
+			AND f_site_area 				= #{f_site_area}
+			</if>
+			<if test="f_site_plant != null and f_site_plant != ''">
+			AND f_site_power_plant 			= #{f_site_plant}
+			</if>
+			<if test="f_equip_major_category != null and f_equip_major_category != ''">
+			AND f_equip_major_category 		= #{f_equip_major_category}
+			</if>
+		ORDER BY
+			f_equip_sub_category_nm ASC
+		</if>
+		<if test="del_yn == 2 or del_yn == 3">
+			AND f_equip_sub_category IN (
+				SELECT
+					f_equip_sub_category
+				FROM
+				<if test="del_yn == 2">
+					RGIOS.t_gios_yeabi
+				</if>
+				<if test="del_yn == 3">
+					<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+				</if>
+				WHERE
+					f_delyn = 'N'
+				<if test="f_site_gbn != null and f_site_gbn != ''">
+					AND f_site_gubun 				= #{f_site_gbn}
+				</if>
+				<if test="f_site_area != null and f_site_area != ''">
+					AND f_site_area 				= #{f_site_area}
+				</if>
+				<if test="f_site_plant != null and f_site_plant != ''">
+					AND f_site_power_plant 			= #{f_site_plant}
+				</if>
+				<if test="f_equip_major_category != null and f_equip_major_category != ''">
+					AND f_equip_major_category 	= #{f_equip_major_category}
+				</if>
+				GROUP BY
+					f_equip_sub_category
+			)
+		GROUP BY
+			f_equip_sub_category,
+			f_equip_sub_category_nm
+		ORDER BY
+			f_equip_sub_category ASC
+		</if>
+	</select>
+	
+	<select id="selectGr00ChangedHostCode" parameterType="gr00DTO" resultType="gr00DTO">
+		SELECT
+			DISTINCT f_equip_host
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		WHERE
+			1 = 1
+		<if test="del_yn == 1">
+			AND f_delyn 					= 'N'
+			<if test="f_site_gbn != null and f_site_gbn != ''">
+			AND f_site_gubun 				= #{f_site_gbn}
+			</if>
+			<if test="f_site_area != null and f_site_area != ''">
+			AND f_site_area 				= #{f_site_area}
+			</if>
+			<if test="f_site_plant != null and f_site_plant != ''">
+			AND f_site_power_plant 			= #{f_site_plant}
+			</if>
+			<if test="f_equip_major_category != null and f_equip_major_category != ''">
+			AND f_equip_major_category 		= #{f_equip_major_category}
+			</if>
+			<if test="f_equip_sub_category != null and f_equip_sub_category != ''">
+			AND f_equip_sub_category 		= #{f_equip_sub_category}
+			</if>
+		ORDER BY
+			f_equip_host ASC
+		</if>
+		<if test="del_yn == 2 or del_yn == 3">
+			AND f_equip_host IN (
+				SELECT
+					f_equip_host
+				FROM
+				<if test="del_yn == 2">
+					RGIOS.t_gios_yeabi
+				</if>
+				<if test="del_yn == 3">
+					<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+				</if>
+				WHERE
+					f_delyn = 'N'
+					<if test="f_site_gbn != null and f_site_gbn != ''">
+					AND f_site_gubun 				= #{f_site_gbn}
+					</if>
+					<if test="f_site_area != null and f_site_area != ''">
+					AND f_site_area 				= #{f_site_area}
+					</if>
+					<if test="f_site_plant != null and f_site_plant != ''">
+					AND f_site_power_plant 			= #{f_site_plant}
+					</if>
+					<if test="f_equip_major_category != null and f_equip_major_category != ''">
+					AND f_equip_major_category 		= #{f_equip_major_category}
+					</if>
+					<if test="f_equip_sub_category != null and f_equip_sub_category != ''">
+					AND f_equip_sub_category 		= #{f_equip_sub_category}
+					</if>
+				GROUP BY
+					f_equip_host
+			)
+		GROUP BY
+			f_equip_host
+		ORDER BY
+			f_equip_host ASC
+		</if>
+	</select>
+
+</mapper>

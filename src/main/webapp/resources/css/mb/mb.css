@@ -1,0 +1,481 @@
+@CHARSET "UTF-8";
+
+:root {
+	--default-font-size: 1.7rem;
+	--medium-font-size: 1.5rem;
+	--small-font-size: 1.3rem;
+	--logo-width: 11rem;
+	--default-white-color: #FEFEFE;
+	--default-black-color: #232323;
+	--top-menu-height: 5.7rem;
+	--top-menu-border-bottom-color: #4E89CB;
+	--top-menu-font-size: 3rem;
+	--sub-menu-height: 3.7rem;
+	--sub-menu-margin-bottom: 0.2rem;
+	--default-box-height: 3.4rem;
+	--default-box-width: 95%;
+	--mideum-box-width: 45%;
+	--default-btn-width: 6rem;
+	--large-btn-width: 14rem;
+	--medium-btn-width: 10rem;
+	--small-btn-width: 7rem;
+	--default-btn-height: var(--default-box-height);
+	--default-padding: 0.3rem;
+	--default-margin: 0.6rem;
+	--medium-margin: 0.8rem;
+	--small-margin: 0.5rem;
+	--login-title-font-size: 6.5rem;
+	--login-sub-title-font-size: 2.5rem;
+	--login-title-margin: 3.5vmin;
+	--login-margin: 2vmin;
+	--default-grid-font-size: 1.4rem;
+	--grd-dynamic-font: 1.5rem !important;
+}
+
+html {
+	min-width: 825px;
+	height: 100%;
+	overscroll-behavior-y: none;
+}
+
+a:active {
+	background: #999999;
+	color: var(--default-white-color);
+}
+
+/* ========== Login ========== */
+.login {
+	border-radius: 1.5rem;
+	box-shadow: 0rem 0.69rem 2.2rem 0.1rem rgb(0 0 0 / 14%);
+	width: 93%;
+	height: 73%;
+	max-height: 73%;
+	min-height: calc(123vmin);
+}
+
+.login-box-id input.ibx, .login-box-pw input.ibx, .login-box-otp input.ibx {
+	height: 10vmin;
+	background-color: #FAFAFA;
+	border: 0.1rem solid #D3D3D3;
+	font-size: 2.4rem;
+}
+
+.submit {
+	margin-top: 6vmin;
+	margin-bottom: 15vmin;
+}
+
+.btn-login-on {
+	height: 10vmin;
+	margin-top: 3vmin;
+	background: linear-gradient(0deg, #569DF6, #217BF1);
+}
+
+.btn .btn-text {
+	font-size: 1.4rem;
+}
+
+/* ========== M-Menu-Top ========== */
+.m-logo {
+	width: var(--logo-width);
+	//height: calc(var(--logo-width) / 2.87);
+	margin-top: 3%;
+	margin-left: 1.5rem;
+}
+
+.m-top-menu {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: var(--top-menu-height);
+	background: var(--default-white-color);
+	border-bottom: 1px solid var(--top-menu-border-bottom-color);
+	z-index: 99;
+}
+
+.m-top-menu-area {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	height: 100%;
+}
+
+.m-menu-top {
+	display: none;
+	text-align: center;
+	background-color: #698FD8;
+	color: var(--default-white-color);
+	max-height: 70vh;
+	overflow: scroll;
+	font-size: var(--top-menu-font-size);
+	line-height: var(--top-menu-font-size);
+	z-index: 99;
+}
+
+.m-menu-trigger {
+	position: relative;
+	width: 10%;
+	height: 98%;
+	padding: 0rem;
+	font-size: calc(var(--top-menu-font-size) + 0.9rem);
+	line-height: 90%;
+	text-align: center;
+	font-weight: bold;
+	border: 0px;
+	color: var(--top-menu-border-bottom-color);
+}
+
+.m-menu-top li {
+	border-bottom: 1px solid var(--default-white-color);
+}
+
+.m-menu-top li:last-child {
+	margin-bottom: 0.6rem;
+}
+
+.m-menu-top li a {
+	display: block;
+	font-weight: bold;
+	padding: 0.5rem;
+}
+
+div.m-sub-menu {
+	font-size: calc(var(--top-menu-font-size) - 0.9rem);
+	margin-bottom: var(--sub-menu-margin-bottom);
+	overflow: hidden;
+	box-sizing: border-box;
+	border-radius: 0rem 0rem 0.5rem 0.5rem;
+	box-shadow: 0 0.1rem 0.2rem rgb(0 0 0/ 12%), 0 0.1rem 0.2rem rgb(0 0 0/ 24%);
+}
+
+div.m-sub-menu>ul.m-menu-sub {
+	display: flex;
+	justify-content: space-around;
+	height: var(--sub-menu-height);
+}
+
+div.m-sub-menu>ul.m-menu-sub>li {
+	padding: 0.3rem;
+	width: 100%;
+	color: var(--default-black-color);
+	font-weight: bold;
+	text-align: center;
+	background: #EFEFEF;
+}
+
+div.m-sub-menu>ul.m-menu-sub>li.m-menu-sub-active {
+	color: var(--top-menu-border-bottom-color);
+}
+
+div.m-sub-menu>ul.m-menu-sub>li:not(:last-child) {
+	border-right: 1px solid var(--default-black-color);
+}
+
+div.m-sub-menu>ul.m-menu-sub>li>a {
+	display: inline-block;
+	width: 100%;
+}
+
+.m-modal-back {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 100%;
+	display: none;
+	opacity: 0.5;
+	background: #000000;
+	z-index: 98;
+}
+
+.m-container {
+	width: 100%;
+	min-height: calc(100vmax - var(--top-menu-height));
+	padding-top: var(--top-menu-height);
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+.m-container::-webkit-scrollbar {
+	display: none;
+}
+
+.content-grp {
+	width: 100%;
+	min-height: calc(100vmax - var(--sub-menu-height) - var(--sub-menu-margin-bottom));
+}
+
+.content-inner-grp {
+	width: 100%;
+	overflow: auto;
+}
+
+div.m-sub-menu>ul.m-menu-sub>li.sub-btn-on {
+	background: #4E89CB;
+	color: var(--default-white-color);
+}
+
+/* ========== SelectBox ========== */
+
+.w2selectbox_native_mobile, .w2selectbox_native_select, .w2selectbox_native select {
+	font-size: var(--default-font-size);
+	text-align: center;
+}
+
+/* ========== Calendar ========== */
+.w2calendar {
+	width: 50vmin;
+}
+
+.w2calendar_class1 {
+	height: 22rem;
+}
+
+.w2inputCalendar_divInput {
+	width: 100% !important;
+	height: 100% !important;
+	border: 1px solid var(--default-black-color);
+	border-radius: 3px;
+	background: var(--default-white-color);
+	text-align: center;
+	font-size: var(--medium-font-size);
+	color: #000000;
+	box-sizing: border-box;
+}
+
+.w2calendar_header {
+	height: 2.5rem;
+}
+
+.w2calendar_selectbox_year_native, .w2calendar_selectbox_month_native {
+	font-size: 1.25rem;
+	margin-top: 0.7rem;
+}
+
+.w2calendar_header_last_year, .w2calendar_header_last_month,
+.w2calendar_header_next_month, .w2calendar_header_next_year {
+	height: 2.5rem;
+}
+
+.w2calendar_content .w2calendar_col_day, .w2calendar_content .w2calendar_col_date,
+.w2calendar_content .w2calendar_col_date {
+	height: 2rem;
+	font-size: 1.5rem;
+}
+
+.w2calendar_footer_date_mobile,
+.w2calendar_selectbox_hour_mobile, .w2calendar_selectbox_minute_mobile,
+.w2calendar_footer_date {
+	font-size: 1.5rem;
+	height: 1.8rem;
+}
+
+.w2calendar_time_confirm, .w2calendar_time_cancel {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+.w2calendar_time_confirm:before {
+	width: 1rem;
+	height: 0.5rem;
+}
+
+.w2calendar_time_cancel:before {
+	width : 2rem;
+	height: 2rem;
+}
+
+.w2calendar_header_btn_ok {
+	left: 80%;
+	top: 3rem;
+	width: 2rem;
+	height: 1.8rem;
+	background-size: 100% 100%;
+}
+
+.w2calendar_header_btn_close {
+	left: 90%;
+	top: 3rem;
+	width: 2rem;
+	height: 1.8rem;
+	background-size: 100% 100%;
+}
+
+.w2calendar_content .w2calendar_selected:before {
+	top: 15%;
+	width: 1.8rem;
+	height: 1.8rem;
+}
+
+.w2inputCalendar_div_img button,
+.w2inputCalendar_div_img button:not(.w2inputCalendar_img_readOnly):hover {
+	background-size: 70% !important;
+}
+
+.w2calendar_go_today {
+	background-size: 90% !important;
+	width: 3rem;
+	height: 2rem;
+}
+
+/* ========== Radio ========== */
+.w2checkbox .w2checkbox_label, .w2radio .w2radio_label {
+	font-size: var(--default-font-size);
+}
+
+.w2radio_label:before {
+	left: 0.31rem;
+	top: 0.19rem;
+	width: var(--default-font-size);
+	height: var(--default-font-size);
+}
+
+input[type="radio"]:checked+.w2radio_label:after {
+	left: 0.75rem;
+	top: 0.62rem;
+	width: var(--medium-margin);
+	height: var(--medium-margin);
+}
+
+.w2checkbox .w2checkbox_item, .w2radio .w2radio_item {
+	margin-right: var(--medium-margin);
+	padding-left: calc(var(--medium-margin) * 3);
+}
+
+/* ========== CheckBox ========== */
+
+.w2checkbox .w2checkbox_item input[type="checkbox"], .w2radio .w2radio_item input[type="radio"] {
+	position: absolute;
+	left: 0;
+	width: var(--default-font-size);
+	height: var(--default-font-size);
+}
+
+input[type="checkbox"]:checked + .w2checkbox_label:after {
+	left: 0.56rem;
+	top: 0.56rem;
+	width: var(--root-font-size);
+	height: var(--small-margin);
+}
+
+/* ========== CheckComboBox ========== */
+
+.w2checkcombobox{
+	margin-top: calc(var(--small-margin) + 0.5rem) !important;
+}
+
+.w2checkcombobox .w2checkcombobox_col_label {
+	font-size: calc(var(--top-menu-font-size) - 1rem) !important;
+}
+
+/* ========== Table ========== */
+
+.w2table_ccb_col{
+	height: var(--default-box-height) !important;
+	font-size: calc(var(--top-menu-font-size) - 1rem) !important;
+}
+
+.w2table_ccb_col_label{
+	line-height: var(--default-btn-height) !important;
+}
+
+.w2table_ccb_col_checkbox{
+	width: calc(var(--default-btn-width) - 4rem) !important;
+	height: var(--default-btn-height) !important;
+}
+
+/* ========== PageList ========== */
+.w2pageList {
+	position:static;
+	width:99vw;
+	margin-left:0;
+}
+
+.w2pageList_col_prevPage a, .w2pageList_col_prevPage a img, .w2pageList_col_prev a, .w2pageList_col_prev a img,
+	.w2pageList_col_next a, .w2pageList_col_next a img, .w2pageList_col_nextPage a, .w2pageList_col_nextPage a img{
+	width: 2rem;
+	height: 2rem;
+}
+
+/* ========== MB01 ========== */
+
+.mb-chart-box-0 {
+	position: absolute;
+	background: var(--default-white-color);
+	width: calc(809px / 2 - 0.5rem * 1.5);
+	height: 21.5rem;
+	box-shadow: 0rem 0.69rem 1.5rem 0.1rem rgb(33 33 33 / 14%);
+	border-radius: 0.5rem;
+	z-index: 51;
+}
+
+.mb-chart-box-2 {
+	position: absolute;
+	background: var(--default-white-color);
+	width: calc(809px - 0.5rem * 2);
+	height: 23.5rem;
+	box-shadow: 0rem 0.69rem 1.5rem 0.1rem rgb(33 33 33 / 14%);
+	border-radius: 0.5rem;
+	z-index: 51;
+}
+
+.mb-chart-0 {
+	bottom: 3rem;
+	left: 0.5rem;
+	z-index: 51;
+	transition-duration: 0.5s;
+}
+
+.mb-chart-1 {
+	bottom: 3rem;
+	right: 0.5rem;
+	z-index: 51;
+	transition-duration: 0.5s;
+}
+
+.mb-chart-2 {
+	bottom: 27rem;
+	left: 0.5rem;
+	z-index: 51;
+	transition-duration: 0.5s;
+}
+
+.gj-report-box {
+	width: 100%;
+	height: 32px;
+	position: fixed;
+	bottom: 0px;
+	background: #A0A0A075;
+	font-size: 1.5rem;
+	font-weight: bold;
+	z-index: 60;
+}
+
+/* ========== MB02 ========== */
+
+.w2selectbox.sbx.mb02-sbx, .w2selectbox_native.sbx.mb02-sbx {
+	font-size: calc(var(--top-menu-font-size) + 0.5rem);
+	width: 70%;
+}
+
+.w2selectbox.sbx.mb02-sbx, .w2selectbox_native.sbx.mb02-sbx select {
+	border: 2px solid var(--default-black-color);
+	font-size: 2rem;
+}
+
+.w2selectbox.sbx.mb02-sbx:after,
+.w2selectbox_native.sbx.mb02-sbx:after {
+	top: 40%;
+	right: 16px;
+	width: 15px;
+	height: 15px;
+	border-top: 1px solid var(--default-black-color);
+	border-right: 1px solid var(--default-black-color);
+}
+
+.title-menu.mb02-title-menu {
+	margin: 0.7rem 0 0.7rem 0;
+	width: 100%;
+	text-align: center;
+}

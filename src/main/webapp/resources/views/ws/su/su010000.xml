@@ -1,0 +1,695 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/su/su01.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="nowTime" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="nowTime" name="현재 시간" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="alarm" baseNode="map">
+					<w2:columnInfo>
+						<w2:column id="noti_cd" name="알람코드명" dataType="text"></w2:column>
+						<w2:column id="noti_nm" name="알람기능명" dataType="text"></w2:column>
+						<w2:column id="noti_yn" name="알람기능" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap id="armData" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="st_10_yn" name="10분알람 Y/N" dataType="text"></w2:key>
+						<w2:key id="st_30_yn" name="30분알람 Y/N" dataType="text"></w2:key>
+						<w2:key id="st_al_yn" name="토글 Y/N" dataType="text"></w2:key>
+						<w2:key id="st_id" name="버튼동작 ID" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="gridData" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="dam_cd1" name="name1" dataType="text"></w2:column>
+						<w2:column id="dam_cd2" name="name2" dataType="text"></w2:column>
+						<w2:column id="dam_nm" name="name3" dataType="text"></w2:column>
+						<w2:column id="hogi_gbn" name="name4" dataType="text"></w2:column>
+						<w2:column id="sum_gen" name="name5" dataType="text"></w2:column>
+						<w2:column id="hh_01" name="name6" dataType="text"></w2:column>
+						<w2:column id="hh_02" name="name7" dataType="text"></w2:column>
+						<w2:column id="hh_03" name="name8" dataType="text"></w2:column>
+						<w2:column id="hh_04" name="name9" dataType="text"></w2:column>
+						<w2:column id="hh_05" name="name10" dataType="text"></w2:column>
+						<w2:column id="hh_06" name="name11" dataType="text"></w2:column>
+						<w2:column id="hh_07" name="name12" dataType="text"></w2:column>
+						<w2:column id="hh_08" name="name13" dataType="text"></w2:column>
+						<w2:column id="hh_09" name="name14" dataType="text"></w2:column>
+						<w2:column id="hh_10" name="name15" dataType="text"></w2:column>
+						<w2:column id="hh_11" name="name16" dataType="text"></w2:column>
+						<w2:column id="hh_12" name="name17" dataType="text"></w2:column>
+						<w2:column id="hh_13" name="name18" dataType="text"></w2:column>
+						<w2:column id="hh_14" name="name19" dataType="text"></w2:column>
+						<w2:column id="hh_15" name="name20" dataType="text"></w2:column>
+						<w2:column id="hh_16" name="name21" dataType="text"></w2:column>
+						<w2:column id="hh_17" name="name22" dataType="text"></w2:column>
+						<w2:column id="hh_18" name="name23" dataType="text"></w2:column>
+						<w2:column id="hh_19" name="name24" dataType="text"></w2:column>
+						<w2:column id="hh_20" name="name25" dataType="text"></w2:column>
+						<w2:column id="hh_21" name="name26" dataType="text"></w2:column>
+						<w2:column id="hh_22" name="name27" dataType="text"></w2:column>
+						<w2:column id="hh_23" name="name28" dataType="text"></w2:column>
+						<w2:column id="hh_24" name="name29" dataType="text"></w2:column>
+						<w2:column id="hh_sum" name="name30" dataType="text"></w2:column>
+						<w2:column id="sort_key1" name="name31" dataType="text"></w2:column>
+						<w2:column id="sort_key2" name="name32" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="histData" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="dam_cd" name="댐 코드" dataType="text"></w2:column>
+						<w2:column id="dam_nm" name="댐 이름" dataType="text"></w2:column>
+						<w2:column id="sum_gen" name="발전실적" dataType="text"></w2:column>
+						<w2:column id="sum_wp" name="발전계획" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="armSelect" ref="data:json,armData" action="/su/set-alarm" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/chartjs/chart.js"></script>
+		<script type="text/javascript" src="/resources/js/chartjs/chartjs-plugin-datalabels/chartjs-plugin-datalabels.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.chartConfig = null;
+	scwin.chart = null;
+	scwin.toggle_switch = false;
+	scwin.isActive = true;
+
+	scwin.onpageload = function() {
+		scwin.observeClassName();
+
+		var ctx1 = document.getElementById("chtSu01");
+		var chart_config = {
+			type : "bar",
+			plugins:[ChartDataLabels],
+			data : {
+				labels : [],
+				datasets : [
+					{
+						label : "계획 ",
+						data : [],
+						backgroundColor : "#EC990F",
+						borderColor : "#333333",
+						borderWidth : 1
+					},
+					{
+						label : "실적 ",
+						data : [],
+						backgroundColor : "#FFFF00",
+						borderColor : "#333333",
+						borderWidth : 1
+					}
+				]
+			},
+			options : {
+				maintainAspectRatio : false,
+				responsive: true,
+				plugins : {
+					datalabels: {
+						color:"#333333",
+					},
+					legend: {
+						position: "bottom",
+					},
+					title : {
+						display : true,
+						text : "발전계획 대비 실적"
+					}
+				},
+				scales : {
+					x : {
+						title : {
+							display : false,
+							text : "댐",
+						}
+					},
+					y : {
+						title : {
+							display : true,
+							text : "단위 : MW"
+						}
+					}
+				},
+			}
+		};
+		scwin.chartConfig = chart_config;
+		scwin.chart = new Chart(ctx1, chart_config);
+
+		scwin.getData();
+		$(function() {
+			timer = setInterval(function () {
+				if (scwin.isActive) {
+					scwin.getData();
+				}
+			}, 60000);
+		});
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					scwin.isActive = true;
+					var size = common_js.getContentAbleSize($p.getFrameId(), 1000, 5 * 2, 445);
+					grdData.setStyle("height", size.height + "px");
+				} else {
+					scwin.isActive = false;
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.togglechange = function() {
+		scwin.toggleStyle();
+		var tgVal = toggle.getValue();
+		armData.set("st_al_yn", tgVal);
+		armData.set("st_id", "ST_AL");
+		if (scwin.toggle_switch == true) {
+			$p.executeSubmission(armSelect);
+		}
+	};
+
+	scwin.arm10_onviewchange = function(info) {
+		var a10Val = arm10.getValue();
+		armData.set("st_10_yn", a10Val);
+		armData.set("st_id", "ST_10");
+		$p.executeSubmission(armSelect);
+	};
+
+	scwin.arm30_onviewchange = function(info) {
+		var a30Val = arm30.getValue();
+		armData.set("st_30_yn", a30Val);
+		armData.set("st_id", "ST_30");
+		$p.executeSubmission(armSelect);
+	};
+
+	scwin.toggleStyle = function() {
+		if (toggle.getValue() == "Y") {
+			document.querySelectorAll(".w2fliptoggle_left_label").forEach(e => {
+				e.style = null;
+			});
+			arm10.setDisabled(false);
+			arm30.setDisabled(false);
+		} else {
+			document.querySelectorAll(".w2fliptoggle_right_label").forEach(e => {
+				e.style = null;
+			});
+			arm10.setDisabled(true);
+			arm30.setDisabled(true);
+		}
+	};
+
+	scwin.mk_nowTime = function() {
+		var submissionObj = {
+			id : "getNowTime",
+			target : "data:json,nowTime",
+			action : "/su/now-time",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				document.getElementById($p.getFrameId() + "_today").innerHTML = "기준시간 : " + nowTime.get("nowTime");
+
+				if (toggle.getValue() == "Y") {
+					var now = nowTime.get("nowTime");
+					now = now.substr(0, now.indexOf("<span") - 1);
+					var nowDate = common_js.parseDate(now, "yyyy년 MM월 dd일 HH시 mm분");
+					var planDatas = gridData.getAllJSON().filter(item => item.hogi_gbn == "계 획");
+					var nowHours = nowDate.getHours() > 9 ?
+						"" + nowDate.getHours() : "0" + nowDate.getHours();
+					var nextHours = (nowDate.getHours() + 1) > 9 ?
+						"" + (nowDate.getHours() + 1) : "0" + (nowDate.getHours() + 1);
+
+					var alarmArr = [];
+					for (var item of planDatas) {
+						if (!item["hh_" + nowHours] && item["hh_" + nextHours]) {
+							alarmArr.push(item["dam_nm"]);
+						}
+					}
+					if (alarmArr && alarmArr.length) {
+						var minute = nowDate.getMinutes();
+						var isAlarm = false;
+						var msg = "${plantNames} 발전 ";
+						if (arm10.getValue() == "Y" && minute == 50) {
+							isAlarm = true;
+							msg += "10분 전입니다.";
+						} else if (arm30.getValue() == "Y" && minute == 30) {
+							isAlarm = true;
+							msg += "30분 전입니다.";
+						} else if (minute == 0) {
+							isAlarm = true;
+							msg += "시작시간 입니다.";
+						}
+						msg += "\n확인을 누르면 알림음이 종료됩니다.";
+
+						if (isAlarm) {
+							var plantNames = "";
+							for (var item of alarmArr) {
+								plantNames += item + ", ";
+							}
+							if (plantNames) {
+								plantNames = plantNames.substr(0, plantNames.length - 2);
+							}
+
+							msg = msg.replace("${plantNames}", plantNames);
+							if (!scwin.timer) {
+								if (!scwin.su01Audio) {
+									scwin.su01Audio = new Audio("./resources/sound/su01_1.mp3");
+								}
+								scwin.su01Audio.play();
+								scwin.timer = setInterval(function () {
+							if (!scwin.su01Audio) {
+								scwin.su01Audio = new Audio("./resources/sound/su01_1.mp3");
+							}
+							scwin.su01Audio.play();
+								}, 5000);
+								com.win.alert(msg, function() {
+									clearInterval(scwin.timer);
+									scwin.timer = null;
+								});
+							}
+						}
+					}
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		}
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_arm = function() {
+		var submissionObj = {
+			id : "getArm",
+			target : "data:json,alarm",
+			action : "/su/get-alarm",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var arm = alarm.getAllJSON();
+				var len = arm.length;
+				if (len > 0) {
+					for (var i = 0; i < len; i++) {
+						if (arm[i].noti_cd == "ST_10") {
+							var yn = arm[i].noti_yn;
+							arm10.setValue(yn);
+						} else if (arm[i].noti_cd == "ST_30") {
+							var yn = arm[i].noti_yn;
+							arm30.setValue(yn);
+						} else if (arm[i].noti_cd == "ST_AL") {
+							var yn = arm[i].noti_yn;
+							toggle.setValue(yn);
+							scwin.toggleStyle();
+						}
+					}
+				} else {
+					arm10.setValue("N");
+					arm30.setValue("N");
+					toggle.setValue("N");
+					scwin.toggleStyle();
+				}
+				scwin.toggle_switch = true;
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		}
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_getGrid = function() {
+		var submissionObj = {
+			id : "getGrid",
+			target : "data:json,gridData",
+			action : "/su/get-grid-data",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.mk_nowTime();
+				$p.executeSubmission(getNowTime);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		}
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_getHist = function() {
+		var submissionObj = {
+			id : "getHist",
+			target : "data:json,histData",
+			action : "/su/get-hist-data",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var histNmList = histData.getAllJSON().map(item => item["dam_nm"]);
+				scwin.chartConfig.data.labels = scwin.chartConfig.data.labels.concat(histNmList);
+				var histWpList = histData.getAllJSON().map(item => item["sum_wp"]);
+				var histGenList = histData.getAllJSON().map(item => item["sum_gen"]);
+				scwin.chartConfig.data.datasets[0].data = scwin.chartConfig.data.datasets[0].data.concat(histWpList);
+				scwin.chartConfig.data.datasets[1].data = scwin.chartConfig.data.datasets[1].data.concat(histGenList);
+				scwin.chart.update();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+				scwin.chartConfig.data.labels = [];
+				scwin.chartConfig.data.datasets[0].data = [];
+				scwin.chartConfig.data.datasets[1].data = [];
+			}
+		}
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.getData = function() {
+		scwin.mk_arm();
+		$p.executeSubmission(getArm);
+
+		scwin.mk_getGrid();
+		$p.executeSubmission(getGrid);
+
+		scwin.mk_getHist();
+		$p.executeSubmission(getHist);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+//		mf_mf_tac1_contents_SU010000_body.setSrc("/resources/views/ws/su/su010100.xml");
+		scwin.fn_addTabContent("GI010400", "발전계획 및 실적(9개 댐)", "3lvl 운영자료 - 공통 - 발전계획 및 실적(9개 댐)",
+			"/gi/gi010400", "gi/gi000000.xml", "");
+	};
+
+	//add tab
+	scwin.fn_addTabContent = function(menu_id, menu_name, menu_desc, url, view_name, isWframe) {
+		var tmpTabIdx = mf_tac1.getTabIndex(menu_id),
+			maxTabCount = 10,
+			curTabCount = mf_tac1.getTabCount(),
+			i,
+			tabOptions,
+			contentsOptions;
+		var rowJSON = {
+			"url" : url,
+			"menu_id" : menu_id,
+			"menu_name" : menu_name,
+			"menu_desc" : menu_desc
+		}
+
+		if (curTabCount === maxTabCount) {
+			if (tmpTabIdx !== null) {
+				mf_tac1.setSelectedTabIndex(tmpTabIdx);
+			} else {
+				if (confirmFlag) {
+					if (confirm("권장 창의 개수는 " + maxTabCount + "개까지 입니다."
+						+ "\n첫번째 창을 닫고 다시 여시겠습니까?")) {
+						mf_tac1.deleteTab(1);
+						confirmFlag = false;
+					} else {
+						return;
+					}
+				} else {
+					mf_tac1.deleteTab(1);
+				}
+			}
+		}
+
+		tabOptions = {
+			label : menu_name.replace(/(\s*)/g, "") + "("
+				+ menu_desc.split("-")[0].substring(menu_desc.indexOf("lvl") + "lvl".length).trim()
+				+ ")",
+			closable : true,
+			openAction : "select"
+		};
+
+		var src = rootContext + "/resources/views/ws/" + view_name;
+		contentsOptions = {
+			"src" : src,
+			"alwaysDraw" : "true",
+			"frameMode" : "wframe",
+			"dataObject" : {
+				"type" : "json",
+				"name" : "tabParam",
+				"data" : rowJSON
+			}
+		};
+
+		if (isWframe === true) {
+			contentsOptions.scope = true;
+		}
+
+		for (var i = 0; i < mf_tac1.getTabCount(); i++) {
+			if (tabOptions.label.replace(/(\s*)/g, "") == mf_tac1.getLabelText(i).replace(/(\s*)/g, "")) {
+				var mn = $p.getComponentById(wfTopMenu.getID() + "_menuList").getAllJSON();
+				if (mn != "") {
+					tabOptions.label = menu_name.replace(/(\s*)/g, "") + "("
+						+ menu_desc.substring(menu_desc.indexOf("lvl") + "lvl".length).trim().split("-")[0]
+						+ " - "
+						+ menu_desc.substring(menu_desc.indexOf("lvl") + "lvl".length).trim().split("-")[1] + ")";
+					tabOptions.tabWidth = tabOptions.label.length * 10 + "px"
+				}
+			}
+		}
+		mf_tac1.addTab(menu_id, tabOptions, contentsOptions);
+		//선택한 tab 활성화.
+		mf_tac1.setSelectedTabIndex(mf_tac1.getTabIndex(menu_id));
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="contents-box" style="justify-content:space-between">
+				<xf:group>
+					<w2:textbox id="today" class="today" label="기준 시간 : "></w2:textbox>
+				</xf:group>
+				<xf:group class="display-flex" style="justify-content:space-between">
+					<xf:group class="boxLeft">
+						<xf:group class="h350p">
+							<canvas id="chtSu01" style="width:100px;"></canvas>
+						</xf:group>
+					</xf:group>
+					<xf:group class="boxRight">
+						<xf:group>
+							<xf:group id="btnSearch" class="btn btn-search-on search_btn" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+								<xf:group class="icon-search-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="과거자료조회"></w2:span>
+							</xf:group>
+							<xf:group class="w2tb tbl" tagname="table">
+								<w2:attributes>
+									<w2:summary></w2:summary>
+								</w2:attributes>
+								<xf:group tagname="caption"></xf:group>
+								<xf:group tagname="colgroup">
+									<xf:group class="wHalf" tagname="col"></xf:group>
+									<xf:group class="wHalf" tagname="col"></xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_th" tagname="th">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+										<w2:textbox label="알람 기능"></w2:textbox>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<w2:fliptoggle id="toggle" accessibility="true" style="position: relative;" ev:ontogglechange="scwin.togglechange">
+											<w2:on label="ON" value="Y"></w2:on>
+											<w2:off label="OFF" value="N"></w2:off>
+										</w2:fliptoggle>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_th" tagname="th">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+										<w2:textbox label="가동 10분전 알람"></w2:textbox>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:select1 id="arm10" class="sbx" selectedIndex="1" appearance="full" rows="1" ref="data:armData.st_10_yn" renderType="radiogroup"
+											ev:onviewchange="scwin.arm10_onviewchange">
+											<xf:choices>
+												<xf:item>
+													<xf:label><![CDATA[ON]]></xf:label>
+													<xf:value><![CDATA[Y]]>
+													</xf:value>
+												</xf:item>
+												<xf:item>
+													<xf:label><![CDATA[OFF]]></xf:label>
+													<xf:value><![CDATA[N]]>
+													</xf:value>
+												</xf:item>
+											</xf:choices>
+										</xf:select1>
+									</xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_th" tagname="th">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+										<w2:textbox label="가동 30분전 알람"></w2:textbox>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td">
+										<xf:select1 id="arm30" class="sbx" selectedIndex="1" appearance="full" rows="1" ref="data:armData.st_30_yn" renderType="radiogroup"
+											ev:onviewchange="scwin.arm30_onviewchange">
+											<xf:choices>
+												<xf:item>
+													<xf:label><![CDATA[ON]]></xf:label>
+													<xf:value><![CDATA[Y]]></xf:value>
+												</xf:item>
+												<xf:item>
+													<xf:label><![CDATA[OFF]]></xf:label>
+													<xf:value><![CDATA[N]]></xf:value>
+												</xf:item>
+											</xf:choices>
+										</xf:select1>
+									</xf:group>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+						<xf:group>
+							<w2:textbox class="margin-t-20p" label="범례"></w2:textbox>
+							<xf:group class="tbl w2tb" tagname="table">
+								<!-- <w2:attributes>
+									<w2:summary></w2:summary>
+									</w2:attributes> -->
+								<xf:group tagname="caption"></xf:group>
+								<xf:group tagname="colgroup">
+									<xf:group class="wHalf" tagname="col"></xf:group>
+									<xf:group class="wHalf" tagname="col"></xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_th" tagname="th">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+										<w2:textbox label="계획"></w2:textbox>
+									</xf:group>
+									<xf:group class="w2tb_td" tagname="td" style="background:orange;"></xf:group>
+								</xf:group>
+								<xf:group tagname="tr">
+									<xf:group class="w2tb_th" tagname="th">
+										<w2:attributes>
+											<w2:scope>row</w2:scope>
+										</w2:attributes>
+										<w2:textbox label="실적"></w2:textbox>
+									</xf:group>
+									<xf:group tagname="td" class="w2tb_td" style="background:yellow;"></xf:group>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group id="group1">
+					<w2:gridView id="grdData" class="width-100" readOnly="true" dataList="data:gridData" rowMouseOverColor="#FAFCFF" autoFit="allColumn">
+						<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+						<w2:header>
+							<w2:row>
+								<w2:column id="h_dam_nm" width="70" inputType="text" value="댐명" displayMode="label" rowSpan="2"></w2:column>
+								<w2:column id="h_gubun" width="70" inputType="text" value="구분" displayMode="label" rowSpan="2"></w2:column>
+								<w2:column id="h_gen_time" width="130" inputType="text" value="발전시간" displayMode="label" rowSpan="2"></w2:column>
+								<w2:column id="h_time_gen" width="70" inputType="text" value="시간별 발전 계획 및 실적" displayMode="label" colSpan="24"></w2:column>
+								<w2:column id="h_unit" width="70" value="단위:MW" displayMode="label" style="border-left:0px;width:78px;"></w2:column>
+							</w2:row>
+							<w2:row>
+								<w2:column id="h_01" width="60" inputType="text" value="01시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_02" width="60" inputType="text" value="02시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_03" width="60" inputType="text" value="03시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_04" width="60" inputType="text" value="04시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_05" width="60" inputType="text" value="05시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_06" width="60" inputType="text" value="06시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_07" width="60" inputType="text" value="07시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_08" width="60" inputType="text" value="08시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_09" width="60" inputType="text" value="09시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_10" width="60" inputType="text" value="10시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_11" width="60" inputType="text" value="11시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_12" width="60" inputType="text" value="12시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_13" width="60" inputType="text" value="13시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_14" width="60" inputType="text" value="14시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_15" width="60" inputType="text" value="15시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_16" width="60" inputType="text" value="16시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_17" width="60" inputType="text" value="17시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_18" width="60" inputType="text" value="18시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_19" width="60" inputType="text" value="19시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_20" width="60" inputType="text" value="20시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_21" width="60" inputType="text" value="21시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_22" width="60" inputType="text" value="22시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_23" width="60" inputType="text" value="23시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_24" width="60" inputType="text" value="24시" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="h_sum" width="60" inputType="text" value="합계" displayMode="label" style="height:20px"></w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody>
+							<w2:row>
+								<w2:column id="dam_nm" inputType="text" displayMode="label" colMerge="true"></w2:column>
+								<w2:column id="hogi_gbn" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="sum_gen" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_01" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_02" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_03" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_04" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_05" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_06" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_07" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_08" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_09" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_10" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_11" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_12" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_13" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_14" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_15" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_16" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_17" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_18" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_19" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_20" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_21" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_22" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_23" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_24" inputType="text" displayMode="label" style="height:20px"></w2:column>
+								<w2:column id="hh_sum" inputType="text" displayMode="label" style="height:20px"></w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

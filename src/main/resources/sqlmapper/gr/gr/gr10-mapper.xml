@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr10.mapper.Gr10Mapper">
+	<select id="selectGr100000GbnCodeList" parameterType="gbnCodeDTO" resultType="gbnCodeDTO">
+		SELECT
+			*
+		FROM (
+			SELECT
+				DISTINCT
+				<choose>
+					<when test='gbn_code != null and "" neq gbn_code'>
+					plant_code, plant_code_char, plant_name
+					</when>
+					<otherwise>
+					gbn_code, gbn_code_no, gbn_name
+					</otherwise>
+				</choose>
+			FROM
+				RGIOS.t_gbn_code
+			WHERE
+			<choose>
+				<when test='gbn_code != null and "" neq gbn_code'>
+				gbn_code = #{gbn_code}
+				</when>
+				<otherwise>
+				gbn_code NOT IN ('00', '01', '99')
+				</otherwise>
+			</choose>
+			ORDER BY
+			<choose>
+				<when test='gbn_code != null and "" neq gbn_code'>
+				plant_code
+				</when>
+				<otherwise>
+				gbn_code_no
+				</otherwise>
+			</choose>
+		)
+		<choose>
+			<when test='gbn_code != null and "09" eq gbn_code'>
+			UNION ALL
+			SELECT
+				DISTINCT plant_code, plant_code_char, plant_name
+			FROM
+				RGIOS.t_gbn_code
+			WHERE
+				gbn_code = '01'
+			</when>
+			<when test='(gbn_code == null or "" eq gbn_code) and "100" neq gbn_code'>
+			UNION ALL
+			SELECT
+				'100' gbn_code, '100' gbn_code_no, '직접입력' AS gbn_name
+			FROM
+				dual
+			</when>
+		</choose>
+	</select>
+
+	<select id="selectGr100000" parameterType="gr10DTO" resultType="gr10DTO">
+		SELECT
+			A.gbn_code, A.plant_code, A.plant_name, A.plant_code_char,
+			A.power_code, A.power_name, A.gen_code_char, A.gen_name,
+			B.contents, B.start_date, B.end_date, B.active, B.usr_id
+		FROM (
+			SELECT
+				*
+			FROM (
+				SELECT
+					DISTINCT gbn_code, plant_code, plant_name, plant_code_char,
+						power_code, power_name, gen_code_char, gen_name
+				FROM
+					RGIOS.t_gbn_code
+				WHERE
+					gbn_code = #{gbn_code}
+					<if test='plant_code_char != null and "" neq plant_code_char'>
+					AND plant_code_char
+					<choose>
+						<when test='"all" eq plant_code_char'>
+						LIKE '%'
+						</when>
+						<otherwise>
+						= #{plant_code_char}
+						</otherwise>
+					</choose>
+					</if>
+					AND gen_code_char LIKE 'G%'
+				ORDER BY
+					gbn_code, plant_code, power_code, gen_code_char
+			)
+			<if test='gbn_code != null and "100" eq gbn_code'>
+			UNION ALL
+			SELECT
+				DISTINCT
+				gbn_code, plant_code_char AS plant_code, plant_code_char AS plant_name, plant_code_char AS plant_code_char,
+				power_code AS power_code, power_code AS power_name,
+				gen_code_char AS gen_code_char, gen_code_char AS gen_name
+			FROM
+				RGIOS.t_gios_gojang_jeomgeom
+			WHERE
+				gbn_code = '100'
+				<!-- (gbn_code, plant_code_char, power_code, gen_code_char) NOT IN (
+					SELECT
+						DISTINCT gbn_code, plant_code_char, power_code, gen_code_char
+					FROM
+						RGIOS.t_gbn_code
+				) -->
+			</if>
+		) A
+		<choose>
+			<when test='active != null and "all" neq active'>
+			RIGHT JOIN (
+			</when>
+			<otherwise>
+			LEFT JOIN (
+			</otherwise>
+		</choose>
+			SELECT
+				gbn_code, plant_code_char, power_code, gen_code_char, contents,
+				TO_CHAR(start_date, 'yyyyMMdd') AS start_date,
+				TO_CHAR(end_date, 'yyyyMMdd') AS end_date, active,
+				(
+					SELECT
+						usr_id
+					FROM
+						RGIOS.t_gios_user X
+					WHERE
+						X.emp_no = Y.emp_no AND ROWNUM = 1
+				) AS usr_id
+			FROM (
+				SELECT
+					*
+				FROM
+					RGIOS.t_gios_gojang_jeomgeom
+				WHERE
+					(gbn_code, plant_code_char, power_code, gen_code_char, ins_date) IN (
+						SELECT
+							gbn_code, plant_code_char, power_code, gen_code_char, MAX(ins_date)
+						FROM
+							RGIOS.t_gios_gojang_jeomgeom
+						WHERE
+							ins_date >= ADD_MONTHS(sysdate, -12)
+						GROUP BY
+							gbn_code, plant_code_char, power_code, gen_code_char
+					)
+			) Y
+			WHERE
+				1 = 1
+				<if test='plant_code_char != null and "" neq plant_code_char'>
+				AND plant_code_char
+				<choose>
+					<when test='"all" eq plant_code_char'>
+					LIKE '%'
+					</when>
+					<otherwise>
+					= #{plant_code_char}
+					</otherwise>
+				</choose>
+				</if>
+				<if test='active != null and "" neq active'>
+				AND active 
+				<choose>
+					<when test='"all" eq active'>
+					LIKE '%'
+					</when>
+					<otherwise>
+					= #{active}
+					</otherwise>
+				</choose>
+				</if>
+		) B
+		ON
+			A.gbn_code = B.gbn_code
+			AND A.plant_code_char = B.plant_code_char
+			AND A.power_code = B.power_code
+			AND A.gen_code_char = B.gen_code_char
+	</select>
+
+	<select id="selectMsGJReport" resultType="gr10DTO">
+		SELECT
+			A.gbn_code, A.plant_code, A.plant_name, A.plant_code_char,
+			A.power_code, A.power_name, A.gen_code_char, A.gen_name,
+			B.contents, B.start_date, B.end_date
+		FROM (
+			SELECT
+				*
+			FROM (
+				SELECT
+					DISTINCT gbn_code, plant_code, plant_name, plant_code_char,
+					power_code, power_name, gen_code_char, gen_name
+				FROM
+					RGIOS.t_gbn_code
+				WHERE
+					gen_code_char LIKE 'G%'
+				ORDER BY
+					gbn_code, plant_code, power_code, gen_code_char
+			)
+			UNION ALL
+			SELECT
+				DISTINCT
+				gbn_code, plant_code_char AS plant_code, plant_code_char AS plant_name, plant_code_char AS plant_code_char,
+				power_code AS power_code, power_code AS power_name,
+				gen_code_char AS gen_code_char, gen_code_char AS gen_name
+			FROM
+				RGIOS.t_gios_gojang_jeomgeom
+			WHERE
+				gbn_code = '100'
+		) A
+		LEFT JOIN (
+			SELECT
+				gbn_code, plant_code_char, power_code, gen_code_char, contents,
+				TO_CHAR(start_date, 'yyyyMMdd') AS start_date,
+				TO_CHAR(end_date, 'yyyyMMdd') AS end_date, active,
+				(
+					SELECT
+						usr_id
+					FROM
+						RGIOS.t_gios_user X
+					WHERE
+						X.emp_no = Y.emp_no AND ROWNUM = 1
+				) AS usr_id
+			FROM (
+				SELECT
+					*
+				FROM
+					RGIOS.t_gios_gojang_jeomgeom
+				WHERE
+					(gbn_code, plant_code_char, power_code, gen_code_char, ins_date) IN (
+						SELECT
+							gbn_code, plant_code_char, power_code, gen_code_char, MAX(ins_date)
+						FROM
+							RGIOS.t_gios_gojang_jeomgeom
+						WHERE
+							ins_date >= ADD_MONTHS(sysdate, -12)
+						GROUP BY
+							gbn_code, plant_code_char, power_code, gen_code_char
+					)
+			) Y
+			WHERE
+				active = 'Y'
+				AND TO_CHAR(SYSDATE, 'yyyyMMdd') &gt;= start_date
+				AND TO_CHAR(SYSDATE, 'yyyyMMdd') &lt;= end_date
+		) B
+		ON
+			A.gbn_code = B.gbn_code
+			AND A.plant_code_char = B.plant_code_char
+			AND A.power_code = B.power_code
+			AND A.gen_code_char = B.gen_code_char
+		WHERE
+			TRIM(contents) IS NOT NULL
+		ORDER BY
+			A.gbn_code, A.plant_code, A.power_code, A.gen_code_char
+	</select>
+
+	<insert id="insertGr100000" parameterType="gr10DTO">
+		INSERT INTO
+			RGIOS.t_gios_gojang_jeomgeom (
+				gbn_code, plant_code_char, power_code, gen_code_char, contents,
+				start_date, end_date,
+				active, ins_date, emp_no
+		) VALUES (
+			#{gbn_code}, #{plant_code_char}, #{power_code}, #{gen_code_char}, #{contents},
+			TO_DATE(#{start_date}, 'yyyy-MM-dd'), TO_DATE(#{end_date}, 'yyyy-MM-dd'),
+			#{active}, SYSDATE, #{emp_no}
+		)
+	</insert>
+
+	<update id="deleteGr100000" parameterType="gr10DTO">
+		UPDATE
+			RGIOS.t_gios_gojang_jeomgeom
+		SET
+			gbn_code = '101',
+			emp_no = #{emp_no}
+		WHERE
+			gbn_code = #{gbn_code}
+			AND plant_code_char = #{plant_code_char}
+			AND power_code = #{power_code}
+			AND gen_code_char = #{gen_code_char}
+	</update>
+</mapper>

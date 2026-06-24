@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr01.mapper.Gr01Mapper">
+
+	<select id="selectGr01DataList" parameterType="gr01DTO" resultType="gr01DTO">
+		SELECT
+			A.line_id,
+			B.inst_nm 	AS line_plant_name,
+			C.inst_nm	AS plant_name,
+			A.section_from,
+			A.section_to,
+			A.customer_id,
+			A.subscribe_id,
+			A.line_no,
+			A.line_speed,
+			A.rate_system,
+			A.base_rate,
+			A.service_name,
+			A.an_service,
+			A.trouble_contacted
+		FROM
+			RGIOS.t_communication_line_info A,
+			RGIOS.t_gios_instance B,
+			RGIOS.t_gios_instance C
+		WHERE
+			B.menu_id				= 'G070101'
+			AND B.inst_gb			= '01'
+			AND A.line_inst_cd		= B.inst_cd
+			AND C.menu_id			= 'G070000'
+			AND A.inst_gb			= C.inst_gb
+			AND A.inst_cd			= C.inst_cd
+		<if test="searchLine != null and searchLine != ''">
+			AND A.line_inst_cd		= #{searchLine}
+		</if>
+		<if test="searchGbn != null and searchGbn != ''">
+			AND A.inst_gb			= #{searchGbn}
+		</if>
+		<if test="searchPlant != null and searchPlant != ''">
+			AND A.inst_cd			= #{searchPlant}
+		</if>
+		ORDER BY
+			B.inst_nm,
+			B.big_gbn,
+			C.inst_nm
+	</select>
+
+	<select id="selectGr01Data" parameterType="gr01DTO" resultType="gr01DTO">
+		SELECT
+			line_id,
+			line_inst_cd	AS line_inst_code,
+			inst_gb			AS gbn_code,
+			inst_cd			AS plant_code_char,
+			section_from,
+			section_to,
+			customer_id,
+			subscribe_id,
+			line_no,
+			line_speed,
+			rate_system,
+			base_rate,
+			service_name,
+			an_service,
+			trouble_contacted,
+			note,
+			TO_CHAR(ins_date,'YYYY/MM/DD HH24:MI:SS') AS INS_DATE,
+			TO_CHAR(upd_date,'YYYY/MM/DD HH24:MI:SS') AS UPD_DATE
+		FROM
+			RGIOS.t_communication_line_info
+		WHERE
+			line_id = #{line_id}
+	</select>
+
+	<insert id="insertGr01" parameterType="gr01DTO">
+		INSERT
+			INTO RGIOS.t_communication_line_info
+		SELECT (
+			SELECT
+				NVL(MAX(line_id),0) + 1 FROM RGIOS.t_communication_line_info) LINE_ID,
+				#{line_inst_code},
+				#{gbn_code},
+				#{plant_code_char},
+				#{section_from},
+				#{section_to},
+				#{customer_id},
+				#{subscribe_id},
+				#{line_no},
+				#{line_speed},
+				#{rate_system},
+				#{base_rate},
+				#{service_name},
+				#{an_service},
+				#{trouble_contacted},
+				#{note},
+				SYSDATE,
+				NULL
+			FROM DUAL
+	</insert>
+
+	<update id="updateGr01" parameterType="gr01DTO">
+		UPDATE
+			RGIOS.t_communication_line_info
+		SET
+			line_inst_cd		= #{line_inst_code},
+			inst_gb				= #{gbn_code},
+			inst_cd				= #{plant_code_char},
+			section_from		= #{section_from},
+			section_to			= #{section_to},
+			customer_id			= #{customer_id},
+			subscribe_id		= #{subscribe_id},
+			line_no				= #{line_no},
+			line_speed			= #{line_speed},
+			rate_system			= #{rate_system},
+			base_rate			= #{base_rate},
+			service_name		= #{service_name},
+			an_service			= #{an_service},
+			trouble_contacted	= #{trouble_contacted},
+			note				= #{note},
+			upd_date			= SYSDATE
+		WHERE
+			line_id				= #{line_id}
+	</update>
+
+	<delete id="deleteGr01" parameterType="gr01DTO">
+		DELETE FROM
+			RGIOS.t_communication_line_info
+		WHERE
+			line_id = #{line_id}
+	</delete>
+</mapper>

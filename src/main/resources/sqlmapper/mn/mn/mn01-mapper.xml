@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.mn.mn01.mapper.Mn01Mapper">
+
+	<select id="selectMn01DataList"  resultType="mn01DTO">
+		SELECT
+			cd_idx,
+			c_title,
+			c_contents,
+			c_filename,
+			c_upload_date,
+			c_upload_user ,
+			flg_delete 
+		FROM
+			RGIOS.t_manual_download_files
+		WHERE
+			1 = 1
+			<if test="searchMenualName != null and searchMenualName != ''">
+				AND c_title LIKE replace(replace(#{searchMenualName}, '*', '%'), '?', '_')
+			</if>
+			<if test="searchDtType != 'all'">
+				AND c_upload_date BETWEEN #{searchFromDate} AND #{searchToDate}
+			</if>
+		ORDER BY
+			cd_idx DESC
+	</select>
+
+	<select id="selectMn01Data" parameterType="mn01DTO" resultType="mn01DTO">
+		SELECT
+			cd_idx,
+			c_title,
+			c_contents,
+			c_filename,
+			c_upload_date,
+			c_upload_user 
+		FROM
+			RGIOS.t_manual_download_files
+		WHERE
+			cd_idx = #{cd_idx}
+	</select>
+
+	<insert id="insertMn01" parameterType="mn01DTO">
+		INSERT INTO
+			RGIOS.t_manual_download_files
+		SELECT
+			(
+				SELECT
+					NVL(MAX(cd_idx), 0) + 1
+				FROM
+					RGIOS.t_manual_download_files
+			) AS cd_idx,
+			#{c_title},
+			#{c_contents},
+			#{c_filename},
+			TO_CHAR(SYSDATE, 'yyyyMMdd'),
+			#{c_upload_user},
+			NULL
+		FROM
+			DUAL
+		<!--
+		INSERT INTO
+			RGIOS.t_manual_download_files
+		SELECT
+			(SELECT NVL(MAX(cd_idx),0) + 1 FROM RGIOS.t_manual_download_files) cd_idx,
+			#{c_title},
+			#{c_contents},
+			#{c_filename},
+			TO_CHAR(SYSDATE,'yyyyMMdd'),
+			#{c_upload_user},
+			NULL
+		FROM
+			DUAL
+		-->
+	</insert>
+	
+	<update id="updateMn01" parameterType="mn01DTO">
+		UPDATE
+			RGIOS.t_manual_download_files
+		SET
+			c_title = #{c_title},
+			c_contents = #{c_contents},
+			c_filename = #{c_filename}
+		WHERE
+			cd_idx = #{cd_idx}
+	</update>
+
+	<delete id="deleteMn01" parameterType="mn01DTO">
+		DELETE FROM
+			RGIOS.t_manual_download_files
+		WHERE
+			cd_idx = #{cd_idx}
+	</delete>
+
+</mapper>

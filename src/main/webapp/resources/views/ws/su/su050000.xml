@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="scheduleDataList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="schedule_id" name="일정 아이디" dataType="text"></w2:column>
+						<w2:column id="schedule_title" name="일정 제목" dataType="text"></w2:column>
+						<w2:column id="schedule_content" name="일정 내용" dataType="text"></w2:column>
+						<w2:column id="schedule_periodsetting" name="일정기간설정" dataType="text"></w2:column>
+						<w2:column id="schedule_from_dt" name="일정시작 날짜" dataType="text"></w2:column>
+						<w2:column id="schedule_to_dt" name="일정종료 날짜" dataType="text"></w2:column>
+						<w2:column id="schedule_kinds" name="일정 종류" dataType="text"></w2:column>
+						<w2:column id="schedule_priority" name="우선 순위" dataType="text"></w2:column>
+						<w2:column id="schedule_disclosure" name="일정 공개" dataType="text"></w2:column>
+						<w2:column id="ins_date" name="작성일자" dataType="text"></w2:column>
+						<w2:column id="upd_date" name="수정일자" dataType="text"></w2:column>
+						<w2:column id="file_name" name="파일명" dataType="text"></w2:column>
+						<w2:column id="file_path_name" name="파일경로명" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="false"></w2:data>
+				</w2:dataList>
+				<w2:dataList id="scheduleList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="schedule_id" name="일정 아이디" dataType="text"></w2:column>
+						<w2:column id="schedule_title" name="일정 제목" dataType="text"></w2:column>
+						<w2:column id="schedule_content" name="일정 내용" dataType="text"></w2:column>
+						<w2:column id="schedule_periodsetting" name="일정기간설정" dataType="text"></w2:column>
+						<w2:column id="schedule_from_dt" name="일정시작 날짜" dataType="text"></w2:column>
+						<w2:column id="schedule_to_dt" name="일정종료 날짜" dataType="text"></w2:column>
+						<w2:column id="schedule_kinds" name="일정 종류" dataType="text"></w2:column>
+						<w2:column id="schedule_priority" name="우선 순위" dataType="text"></w2:column>
+						<w2:column id="schedule_disclosure" name="일정 공개" dataType="text"></w2:column>
+						<w2:column id="ins_date" name="작성일자" dataType="text"></w2:column>
+						<w2:column id="upd_date" name="수정일자" dataType="text"></w2:column>
+						<w2:column id="file_name" name="파일명" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="false"></w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.bgColor =	["Pink", "LightPink", "HotPink", "DeepPink", "PaleVioletRed", "MediumVioletRed", "LightSalmon", "Salmon", "DarkSalmon", "LightCoral",
+		"IndianRed", "Crimson", "FireBrick", "DarkRed", "Red", "OrangeRed", "Tomato", "Coral", "DarkOrange", "Orange",
+		"Yellow", "LightYellow", "LemonChiffon", "LightGoldenrodYellow", "PapayaWhip", "Moccasin", "PeachPuff", "PaleGoldenrod", "Khaki", "DarkKhaki",
+		"Gold", "Cornsilk", "BlanchedAlmond", "Bisque", "NavajoWhite", "Wheat", "BurlyWood", "Tan", "RosyBrown", "SandyBrown",
+		"Goldenrod", "DarkGoldenrod", "Peru", "Chocolate", "SaddleBrown", "Sienna", "Brown", "Maroon", "DarkOliveGreen", "Olive",
+		"OliveDrab", "YellowGreen", "LimeGreen", "Lime", "LawnGreen", "Chartreuse", "GreenYellow", "SpringGreen", "MediumSpringGreen", "LightGreen",
+		"PaleGreen", "DarkSeaGreen", "MediumSeaGreen", "MediumAquamarine", "Aqua", "Cyan", "LightCyan", "PaleTurquoise", "Aquamarine", "Turquoise",
+		"MediumTurquoise", "DarkTurquoise", "LightSeaGreen", "CadetBlue", "DarkCyan", "Teal", "LightSteelBlue", "PowderBlue", "LightBlue", "SkyBlue"
+		// "", "", "", "", "", "", "", "", "", "",
+	];
+	scwin.textColor = ["black", "black", "white", "white", "white", "white", "black", "black", "black", "black",
+		"white", "white", "white", "white", "white", "white", "white", "black", "black", "black",
+		"black", "black", "black", "black", "black", "black", "black", "black", "black", "black",
+		"black", "black", "black", "black", "black", "black", "black", "black", "black", "black",
+		"black", "black", "black", "white", "white", "white", "white", "white", "white", "white",
+		"white", "black", "black", "black", "black", "black", "black", "black", "black", "black",
+		"black", "white", "white", "black", "black", "black", "black", "black", "black", "black",
+		"black", "black", "black", "white", "white", "white", "black", "black", "black", "black"
+	];
+
+	scwin.onpageload = function() {
+		scwin.mk_sbmGetScheduleDataList();
+		$p.executeSubmission("sbmGetScheduleDataList");
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.mk_sbmGetScheduleDataList = function() {
+		var submissionObj = {
+			id : "sbmGetScheduleDataList",
+			target : "data:json,scheduleDataList,scheduleList",
+			action : "/su/su050000",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scheduleCalendar.setStyle("width", "100%");
+				var j = 0;
+				for (var i = 0; i < e.responseJSON.scheduleList.length; i++) {
+					if (j > scwin.bgColor.length) {
+						j = 0;
+					}
+					e.responseJSON.scheduleList[i].schedule_priority = '{"color":"' + scwin.bgColor[j] + '", "textColor":"' + scwin.textColor[j] + '"}';
+					j++;
+				}
+
+				//scheduleDataList.setJSON(scheduleList.getAllJSON(), true);
+				scheduleDataList.setJSON(e.responseJSON.scheduleList, true);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		}
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.scheduleCalendar_onclick = function(retObj) {
+		//WebSquare.util.openPopup("./gr010100.xml", options);
+		var cid = retObj.id;
+
+		if (typeof cid == "undefined" || !cid) {
+			var dataObj = {
+				"type" : "json",
+				"name" : "paramJson",
+				"data" : retObj
+			};
+
+			var options = {
+				id : "scheduleRegist",
+				type : "window",
+				width : "600px",
+				height : "550px",
+
+				popupName : "일정추가",
+				modal : true,
+				useIFrame : false,
+				dataObject : dataObj,
+			};
+			$w.openPopup("../su/su050100.xml", options);
+		} else if (0 < retObj.id) {
+			//상세조회
+			var params = {
+				"schedule_id" : retObj.id
+			};
+
+			var dataObj = {
+				"type" : "json",
+				"name" : "paramJson",
+				"data" : params
+			};
+
+			var options = {
+				id : "scheduleModify",
+				type : "window",
+				width : "600px",
+				height : "590px",
+
+				popupName : "일정수정",
+				modal : true,
+				useIFrame : false,
+				dataObject : dataObj,
+			};
+			$w.openPopup("../su/su050200.xml", options);
+		} else {
+			//상세조회
+			var params = {
+				"schedule_id" : retObj.id.toString().substr(1)
+			};
+
+			var dataObj = {
+				"type" : "json",
+				"name" : "paramJson",
+				"data" : params
+			};
+
+			var options = {
+				id : "scheduleModify",
+				type : "window",
+				width : "600px",
+				height : "590px",
+
+				popupName : "상세일정",
+				modal : true,
+				useIFrame : false,
+				dataObject : dataObj,
+			};
+			$w.openPopup("../su/su050300.xml", options);
+		}
+	};
+
+	scwin.btnAddSchedule_onclick = function(e) {
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+		};
+
+		var options = {
+			id : "suScheduleRegist",
+			type : "window",
+			width : "600px",
+			height : "550px",
+
+			popupName : "일정추가",
+			modal : true,
+			useIFrame : false,
+			dataObject : dataObj,
+		};
+
+		$w.openPopup("../su/su050100.xml", options);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="content-top">
+				<xf:group id="btnAddSchedule" class="btn float-r" tagname="button" ev:onclick="scwin.btnAddSchedule_onclick">
+					<w2:span class="btn-text" label="일정추가"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<w2:scheduleCalendar id="scheduleCalendar" ioFormat="yyyyMMdd" lang="ko"
+					titleColumn="schedule_title" startColumn="schedule_from_dt" dataList="data:scheduleDataList"
+					idColumn="schedule_id" endColumn="schedule_to_dt" themeColumn="schedule_priority"
+					version="3.6" style="width:1015px;" ev:onclick="scwin.scheduleCalendar_onclick">
+				</w2:scheduleCalendar>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

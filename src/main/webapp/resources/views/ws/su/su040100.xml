@@ -1,0 +1,566 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/su/su04.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="registNotice" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="no" name="게시물NO" dataType="text"></w2:key>
+						<w2:key id="usr_name" name="이름" dataType="text"></w2:key>
+						<w2:key id="title" name="제목" dataType="text"></w2:key>
+						<w2:key id="notice" name="공지등록" dataType="text"></w2:key>
+						<w2:key id="content" name="내용" dataType="text"></w2:key>
+						<w2:key id="add_file1" name="첨부파일1" dataType="text"></w2:key>
+						<w2:key id="add_file2" name="첨부파일2" dataType="text"></w2:key>
+						<w2:key id="add_file3" name="첨부파일3" dataType="text"></w2:key>
+						<w2:key id="notice_date" name="공지만료일" dataType="text"></w2:key>
+						<w2:key id="views" name="조회수" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap id="suToken" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:keyInfo>
+							<w2:key id="suToken" name="토큰" dataType="text"></w2:key>
+						</w2:keyInfo>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sendRegist" ref="data:json,registNotice" action="/su/su04-regist" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.sendRegist_submitdone">
+			</xf:submission>
+			<xf:submission id="deleteRegist" ref='data:json,{"id":"registNotice", "key":"no"}' action="/su/su04-delete" method="delete"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submitdone="scwin.deleteRegist_submitdone">
+			</xf:submission>
+			<xf:submission id="modifyRegist" ref="data:json,registNotice" action="/su/su04-modify" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submitdone="scwin.modifyRegist_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script src="/resources/js/ckeditor5/build/ckeditor.js"></script>
+		<script src="/resources/js/ckeditor/ckeditor.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var no = "";
+
+	scwin.onpageload = function() {
+		var size = common_js.getContentAbleSize($p.getFrameId());
+		userTable.setStyle("height", size.height + "px");
+
+		CKEDITOR.basePath = '/resources/js/ckeditor/';
+		CKEDITOR.replace($p.getFrameId() + '_editNotice',{
+			customConfig:'/resources/js/ckeditor/config.js',
+			height: 520,
+			enterMode : CKEDITOR.ENTER_BR , // 엔터키를 <br> 로 적용함.
+			shiftEnterMode : CKEDITOR.ENTER_P , // 쉬프트 + 엔터를 <p> 로 적용함.
+			toolbarCanCollapse : true ,
+			removePlugins : "elementspath", // DOM 출력하지 않음
+			resize_enabled : false
+		});
+		/*
+		const noticeContent = new CKSource.EditorWatchdog();
+		window.noticeContent = noticeContent;
+		noticeContent.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		noticeContent.setDestructor(editor => {
+			return editor.destroy();
+		});
+		noticeContent.on("error", handleError);
+
+		noticeContent.create(document.getElementById($p.getFrameId() + "_noticeContents"), {
+				licenseKey: ""
+		}).catch(handleError);
+		common_js.ckEditorObserve($p.getFrameId() + "_noticeContents");
+		*/
+		//작성자 명 세팅
+		registNotice.set("usr_name", sessionStorage.getItem("usr_id"));
+
+		//공지사항 등록 메뉴 설정
+		$("#" + $p.getFrameId() + "_btnModify").addClass("display-none");
+		$("#" + $p.getFrameId() + "_btnDelete").addClass("display-none");
+		$("#" + $p.getFrameId() + "_titleText").addClass("display-none");
+
+		//게시글 수정
+		scwin.mk_getToken();
+		$p.executeSubmission(getToken);
+		no = $p.getParameter("param").no;
+		if (no != "" && no != null) {
+			scwin.mk_editRegist(no);
+			$p.executeSubmission(editRegist);
+		}
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.bProxy = [false, false, false];
+	scwin.excuteRegistSubmission = function() {
+		for (bool of scwin.bProxy) {
+			if (bool == false) {
+				return;
+			}
+		}
+		if (no != "") {
+			$p.executeSubmission(modifyRegist);
+		} else {
+			$p.executeSubmission(sendRegist);
+		}
+	};
+
+	/*
+	var targetObj = {"input_file1":false, "input_file2":false, "input_file3":false};
+	var targetProxy = new Proxy(targetObj, {
+		set: function (target, key, value) {
+			console.log(target);
+			if (target[key] != "undefined") {
+				target[key] = value;
+				var isAllTrue = true;
+				for (objKeys of Object.keys(targetObj)) {
+					if (!target[objKeys]) {
+						isAllTrue = false;
+						break;
+					}
+				}
+				if (isAllTrue) {
+					if (no != "") {
+						$p.executeSubmission(modifyRegist);
+					} else {
+						$p.executeSubmission(sendRegist);
+					}
+				}
+			}
+		}
+	});
+	*/
+	
+	scwin.mk_getToken = function() {
+		var submissionObj = {
+			id : "getToken",
+			target : "data:json,suToken",
+			action : "/su/su04-token",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_editRegist = function(no) {
+		var submissionObj = {
+			id : "editRegist",
+			target : "data:json,registNotice",
+			action : "/su/su040101?no=" + no,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var ckContent = registNotice.get("content");
+				//noticeContent.editor.setData(ckContent);
+				CKEDITOR.instances[$p.getFrameId() + '_editNotice'].setData(ckContent);
+				//작성자 이거나 관리자일 경우 Edit
+				if (registNotice.get("usr_name") == sessionStorage.getItem("usr_id") || sessionStorage.getItem("roll_grp_id") == "03") {
+					scwin.notice_onchange();
+					$("#" + $p.getFrameId() + "_btnRegist").addClass("display-none");
+					$("#" + $p.getFrameId() + "_btnModify").removeClass("display-none");
+					$("#" + $p.getFrameId() + "_btnDelete").removeClass("display-none");
+					for (var i = 1; i < 4; i++) {
+						var add_file = "add_file" + i;
+						if (registNotice.get(add_file) == "" || registNotice.get(add_file) == undefined) {
+							$("#" + $p.getFrameId() + "_" + add_file).addClass("display-none");
+						}
+					}
+				} else {							//다를 경우 조회기능
+					$("#" + $p.getFrameId() + "_btnRegist").addClass("display-none");
+					$("#" + $p.getFrameId() + "_titleInput").addClass("display-none");
+					$("#" + $p.getFrameId() + "_notice").addClass("display-none");
+					$("#" + $p.getFrameId() + "_titleText").removeClass("display-none");
+					//noticeContent.editor.isReadOnly = true;
+					common_js.ckEditorResetTimeoutReadOnly($p.getFrameId() + '_editNotice', true);
+					for (var i = 1; i < 4; i++) {
+						var input_file = "input_file" + i; //파일 업로드
+						var add_file = "add_file" + i; //파일 다운로드
+						var btnResetFile = "btnClear" + i; //초기화 버튼
+						var btnDeleteFile = "btnDelete" + i; //삭제 버튼
+						$("#" + $p.getFrameId() + "_" + input_file).addClass("display-none");
+						$("#" + $p.getFrameId() + "_" + btnDeleteFile).addClass("display-none");
+						$("#" + $p.getFrameId() + "_" + btnResetFile).addClass("display-none");
+
+						if (registNotice.get(add_file) == "" || registNotice.get(add_file) == undefined) {
+							$("#" + $p.getFrameId() + "_" + add_file+i).addClass("display-none");
+						}
+					}
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	function handleError(error) {
+		console.error(error);
+	};
+
+	scwin.modifyRegist_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert(result.msg);
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.sendRegist_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert(result.msg);
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.deleteRegist_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert(result.msg);
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.upd_ondone1 = function(retXml) {
+		var str = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		registNotice.set("add_file1", str);
+		scwin.bProxy[0] = true;
+		scwin.excuteRegistSubmission();
+	};
+
+	scwin.upd_ondone2 = function(retXml) {
+		var str = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		registNotice.set("add_file2", str);
+		scwin.bProxy[1] = true;
+		scwin.excuteRegistSubmission();
+	};
+
+	scwin.upd_ondone3 = function(retXml) {
+		var str = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		registNotice.set("add_file3", str);
+		scwin.bProxy[2] = true;
+		scwin.excuteRegistSubmission();
+	};
+
+	scwin.btnBack_onclick = function(e) {
+		mf_tac1_contents_SU040000_body.setSrc("/resources/views/ws/su/su040000.xml");
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		if (notice.getValue() != "") {
+			if (ica_from_date.getValue() > ica_notice_date.getValue()) {
+				alert("공지만료일을 등록일 이전으로 설정할 수 없습니다.");
+				return;
+			}
+		}
+		//var watchText = document.getElementById($p.getFrameId() + "_noticeContents").innerHTML;
+		var watchText = CKEDITOR.instances[$p.getFrameId() + '_editNotice'].getData();
+		registNotice.set("content", common_js.ckEditorTextChange(watchText, "4data"));
+		registNotice.set("views", 0);
+
+		scwin.bProxy = [false, false, false];
+
+		if (input_file1.getValue() == "" && input_file2.getValue() == "" && input_file3.getValue() == "") {
+			if (no != "") {
+				$p.executeSubmission(modifyRegist);
+			} else {
+				$p.executeSubmission(sendRegist);
+			}
+			return;
+		}
+
+		if (input_file1.getValue() != "") {
+			input_file1.submit();
+		} else {
+			scwin.bProxy[0] = true;
+		}
+		if (input_file2.getValue() != "") {
+			input_file2.submit();
+		} else {
+			scwin.bProxy[1] = true;
+		}
+		if (input_file3.getValue() != "") {
+			input_file3.submit();
+		} else {
+			scwin.bProxy[2] = true;
+		}
+		scwin.excuteRegistSubmission();
+	};
+
+	scwin.btnModify_onclick = function(e) {
+		if (notice.getValue() != "") {
+			if (ica_from_date.getValue() > ica_notice_date.getValue()) {
+				alert("공지만료일을 등록일 이전으로 설정할 수 없습니다.");
+				return;
+			}
+		}
+		registNotice.set("no", no);
+		//var watchText = document.getElementById($p.getFrameId() + "_noticeContents").innerHTML;
+		var watchText = CKEDITOR.instances[$p.getFrameId() + '_editNotice'].getData();
+		registNotice.set("content", common_js.ckEditorTextChange(watchText, "4data"));
+
+		scwin.bProxy = [false, false, false];
+
+		if (input_file1.getValue() == "" && input_file2.getValue() == "" && input_file3.getValue() == "") {
+			if (no != "") {
+				$p.executeSubmission(modifyRegist);
+			} else {
+				$p.executeSubmission(sendRegist);
+			}
+			return;
+		}
+
+		if (input_file1.getValue() != "") {
+			input_file1.submit();
+		} else {
+			scwin.bProxy[0] = true;
+		}
+		if (input_file2.getValue() != "") {
+			input_file2.submit();
+		} else {
+			scwin.bProxy[1] = true;
+		}
+		if (input_file3.getValue() != "") {
+			input_file3.submit();
+		} else {
+			scwin.bProxy[2] = true;
+		}
+		scwin.excuteRegistSubmission();
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		if (confirm("삭제하시겠습니까?")) {
+			var delPrompt = prompt('삭제를 원하시면 "delete"를 입력해 주시기 바랍니다.',"");
+			if ("delete" == delPrompt) {
+				$p.executeSubmission(deleteRegist);
+			}
+		}
+	};
+
+	scwin.btnResetFile_onclick = function(e) {
+		e.reset();
+	};
+
+	scwin.btnDeleteFile_onclick = function(e) {
+		var add_file = "add_file" + e;
+		var btnDeleteFile = "btnDeleteFile" + e;
+		registNotice.set(add_file, "");
+		$p.getComponentById(btnDeleteFile).setStyle("visibility", "hidden");
+	};
+
+	scwin.down_onclick = function(e) {
+		var fileName = registNotice.get(e);
+		var url = "/su/su04-file-download?fileName=" + fileName;
+		var link = document.createElement("a");
+		document.body.appendChild(link);
+		link.href = url;
+		link.download = fileName;
+		link.click();
+	};
+
+	scwin.notice_onchange = function() {
+		if (notice.getValue() == "") {
+			$("#" + $p.getFrameId() + "_date-box").addClass("display-none");
+			registNotice.set("notice_date", "");
+		} else {
+			$("#" + $p.getFrameId() + "_date-box").removeClass("display-none");
+			// 2024.12.03 수정시 공지만료일 오류 수정 
+			//registNotice.set("notice_date", ica_notice_date.getValue());
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="search-box">
+			<xf:group tagname="dl" style="padding-bottom:5px;">
+				<xf:group class="btn-wrap float-r" tagname="dd">
+					<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+						<xf:group class="icon-delete-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="삭제"></w2:span>
+					</xf:group>
+					<xf:group id="btnRegist" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+						<xf:group class="icon-save-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="저장"></w2:span>
+					</xf:group>
+					<xf:group id="btnModify" class="btn btn-modify-on" tagname="button" ev:onclick="scwin.btnModify_onclick" style="float:right;clear:none;">
+						<xf:group class="icon-modify-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="수정"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box">
+			<xf:group id="userTable" class="w2tb tbl" tagname="table">
+				<w2:attributes>
+					<w2:summary></w2:summary>
+				</w2:attributes>
+				<xf:group tagname="colgroup">
+					<xf:group tagname="col" style="width:8%;"></xf:group>
+					<xf:group tagname="col" style="width:auto"></xf:group>
+				</xf:group>
+				<xf:group tagname="tr">
+					<xf:group class="w2tb_th" tagname="th">
+						이름
+						<w2:attributes>
+							<w2:scope>col</w2:scope>
+						</w2:attributes>
+					</xf:group>
+					<xf:group class="w2tb_td" tagname="td">
+						<xf:input id="input1" class="ibx float-l" adjustMaxLength="false" ref="data:registNotice.usr_name" style="float:left;"
+							disabled="true">
+						</xf:input>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="tr">
+					<xf:group class="w2tb_th" tagname="th">
+						제목
+						<w2:attributes>
+							<w2:scope>row</w2:scope>
+						</w2:attributes>
+					</xf:group>
+					<xf:group class="w2tb_td" tagname="td">
+						<xf:input id="titleInput" class="ibx float-l" adjustMaxLength="false" ref="data:registNotice.title" style="width:90%;">
+						</xf:input>
+						<w2:textbox id="titleText" ref="data:registNotice.title"></w2:textbox>
+						<xf:select selectedindex="-1" id="notice" appearance="full" ref="data:registNotice.notice" renderType="checkboxgroup"
+							style="float:left;width:auto;height:25px;" ev:onchange="scwin.notice_onchange">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[공지사항]]></xf:label>
+									<xf:value><![CDATA[Y]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select>
+					</xf:group>
+				</xf:group>
+				<xf:group id="date-box" class="display-none" tagname="tr">
+					<xf:group class="w2tb_th" tagname="th">
+						공지만료일
+						<w2:attributes>
+							<w2:scope>row</w2:scope>
+						</w2:attributes>
+					</xf:group>
+					<xf:group class="w2tb_td" tagname="td">
+						<w2:inputCalendar calendarValueType="yearMonthDate" class="ica display-none" focusOnDateSelect="false" footerDiv="false"
+							id="ica_from_date" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" style="">
+						</w2:inputCalendar>
+						<w2:inputCalendar calendarValueType="yearMonthDate" class="ica" focusOnDateSelect="false" footerDiv="false" id="ica_notice_date"
+							renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" style="" ev:onchange="scwin.ica_notice_date_onchange"
+							ref="data:registNotice.notice_date">
+						</w2:inputCalendar>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="tr">
+					<xf:group class="w2tb_th" tagname="th">
+						내용
+						<w2:attributes>
+							<w2:scope>row</w2:scope>
+						</w2:attributes>
+					</xf:group>
+					<xf:group class="w2tb_td" tagname="td">
+						<!-- <xf:group id="noticeContents" class="notice-content"></xf:group> -->
+						<xf:textarea id="editNotice" name="contents" style="cursor:default;resize:none;"></xf:textarea>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="tr">
+					<xf:group class="w2tb_th" tagname="th">
+						첨부파일
+						<w2:attributes>
+							<w2:scope>row</w2:scope>
+							<w2:colspan>1</w2:colspan>
+							<w2:rowspan>3</w2:rowspan>
+						</w2:attributes>
+					</xf:group>
+					<xf:group class="w2tb_td" tagname="td">
+						<w2:upload id="input_file1" class="upd width-70" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+							inputStyle="vertical-align:middle;word-wrap:break-word" subDir="su/g1503" ev:ondone="scwin.upd_ondone1">
+						</w2:upload><!-- subDir="su" -->
+						<xf:group class="btn-wrap btn-wrap-middle float-r">
+							<xf:group id="btnClear1" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetFile_onclick(input_file1)">
+								<xf:group class="icon-reset-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="초기화"></w2:span>
+							</xf:group>
+							<xf:group id="btnDelete1" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDeleteFile_onclick('1')">
+								<xf:group class="icon-delete-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="삭제"></w2:span>
+							</xf:group>
+						</xf:group>
+						<w2:textbox id="add_file1" class="float-l cursor-pointer" ref="data:registNotice.add_file1" ev:onclick="scwin.down_onclick('add_file1')"></w2:textbox>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="tr">
+					<xf:group class="w2tb_td" tagname="td">
+						<w2:attributes></w2:attributes>
+						<w2:upload id="input_file2" class="upd width-70" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+							inputStyle="vertical-align:middle;word-wrap:break-word" subDir="su/g1503" ev:ondone="scwin.upd_ondone2">
+						</w2:upload><!-- subDir="su" -->
+						<xf:group class="btn-wrap btn-wrap-middle float-r">
+							<xf:group id="btnClear2" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetFile_onclick(input_file2)">
+								<xf:group class="icon-reset-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="초기화"></w2:span>
+							</xf:group>
+							<xf:group id="btnDelete2" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDeleteFile_onclick('2')">
+								<xf:group class="icon-delete-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="삭제"></w2:span>
+							</xf:group>
+						</xf:group>
+						<w2:textbox id="add_file2" class="float-l cursor-pointer" ref="data:registNotice.add_file2" ev:onclick="scwin.down_onclick('add_file2')"></w2:textbox>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="tr">
+					<xf:group class="w2tb_td" tagname="td">
+						<w2:attributes></w2:attributes>
+						<w2:upload id="input_file3" class="upd width-70" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+							inputStyle="vertical-align:middle;word-wrap:break-word" subDir="su/g1503" ev:ondone="scwin.upd_ondone3">
+						</w2:upload><!-- subDir="su" -->
+						<xf:group class="btn-wrap btn-wrap-middle float-r">
+							<xf:group id="btnClear3" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetFile_onclick(input_file3)">
+								<xf:group class="icon-reset-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="초기화"></w2:span>
+							</xf:group>
+							<xf:group id="btnDelete3" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDeleteFile_onclick('3')">
+								<xf:group class="icon-delete-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="삭제"></w2:span>
+							</xf:group>
+						</xf:group>
+						<w2:textbox id="add_file3" class="float-l cursor-pointer" ref="data:registNotice.add_file3" ev:onclick="scwin.down_onclick('add_file3')"></w2:textbox>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

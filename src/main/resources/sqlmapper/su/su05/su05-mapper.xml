@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.su.su05.mapper.Su05Mapper">
+	<select id="selectSu05DataList"  resultType="su05DTO">
+		SELECT
+			schedule_id,
+			schedule_title,
+			schedule_content,
+			TO_CHAR(schedule_from_dt,'YYYY-MM-DD HH24:MI:SS') AS SCHEDULE_FROM_DT,
+			TO_CHAR(schedule_to_dt,'YYYY-MM-DD HH24:MI:SS') AS SCHEDULE_TO_DT,
+			schedule_disclosure,
+			TO_CHAR(ins_date,'YYYY-MM-DD HH24:MI:SS') AS INS_DATE,
+			TO_CHAR(upd_date,'YYYY-MM-DD HH24:MI:SS') AS UPD_DATE,
+			file_name,
+			file_path_name
+		FROM
+			RGIOS.t_gios_schedule
+		WHERE
+			schedule_disclosure = 1
+		ORDER BY
+			schedule_from_dt
+	</select>
+
+	<select id="selectSu05List" resultType="su05DTO">
+		SELECT
+			NVL(B.DAMNM, substr(eltgnr_cd,1,4)) || ' ' ||substr(eltgnr_cd,6) ||'호기-'||REQUST_CTNT AS SCHEDULE_TITLE,
+			requst_ctnt AS SCHEDULE_CONTENT,
+			substr(strt_de,0,4)||'-'||substr(strt_de,5,2)||'-'||substr(strt_de,7,2)||' '||substr(strt_hm,0,2)||':'||substr(strt_hm,3,2) AS SCHEDULE_FROM_DT,
+			substr(end_de,0,4)||'-'||substr(end_de,5,2)||'-'||substr(end_de,7,2)||' '||substr(end_hm,0,2)||':'||substr(end_hm,3,2) AS SCHEDULE_TO_DT,
+			1 AS SCHEDULE_DISCLOSURE,
+			frst_regist_dt AS INS_DATE,
+			last_updt_dt AS UPD_DATE,
+			'' as SCHEDULE_PRIORITY,
+			'-'||rownum AS SCHEDULE_ID
+		FROM (
+			SELECT
+				MAX(requst_no) AS REQUST_NO,
+				MAX(sb_requst_no) AS SB_REQUST_NO, MAX(elcpwstn_cd) AS ELCPWSTN_CD,
+				eltgnr_cd, MAX(strt_de) AS STRT_DE, MAX(strt_hm) AS STRT_HM,
+				MAX(end_de) AS END_DE, MAX(end_hm) AS END_HM,
+				MAX(NVL(requst_ctnt, ' ')) AS REQUST_CTNT,
+				MAX(frst_regist_dt) AS FRST_REGIST_DT, MAX(frst_rgstr_id) AS FRST_RGSTR_ID,
+				MAX(last_updt_dt) AS LAST_UPDT_DT, MAX(last_updusr_id) AS LAST_UPDUSR_ID
+			FROM
+				WRO.TM_EG04110@DAON_DTB
+			GROUP BY
+				eltgnr_cd, strt_de||strt_hm, end_de||end_hm
+			ORDER BY
+				frst_regist_dt, eltgnr_cd
+		) A LEFT JOIN (
+			SELECT
+				dam_code AS DAM_CODE, MAX(dam) AS DAMNM
+			FROM
+				EXWGIOS.gen_table
+			GROUP BY
+				dam_code
+			UNION
+			SELECT
+				tl_code AS DAM_CODE, MAX(dam) AS DAMNM
+			FROM
+				EXWGIOS.gen_table
+			GROUP BY
+				tl_code
+		) B
+		ON (SUBSTR(A.ELTGNR_CD,1,4) = B.DAM_CODE)
+		WHERE
+			requst_ctnt IS NOT NULL
+		ORDER BY
+			ins_date
+	</select>
+
+	<select id="selectSu05Data" parameterType="su05DTO" resultType="su05DTO">
+		SELECT
+			schedule_id,
+			schedule_title,
+			schedule_content,
+			TO_CHAR(schedule_from_dt,'YYYY-MM-DD HH24:MI:SS')SCHEDULE_FROM_DT,
+			TO_CHAR(schedule_to_dt,'YYYY-MM-DD HH24:MI:SS') SCHEDULE_TO_DT,
+			schedule_disclosure,
+			TO_CHAR(ins_date,'YYYY-MM-DD HH24:MI:SS') INS_DATE,
+			TO_CHAR(upd_date,'YYYY-MM-DD HH24:MI:SS') UPD_DATE,
+			file_name,
+			file_path_name 
+		FROM
+			RGIOS.t_gios_schedule
+		WHERE
+			schedule_id = #{schedule_id}
+	</select>
+
+	<select id="selectSu050300Data" parameterType="su05DTO" resultType="su05DTO">
+		SELECT
+			*
+		FROM (
+			SELECT
+				ROWNUM AS no,
+				#{schedule_id} AS schedule_id,
+				NVL(B.DAMNM, substr(eltgnr_cd,1,4)) || ' ' ||substr(eltgnr_cd,6) ||'호기-'||REQUST_CTNT AS schedule_title,
+				requst_ctnt AS schedule_content,
+				substr(strt_de,0,4)||'-'||substr(strt_de,5,2)||'-'||substr(strt_de,7,2)||' '||substr(strt_hm,0,2)||':'||substr(strt_hm,3,2) AS SCHEDULE_FROM_DT,
+				substr(end_de,0,4)||'-'||substr(end_de,5,2)||'-'||substr(end_de,7,2)||' '||substr(end_hm,0,2)||':'||substr(end_hm,3,2) AS SCHEDULE_TO_DT,
+				1 AS schedule_disclosure,
+				FRST_REGIST_DT AS INS_DATE,
+				LAST_UPDT_DT AS UPD_DATE,
+				'' AS file_name,
+				'' AS file_path_name
+			FROM (
+				SELECT
+					MAX(requst_no) AS REQUST_NO,
+					MAX(sb_requst_no) AS SB_REQUST_NO, MAX(elcpwstn_cd) AS ELCPWSTN_CD,
+					eltgnr_cd, MAX(strt_de) AS STRT_DE, MAX(strt_hm) AS STRT_HM,
+					MAX(end_de) AS END_DE, MAX(end_hm) AS END_HM,
+					MAX(NVL(requst_ctnt, ' ')) AS REQUST_CTNT,
+					MAX(frst_regist_dt) AS FRST_REGIST_DT, MAX(frst_rgstr_id) AS FRST_RGSTR_ID,
+					MAX(last_updt_dt) AS LAST_UPDT_DT, MAX(last_updusr_id) AS LAST_UPDUSR_ID
+				FROM
+					WRO.TM_EG04110@DAON_DTB
+				GROUP BY
+					eltgnr_cd, strt_de||strt_hm, end_de||end_hm
+				ORDER BY
+					frst_regist_dt, eltgnr_cd
+			) A LEFT JOIN (
+				SELECT
+					dam_code AS DAM_CODE, MAX(dam) AS DAMNM
+				FROM
+					EXWGIOS.gen_table
+				GROUP BY
+					DAM_CODE
+				UNION 
+				SELECT
+					tl_code AS DAM_CODE,
+					MAX(dam) AS DAMNM
+				FROM
+					EXWGIOS.gen_table
+				GROUP BY
+					tl_code
+			) B
+			ON (SUBSTR(A.ELTGNR_CD,1,4) = B.DAM_CODE)
+		WHERE
+			requst_ctnt IS NOT NULL
+		)
+		WHERE
+			no = #{schedule_id}
+	</select>
+
+	<insert id="insertSu05" parameterType="su05DTO">
+		INSERT INTO RGIOS.t_gios_schedule
+		SELECT (SELECT NVL(MAX(schedule_id),0) + 1 FROM RGIOS.t_gios_schedule) SCHEDULE_ID,
+				#{schedule_title},
+				#{schedule_content},
+				TO_DATE(#{schedule_from_dt},'YYYY-MM-DD HH24:MI:SS') SCHEDULE_FROM_DT,
+				TO_DATE(#{schedule_to_dt},'YYYY-MM-DD HH24:MI:SS') SCHEDULE_TO_DT,
+				#{schedule_disclosure},
+				SYSDATE,
+				SYSDATE,
+				#{file_name},
+				#{file_path_name}
+		FROM DUAL
+	</insert>
+
+	<update id="updateSu05" parameterType="su05DTO">
+		UPDATE
+			RGIOS.t_gios_schedule
+		SET
+			schedule_id = #{schedule_id},
+			schedule_title = #{schedule_title},
+			schedule_content = #{schedule_content},
+			schedule_from_dt = TO_DATE(#{schedule_from_dt},'YYYY-MM-DD HH24:MI:SS'),
+			schedule_to_dt = TO_DATE(#{schedule_to_dt},'YYYY-MM-DD HH24:MI:SS'),
+			schedule_disclosure = #{schedule_disclosure},
+			upd_date = SYSDATE,
+			file_name =	#{file_name},
+			file_path_name = #{file_path_name}
+		WHERE
+			schedule_id = #{schedule_id}
+	</update>
+
+	<delete id="deleteSu05" parameterType="su05DTO">
+		DELETE FROM
+			RGIOS.t_gios_schedule
+		WHERE
+			schedule_id = #{schedule_id}
+	</delete>
+</mapper>

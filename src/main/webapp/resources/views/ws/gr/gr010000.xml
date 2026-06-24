@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="cmLineFilter" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="searchLine" name="회선구분" dataType="text"></w2:column>
+						<w2:column id="searchGbn" name="발전구분" dataType="text"></w2:column>
+						<w2:column id="searchPlant" name="사업장" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data>
+						<w2:row></w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="cmLineDataList" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="line_plant_name" name="line_plant_name" dataType="text"></w2:column>
+						<w2:column id="plant_name" name="plant_name" dataType="text"></w2:column>
+						<w2:column id="section_from" name="SECTION_FROM" dataType="text"></w2:column>
+						<w2:column id="section_to" name="SECTION_TO" dataType="text"></w2:column>
+						<w2:column id="customer_id" name="CUSTOMER_ID" dataType="text"></w2:column>
+						<w2:column id="subscribe_id" name="SUBSCRIBE_ID" dataType="text"></w2:column>
+						<w2:column id="line_no" name="LINE_NO" dataType="text"></w2:column>
+						<w2:column id="line_speed" name="LINE_SPEED" dataType="text"></w2:column>
+						<w2:column id="rate_system" name="RATE_SYSTEM" dataType="text"></w2:column>
+						<w2:column id="base_rate" name="BASE_RATE" dataType="text"></w2:column>
+						<w2:column id="service_name" name="SERVICE_NAME" dataType="text"></w2:column>
+						<w2:column id="an_service" name="ON_SERVICE" dataType="text"></w2:column>
+						<w2:column id="trouble_contacted" name="TROUBLE_CONTACTED" dataType="text"></w2:column>
+						<w2:column id="line_id" name="LINE_ID" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		grComm.initPlantCode("G070101", scwin.$w.getFrameId() + "_sbxLineCd");
+		grComm.initGbnCode("G070000", scwin.$w.getFrameId() + "_sbxGnrCd");
+		grComm.initPlantCode("G070000", scwin.$w.getFrameId() + "_sbxWpCd");
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId(), 13, 9 * 2);
+					grdCmLineList.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	/*
+	 ** 통신회선 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subCmLineList
+	 * @param {string} searchLine : 회선구분
+	 * @param {string} searchGbn : 발전구분
+	 * @param {string} searchPlant : 사업장
+	 * @returns {}
+	 */
+	scwin.mk_subCmLineList = function(searchLine, searchGbn, searchPlant) {
+		let submissionObj = {
+			id : "subCmLineList",
+			target : "data:json,cmLineDataList",
+			action : "/gr/gr010000?searchLine=" + searchLine
+					+ "&searchGbn=" + searchGbn + "&searchPlant=" + searchPlant,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (cmLineDataList.getRowCount() > 0) {
+					btnExcel.setDisabled(false);
+				} else {
+					btnExcel.setDisabled(true);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 자식창 닫기 및 목록 조회
+	 * 
+	 * @function closePopup
+	 * @param {string} popupId : 자식창ID
+	 * @returns {}
+	 */
+	closePopup = function(popupId) {
+		scwin.btnSearch_onclick();
+		WebSquare.util.closePopup(popupId);
+	};
+
+	/*
+	 ** 발전구분 selectbox change 이벤트
+	 * 사업장 selectbox 아이템 변경
+	 * 
+	 * @function scwin.sbxGnrCd_onchange
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxGnrCd_onchange = function() {
+
+		var inst_gb = sbxGnrCd.getValue();
+		var inst_cd = $p.getComponentById("sbxWpCd");
+
+		sbxWpCd.removeAll(true);
+
+		if (inst_gb == "") {
+			//전체일 경우
+			grComm.initPlantCode("G070000", scwin.$w.getFrameId() + "_sbxWpCd");
+		} else {
+			//선택할 경우
+			grComm.initGbnCodeDetail("G070000", inst_gb, scwin.$w.getFrameId() + "_sbxWpCd");
+		}
+	};
+
+	/*
+	 ** grdCmLineLis 그리드 뷰 oncellclick 이벤트
+	 * 통신회선 상세 조회 화면팝업 오픈 및 파라미터 전달
+	 * 
+	 * @function scwin.grdCmLineList_oncellclick
+	 * @param {number} row : 선택한 셀의 row 인덱스
+	 * @param {number} col : 선택한 셀의 col 인덱스
+	 * @param {string} colId : 선택한 셀의 colId
+	 * @returns {}
+	 */
+	scwin.grdCmLineList_oncellclick = function(row, col, colId) {
+		// 팝업 생성 옵션 지정
+		requires("uiplugin.popup"); //팝업을 사용하기 위해 반드시 포함되어야 한다.
+		if (col != 0) {
+			var params = {
+				"lineId" : grdCmLineList.getCellData(row, "line_id")
+			};
+
+			var dataObj = {
+				"type" : "json", // 데이터 타입. "json" 권장
+				"name" : "paramJson", // 데이터를 가져오기 위한 key 값. popup에서 $p.getParameter("paramJSON")로 깨내올 수 있음.
+				"data" : params // 실제 전달할 데이터
+			};
+
+			var options = {
+				id : "cmLineModify",
+				type : "window",
+				width : "500px",
+				height : "720px",
+				top : "150px",
+				left : "450px",
+
+				popupName : "통신회선 관리",
+				modal : true,
+				useIFrame : false,
+				dataObject : dataObj,
+			};
+			WebSquare.util.openPopup("../gr/gr010200.xml", options); // 팝업 생성
+		}
+	};
+
+	/*
+	 ** 조회 버튼 click 이벤트
+	 * 통신회선 목록 조회 submission 생성 및 submit
+	 * 
+	 * @function scwin.btnSearch_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_subCmLineList(sbxLineCd.getValue(), sbxGnrCd.getValue(),
+				sbxWpCd.getValue());
+		$p.executeSubmission("subCmLineList");
+	};
+
+	/*
+	 ** 등록 버튼 click 이벤트
+	 * 통신회선 등록 팝업 오픈
+	 * 
+	 * @function scwin.btnRegist_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnRegist_onclick = function(e) {
+		var options = {
+			id : "cmLineRegist",
+			type : "window",
+			width : "500px",
+			height : "650px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "통신회선 관리",
+			modal : true,
+			useIFrame : false,
+
+		};
+		WebSquare.util.openPopup("../gr/gr010100.xml", options);
+	};
+
+	/*
+	 ** 엑셀 버튼 click 이벤트
+	 * 그리드 뷰 데이터 엑셀 파일로 다운로드
+	 * 
+	 * @function scwin.btnExcel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnExcel_onclick = function(e) {
+		var excelOptions = {};
+		excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_통신회선관리.xls";
+		excelOptions.removeColumns = "13"; //hidden column 삭제
+
+		grdCmLineList.advancedExcelDownload(excelOptions);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="회선구분"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxLineCd" class="sbx" name="sbxLineCd" appearance="minimal" chooseOption="true" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" submenuSize="auto" chooseOptionLabel="전체" visibleRowNum="25">
+							<xf:choices></xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="발전구분"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxGnrCd" class="sbx" appearance="minimal" chooseOption="true" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" submenuSize="auto" visibleRowNum="25" ev:onchange="scwin.sbxGnrCd_onchange" chooseOptionLabel="전체">
+							<xf:choices></xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="사업장"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxWpCd" class="sbx" appearance="minimal" chooseOption="true" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" submenuSize="auto" visibleRowNum="25" dataListAutoRefresh="" chooseOptionLabel="전체">
+							<xf:choices></xf:choices>
+						</xf:select1>
+						<xf:group class="btn-wrap float-r" tagname="dd">
+							<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+								<xf:group class="icon-search-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="조회"></w2:span>
+							</xf:group>
+							<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+								<xf:group class="icon-regist-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="등록"></w2:span>
+							</xf:group>
+							<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+								<xf:group class="icon-excel-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="엑셀"></w2:span>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group>
+					<w2:gridView id="grdCmLineList" class="width-100" readOnly="true" scrollByColumnAdaptive="false" dataList="data:cmLineDataList"
+						scrollByColumn="false" autoFit="allColumn" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" ev:oncellclick="scwin.grdCmLineList_oncellclick"
+						checkEditableInputClass="false">
+						<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+						<w2:header>
+							<w2:row>
+								<w2:column id="line_plant_name_h" inputType="text" width="250" value="회선 구분" removeBorderStyle="false" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column id="plant_name_h" inputType="text" width="80" value="댐 구분" removeBorderStyle="false" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column id="section_from_h" inputType="text" width="80" value="구간&lt;br/&gt;(FROM)" removeBorderStyle="false"
+									blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="section_to_h" inputType="text" width="80" value="구간&lt;br/&gt;(TO)" removeBorderStyle="false" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column id="customer_id_h" inputType="text" width="100" value="고객명" removeBorderStyle="false" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column id="subscribe_id_h" inputType="text" width="100" value="청약 ID /&lt;br/&gt;납입자번호" removeBorderStyle="false"
+									blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="line_no_h" inputType="text" width="120" value="회선번호 /&lt;br/&gt;고객번호" removeBorderStyle="false"
+									blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="line_speed_h" inputType="text" width="80" value="회선속도" removeBorderStyle="false" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column id="rate_system_h" inputType="text" width="80" value="요금제" removeBorderStyle="false" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column id="base_rate_h" inputType="text" width="80" value="기본료" removeBorderStyle="false" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column id="service_name_h" inputType="text" width="100" value="서비스명" removeBorderStyle="false" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column id="an_service_h" inputType="text" width="100" value="서비스 제공자" removeBorderStyle="false" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column id="trouble_contacted_h" inputType="text" width="100" value="고장 연락처" removeBorderStyle="false" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column id="line_id_h" inputType="text" width="70" value="LINE_ID" removeBorderStyle="false" blockSelect="false"
+									displayMode="label" hidden="true">
+								</w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody>
+							<w2:row>
+								<w2:column id="line_plant_name" width="230" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="plant_name" width="60" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="section_from" width="80" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="section_to" width="80" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="customer_id" width="100" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="subscribe_id" width="100" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="line_no" width="120" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="line_speed" width="80" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="rate_system" width="80" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="base_rate" width="80" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="service_name" width="100" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="an_service" width="100" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="trouble_contacted" width="100" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column id="line_id" width="70" inputType="text" removeBorderStyle="false" blockSelect="false" displayMode="label">
+								</w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="menuList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="메뉴ID" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="메뉴명" dataType="text"></w2:column>
+						<w2:column id="menu_desc" name="MENU_DESC" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="메뉴레벨" dataType="text"></w2:column>
+						<w2:column id="upp_menu_id" name="상위메뉴" dataType="text"></w2:column>
+						<w2:column id="url" name="메뉴URL" dataType="text"></w2:column>
+						<w2:column id="view_name" name="View 파일 이름" dataType="text"></w2:column>
+						<w2:column id="roll_code" name="접근 권한" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="메뉴 표시 여부" dataType="text"></w2:column>
+						<w2:column id="isLast" name="마지막 여부" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="map" id="firstChildMenu">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="메뉴ID" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="메뉴명" dataType="text"></w2:column>
+						<w2:column id="menu_desc" name="메뉴상세" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="메뉴레벨" dataType="text"></w2:column>
+						<w2:column id="upp_menu_id" name="상위메뉴" dataType="text"></w2:column>
+						<w2:column id="url" name="메뉴URL" dataType="text"></w2:column>
+						<w2:column id="view_name" name="View 파일 이름" dataType="text"></w2:column>
+						<w2:column id="roll_code" name="메뉴 권한코드" dataType="text"></w2:column>
+						<w2:column id="srt_no" name="메뉴 순서" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="메뉴 표시 여부" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="getMenuList" target="data:json,menuList" action="/top-menu" method="get" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="조회 중입니다." ev:submitdone="scwin.getMenuList_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		$p.executeSubmission("getMenuList");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.fn_setTop = function(dataListId) {
+		var TopMenuList = $p.getComponentById(dataListId).getAllJSON();
+		$(".menu-top").empty();
+		for (i = 0; i < TopMenuList.length; i++) {
+			var TopMenu = TopMenuList[i];
+			if (TopMenu.dsp_yn == "Y") {
+				if (TopMenu.isLast == "N") {
+					if (TopMenu.menu_lvl == "1") {
+						html = "";
+						html += '<li class="'
+							+ TopMenu.menu_id
+							+ '"><div class="menu-top-area"><a href="'
+							+ TopMenu.url
+							+ '" id="'
+							+ TopMenu.menu_id
+							+ '" name="'
+							+ TopMenu.menu_name
+							+ '" data-view="'
+							+ TopMenu.view_name
+							+ '" data-desc="'
+							+ TopMenu.menu_desc
+							+ '" data-roll="'
+							+ TopMenu.roll_code
+							+ '" data-isLast="'
+							+ TopMenu.isLast
+							+ '">'
+							+ '<span><img class="menu-top-icon icon-'
+							+ TopMenu.menu_id
+							+ '"></img>'
+							//+ '<span><img class="menu-top-icon" src="/resources/images/commons/topmenu/icon_'
+							//+ TopMenu.menu_id
+							//+ '.png"></img>'
+							+ TopMenu.menu_name
+							+ "</span>"
+							+ '</a><ul class="menu-top-sub" id="menuTopSub-'
+							+ TopMenu.menu_id + '">';
+						html += "</ul></div></li>";
+						$(".menu-top").append(html);
+					} else if (TopMenu.menu_lvl == "2") {
+						if (TopMenu.menu_id.includes("TS")
+							|| TopMenu.menu_id.includes("MS") || TopMenu.menu_id.includes("TM")) {
+							html = "";
+							html += '<li><a href="' + TopMenu.url + '" id="'
+								+ TopMenu.menu_id + '" name="'
+								+ TopMenu.menu_name + '" data-view="'
+								+ TopMenu.view_name + '" data-desc="'
+								+ TopMenu.menu_desc + '" data-isLast="Y">'
+								+ TopMenu.menu_name + "</a></li>"
+							$("#menuTopSub-" + TopMenu.upp_menu_id).append(html);
+						} else {
+							html = "";
+							html += '<li><a href="' + TopMenu.url + '" id="'
+								+ TopMenu.menu_id + '" name = "'
+								+ TopMenu.menu_name + '" data-view="'
+								+ TopMenu.view_name + '" data-desc="'
+								+ TopMenu.menu_desc + '" data-isLast="'
+								+ TopMenu.isLast + '">' + TopMenu.menu_name
+								+ "</a></li>"
+							$("#menuTopSub-" + TopMenu.upp_menu_id).append(html);
+						}
+					}
+				} else if (TopMenu.isLast == "Y") {
+					if (TopMenu.menu_lvl == "1") {
+						html = "";
+						if (TopMenu.menu_id == "LOGIN" && sessionStorage.usr_id &&
+							sessionStorage.usr_id != null && sessionStorage.usr_id != "") {
+							html += '<li class="'
+								+ "LOGOUT"
+								+ '"><div class="menu-top-area"><a href="'
+								+ "/logout"
+								+ '" id="'
+								+ "LOGOUT"
+								+ '" name="'
+								+ "로그아웃"
+								+ '" data-isLast="'
+								+ "Y"
+								+ '">'
+								+ '<span><img class="menu-top-icon icon-'
+								+ "LOGOUT"
+								+ '"></img>'
+								+ "로그아웃" + "</span>"
+								+ "</a></div></li>";
+						} else {
+							html += '<li class="'
+								+ TopMenu.menu_id
+								+ '"><div class="menu-top-area"><a href="'
+								+ TopMenu.url
+								+ '" id="'
+								+ TopMenu.menu_id
+								+ '" name="'
+								+ TopMenu.menu_name
+								+ '" data-view="'
+								+ TopMenu.view_name
+								+ '" data-desc="'
+								+ TopMenu.menu_desc
+								+ '" data-isLast="'
+								+ TopMenu.isLast
+								+ '">'
+								+ '<span><img class="menu-top-icon icon-'
+								+ TopMenu.menu_id
+								+ '"></img>'
+								//+ '<span><img class="menu-top-icon" src="/resources/images/commons/topmenu/icon_'
+								//+ TopMenu.menu_id + '.png"></img>'
+								+ TopMenu.menu_name + "</span>"
+								+ "</a></div></li>";
+						}
+						$(".menu-top").append(html);
+					} else if (TopMenu.menu_lvl == "2") {
+						html = "";
+						html += '<li><a href="'
+							+ TopMenu.url + '" id="'
+							+ TopMenu.menu_id + '" name="'
+							+ TopMenu.menu_name + '" data-view="'
+							+ TopMenu.view_name + '" data-desc="'
+							+ TopMenu.menu_desc + '" data-isLast="'
+							+ TopMenu.isLast + '">' + TopMenu.menu_name
+							+ "</a></li>"
+						$("#menuTopSub-" + TopMenu.upp_menu_id).append(html);
+					}
+				}
+			}
+		}
+	};
+
+	scwin.clickMenu = function() {
+		$("ul.menu-top > li > .menu-top-area > a").click(function(e) {
+			e.preventDefault();
+			//	var sPath1 = $(this).attr("href").split("/");
+			//	$p.parent().wfLeftMenu.getWindow().scwin.mk_sbmLeftMenu(sPath1[2].toUpperCase(),
+			//		$(this).attr("href"));
+			//	$p.parent().wfLeftMenu.getWindow().$p.executeSubmission("getLeftList");
+			var MP = $("ul.menu-top > li > .menu-top-area > a#MP000000")[0];
+			var LOGIN = $("ul.menu-top > li > .menu-top-area > a#LOGIN")[0];
+
+			var roll_code = sessionStorage["roll_grp_id"] || "00";
+			if (e.currentTarget.getAttribute("data-roll") > roll_code) {
+				if (!sessionStorage["usr_id"]) {
+					e.currentTarget = LOGIN;
+				} else {
+					com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00403"]);
+					return;
+				}
+			}
+
+			if (e.currentTarget == MP) {
+				/*
+				$p.top().scwin.fn_addTabContent(
+					MP.getAttribute("href").split("/")[MP.getAttribute("href").split("/").length - 1].toUpperCase(),
+					MP.getAttribute("name"), MP.getAttribute("data-desc"),
+					MP.getAttribute("href"), MP.getAttribute("data-view"),
+					true);
+				*/
+				scwin.mk_sbmFirstChild($(this));
+				$p.executeSubmission("sbmFirstChild");
+			} else if (e.currentTarget == LOGIN) {
+				var options = {
+					id : "login",
+					type : "litewindow",
+					width : "800px",
+					height : "640px",
+					top : "150px",
+					left : "500px",
+					popupName : "로그인",
+					modal : true,
+					useIFrame : false,
+				};
+				WebSquare.util.openPopup("../common/login.xml", options);
+				document.getElementById("login_iframe").style.width = "95%";
+			} else if (e.currentTarget == LOGOUT) {
+				/*
+				if ($w.getPopupWindowList().length) {
+					for (var idx = 0; idx < $w.getPopupWindowList().length; idx++) {
+						$w.getPopupWindowList()[idx].close();
+					}
+				}
+				*/
+				if ($w.getPopupWindowList()[0]) {
+					$w.getPopupWindowList()[0].close();
+				}
+				sessionStorage.clear();
+				location.href ="/logout";
+			}
+		});
+
+		$("ul.menu-top-sub > li > a").click(
+			function(e) {
+				e.preventDefault();
+				var activeMenu = document.querySelectorAll("ul.menu-top > li > .menu-top-area > a.active-menu");
+				activeMenu.forEach(elm => {
+					elm.classList.remove("active-menu");
+				});
+				var clickedNode = e.currentTarget;
+				var aTag;
+				clickedNode.parentNode.parentNode.parentNode.childNodes.forEach(elm => {
+					if (elm.tagName.toUpperCase() == "A") {
+						aTag = elm;
+						return false;
+					}
+				});
+				aTag.classList.add("active-menu");
+
+				var sPath1 = $(this).attr("href").split("/");
+				if (sPath1[0].startsWith("http:") || sPath1[0].startsWith("https:")) {
+					window.open($(this).attr("href"), "_blank", "width=1900,height=950,top=10,left=30");
+					return;
+				}
+
+				scwin.mk_sbmFirstChild($(this));
+				$p.executeSubmission("sbmFirstChild");
+				$p.parent().wfSubMenu.getWindow().scwin.mk_sbmSubMenu(sPath1[sPath1.length - 1].substr(0, 4).toUpperCase(),
+					sPath1[sPath1.length - 1].toUpperCase());
+				$p.parent().wfSubMenu.getWindow().$p.executeSubmission("getSubList");
+		});
+	};
+
+	scwin.getMenuList_submitdone = function(e) {
+		scwin.fn_setTop("menuList");
+		scwin.clickMenu();
+		var defaultMain = $("ul.menu-top-sub > li > a#MS020000");
+		$p.parent().wfTopMenu.getWindow().scwin.mk_sbmFirstChild(defaultMain);
+		$p.parent().wfTopMenu.getWindow().$p.executeSubmission("sbmFirstChild");
+		common_js.redirectQuery();
+	};
+
+	scwin.mk_sbmFirstChild = function(reqParam, isSubMenu) {
+		if (!isSubMenu) {
+			isSubMenu = false;
+		}
+		var submissionObj = {
+			id : "sbmFirstChild",
+			target : "data:json,firstChildMenu",
+			action : "/get-first-child-by-menu-id?menu_id="
+				+ reqParam.attr("id"),
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var fc = $p.getComponentById($p.getFrameId() + "_firstChildMenu").getAllJSON();
+				if (reqParam.attr("data-isLast") === "Y" || isSubMenu) {
+					$p.top().scwin.fn_addTabContent(
+						reqParam.attr("href").split("/")[reqParam.attr("href").split("/").length - 1].toUpperCase(),
+						reqParam.attr("name"), reqParam.attr("data-desc"),
+						reqParam.attr("href"), reqParam.attr("data-view"),
+						true);
+				} else {
+					$p.top().scwin.fn_addTabContent(
+						reqParam.attr("href").split("/")[reqParam.attr("href").split("/").length - 1].toUpperCase(),
+						fc[0].menu_name, reqParam.attr("data-desc"),
+						reqParam.attr("href"), reqParam.attr("data-view"),
+						true);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="grp-logo" tagname="a">
+			<w2:attributes>
+				<w2:target>"_blank"</w2:target>
+				<w2:href>/</w2:href>
+			</w2:attributes>
+			<xf:image class="logo" src="/resources/images/commons/topmenu/logo.png" alt="GIOS"></xf:image>
+		</xf:group>
+		<xf:group class="top-menu-area" tagname="nav">
+			<xf:group class="menu-top" tagname="ul">
+				<xf:group tagname="li">
+					<xf:group class="menu-top-area">
+						<xf:group class="menu-top-sub" tagname="ul">
+							<xf:group tagname="li">
+								<w2:anchor outerDiv="false" style="width:100px;height:25px;">
+								</w2:anchor>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,7 @@
+@CHARSET "UTF-8";
+
+.manual.ck-editor__editable {
+	min-height: 58vh;
+	max-height: 58vh;
+	max-width: calc(98% - var(--ck-spacing-standard));
+}

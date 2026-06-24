@@ -1,0 +1,22 @@
+@CHARSET "UTF-8";
+
+#mf_txaContent.task-content {
+	width: 100%;
+	height: 100%;
+	font-size: 14px;
+}
+
+#mf_txaContent.task-content.ck-editor__editable, #mf_wfContentGrp_txaContent.task-content.ck-editor__editable{
+	min-height: 400px;
+	max-height: 400px;
+	max-width: calc(98% - var(--ck-spacing-standard) - 1px);
+}
+
+@media ( min-width : 450px) and (max-width: 1200px) {
+	#mf_txaContent.task-content.ck-editor__editable {
+		max-width: calc(98% - var(--ck-spacing-standard) - 1px);
+	}
+	#mf_txaContent.note.ck-editor__editable {
+		max-width: calc(95% - var(--ck-spacing-standard));
+	}
+}

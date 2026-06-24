@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.al.al03.mapper.Al03Mapper">
+	<select id="selectAl03ArmList" parameterType="al03DTO" resultType="al03DTO">
+		WITH M_CODE_DAM AS
+		( 
+			SELECT PLANT_CODE_CHAR AS C_CODE, MAX(PLANT_NAME) AS C_NAME,DECODE(GBN_CODE, '09', 'DAM', '04', 'BO', '06', 'GDAM', '01', 'SH') AS C_GUBUN,MAX(GEN_CODE) AS C_SORT
+			FROM RGIOS.T_GBN_CODE
+			WHERE GBN_CODE IN('04','06','09','01') /*-- 09 : 댐, 04 : 보, 06 : 중소 ,*/
+			GROUP BY PLANT_CODE_CHAR,GBN_CODE
+			UNION
+			SELECT 'HO' AS C_CODE,'댐본사' AS C_NAME,'DAM' AS C_GUBUN,'000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FO' AS C_CODE, '보본사' AS C_NAME,'BO' AS C_GUBUN,'000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'SO' AS C_CODE, '중소규모댐본사' AS C_NAME,'GDAM' AS C_GUBUN,'000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HH' AS C_CODE, '한강유역' AS C_NAME,'DAM' AS C_GUBUN,'001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HG' AS C_CODE,'금영섬유역' AS C_NAME,'DAM' AS C_GUBUN,'001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HN' AS C_CODE,'낙동유역' AS C_NAME,'DAM' AS C_GUBUN,'001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FH' AS C_CODE,'한강유역' AS C_NAME,'BO' AS C_GUBUN,'001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FG' AS C_CODE,'금영섬유역' AS C_NAME,'BO' AS C_GUBUN,'001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FN' AS C_CODE,'낙동유역' AS C_NAME,'BO' AS C_GUBUN,'001' AS C_SORT FROM DUAL
+			ORDER BY 3,4
+		),
+		LSIT_UNIT AS
+		(
+			SELECT A_TAG, A_EGUDESC, A_HIHI, A_HI, A_LO, A_LOLO, A_PRI FROM (
+				SELECT A_TAG, A_EGUDESC, A_HIHI, A_HI, A_LO, A_LOLO, A_PRI, ROW_NUMBER() OVER(PARTITION BY A_TAG ORDER BY A_TAG) AS RN FROM
+					(
+					SELECT A_TAG, A_EGUDESC, A_HIHI, A_HI, A_LO, A_LOLO, A_PRI FROM <include refid="mapper.CommonSQL.common_schema_name2"></include>T_TAG_AI
+					UNION
+					SELECT A_TAG, A_EGUDESC, '' A_HIHI, A_HILIM AS A_HI, A_LOLIM AS A_LO, '' A_LOLO, '' AS A_PRI FROM <include refid="mapper.CommonSQL.common_schema_name2"></include>T_TAG_AO
+					UNION
+					SELECT A_TAG,'' AS A_EGUDESC,''AS A_HIHI,'' AS A_HI,'' AS A_LO,'' AS A_LOLO, A_PRI FROM <include refid="mapper.CommonSQL.common_schema_name2"></include>T_TAG_DI
+					)
+			)
+			WHERE RN = 1 ORDER BY 1 
+		) 
+		SELECT * FROM (
+		SELECT
+		RANK() OVER (ORDER BY COUNT(*) DESC ) AS RNK,
+		COUNT(H.TAG_NO) AS ACT_CNT,
+		MAX(D.C_NAME) AS DAM_GB,
+		H.TAG_NO,
+		MAX(H.STATE) AS STATE,
+		MAX(H.VALUE) AS VALUE,
+		NVL(MAX(U.A_EGUDESC), '-') AS A_EGUDESC,
+		NVL(MAX(U.A_HIHI), '-') AS A_HIHI,
+		NVL(MAX(U.A_HI), '-') AS A_HI,
+		NVL(MAX(U.A_LO), '-') AS A_LO,
+		NVL(MAX(U.A_LOLO), '-') AS A_LOLO,
+		<!--  등급 추가  --> 
+		DECODE(NVL(MAX(U.A_PRI),MAX(H.PRIORITY)),'MEDIUM','MID',NVL(MAX(U.A_PRI),MAX(H.PRIORITY))) AS A_PRI,
+		NVL(MAX(H.MSG), '') AS MSG,
+		NVL(WM_CONCAT (DISTINCT C_ALARM_REASON),'-') AS REASON,
+		NVL(WM_CONCAT (DISTINCT C_ALARM_ACTION),'-') AS ACTION,
+		MAX(D.C_SORT) AS C_SORT
+		FROM
+		(
+			SELECT * FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include><include refid="mapper.CommonSQL.common_table_name"></include>
+			H WHERE H.DATE_LAST BETWEEN #{searchFrom1} || ' 00:00:00.000' AND #{searchTo1} || ' 23:59:59.900' <![CDATA[AND H.STATE <> 'OK']]>
+		) H 
+		LEFT JOIN <include refid="mapper.CommonSQL.common_schema_name2"></include>M_ALARM_RAW R ON(H.TAG_NO = R.C_TAG AND H.DATE_LAST = R.C_DATETIME)
+		LEFT JOIN LSIT_UNIT U ON(H.TAG_NO = U.A_TAG)
+		LEFT JOIN M_CODE_DAM D ON(SUBSTR(H.TAG_NO,1,2) = D.C_CODE)
+		WHERE D.C_GUBUN = 
+		<if test='schemaName == "SGIOS" and tableName == "T_ALARM_HIST"'>
+			'DAM'
+		</if>
+		<if test='schemaName == "SGIOS_F" and tableName == "T_ALARM_HIST"'>
+			'BO'
+		</if>
+		<if test='schemaName == "SGIOS_F" and tableName == "T_ALARM_HIST_SO"'>
+			'GDAM'
+		</if>
+		GROUP BY SUBSTR(H.TAG_NO,1,2), H.TAG_NO
+		)
+		WHERE 1=1
+		<if test='searchRank != null and searchRank != ""'> 
+		AND RNK &lt;= #{searchRank}
+		</if>
+		<if test='searchDamlist != null and searchDamlist != ""'> 
+		AND TAG_NO LIKE #{searchDamlist}||'%'
+		</if>
+	</select>
+	
+	<select id="selectAl03MonArmList" parameterType="al03DTO" resultType="al03DTO">
+		SELECT A.RNK RNK,
+				A.CNT ACT_CNT,
+				A.DAM DAM_GB,
+				A.TAG_NO TAG_NO,
+				A.STATE STATE,
+				A.VALUE VALUE,
+				NVL(A.A_EGUDESC,' ') A_EGUDESC,
+				NVL(A.A_HIHI,' ') A_HIHI,
+				NVL(A.A_HI,' ') A_HI,
+				NVL(A.A_LO,' ') A_LO,
+				NVL(A.A_LOLO,' ') A_LOLO,
+				<!--  등급 추가1  --> 
+				NVL(A.A_PRI,' ') A_PRI,
+				NVL(B.MSG,A.MSG) MSG,
+				B.CONT ACTION,
+				B.TRUE_YN T_F
+		FROM (
+				SELECT A.RNK,
+						A.CNT,
+						A.DAM,
+						A.TAG_NO,
+						A.STATE,
+						A.VALUE,
+						NVL(B.A_EGUDESC, SUBSTR(A.VALUE, INSTR(A.VALUE,' ')+1, LENGTH(A.VALUE))) A_EGUDESC,
+						B.A_HIHI,
+						B.A_HI,
+						B.A_LO,
+						B.A_LOLO,
+						DECODE(NVL(B.A_PRI,A.PRIORITY),'MEDIUM','MID',NVL(B.A_PRI,A.PRIORITY)) AS A_PRI,
+						A.MSG
+				FROM (
+					SELECT rank() over(order by COUNT(*) desc) RNK,
+						COUNT(*) CNT,
+						SUBSTR(TAG_NO,1,2) DAM,
+						TAG_NO TAG_NO,
+						MAX(STATE) STATE,
+						MAX(VALUE) VALUE,
+						MAX(MSG) MSG,
+						MAX(PRIORITY) AS PRIORITY
+					FROM
+					<include refid="mapper.CommonSQL.common_schema_name"></include><include refid="mapper.CommonSQL.common_table_name"></include>
+					WHERE DATE_LAST BETWEEN #{searchFrom1} || '-01' || ' 00:00:00.0' AND
+											#{searchFrom1} || '-31' || ' 23:59:59.9'
+											AND STATE &lt;&gt; 'OK' AND TAG_NO LIKE #{searchDamlist}||'%'
+					GROUP BY TAG_NO
+				) A,
+				(
+					SELECT A_TAG, A_EGUDESC, A_HIHI, A_HI, A_LO, A_LOLO, A_PRI FROM (
+						SELECT A_TAG, A_EGUDESC, A_HIHI, A_HI, A_LO, A_LOLO, A_PRI, ROW_NUMBER() OVER(PARTITION BY A_TAG ORDER BY A_TAG) AS RN FROM
+							(
+							SELECT A_TAG, A_EGUDESC, A_HIHI, A_HI, A_LO,	A_LOLO,	A_PRI FROM <include refid="mapper.CommonSQL.common_schema_name2"></include>T_TAG_AI
+							UNION ALL
+							SELECT A_TAG, A_EGUDESC, '' A_HIHI, '' A_HI, '' A_LO, '' A_LOLO, '' A_PRI FROM <include refid="mapper.CommonSQL.common_schema_name2"></include>T_TAG_AO
+							UNION ALL
+							SELECT A_TAG, '' A_EGUDESC, '' A_HIHI, '' A_HI, '' A_LO, '' A_LOLO, A_PRI FROM <include refid="mapper.CommonSQL.common_schema_name2"></include>T_TAG_DI
+							)
+						)
+					WHERE RN = 1
+				) B
+				WHERE A.TAG_NO = B.A_TAG(+)
+				) A,
+				(
+					SELECT TAG_NO,
+							STATE,
+							VALUE,
+							MSG,
+							CONT,
+							TRUE_YN
+					FROM <include refid="mapper.CommonSQL.common_schema_name2"></include>T_ALARM_STATS
+					WHERE INS_YM = REPLACE(#{searchFrom1}, '-')
+				) B
+				WHERE A.TAG_NO = B.TAG_NO(+)
+				<if test='searchRank != null and searchRank != ""'>
+					AND RNK &lt;= #{searchRank}
+				</if>
+				ORDER BY 1
+	</select>
+	
+	<update id="updateAl03MonArmList" parameterType="al03DTO">
+		MERGE INTO <include refid="mapper.CommonSQL.common_schema_name"></include>T_ALARM_STATS X
+		USING(
+			SELECT
+				TRIM(REPLACE(#{searchFrom1}, '-')) INS_YM,
+				#{dam_gb} DAM_GB,
+				<if test='searchRank == "30"'>
+					'T30'
+				</if>
+				<if test='searchRank != "30"'>
+					'ALL'
+				</if>
+				RNK_GB,
+				#{tag_no} TAG_NO,
+				#{rnk} RNK,
+				#{act_cnt} ACT_CNT,
+				#{state} STATE,
+				#{value} VALUE,
+				#{a_egudesc} A_EGUDESC,
+				#{a_hihi} A_HIHI,
+				#{a_hi} A_HI,
+				#{a_lo} A_LO,
+				#{a_lolo} A_LOLO,
+				#{msg} MSG,
+				#{action} CONT,
+				#{t_f} TRUE_YN
+			FROM DUAL
+			)Y
+		ON (
+			X.INS_YM = REPLACE(Y.INS_YM,'-')
+			AND X.DAM_GB = Y.DAM_GB
+			AND X.RNK_GB = Y.RNK_GB
+			AND X.TAG_NO = TRIM(Y.TAG_NO)
+			)
+		WHEN MATCHED THEN
+		UPDATE SET X.MSG = Y.MSG,
+					X.CONT = Y.CONT,
+					X.TRUE_YN = Y.TRUE_YN
+		WHEN NOT MATCHED THEN
+		INSERT
+			VALUES(Y.INS_YM,
+					Y.DAM_GB,
+					Y.RNK_GB,
+					Y.TAG_NO,
+					Y.RNK,
+					Y.ACT_CNT,
+					Y.STATE,
+					Y.VALUE,
+					Y.A_EGUDESC,
+					Y.A_HIHI,
+					Y.A_HI,
+					Y.A_LO,
+					Y.A_LOLO,
+					Y.MSG,
+					Y.CONT,
+					Y.TRUE_YN,
+					SYSDATE
+					)
+	</update>
+	
+	<select id="selectAl03StatsArmList" parameterType="al03DTO" resultType="al03DTO">
+		SELECT 
+			INS_YM T_DATE,
+			DECODE(DAM_GB, '99', '전체',
+							'DC', '대청',
+							'NK', '남강',
+							'YD', '용담',
+							'AD', '안동',
+							'IH', '임하',
+							'SY', '소양',
+							'CJ', '충주',
+							'HC', '합천',
+							'JA', '주암',
+							'HO', '본사', /*DAM*/
+							'98', '전체',
+							'YJ', '여주보',
+							'IP', '이포보',
+							'GC', '강천보',
+							'BJ', '백제보',
+							'GJ', '공주보',
+							'SE', '세종보',
+							'SC', '승촌보',
+							'JS', '죽산보',
+							'SJ', '상주보',
+							'ND', '낙단보',
+							'GM', '구미보',
+							'CG', '칠곡보',
+							'GG', '강정고령보',
+							'DS', '달성보',
+							'CH', '합천창녕보',
+							'HA', '창녕함안보', /*BO*/
+							'GB', '부항댐',
+							'BH', '보현산댐',
+							'SG', '섬진강댐',
+							'SD', '성덕댐',
+							'GW', '군위댐',
+							'YU', '영주댐' /*GDAM*/
+												) DAM_GB,
+			DECODE(RNK_GB, 'ALL', 'ALL', 'T30', 'TOP 30') RNK,
+			MIN(to_char(INS_DATE, 'YYYY-MM-DD HH24:MI:SS')) SAVE_DATE,
+			INS_YM || DAM_GB || RNK_GB AS SAVE_ID
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>T_ALARM_STATS
+		WHERE
+			INS_YM BETWEEN #{searchFrom} AND #{searchTo}
+			<if test='searchDamlist != ""'>
+				AND DAM_GB = #{searchDamlist}
+			</if>
+		GROUP BY INS_YM, DAM_GB, RNK_GB
+	</select>
+
+	<select id="selectAl03SelectArmList" parameterType="al03DTO" resultType="al03DTO">
+		SELECT
+			RNK S_RNK,
+			ACT_CNT S_ACT_CNT,
+			DECODE(SUBSTR(TAG_NO,1,2), '99', '전체',
+							'DC', '대청',
+							'NK', '남강',
+							'YD', '용담',
+							'AD', '안동',
+							'IH', '임하',
+							'SY', '소양',
+							'CJ', '충주',
+							'HC', '합천',
+							'JA', '주암',
+							'HO', '본사', /*DAM*/
+							'98', '전체',
+							'YJ', '여주보',
+							'IP', '이포보',
+							'GC', '강천보',
+							'BJ', '백제보',
+							'GJ', '공주보',
+							'SE', '세종보',
+							'SC', '승촌보',
+							'JS', '죽산보',
+							'SJ', '상주보',
+							'ND', '낙단보',
+							'GM', '구미보',
+							'CG', '칠곡보',
+							'GG', '강정고령보',
+							'DS', '달성보',
+							'CH', '합천창녕보',
+							'HA', '창녕함안보', /*BO*/
+							'GB', '부항댐',
+							'BH', '보현산댐',
+							'SG', '섬진강댐',
+							'SD', '성덕댐',
+							'GW', '군위댐',
+							'YU', '영주댐' /*GDAM*/
+												) S_DAM_GB,
+			TAG_NO S_TAG_NO,
+			STATE S_STATE,
+			VALUE S_VALUE,
+			A_EGUDESC S_A_EGUDESC,
+			A_HIHI S_A_HIHI,
+			A_HI S_A_HI,
+			A_LO S_A_LO,
+			A_LOLO S_A_LOLO,
+			MSG S_MSG,
+			CONT S_ACTION,
+			DECODE(TRUE_YN, 'Y', '참', 'N', '거짓') S_T_F
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>T_ALARM_STATS
+		WHERE INS_YM = #{searchFrom}
+		<if test='dam_gb != ""'>
+			AND DAM_GB = #{dam_gb}
+		</if>
+		<if test='searchRank != ""'>
+			AND RNK_GB = #{searchRank}
+		ORDER BY RNK
+		</if>
+	</select>
+	
+	<delete id="deleteAl03ArmList" parameterType="al03DTO">
+		DELETE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>T_ALARM_STATS
+		WHERE
+			INS_YM = #{searchFrom}
+			AND DAM_GB = #{dam_gb}
+			AND RNK_GB = #{searchRank}
+	</delete>
+</mapper>

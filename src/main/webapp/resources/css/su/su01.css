@@ -1,0 +1,25 @@
+@CHARSET "UTF-8";
+
+.today {
+	margin-bottom: 5px;
+}
+
+.boxLeft {
+	width: 85%;
+	border: 1px solid #B3B3B3;
+	margin-right: 5px;
+}
+
+.boxRight {
+	width: 15%;
+}
+
+.boxRight .search_btn {
+	width: 100%;
+	margin-right: 0;
+	margin-bottom: 5px;
+}
+
+.boxRight .wHalf {
+	width: 50%
+}

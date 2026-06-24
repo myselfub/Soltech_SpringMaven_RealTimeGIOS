@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="downloadFiles" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="cd_idx" name="시퀀스번호" dataType="text"></w2:column>
+						<w2:column id="c_filename" name="파일명" dataType="text"></w2:column>
+						<w2:column id="c_filesize" name="파일크기" dataType="text"></w2:column>
+						<w2:column id="c_send_date" name="파일업로드 날짜" dataType="text"></w2:column>
+						<w2:column id="down_date" name="파일다운로드 날짜" dataType="text"></w2:column>
+						<w2:column id="down_id" name="파일다운로드 아이디" dataType="text"></w2:column>
+						<w2:column id="downCount" name="파일다운로드 수" dataType="text"></w2:column>
+						<w2:column id="flg_delete" name="삭제여부" dataType="text"></w2:column>
+						<w2:column id="chk" name="선택" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="deleteFiles" ref="data:json,downloadFiles" action="/ts/tsDelete" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submitdone="scwin.deleteFiles_submitdone">
+			</xf:submission>
+			<xf:submission id="downCount" ref="data:json,downloadFiles" action="" method="post" mediatype="application/json" encoding="UTF-8"
+				mode="asynchronous" processMsg="조회 중입니다.">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		btnUpload.remove();
+		scwin.observeClassName();
+		var fileName = iptFileName.getValue();
+		var ymd1 = fileYmd1.getValue();
+		var ymd2 = fileYmd2.getValue();
+		scwin.mk_sbmFileSearch(fileName, ymd1, ymd2);
+		$p.executeSubmission("sbmFileSearch");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId());
+					grdFile.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_sbmFileSearch = function(fileName, ymd1, ymd2) {
+		var submissionObj = {
+			id : "sbmFileSearch",
+			target : "data:json,downloadFiles",
+			action : "/ts/ts080000?fileName=" + fileName + "&ymd1=" + ymd1 + "&ymd2=" + ymd2,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.deleteFiles_submitdone = function(e) {
+		alert("삭제되었습니다.");
+		var fileName = iptFileName.getValue();
+		var ymd1 = fileYmd1.getValue();
+		var ymd2 = fileYmd2.getValue();
+		scwin.mk_sbmFileSearch(fileName, ymd1, ymd2);
+		$p.executeSubmission("sbmFileSearch");
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		var fileName = iptFileName.getValue();
+		var ymd1 = fileYmd1.getValue();
+		var ymd2 = fileYmd2.getValue();
+		scwin.mk_sbmFileSearch(fileName, ymd1, ymd2);
+		$p.executeSubmission("sbmFileSearch");
+	};
+
+	scwin.btnUpload_onclick = function(e) {
+		var options = {
+			id : "tsFileUpload",
+			type : "window",
+			width : "600px",
+			height : "160px",
+
+			popupName : "파일 업로드",
+			modal : true
+		};
+
+		$w.openPopup("../ts/ts080100.xml", options);
+	};
+
+	// 체크 다운로드
+	scwin.btnDownload_onclick = function(e) {
+		var chArr = grdFile.getCheckedJSON("chk");
+		if (chArr.length < 1) {
+			alert("다운로드 받을 파일을 선택 하세요");
+		} else {
+			for (var i = 0; i < chArr.length; i++) {
+				var fileName = chArr[i].c_filename.trim();
+				var idx_no = chArr[i].cd_idx;
+				var down_id = sessionStorage.getItem("usr_id"); //세션 ID
+
+				var url = "/ts/fileDownLoad?fileName=" + fileName
+					+ "&idx_no=" + idx_no + "&down_id=" + down_id;
+				var link = document.createElement("a");
+				document.body.appendChild(link);
+				link.href = url;
+				link.download = fileName;
+				link.click();
+			}
+		}
+	};
+
+	// 더블클릭 다운로드
+	scwin.grdFile_oncelldblclick = function(row,col,colId) {
+		var rowData = downloadFiles.getRowArray(row);
+
+		var fileName = rowData.data[rowData.columnInfo.findIndex(obj => obj == "c_filename")];
+		var idx_no = rowData.data[rowData.columnInfo.findIndex(obj => obj == "cd_idx")];
+		var down_id = sessionStorage.getItem("usr_id"); //세션 ID
+
+		if (confirm(fileName + " 저장 하시겠습니까?")) {
+			var url = "/ts/fileDownLoad?fileName=" + fileName
+				+ "&idx_no=" + idx_no + "&down_id=" + down_id;
+			var link = document.createElement("a");
+			document.body.appendChild(link);
+			link.href = url;
+			link.download = fileName;
+			link.click();
+		}
+	};
+
+	// 삭제
+	scwin.btnDelete_onclick = function(e) {
+		var chArr = grdFile.getCheckedIndex("chk");
+		if (chArr.length < 1) {
+			alert("선택 된 항목이 없습니다.");
+		} else {
+			//downloadFiles.removeRows(chArr);
+			$p.executeSubmission("deleteFiles");
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="파일 이름"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptFileName" class="ibx" adjustMaxLength="false"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="조회 일자"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="fileYmd1" class="ica" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+							calendarValueType="yearMonthDate" rightAlign="false" renderType="component" caption="" setCurrentDate="true">
+						</w2:inputCalendar>
+						<w2:span label="&amp;nbsp;~&amp;nbsp;"></w2:span>
+						<w2:inputCalendar id="fileYmd2" class="ica" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+							calendarValueType="yearMonthDate" rightAlign="false" renderType="component" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+							<xf:group class="icon-delete-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="삭제"></w2:span>
+						</xf:group>
+						<xf:group id="btnUpload" class="btn btn-upload-on display-none" tagname="button" ev:onclick="scwin.btnUpload_onclick">
+							<w2:span class="btn-text" label="업로드"></w2:span>
+						</xf:group>
+						<xf:group id="btnDownload" class="btn btn-download-on" tagname="button" ev:onclick="scwin.btnDownload_onclick">
+							<xf:group class="icon-download-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="저장"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<w2:gridView id="grdFile" class="width-100" readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false"
+					dataList="data:downloadFiles" rowNumVisible="true" rowStatusVisible="false" rowStatusHeaderValue="" rowNumHeaderValue="NO" autoFit="allColumn" ev:oncelldblclick="scwin.grdFile_oncelldblclick">
+					<w2:caption id="grdFile_caption" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="chk_h" inputType="text" value="선택" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="file_name_h" inputType="text" value="파일명" width="500" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="file_size_h" inputType="text" value="파일크기" width="80" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="upload_date_h" value="파일업로드 날짜" inputType="text" width="110" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="down_date_h" value="다운로드 날짜" inputType="text" width="110" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="down_id_h" value="다운받은이" inputType="text" width="110" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="chk" readOnly="false" inputType="checkbox" width="70" removeBorderStyle="false" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column id="c_filename" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="c_filesize" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="c_send_date" inputType="text" width="142" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="down_date" inputType="text" width="142" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="down_id" inputType="text" width="142" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

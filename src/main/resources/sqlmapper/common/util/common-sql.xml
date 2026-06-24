@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mapper.CommonSQL">
+	<sql id="gi_menu_id">
+		(
+			SELECT
+				SUBSTR(old_menu_id, INSTR(old_menu_id, '-') + 1)
+			FROM
+				RGIOS.t_gios_menu_mapping
+			WHERE
+				new_menu_id = #{prefix}||#{gbn_code}||#{plant_code}||#{menu_code}
+		)
+	</sql>
+
+	<sql id="gi_damcd_char">
+		(
+			SELECT
+				DISTINCT plant_code_char
+			FROM
+				RGIOS.t_gbn_code
+			WHERE
+				gbn_code = 
+				(
+					SELECT
+						DISTINCT gbn_code
+					FROM
+						RGIOS.t_gbn_code
+					WHERE
+						gbn_code_no + 1 = #{gbn_code}
+				)
+				AND plant_code = #{plant_code}
+		)
+	</sql>
+
+	<sql id="gi_damcd_com">
+		(
+			SELECT
+				DISTINCT plant_code_com
+			FROM
+				RGIOS.t_gbn_code
+			WHERE
+				gbn_code = (
+					SELECT
+						DISTINCT gbn_code
+					FROM
+						RGIOS.t_gbn_code
+					WHERE
+						gbn_code_no + 1 = #{gbn_code}
+				)
+				AND plant_code = #{plant_code}
+				AND power_code = '01'
+		)
+	</sql>
+
+	<sql id="gi_0104_list">
+		WITH LIST AS (
+			SELECT
+				IDX, DAM, HOGI
+			FROM (
+			SELECT
+				'0' AS idx,
+				'SY' AS DAM,
+				'계획' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'1' AS idx,
+				'SY' AS DAM,
+				'1' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'2' AS idx,
+				'SY' AS DAM,
+				'2' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'3' AS idx,
+				'CJ' AS DAM,
+				'계획' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'4' AS idx,
+				'CJ' AS DAM,
+				'1' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'5' AS idx,
+				'CJ' AS DAM,
+				'2' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'6' AS idx,
+				'CJ' AS DAM,
+				'3' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'7' AS idx,
+				'CJ' AS DAM,
+				'4' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'8' AS idx,
+				'AD' AS DAM,
+				'계획' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'9' AS idx,
+				'AD' AS DAM,
+				'1' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'10' AS idx,
+				'AD' AS DAM,
+				'2' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'11' AS idx,
+				'HC' AS DAM,
+				'계획' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'12' AS idx,
+				'HC' AS DAM,
+				'1' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'13' AS idx,
+				'HC' AS DAM,
+				'2' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'14' AS idx,
+				'HC' AS DAM,
+				'3' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'15' AS idx,
+				'HC' AS DAM,
+				'4' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'16' AS idx,
+				'IH' AS DAM,
+				'계획' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'17' AS idx,
+				'IH' AS DAM,
+				'1' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'18' AS idx,
+				'IH' AS DAM,
+				'2' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'19' AS idx,
+				'NK' AS DAM,
+				'계획' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'20' AS idx,
+				'NK' AS DAM,
+				'1' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'21' AS idx,
+				'NK' AS DAM,
+				'2' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'22' AS idx,
+				'DC' AS DAM,
+				'계획' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'23' AS idx,
+				'DC' AS DAM,
+				'1' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'24' AS idx,
+				'DC' AS DAM,
+				'2' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'25' AS idx,
+				'YD' AS DAM,
+				'계획' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'26' AS idx,
+				'YD' AS DAM,
+				'1' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'27' AS idx,
+				'YD' AS DAM,
+				'2' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'28' AS idx,
+				'JA' AS DAM,
+				'계획' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'29' AS idx,
+				'JA' AS DAM,
+				'1' AS HOGI
+			FROM
+				dual
+			UNION ALL
+			SELECT
+				'30' AS idx,
+				'JA' AS DAM,
+				'2' AS HOGI
+			FROM
+				dual
+			) ORDER BY IDX
+		)
+	</sql>
+
+	<sql id="common_schema_name">
+		<choose>
+			<when test="schemaName == 'RGIOS'">
+				RGIOS.
+			</when>
+			<when test="schemaName == 'RGIOS_F'">
+				RGIOS_F.
+			</when>
+			<when test="schemaName == 'SGIOS'">
+				SGIOS.
+			</when>
+			<when test="schemaName == 'SGIOS_F'">
+				SGIOS_F.
+			</when>
+			<when test="schemaName == 'ARREO_HO'">
+				ARREO_HO.
+			</when>
+			<when test="schemaName == 'ARREO_FO'">
+				ARREO_FO.
+			</when>
+			<otherwise>
+				RGIOS.
+			</otherwise>
+		</choose>
+	</sql>
+
+	<sql id="common_schema_name2">
+		<choose>
+			<when test="schemaName2 == 'RGIOS'">
+				RGIOS.
+			</when>
+			<when test="schemaName2 == 'RGIOS_F'">
+				RGIOS_F.
+			</when>
+			<when test="schemaName2 == 'SGIOS'">
+				SGIOS.
+			</when>
+			<when test="schemaName2 == 'SGIOS_F'">
+				SGIOS_F.
+			</when>
+			<when test="schemaName2 == 'ARREO_HO'">
+				ARREO_HO.
+			</when>
+			<when test="schemaName2 == 'ARREO_FO'">
+				ARREO_FO.
+			</when>
+			<otherwise>
+				RGIOS.
+			</otherwise>
+		</choose>
+	</sql>
+
+	<sql id="common_table_name">
+		<choose>
+			<when test="tableName == 'T_ALARM_HIST'">
+				T_ALARM_HIST
+			</when>
+			<when test="tableName == 'T_ALARM_HIST_SO'">
+				T_ALARM_HIST_SO
+			</when>
+			<when test="tableName == 'T_EVENT_HIST'">
+				T_EVENT_HIST
+			</when>
+			<when test="tableName == 'T_EVENT_HIST_SO'">
+				T_EVENT_HIST_SO
+			</when>
+		</choose>
+	</sql>
+</mapper>

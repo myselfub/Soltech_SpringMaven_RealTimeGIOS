@@ -1,0 +1,905 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/commons.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="list" repeatNode="map" id="jangbiDetail" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="F_EQUIP_NO" name="F_EQUIP_NO" dataType="text"></w2:key>
+						<w2:key id="F_SITE_GBN" name="F_SITE_GBN" dataType="text"></w2:key>
+						<w2:key id="F_SITE_GBN_NAME" name="F_SITE_GBN_NAME" dataType="text"></w2:key>
+						<w2:key id="F_SITE_AREA" name="F_SITE_AREA" dataType="text"></w2:key>
+						<w2:key id="F_SITE_AREA_NAME" name="F_SITE_AREA_NAME" dataType="text"></w2:key>
+						<w2:key id="F_SITE_PLANT" name="F_SITE_PLANT" dataType="text"></w2:key>
+						<w2:key id="F_SITE_PLANT_NAME" name="F_SITE_PLANT_NAME" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_MAJOR_CATEGORY" name="F_EQUIP_MAJOR_CATEGORY" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_MAJOR_CATEGORY_NAME" name="F_EQUIP_MAJOR_CATEGORY_NAME" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_SUB_CATEGORY" name="F_EQUIP_SUB_CATEGORY" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_SUB_CATEGORY_NAME" name="F_EQUIP_SUB_CATEGORY_NAME" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_HOST" name="F_EQUIP_HOST" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="jangbiList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_equip_no" name="f_equip_no" dataType="text" />
+						<w2:column id="f_site_gbn" name="f_site_gbn" dataType="text" />
+						<w2:column id="f_site_gbn_name" name="f_site_gbn_name" dataType="text" />
+						<w2:column id="f_site_area" name="f_site_area" dataType="text" />
+						<w2:column id="f_site_area_name" name="f_site_area_name" dataType="text" />
+						<w2:column id="f_site_plant" name="f_site_plant" dataType="text" />
+						<w2:column id="f_site_plant_name" name="f_site_plant_name" dataType="text" />
+						<w2:column id="f_equip_major_category" name="f_equip_major_category" dataType="text" />
+						<w2:column id="f_equip_major_category_name" name="f_equip_major_category_name" dataType="text" />
+						<w2:column id="f_equip_sub_category" name="f_equip_sub_category" dataType="text" />
+						<w2:column id="f_equip_sub_category_name" name="f_equip_sub_category_name" dataType="text" />
+						<w2:column id="f_equip_host" name="f_equip_host" dataType="text" />
+					</w2:columnInfo>
+					<w2:data use="true" />
+				</w2:dataList>
+				<w2:dataMap baseNode="list" repeatNode="map" id="hasSameData" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="hasSameData" name="hasSameData" />
+					</w2:columnInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="grSiteGbn" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="f_site_gbn" name="f_site_gbn" />
+						<w2:column dataType="text" id="f_site_gbn_name" name="f_site_gbn_name" />
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="list" id="grChangedGbnAreaCode" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="f_site_area" name="f_site_area" />
+						<w2:column dataType="text" id="f_site_area_name" name="f_site_area_name" />
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="list" id="grChangedGbnPwPltCode" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="f_site_plant" name="f_site_plant" />
+						<w2:column dataType="text" id="f_site_plant_name" name="f_site_plant_name" />
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="list" id="grChangedGbnMjCatCode" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="f_equip_major_category" name="f_equip_major_category" />
+						<w2:column dataType="text" id="f_equip_major_category_name" name="f_equip_major_category_name" />
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="list" id="grChangedGbnSbCatCode" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="f_equip_sub_category" name="f_equip_sub_category" />
+						<w2:column dataType="text" id="f_equip_sub_category_name" name="f_equip_sub_category_name" />
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap baseNode="list" repeatNode="map" id="reportImport" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="filePath" name="filePath" dataType="text"></w2:key>
+						<w2:key id="fileName" name="fileName" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subImportFile" ref="data:json,reportImport" action="/gr/gr040101/import-file" method="post"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="처리 중입니다." ev:submitdone="scwin.subImportFile_submitdone" target="" instance="" replace="" errorHandler="" customHandler="" ev:submit="" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+			<xf:submission id="subJangbiInsert" ref="data:json,jangbiDetail" action="/gr/gr040102" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.subJangbiInsert_submitdone">
+			</xf:submission>
+			<xf:submission id="subJangbiDelete" ref="data:json,jangbiDetail" action="/gr/gr040102/delete" method="put"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submitdone="scwin.subJangbiDelete_submitdone">
+			</xf:submission>
+			<xf:submission id="subJangbiUpdateHost" ref="data:json,jangbiDetail" action="/gr/gr040102" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submitdone="scwin.subJangbiUpdateHost_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var initSbxYn = "";
+	var changeBySelect = "";
+
+	scwin.onpageload = function() {
+		if (!sessionStorage || sessionStorage["roll_grp_id"] < "02" || sessionStorage["duty"] != "99") {
+			btnAdd.remove();
+		}
+		var equipNo = $p.getParameter("paramJson").equipNo;
+
+		if (equipNo == "" || equipNo == undefined) {
+			ibxEquipNo.setValue("0");
+		} else {
+			ibxEquipNo.setValue(equipNo);
+		}
+
+		initSbxYn = "Y";
+
+		//현장분류-(댐/보) 코드 조회
+		grComm.selectGbList("1", scwin.$w.getFrameId() + "_sbxSiteGb");
+		sbxSiteGb.setSelectedIndex(0);
+
+		//현장분류-(댐/보) 하위 현장분류 및 장비분류 코드 조회 후 셋팅
+		grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGb",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePlant",
+			scwin.$w.getFrameId() + "_sbxMjCat",
+			scwin.$w.getFrameId() + "_sbxSubCat",
+			scwin.$w.getFrameId() + "_sbxHost", 1);
+
+		scwin.mk_subDamList();
+		$p.executeSubmission("subDamList");
+		scwin.mk_subChangeDamList("", "", "", "", "");
+		$p.executeSubmission("subChangeDamList");
+		initSbxYn = "N";
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	/*
+	 ** 설비현황 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subJangbiList
+	 * @param {string} searchSiteGbn : 현장분류-(댐/보)
+	 * @param {string} searchSiteArea : 현장분류-(권역)
+	 * @param {string} searchSitePlant : 현장분류-(발전소)
+	 * @param {string} searchMjCat : 장비분류-(대분류)
+	 * @param {string} searchSubCat : 장비분류-(소분류)
+	 * @param {string} searchHost : 장비분류-(호스트명)
+	 * @returns {}
+	 */
+	scwin.mk_subJangbiList = function(searchSiteGbn, searchSiteArea, searchSitePlant,
+		searchMjCat, searchSubCat, searchHost) {
+		let submissionObj = {
+			id : "subJangbiList",
+			target : "data:json,jangbiList",
+			action : "/gr/gr040102?searchEquipNo=" + "0"//ibxEquipNo.getValue()
+				+ "&searchSiteGbn=" + searchSiteGbn
+				+ "&searchSiteArea=" + searchSiteArea
+				+ "&searchSitePlant=" + searchSitePlant
+				+ "&searchMjCat=" + searchMjCat
+				+ "&searchSubCat=" + searchSubCat
+				+ "&searchEquipHost=" + searchHost,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				grdJangbiAdd.removeAll();
+				for (var i = 0; i < jangbiList.getRowCount(); i++) {
+					grdJangbiAdd.insertRow(grdJangbiAdd.getDataLength());
+					grdJangbiAdd.setCellData(i, "ibxInsertEquipNo", jangbiList.getRowData(i)[0]);
+					grdJangbiAdd.setCellData(i, "sbxInsertSiteGbn", jangbiList.getRowData(i)[1]);
+					grdJangbiAdd.setCellData(i, "ibxInsertSiteGbn", jangbiList.getRowData(i)[2]);
+					grdJangbiAdd.setCellData(i, "sbxInsertSiteArea", jangbiList.getRowData(i)[3]);
+					grdJangbiAdd.setCellData(i, "ibxInsertSiteArea", jangbiList.getRowData(i)[4]);
+					grdJangbiAdd.setCellData(i, "sbxInsertSitePlant", jangbiList.getRowData(i)[5]);
+					grdJangbiAdd.setCellData(i, "ibxInsertSitePlant", jangbiList.getRowData(i)[6]);
+					grdJangbiAdd.setCellData(i, "sbxInsertMjCat", jangbiList.getRowData(i)[7]);
+					grdJangbiAdd.setCellData(i, "ibxInsertMjCat", jangbiList.getRowData(i)[8]);
+					grdJangbiAdd.setCellData(i, "sbxInsertSubCat", jangbiList.getRowData(i)[9]);
+					grdJangbiAdd.setCellData(i, "ibxInsertSubCat", jangbiList.getRowData(i)[10]);
+					grdJangbiAdd.setCellData(i, "ibxInsertEquipHost", jangbiList.getRowData(i)[11]);
+
+					grdJangbiAdd.setCellDisabled(i, 1, true);
+					grdJangbiAdd.setCellDisabled(i, 3, true);
+					grdJangbiAdd.setCellDisabled(i, 5, true);
+					grdJangbiAdd.setCellDisabled(i, 7, true);
+					grdJangbiAdd.setCellDisabled(i, 9, true);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 동일 장비 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subHasSameJangbi
+	 * @param {string} searchSiteGbn : 현장분류-(댐/보)
+	 * @param {string} searchSiteArea : 현장분류-(권역)
+	 * @param {string} searchSitePlant : 현장분류-(발전소)
+	 * @param {string} searchMjCat : 장비분류-(대분류)
+	 * @param {string} searchSubCat : 장비분류-(소분류)
+	 * @param {string} searchHost : 장비분류-(호스트명)
+	 * @returns {}
+	 */
+	scwin.mk_subHasSameJangbi = function(searchSiteGbn, searchSiteArea, searchSitePlant,
+		searchMjCat, searchSubCat, searchHost) {
+		let submissionObj = {
+			id : "subHasSameJangbi",
+			target : "data:json,jangbiDetail",
+			action : "/gr/gr040102/hasSameJangbi?"
+				+ "searchSiteGbn=" + searchSiteGbn
+				+ "&searchSiteArea=" + searchSiteArea
+				+ "&searchSitePlant=" + searchSitePlant
+				+ "&searchMjCat=" + searchMjCat
+				+ "&searchSubCat=" + searchSubCat
+				+ "&searchEquipHost=" + searchHost,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (e.responseText == "Y") {
+					alert("이미 동일한 장비값이 있습니다.");
+					return;
+				} else if (e.responseText == "N") {
+					$p.executeSubmission("subJangbiInsert");
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 현장분류(댐/보) 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subDamList
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.mk_subDamList = function() {
+		let submissionObj = {
+			id : "subDamList",
+			target : "data:json,grSiteGbn",
+			action : "/gr/gr-site-gbn?searchType=1",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 현장분류 / 장비분류 목록 조회(선택시 해당하는 목록 조회) submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subChangeDamList
+	 * @param {string} searchGbn : 현장분류-(댐/보)
+	 * @param {string} searchArea : 현장분류-(권역)
+	 * @param {string} searchPwPlant : 현장분류-(발전소)
+	 * @param {string} searchMjCategory : 장비분류-(대분류)
+	 * @param {string} searchSbCategory : 장비분류-(소분류)
+	 * @returns {}
+	 */
+	scwin.mk_subChangeDamList = function(searchGbn, searchArea, searchPwPlant,
+		searchMjCategory, searchSbCategory) {
+		let submissionObj = {
+			id : "subChangeDamList",
+			target : "data:json,grChangedGbnAreaCode,grChangedGbnPwPltCode,"
+				+ "grChangedGbnMjCatCode,grChangedGbnSbCatCode",
+			action : "/gr/gr-changed-gbn-code?searchGbn=" + searchGbn
+				+ "&searchArea=" + searchArea
+				+ "&searchPwPlant=" + searchPwPlant
+				+ "&searchMjCategory=" + searchMjCategory
+				+ "&searchSbCategory=" + searchSbCategory
+				+ "&searchType=1",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 엑셀양식 다운로드 버튼 click 이벤트
+	 * 해당 양식의 엑셀 파일 다운로드
+	 * 
+	 * @function scwin.btnDefaultExcelDown_onclick
+	 * @param {event} e
+	 * @returns {}
+	 */
+	scwin.btnDefaultExcelDown_onclick = function(e) {
+		//엑셀 양식 다운로드
+		var url = "/resources/templates/gr/GR040102_JangBi_Download_ko_KR.xls";
+		var link = document.createElement("a");
+		document.body.appendChild(link);
+		link.href = url;
+		link.click();
+		alert("파일이 손상되어 열 수 없습니다 메시지 나올 시 조치\n엑셀 - 열기 - 옵션 - 보안 센터 - 보안 센터 설정\n제한된 보기 체크 해제");
+	};
+
+	/*
+	 ** import 버튼 click 이벤트
+	 * 해당 양식에 맞게 등록할 엑셀 파일 업로드
+	 * 
+	 * @function scwin.btnImport_onclick
+	 * @param {event} e
+	 * @returns {}
+	 */
+	scwin.btnImport_onclick = function(e) {
+		var strUpdFile = updFile.getValue();
+		var updFileTmp = strUpdFile.split("\\");
+		var updFileName = updFileTmp[updFileTmp.length - 1];
+
+		if (strUpdFile != null && strUpdFile != "") {
+			if (updFileName.split(".")[1] != "xls" && updFileName.split(".")[1] != "xlsx") {
+				alert("보안 상 첨부파일은 엑셀(xls, xlsx) 관련 파일만 가능합니다.");
+				return;
+			}
+			//보안상의 이유로 fakepath 로만 표시가 됨.
+			//해당 report 파일을 업로드 후 저장 경로 가져오는 방법으로 우회중.
+			if (updFile.getValue() != "") {
+				updFile.submit();
+			}
+		}
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 목록조회 및 닫기
+	 * 
+	 * @function scwin.subImportFile_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subImportFile_submitdone = function(e) {
+		if (e.responseText == "S") {
+			var strUpdFile = updFile.getValue();
+			var updFileTmp = strUpdFile.split("\\");
+			var updFileName = updFileTmp[updFileTmp.length - 1];
+
+			alert(updFileName + " 데이터가 Import 되었습니다.");
+			scwin.btnSearch_onclick();
+			updFile.setValue("");
+			return;
+		} else {
+			alert("Import 실패하였습니다. 첨부파일에 이상이 없는지 확인해 주세요.");
+			return;
+		}
+	};
+
+	/*
+	 ** 현장분류-(댐/보) selectbox change 이벤트
+	 * 하위 현장분류 및 장비분류 코드 조회 후 셋팅
+	 * 
+	 * @function scwin.sbxSiteGb_onchange
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxSiteGb_onchange = function() {
+		if (initSbxYn == "N") {
+			changeBySelect = "Y";
+
+			grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGb",
+				scwin.$w.getFrameId() + "_sbxSiteArea",
+				scwin.$w.getFrameId() + "_sbxSitePlant",
+				scwin.$w.getFrameId() + "_sbxMjCat",
+				scwin.$w.getFrameId() + "_sbxSubCat",
+				scwin.$w.getFrameId() + "_sbxHost", 1);
+
+			changeBySelect = "N";
+		}
+	};
+
+	/*
+	 ** 현장분류-(권역) selectbox change 이벤트
+	 * 하위 현장분류 및 장비분류 코드 조회 후 셋팅
+	 * 
+	 * @function scwin.sbxSiteArea_onchange
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxSiteArea_onchange = function() {
+		if (initSbxYn == "N") {
+			if (changeBySelect == "N") {
+				changeBySelect = "Y";
+				grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGb",
+					scwin.$w.getFrameId() + "_sbxSiteArea",
+					scwin.$w.getFrameId() + "_sbxSitePlant",
+					scwin.$w.getFrameId() + "_sbxMjCat",
+					scwin.$w.getFrameId() + "_sbxSubCat",
+					scwin.$w.getFrameId() + "_sbxHost", 2);
+				changeBySelect = "N";
+			}
+		}
+	};
+
+	/*
+	 ** 현장분류-(발전소) selectbox change 이벤트
+	 * 장비분류 코드 조회 후 셋팅
+	 * 
+	 * @function scwin.sbxSitePlant_onchange
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxSitePlant_onchange = function() {
+		if (initSbxYn == "N") {
+			if (changeBySelect == "N") {
+				changeBySelect = "Y";
+				grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGb",
+					scwin.$w.getFrameId() + "_sbxSiteArea",
+					scwin.$w.getFrameId() + "_sbxSitePlant",
+					scwin.$w.getFrameId() + "_sbxMjCat",
+					scwin.$w.getFrameId() + "_sbxSubCat",
+					scwin.$w.getFrameId() + "_sbxHost", 3);
+				changeBySelect = "N";
+			}
+		}
+	};
+
+	/*
+	 ** 장비분류-(대분류) selectbox change 이벤트
+	 * 장비분류 코드 조회 후 셋팅
+	 * 
+	 * @function scwin.sbxMjCat_onchange
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxMjCat_onchange = function() {
+		if (initSbxYn == "N") {
+			if (changeBySelect == "N") {
+				changeBySelect = "Y";
+				grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGb",
+					scwin.$w.getFrameId() + "_sbxSiteArea",
+					scwin.$w.getFrameId() + "_sbxSitePlant",
+					scwin.$w.getFrameId() + "_sbxMjCat",
+					scwin.$w.getFrameId() + "_sbxSubCat",
+					scwin.$w.getFrameId() + "_sbxHost", 4);
+				changeBySelect = "N";
+			}
+		}
+	};
+
+	/*
+	 ** 장비분류-(소분류) selectbox change 이벤트
+	 * 장비분류 코드 조회 후 셋팅
+	 * 
+	 * @function scwin.sbxSubCat_onchange
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxSubCat_onchange = function() {
+		if (initSbxYn == "N") {
+			if (changeBySelect == "N") {
+				changeBySelect = "Y";
+				grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGb",
+					scwin.$w.getFrameId() + "_sbxSiteArea",
+					scwin.$w.getFrameId() + "_sbxSitePlant",
+					scwin.$w.getFrameId() + "_sbxMjCat",
+					scwin.$w.getFrameId() + "_sbxSubCat",
+					scwin.$w.getFrameId() + "_sbxHost", 5);
+				changeBySelect = "N";
+			}
+		}
+	};
+
+	/*
+	 ** 조회 버튼 click 이벤트
+	 * 설비현황 목록 조회 submission 생성 및 submit
+	 * 
+	 * @function scwin.btnSearch_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSearch_onclick = function(e) {
+		var equipNo = ibxEquipNo.getValue();
+		if (equipNo == "") {
+			equipNo = 0;
+		}
+		scwin.mk_subJangbiList(sbxSiteGb.getValue(), sbxSiteArea.getValue(), sbxSitePlant.getValue(),
+			sbxMjCat.getValue(), sbxSubCat.getValue(), sbxHost.getValue());
+		$p.executeSubmission("subJangbiList");
+	};
+
+	/*
+	 ** 추가 버튼 click 이벤트
+	 * 장비목록 추가 그리드에 row 추가
+	 * 
+	 * @function scwin.btnAdd_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnAdd_onclick = function(e) {
+		grdJangbiAdd.insertRow(grdJangbiAdd.getDataLength());
+	};
+
+	/*
+	 ** grdJangbiAdd 그리드 뷰 oncellclick 이벤트
+	 * 신규 row일 경우 장비 호스트명 변경 submission 실행
+	 * 기존 row일 경우 동일 장비 조회 submission 실행
+	 * 
+	 * @function scwin.grdJangbiAdd_oncellclick
+	 * @param {number} row : 선택한 셀의 row 인덱스
+	 * @param {number} col : 선택한 셀의 col 인덱스
+	 * @returns {}
+	 */
+	scwin.grdJangbiAdd_oncellclick = function(row, col) {
+		if (col < 12) {
+			return;
+		}
+
+		if (col < 13) {
+			if (grdJangbiAdd.getCellData(row, 0) != "") {
+				if (grdJangbiAdd.getCellData(row, 11) == "") {
+					alert("호스트명을 입력해주세요.");
+					return;
+				}
+
+				jangbiDetail.set("F_EQUIP_NO", grdJangbiAdd.getCellData(row, 0));
+				jangbiDetail.set("F_EQUIP_HOST", grdJangbiAdd.getCellData(row, 11));
+
+				$p.executeSubmission("subJangbiUpdateHost");
+			} else {
+				var insertSiteGbn = grdJangbiAdd.getCellData(row, 1);
+				var insertSiteGbnName = grdJangbiAdd.getCellDisplayData(row, 1);
+				var insertSiteArea = grdJangbiAdd.getCellData(row, 3);
+				var insertSiteAreaName = grdJangbiAdd.getCellDisplayData(row, 3);
+				var insertSitePlant = grdJangbiAdd.getCellData(row, 5);
+				var insertSitePlantName = grdJangbiAdd.getCellDisplayData(row, 5);
+				var insertMjCat = grdJangbiAdd.getCellData(row, 7);
+				var insertMjCatName = grdJangbiAdd.getCellDisplayData(row, 7);
+				var insertSubCat = grdJangbiAdd.getCellData(row, 9);
+				var insertSubCatName = grdJangbiAdd.getCellDisplayData(row, 9);
+				var insertHost = grdJangbiAdd.getCellData(row, 11);
+
+				if (insertSiteGbn == "" || insertSiteArea == "" || insertSitePlant == ""
+					|| insertMjCat == "" || insertSubCat == "" || insertHost == "") {
+					alert("모든 항목을 선택 / 입력해주세요.");
+					return;
+				}
+
+				jangbiDetail.set("F_SITE_GBN", insertSiteGbn);
+				jangbiDetail.set("F_SITE_GBN_NAME", insertSiteGbnName);
+				jangbiDetail.set("F_SITE_AREA", insertSiteArea);
+				jangbiDetail.set("F_SITE_AREA_NAME", insertSiteAreaName);
+				jangbiDetail.set("F_SITE_PLANT", insertSitePlant);
+				jangbiDetail.set("F_SITE_PLANT_NAME", insertSitePlantName);
+				jangbiDetail.set("F_EQUIP_MAJOR_CATEGORY", insertMjCat);
+				jangbiDetail.set("F_EQUIP_MAJOR_CATEGORY_NAME", insertMjCatName);
+				jangbiDetail.set("F_EQUIP_SUB_CATEGORY", insertSubCat);
+				jangbiDetail.set("F_EQUIP_SUB_CATEGORY_NAME", insertSubCatName);
+				jangbiDetail.set("F_EQUIP_HOST", insertHost);
+				//등록
+
+				scwin.mk_subHasSameJangbi(insertSiteGbn, insertSiteArea, insertSitePlant,
+					insertMjCat, insertSubCat, insertHost);
+				$p.executeSubmission("subHasSameJangbi");
+			}
+		} else {
+			if (grdJangbiAdd.getCellData(row, 0) != "") {
+				var result = confirm("장비번호 : " + grdJangbiAdd.getCellData(row, 0) + "를 삭제하시겠습니까?");
+				if (result) {
+					jangbiDetail.set("F_EQUIP_NO", grdJangbiAdd.getCellData(row, 0));
+
+					$p.executeSubmission("subJangbiDelete");
+				}
+			} else {
+				grdJangbiAdd.removeRow(row);
+			}
+		}
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 목록 조회 submission 실행
+	 * 
+	 * @function scwin.subJangbiInsert_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subJangbiInsert_submitdone = function(e) {
+		var result = e.responseJSON;
+
+		if (result.ok) {
+			alert("장비목록이 추가되었습니다.");
+			$p.executeSubmission("subJangbiList");
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 목록 조회 submission 실행
+	 * 
+	 * @function scwin.subJangbiDelete_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subJangbiDelete_submitdone = function(e) {
+		alert("장비가 삭제되었습니다.");
+		$p.executeSubmission("subJangbiList");
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 목록 조회 submission 실행
+	 * 
+	 * @function scwin.subJangbiUpdateHost_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subJangbiUpdateHost_submitdone = function(e) {
+		alert("장비 호스트명이 변경되었습니다.");
+		$p.executeSubmission("subJangbiList");
+	};
+
+	/*
+	 ** 파일 업로드 ondone 이벤트
+	 * 파일 업로드 후 import submission 실행
+	 * 
+	 * @function scwin.updFile_ondone
+	 * @param {?} retXml
+	 * @returns {}
+	 */
+	scwin.updFile_ondone = function(retXml) {
+		var strFile = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+
+		reportImport.set("filePath", window.location.href.includes("localhost"));
+		reportImport.set("fileName", strFile);
+
+		//데이터 import API 호출
+		$p.executeSubmission("subImportFile");
+	};
+
+	/*
+	 ** grdJangbiList 그리드 뷰 oncellclick 이벤트
+	 * 부모창이 작업일 경우 부모창으로 파라미터 보낸 후 팝업 닫기
+	 * 부모창이 작업이 아닐 경우 return
+	 * 
+	 * @function scwin.grdJangbiList_oncellclick
+	 * @param {number} row : 선택한 셀의 row 인덱스
+	 * @param {number} col : 선택한 셀의 col 인덱스
+	 * @param {string} colId : 선택한 셀의 colId
+	 * @returns {}
+	 */
+	scwin.grdJangbiList_oncellclick = function(row, col, colId) {
+		var isFromJageob = $p.getParameter("paramJson").isFromJageob;
+		if (isFromJageob == "" || isFromJageob == undefined) {
+			isFromJageob = false;
+		} else {
+			isFromJageob = true;
+		}
+
+		if (isFromJageob) {
+			var opener = parent.opener || parent;
+			var params = {
+				equipNo : grdJangbiList.getCellDisplayData(row, 0),
+				siteGbn : grdJangbiList.getCellDisplayData(row, 1),
+				siteArea : grdJangbiList.getCellDisplayData(row, 2),
+				sitePlant : grdJangbiList.getCellDisplayData(row, 3),
+				equipMjCat : grdJangbiList.getCellDisplayData(row, 4),
+				equipSubCat : grdJangbiList.getCellDisplayData(row, 5),
+				equipHost : grdJangbiList.getCellDisplayData(row, 6)
+			};
+
+			opener.closePopup("jangbiList", params);
+		} else {
+			return;
+		}
+	};
+
+	scwin.grdJangbiAdd_oneditend = function(row, col, value) {
+		if (col == 1) {
+			scwin.mk_subChangeDamList(value, "", "", "", "");
+			$p.executeSubmission("subChangeDamList");
+		} else if (col == 3) {
+			scwin.mk_subChangeDamList(grdJangbiAdd.getCellData(row, 1), value, "", "", "");
+			$p.executeSubmission("subChangeDamList");
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group style="padding:10px;">
+			<xf:group class="btnBox">
+				<xf:group class="btn-wrap float-r" tabIndex="">
+					<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+						<xf:group class="icon-search-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="조회"></w2:span>
+					</xf:group>
+				</xf:group>
+				<w2:span label="장비 번호"></w2:span>
+				<xf:input id="ibxEquipNo" adjustMaxLength="false" style="width:10%;margin-left:10px;" readOnly="true">
+				</xf:input>
+				<xf:input id="ibxStatus" class="ibx" adjustMaxLength="false" readOnly="true" style="width:0px;margin-left:10px;visibility:hidden;">
+				</xf:input>
+				<xf:input id="ibxAddCheck" class="ibx" adjustMaxLength="false" readOnly="true" style="width:0px;margin-left:10px;visibility:hidden;">
+				</xf:input>
+				<w2:span label="현장분류"></w2:span>
+				<xf:select1 id="sbxSiteGb" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+					disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxSiteGb_onchange">
+					<xf:choices></xf:choices>
+				</xf:select1>
+				<xf:select1 id="sbxSiteArea" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+					disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxSiteArea_onchange">
+					<xf:choices></xf:choices>
+				</xf:select1>
+				<xf:select1 id="sbxSitePlant" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+					disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxSitePlant_onchange">
+					<xf:choices></xf:choices>
+				</xf:select1>
+				<w2:span label="장비분류"></w2:span>
+				<xf:select1 id="sbxMjCat" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+					disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxMjCat_onchange">
+					<xf:choices></xf:choices>
+				</xf:select1>
+				<xf:select1 id="sbxSubCat" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+					disabledClass="w2selectbox_disabled" submenuSize="auto" ev:onchange="scwin.sbxSubCat_onchange">
+					<xf:choices></xf:choices>
+				</xf:select1>
+				<xf:select1 id="sbxHost" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+					submenuSize="auto">
+					<xf:choices></xf:choices>
+				</xf:select1>
+			</xf:group>
+			<xf:group class="contents-box-border">
+				<w2:span label="장비목록 조회/삭제"></w2:span>
+				<w2:gridView id="grdJangbiList" class="width-100" readOnly="true" autoFit="allColumn" dataList="data:jangbiList"
+					scrollByColumn="false" scrollByColumnAdaptive="false" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF"
+					ev:oncellclick="scwin.grdJangbiList_oncellclick" style="height:150px;">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="f_equip_no_h" inputType="text" value="장비 번호" width="70">
+							</w2:column>
+							<w2:column id="f_site_gbn_name_h" inputType="text" value="댐구분" width="70">
+							</w2:column>
+							<w2:column id="f_site_area_name_h" inputType="text" value="본부" width="70">
+							</w2:column>
+							<w2:column id="f_site_plant_name_h" inputType="text" value="발전소" width="70">
+							</w2:column>
+							<w2:column id="f_equip_major_category_name_h" inputType="text" value="대분류" width="70">
+							</w2:column>
+							<w2:column id="f_equip_sub_category_name_h" inputType="text" value="소분류" width="70">
+							</w2:column>
+							<w2:column id="f_equip_host_h" inputType="text" value="호스트명" width="70">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="f_equip_no" inputType="text" width="70">
+							</w2:column>
+							<w2:column id="f_site_gbn_name" inputType="text" width="70">
+							</w2:column>
+							<w2:column id="f_site_area_name" inputType="text" width="70">
+							</w2:column>
+							<w2:column id="f_site_plant_name" inputType="text" width="70">
+							</w2:column>
+							<w2:column id="f_equip_major_category_name" inputType="text" width="70">
+							</w2:column>
+							<w2:column id="f_equip_sub_category_name" inputType="text" width="70">
+							</w2:column>
+							<w2:column id="f_equip_host" inputType="text" width="70">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+			<xf:group tagname="dl">
+				<xf:group tagname="dt">
+					<w2:span label="자료입력" style="margin-left:20px;"></w2:span>
+				</xf:group>
+				<xf:group tagname="dd">
+					<w2:upload id="updFile" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word" inputStyle="vertical-align:middle;word-wrap:break-word"
+						subDir="gr/g0703" style="width:250px;height:25px;" ev:ondone="scwin.updFile_ondone">
+					</w2:upload>
+					<xf:group id="btnImport" class="btn btn-border-100" tagname="button" ev:onclick="scwin.btnImport_onclick">
+						<w2:span class="btn-text" label="import"></w2:span>
+					</xf:group>
+					<xf:group id="btnDefaultExcelDown" class="btn btn-border-150" tagname="button" ev:onclick="scwin.btnDefaultExcelDown_onclick">
+						<w2:span class="btn-text" label="엑셀양식 다운로드"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:select1 id="sbxInsertHost" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+				disabledClass="w2selectbox_disabled" submenuSize="auto" style="visibility:hidden">
+				<xf:choices></xf:choices>
+			</xf:select1>
+			<xf:group class="contents-box-border" style="margin-top:0px">
+				<w2:span label="장비목록 추가"></w2:span>
+				<xf:group class="btn-wrap float-r" tabIndex="">
+					<xf:group id="btnAdd" class="btn" tagname="button" ev:onclick="scwin.btnAdd_onclick">
+						<w2:span class="btn-text" label="추가"></w2:span>
+					</xf:group>
+				</xf:group>
+				<w2:grid id="grdJangbiAdd" baseNode="vector" fixedColumnWithHidden="true" repeatNode="map" useShiftKey="true"
+					style="height: 200px; margin-top: 10px;" autoFit="allColumn" autoFitMinWidth="800" sortable="true" rowNumVisible="true"
+					rowNumHeaderValue="순번" rowStatusHeaderValue="상태" rowStatusVisible="false" keyMoveEditMode="true" editModeEvent="ondblclick" focusFlow="linear"
+					focusMode="row" useFilterList="true" ev:oncellclick="scwin.grdJangbiAdd_oncellclick" ev:oneditend="scwin.grdJangbiAdd_oneditend">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="ibxInsertEquipNo_h" value="장비번호" width="70" inputType="text"></w2:column>
+							<w2:column id="sbxInsertSiteGbn_h" value="댐구분" width="50" inputType="text" style="height:20px;"></w2:column>
+							<w2:column id="ibxInsertSiteGbn_h" width="70" inputType="text" hidden="true"></w2:column>
+							<w2:column id="sbxInsertSiteArea_h" value="본부" width="100" inputType="text" style="height:20px;"></w2:column>
+							<w2:column id="ibxInsertSiteArea_h" width="70" inputType="text" hidden="true"></w2:column>
+							<w2:column id="sbxInsertSitePlant_h" value="빌전소" width="70" inputType="text" style="height:20px;"></w2:column>
+							<w2:column id="ibxInsertSitePlant_h" width="70" inputType="text" hidden="true"></w2:column>
+							<w2:column id="sbxInsertSitePlant_h" value="대분류" width="100" inputType="text" style="height:20px;"></w2:column>
+							<w2:column id="ibxInsertMjCat_h" width="70" inputType="text" hidden="true"></w2:column>
+							<w2:column id="sbxInsertSubCat_h" value="소분류" width="200" inputType="text" style="height:20px;"></w2:column>
+							<w2:column id="ibxInsertSubCat_h" width="70" inputType="text" hidden="true"></w2:column>
+							<w2:column id="ibxInsertEquipHost_h" value="호스트명" width="200" inputType="text" style="height:20px;"></w2:column>
+							<w2:column id="btnSave_h" width="70" inputType="text"></w2:column>
+							<w2:column id="btnDelete_h" width="70" inputType="text"></w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="ibxInsertEquipNo" width="70" inputType="text" readOnly="true"></w2:column>
+							<w2:column id="sbxInsertSiteGbn" width="70" inputType="select">
+								<w2:choices>
+									<w2:itemset nodeset="data:grSiteGbn">
+										<w2:label ref="f_site_gbn_name"></w2:label>
+										<w2:value ref="f_site_gbn"></w2:value>
+									</w2:itemset>
+								</w2:choices>
+							</w2:column>
+							<w2:column id="ibxInsertSiteGbn" width="70" inputType="text"></w2:column>
+							<w2:column id="sbxInsertSiteArea" width="100" inputType="select">
+								<w2:choices>
+									<w2:itemset nodeset="data:grChangedGbnAreaCode">
+										<w2:label ref="f_site_area_name"></w2:label>
+										<w2:value ref="f_site_area"></w2:value>
+									</w2:itemset>
+								</w2:choices>
+							</w2:column>
+							<w2:column id="ibxInsertSiteArea" width="70" inputType="text"></w2:column>
+							<w2:column id="sbxInsertSitePlant" width="70" inputType="select">
+								<w2:choices>
+									<w2:itemset nodeset="data:grChangedGbnPwPltCode">
+										<w2:label ref="f_site_plant_name"></w2:label>
+										<w2:value ref="f_site_plant"></w2:value>
+									</w2:itemset>
+								</w2:choices>
+							</w2:column>
+							<w2:column id="ibxInsertSitePlant" width="70" inputType="text"></w2:column>
+							<w2:column id="sbxInsertMjCat" width="100" inputType="select">
+								<w2:choices>
+									<w2:itemset nodeset="data:grChangedGbnMjCatCode">
+										<w2:label ref="f_equip_major_category_name"></w2:label>
+										<w2:value ref="f_equip_major_category"></w2:value>
+									</w2:itemset>
+								</w2:choices>
+							</w2:column>
+							<w2:column id="ibxInsertMjCat" width="70" inputType="text"></w2:column>
+							<w2:column id="sbxInsertSubCat" width="70" inputType="select">
+								<w2:choices>
+									<w2:itemset nodeset="data:grChangedGbnSbCatCode">
+										<w2:label ref="f_equip_sub_category_name"></w2:label>
+										<w2:value ref="f_equip_sub_category"></w2:value>
+									</w2:itemset>
+								</w2:choices>
+							</w2:column>
+							<w2:column id="ibxInsertSubCat" width="70" inputType="text"></w2:column>
+							<w2:column id="ibxInsertEquipHost" width="70" inputType="text"></w2:column>
+							<w2:column id="btnSave" width="70" inputType="button" displayFormat="저장"></w2:column>
+							<w2:column id="btnDelete" width="70" inputType="button" displayFormat="삭제"></w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:grid>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

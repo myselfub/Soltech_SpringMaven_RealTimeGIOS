@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="list" repeatNode="map" id="mntnDetail" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="MNTN_ID" name="MNTN_ID" dataType="text"></w2:key>
+						<w2:key id="MNTN_NAME" name="MNTN_NAME" dataType="text"></w2:key>
+						<w2:key id="MNTN_CONTENTS" name="MNTN_CONTENTS" dataType="text"></w2:key>
+						<w2:key id="FR_YMD" name="FR_YMD" dataType="text"></w2:key>
+						<w2:key id="TO_YMD" name="TO_YMD" dataType="text"></w2:key>
+						<w2:key id="DSP_YN" name="DSP_YN" dataType="text"></w2:key>
+						<w2:key id="USR_ID" name="USR_ID" dataType="text"></w2:key>
+						<w2:key id="GBN_CODE" name="GBN_CODE" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data></w2:data>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subMntnInsert" ref="data:json,mntnDetail" action="/gr/gr050101" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submit="" ev:submitdone="scwin.subMntnInsert_submitdone">
+			</xf:submission>
+			<xf:submission id="subMntnUpdate" ref="data:json,mntnDetail" action="/gr/gr050101" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submit="" ev:submitdone="scwin.subMntnUpdate_submitdone">
+			</xf:submission>
+			<xf:submission id="subMntnDelete" ref="data:json,mntnDetail" action="/gr/gr050101" method="delete" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submitdone="scwin.subMntnDelete_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var submissionType = "";
+	var mntnId = "";
+	var gbnCode = "";
+
+	/*
+	 ** 유지보수계획 관리 상세 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subMntnDetail
+	 * @param {string} searchMntnId : 유지보수 ID
+	 * @param {string} gbnCode : 구분코드
+	 * @returns {}
+	 */
+	scwin.mk_subMntnDetail = function(searchMntnId, gbnCode) {
+		let submissionObj = {
+			id : "subMntnDetail",
+			target : "data:json",
+			action : "/gr/gr050101?searchMntnId=" + searchMntnId + "&searchGbnCode=" + gbnCode,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.onpageload = function() {
+		gbnCode = $p.getParameter("paramJson").gbnCode;
+
+		if ($p.getParameter("paramJson").mntnId != undefined) {
+			mntnId = $p.getParameter("paramJson").mntnId;
+			submissionType = "U";
+			scwin.mk_subMntnDetail(mntnId, gbnCode);
+			$p.executeSubmission("subMntnDetail");
+		} else {
+			submissionType = "I";
+		}
+		switch (gbnCode) {
+			case "01" :
+				lblTitle.setValue("유지보수계획 관리(시화조력)");
+				break;
+			case "04" :
+				lblTitle.setValue("유지보수계획 관리(16개보)");
+				break;
+			case "06" :
+				lblTitle.setValue("유지보수계획 관리(중소규모댐)");
+				break;
+			case "09" :
+				lblTitle.setValue("유지보수계획 관리(9개댐)");
+				break;
+			default :
+				break;
+		}
+
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	/*
+	 ** 데이터 검증 함수
+	 * 
+	 * @function scwin.validateRegistData
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.validateRegistData = function() {
+		if (icaFromDate.getValue() > icaToDate.getValue()) {
+			alert("시작일의 기점은 종료일보다 이전 시점이어야 합니다. 확인 바랍니다.");
+			return;
+		}
+		if (ibxMntnName.getValue() == "") {
+			alert("유지보수명을 입력해주세요.");
+			return;
+		}
+		return true;
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subMntnInsert_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subMntnInsert_submitdone = function(e) {
+		var result = e.responseJSON;
+		var opener = parent.opener || parent;
+
+		if (result.ok) {
+			alert("유지보수계획(9개댐)이 등록되었습니다.");
+			opener.closePopup("mntnRegist");
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subMntnUpdate_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subMntnUpdate_submitdone = function(e) {
+		var opener = parent.opener || parent;
+
+		alert("유지보수 ID : " + mntnId + " 값이 변경되었습니다.");
+		opener.closePopup("mntnModify");
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subMntnDelete_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subMntnDelete_submitdone = function(e) {
+		var opener = parent.opener || parent;
+
+		alert("유지보수 ID : " + mntnId + " 값이 삭제되었습니다.");
+		opener.closePopup("mntnModify");
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	/*
+	 ** 저장 버튼 click 이벤트
+	 * submissionType = "U" : 수정 submit 실행
+	 * submissionType = "I" : 등록 submit 실행
+	 * 
+	 * @function scwin.btnSave_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSave_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			mntnDetail.set("USR_ID", "TESTER");
+			mntnDetail.set("GBN_CODE", gbnCode);
+
+			if (submissionType == "U") {
+				mntnDetail.set("MNTN_ID", mntnId);
+				$p.executeSubmission("subMntnUpdate");
+			} else if (submissionType == "I") {
+				$p.executeSubmission("subMntnInsert");
+			}
+		}
+	};
+
+	/*
+	 ** 삭제 버튼 click 이벤트
+	 * 삭제 submit 실행
+	 * 
+	 * @function scwin.btnDelete_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnDelete_onclick = function(e) {
+		if (mntnId == "") {
+			alert("유지보수 ID 값이 없습니다.");
+			return;
+		} else {
+			mntnDetail.set("MNTN_ID", mntnId);
+			mntnDetail.set("GBN_CODE", gbnCode);
+			$p.executeSubmission("subMntnDelete");
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span class="title-top" label="유지보수계획 관리"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btnBox">
+				<xf:group class="btn-wrap float-r"></xf:group>
+			</xf:group>
+			<xf:group class="contents-box-border">
+				<xf:group tagname="table" style="width:100%;" class="w2tb">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" class="single_th"></xf:group>
+						<xf:group tagname="col"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							유지보수명
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:input id="ibxMntnName" adjustMaxLength="false" style="width:100%;height:25px;" disabled="" ref="data:mntnDetail.MNTN_NAME"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							유지보수내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:textarea id="ibxMntnContents" style="width:100%;height:200px;" ref="data:mntnDetail.MNTN_CONTENTS"></xf:textarea>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							시작일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:inputCalendar footerDiv="false" id="icaFromDate" style="width:100%;height:25px;" renderDiv="true"
+								focusOnDateSelect="false" calendarValueType="yearMonthDate" rightAlign="false" renderType="component" ref="data:mntnDetail.FR_YMD"
+								setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							종료일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<w2:inputCalendar calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false" id="icaToDate"
+								renderDiv="true" renderType="component" rightAlign="false" style="width:100%;height:23px;" ref="data:mntnDetail.TO_YMD"
+								setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							표시여부
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="sbxDspYn" class="sbx" chooseOption="" submenuSize="auto" allOption="" disabled="false" direction="auto"
+								appearance="minimal" disabledClass="w2selectbox_disabled" ref="data:mntnDetail.DSP_YN" style="width:100%;">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap-bottom">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+					<xf:group class="icon-delete-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="삭제"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

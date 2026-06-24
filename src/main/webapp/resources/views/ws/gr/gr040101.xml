@@ -1,0 +1,1393 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/commons.css" type="text/css"?>
+<?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="sulbiDetail" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="F_EQUIP_NO" name="F_EQUIP_NO" dataType="text"></w2:key>
+						<w2:key id="F_STANDARD" name="F_STANDARD" dataType="text"></w2:key>
+						<w2:key id="F_COUNT" name="F_COUNT" dataType="text"></w2:key>
+						<w2:key id="F_COMPANY" name="F_COMPANY" dataType="text"></w2:key>
+						<w2:key id="F_MODEL" name="F_MODEL" dataType="text"></w2:key>
+						<w2:key id="F_OS_LICENSE" name="F_OS_LICENSE" dataType="text"></w2:key>
+						<w2:key id="F_OS" name="F_OS" dataType="text"></w2:key>
+						<w2:key id="F_SETUP_DATE" name="F_SETUP_DATE" dataType="text"></w2:key>
+						<w2:key id="F_SETUP_DATE_STR" name="F_SETUP_DATE_STR" dataType="text"></w2:key>
+						<w2:key id="F_CHANGE_DATE" name="F_CHANGE_DATE" dataType="text"></w2:key>
+						<w2:key id="F_CHANGE_DATE_STR" name="F_CHANGE_DATE_STR" dataType="text"></w2:key>
+						<w2:key id="F_INFRASTRUCTURE_YN" name="F_INFRASTRUCTURE_YN" dataType="text"></w2:key>
+						<w2:key id="F_DIAGNOSISL_YN" name="F_DIAGNOSISL_YN" dataType="text"></w2:key>
+						<w2:key id="F_SYSTEM_SN" name="F_SYSTEM_SN" dataType="text"></w2:key>
+						<w2:key id="F_IP" name="F_IP" dataType="text"></w2:key>
+						<w2:key id="F_SITE_GBN" name="F_SITE_GBN" dataType="text"></w2:key>
+						<w2:key id="F_SITE_AREA" name="F_SITE_AREA" dataType="text"></w2:key>
+						<w2:key id="F_SITE_PLANT" name="F_SITE_PLANT" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_MAJOR_CATEGORY" name="F_EQUIP_MAJOR_CATEGORY" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_SUB_CATEGORY" name="F_EQUIP_SUB_CATEGORY" dataType="text"></w2:key>
+						<w2:key id="F_EQUIP_HOST" name="F_EQUIP_HOST" dataType="text"></w2:key>
+						<w2:key id="F_SETUP_LOCATION" name="F_SETUP_LOCATION" dataType="text"></w2:key>
+						<w2:key id="F_SW_01" name="F_SW_01" dataType="text"></w2:key>
+						<w2:key id="F_SW_02" name="F_SW_02" dataType="text"></w2:key>
+						<w2:key id="F_SW_03" name="F_SW_03" dataType="text"></w2:key>
+						<w2:key id="F_SW_04" name="F_SW_04" dataType="text"></w2:key>
+						<w2:key id="F_SW_05" name="F_SW_05" dataType="text"></w2:key>
+						<w2:key id="F_SW_06" name="F_SW_06" dataType="text"></w2:key>
+						<w2:key id="F_PHOTO_01" name="F_PHOTO_01" dataType="text"></w2:key>
+						<w2:key id="F_PHOTO_02" name="F_PHOTO_02" dataType="text"></w2:key>
+						<w2:key id="F_PHOTO_03" name="F_PHOTO_03" dataType="text"></w2:key>
+						<w2:key id="F_PHOTO_04" name="F_PHOTO_04" dataType="text"></w2:key>
+						<w2:key id="F_PHOTO_PATH_01" name="F_PHOTO_PATH_01" dataType="text"></w2:key>
+						<w2:key id="F_PHOTO_PATH_02" name="F_PHOTO_PATH_02" dataType="text"></w2:key>
+						<w2:key id="F_PHOTO_PATH_03" name="F_PHOTO_PATH_03" dataType="text"></w2:key>
+						<w2:key id="F_PHOTO_PATH_04" name="F_PHOTO_PATH_04" dataType="text"></w2:key>
+						<w2:key id="F_DELYN" name="F_DELYN" dataType="text"></w2:key>
+						<w2:key id="ISCHANGEDIMG01" name="ISCHANGEDIMG01" dataType="text"></w2:key>
+						<w2:key id="ISCHANGEDIMG02" name="ISCHANGEDIMG02" dataType="text"></w2:key>
+						<w2:key id="ISCHANGEDIMG03" name="ISCHANGEDIMG03" dataType="text"></w2:key>
+						<w2:key id="ISCHANGEDIMG04" name="ISCHANGEDIMG04" dataType="text"></w2:key>
+						<w2:key id="FILEPATH" name="FILEPATH" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data></w2:data>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subSulbiDelete" ref="data:json,sulbiDetail" action="/gr/gr040101/delete" method="put"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다."
+				ev:submitdone="scwin.subSulbiDelete_submitdone">
+			</xf:submission>
+			<xf:submission id="subSulbiRegist" ref="data:json,sulbiDetail" action="/gr/gr040101" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submit="scwin.subSulbiRegist_submit"
+				ev:submitdone="scwin.subSulbiRegist_submitdone">
+			</xf:submission>
+			<xf:submission id="subSulbiUpdate" ref="data:json,sulbiDetail" action="/gr/gr040101" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submitdone="scwin.subSulbiUpdate_submitdone">
+			</xf:submission>
+			<xf:submission action="/gr/gr040101/restore" encoding="UTF-8" ev:submitdone="scwin.subSulbiRestore_submitdone" id="subSulbiRestore"
+				mediatype="application/json" method="put" mode="asynchronous" processMsg="복구 중입니다." ref="data:json,sulbiDetail" style="" target="" instance="" replace="" errorHandler="" customHandler="" ev:submit="" ev:submiterror="" abortTrigger="">
+			</xf:submission>
+		</xf:model>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var grdSwCnt = 0;
+
+	let strPhoto01 = "";
+	let strPhoto02 = "";
+	let strPhoto03 = "";
+	let strPhoto04 = "";
+
+	let strPhotoName01 = "";
+	let strPhotoName02 = "";
+	let strPhotoName03 = "";
+	let strPhotoName04 = "";
+
+	scwin.onpageload = function() {
+		if (!sessionStorage || sessionStorage["roll_grp_id"] < "02" || sessionStorage["duty"] != "99") {
+			scwin.authorization();
+		}
+		var equipNo = $p.getParameter("paramJson").equipNo;
+		if (equipNo == "0") {
+			equipNo = "0";
+		}
+
+		if (equipNo != null && equipNo != undefined && equipNo != "") {
+			//현장분류-(댐/보) 코드 조회
+			grComm.selectGbList("1", scwin.$w.getFrameId() + "_sbxSiteGb");
+			sbxSiteGb.setSelectedIndex(0);
+
+			//현장분류-(댐/보) 하위 현장분류 및 장비분류 코드 조회 후 셋팅
+			grComm.changeGbCd("1", scwin.$w.getFrameId() + "_sbxSiteGb",
+				scwin.$w.getFrameId() + "_sbxSiteArea",
+				scwin.$w.getFrameId() + "_sbxSitePwPlt",
+				scwin.$w.getFrameId() + "_sbxEqpMjCat",
+				scwin.$w.getFrameId() + "_sbxEqpSbCat",
+				scwin.$w.getFrameId() + "_sbxEqpHost", 1);
+
+			scwin.mk_subSulbiDetail(equipNo);
+			$p.executeSubmission("subSulbiDetail");
+
+			sulbiDetail.set("F_EQUIP_NO", equipNo);
+		} else {
+			grComm.selectGbList("6", scwin.$w.getFrameId() + "_sbxSiteGb");
+			sbxSiteGb.setSelectedIndex(0);
+
+			grComm.changeGbCd("6", scwin.$w.getFrameId() + "_sbxSiteGb",
+				scwin.$w.getFrameId() + "_sbxSiteArea",
+				scwin.$w.getFrameId() + "_sbxSitePwPlt",
+				scwin.$w.getFrameId() + "_sbxEqpMjCat",
+				scwin.$w.getFrameId() + "_sbxEqpSbCat",
+				scwin.$w.getFrameId() + "_sbxEqpHost", 1);
+
+			ibxStatus.setValue("insert");
+		}
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.authorization = function() {
+		btnSave.remove();
+		btnDelete.remove();
+		btnOpenRegistPopup.remove();
+		sbxSiteGb.setReadOnly(true);
+		sbxSiteArea.setReadOnly(true);
+		sbxSitePwPlt.setReadOnly(true);
+		sbxEqpMjCat.setReadOnly(true);
+		sbxEqpSbCat.setReadOnly(true);
+		sbxEqpHost.setReadOnly(true);
+		ibxCompany.setReadOnly(true);
+		ibxOs.setReadOnly(true);
+		ibxModel.setReadOnly(true);
+		ibxOsLics.setReadOnly(true);
+		ibxSystem.setReadOnly(true);
+		ibxIp.setReadOnly(true);
+		ibxCount.setReadOnly(true);
+		ibxLocation.setReadOnly(true);
+		icaSetDate.setReadOnly(true);
+		icaMoifyDate.setReadOnly(true);
+		sbxInfYn.setReadOnly(true);
+		sbxDiagYn.setReadOnly(true);
+		txaStandard.setReadOnly(true);
+		btnAdd.remove();
+		btnResetImg1.remove();
+		btnDeleteImg1.remove();
+		btnResetImg2.remove();
+		btnDeleteImg2.remove();
+		btnResetImg3.remove();
+		btnDeleteImg3.remove();
+		btnResetImg4.remove();
+		btnDeleteImg4.remove();
+		updImg1.setDisabled(true);
+		updImg2.setDisabled(true);
+		updImg3.setDisabled(true);
+		updImg4.setDisabled(true);
+	}
+
+	/*
+	 ** 설비현황 상세 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subSulbiDetail
+	 * @param {string} equipNo : 설비번호
+	 * @returns {}
+	 */
+	scwin.mk_subSulbiDetail = function(equipNo) {
+		let submissionObj = {
+			id : "subSulbiDetail",
+			target : "data:json,sulbiDetail",
+			action : "/gr/gr040101?searchEquipNo=" + equipNo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				for (var i = 1; i <= 6; i++) {
+					var startId = "F_SW_0";
+					if (sulbiDetail.get(startId + i) != "") {
+						scwin.btnAdd_onclick();
+						$p.getComponentById(scwin.$w.getFrameId() + "_ibxSw"
+							+ (grdSwCnt - 1)).setValue(sulbiDetail.get(startId + i));
+					} else {
+						continue;
+					}
+				}
+
+				if (sulbiDetail.get("F_PHOTO_01") != "") {
+					$p.dynamicCreate("achDownImg1", "anchor", {
+						style : "width: 100%; margin-top: 18px; font-size: 13px; overflow: visible;"
+					}, grpDownImg1);
+					achDownImg1.setHref("/gr/gr-file-down?fileName=" + sulbiDetail.get("F_PHOTO_01"));
+					achDownImg1.setValue(sulbiDetail.get("F_PHOTO_01"));
+
+					if($p.getComponentById("btnDeleteImg1")) $p.getComponentById("btnDeleteImg1").setStyle("visibility", "visible"); 
+					$p.getComponentById("grpDownImg1").setStyle("height", "auto");
+
+					var fileNameExt = sulbiDetail.get("F_PHOTO_01").split(".")[1].toString();
+
+					if (fileNameExt.toLowerCase() == "jpg"
+							|| fileNameExt.toLowerCase() == "gif"
+							|| fileNameExt.toLowerCase() == "png") {
+						$p.getComponentById("imgView1").removeClass("display-none");
+						$p.getComponentById("imgView1").setTitle(sulbiDetail.get("F_PHOTO_01"));
+						scwin.mk_getImage(sulbiDetail.get("F_PHOTO_01"), 1);
+						$p.executeSubmission("getImage");
+					}
+				}
+				if (sulbiDetail.get("F_PHOTO_02") != "") {
+					$p.dynamicCreate("achDownImg2", "anchor", {
+						style : "width:100%;margin-top:18px;font-size:13px;overflow:visible;"
+					}, grpDownImg2);
+					achDownImg2.setHref("/gr/gr-file-down?fileName=" + sulbiDetail.get("F_PHOTO_02"));
+					achDownImg2.setValue(sulbiDetail.get("F_PHOTO_02"));
+
+					$p.getComponentById("btnDeleteImg2").setStyle("visibility", "visible");
+					$p.getComponentById("grpDownImg2").setStyle("height", "auto");
+
+					var fileNameExt = sulbiDetail.get("F_PHOTO_02").split(".")[1].toString();
+
+					if (fileNameExt.toLowerCase() == "jpg"
+						|| fileNameExt.toLowerCase() == "gif"
+						|| fileNameExt.toLowerCase() == "png") {
+						$p.getComponentById("imgView2").removeClass("display-none");
+						$p.getComponentById("imgView2").setTitle(sulbiDetail.get("F_PHOTO_02"));
+						scwin.mk_getImage(sulbiDetail.get("F_PHOTO_02"), 2);
+						$p.executeSubmission("getImage");
+					}
+				}
+				if (sulbiDetail.get("F_PHOTO_03") != "") {
+					$p.dynamicCreate("achDownImg3", "anchor", {
+						style : "width: 100%; margin-top: 18px; font-size: 13px; overflow: visible;"
+					}, grpDownImg3);
+					achDownImg3.setHref("/gr/gr-file-down?fileName=" + sulbiDetail.get("F_PHOTO_03"));
+					achDownImg3.setValue(sulbiDetail.get("F_PHOTO_03"));
+
+					$p.getComponentById("btnDeleteImg3").setStyle("visibility", "visible");
+					$p.getComponentById("grpDownImg3").setStyle("height", "auto");
+
+					var fileNameExt = sulbiDetail.get("F_PHOTO_03").split(".")[1].toString();
+
+					if (fileNameExt.toLowerCase() == "jpg"
+							|| fileNameExt.toLowerCase() == "gif"
+							|| fileNameExt.toLowerCase() == "png") {
+						$p.getComponentById("imgView3").removeClass("display-none");
+						$p.getComponentById("imgView3").setTitle(sulbiDetail.get("F_PHOTO_03"));
+						scwin.mk_getImage(sulbiDetail.get("F_PHOTO_03"), 3);
+						$p.executeSubmission("getImage");
+					}
+				}
+				if (sulbiDetail.get("F_PHOTO_04") != "") {
+					$p.dynamicCreate("achDownImg4", "anchor", {
+						style : "width: 100%; margin-top: 18px; font-size: 13px; overflow: visible;"
+					}, grpDownImg4);
+					achDownImg4.setHref("/gr/gr-file-down?fileName=" + sulbiDetail.get("F_PHOTO_04"));
+					achDownImg4.setValue(sulbiDetail.get("F_PHOTO_04"));
+
+					$p.getComponentById("btnDeleteImg4").setStyle("visibility", "visible");
+					$p.getComponentById("grpDownImg4").setStyle("height", "auto");
+
+					var fileNameExt = sulbiDetail.get("F_PHOTO_04").split(".")[1].toString();
+
+					if (fileNameExt.toLowerCase() == "jpg"
+							|| fileNameExt.toLowerCase() == "gif"
+							|| fileNameExt.toLowerCase() == "png") {
+						$p.getComponentById("imgView4").removeClass("display-none");
+						$p.getComponentById("imgView4").setTitle(sulbiDetail.get("F_PHOTO_04"));
+						scwin.mk_getImage(sulbiDetail.get("F_PHOTO_04"), 4);
+						$p.executeSubmission("getImage");
+					}
+				}
+				if (sulbiDetail.get("F_DELYN") && sulbiDetail.get("F_DELYN") == "Y") {
+					scwin.authorization();
+					btnRestore.removeClass("display-none");
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 데이터 검증 함수
+	 * 
+	 * @function scwin.validateRegistData
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.validateRegistData = function() {
+		var strUpdFile = "";
+		var updFileTmp = "";
+		var updFileName = "";
+		var updFileExt = "";
+
+		if (updImg1.getValue() != "") {
+			strUpdFile = updImg1.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileExt = updFileName.split(".")[1].toString();
+
+			if (updFileExt.toLowerCase() != "jpg"
+					&& updFileExt.toLowerCase() != "gif"
+					&& updFileExt.toLowerCase() != "png"
+					&& updFileExt.toLowerCase() != "bmp") {
+				alert("보안 상 첨부파일은 이미지(jpg/gif/png/bmp) 관련 파일만 가능합니다.");
+				return;
+			}
+		}
+
+		if (updImg2.getValue() != "") {
+			strUpdFile = updImg2.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileExt = updFileName.split(".")[1].toString();
+
+			if (updFileExt.toLowerCase() != "jpg"
+					&& updFileExt.toLowerCase() != "gif"
+					&& updFileExt.toLowerCase() != "png"
+					&& updFileExt.toLowerCase() != "bmp") {
+				alert("보안 상 첨부파일은 이미지(jpg/gif/png/bmp) 관련 파일만 가능합니다.");
+				return;
+			}
+		}
+
+		if (updImg3.getValue() != "") {
+			strUpdFile = updImg3.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileExt = updFileName.split(".")[1].toString();
+
+			if (updFileExt.toLowerCase() != "jpg"
+					&& updFileExt.toLowerCase() != "gif"
+					&& updFileExt.toLowerCase() != "png"
+					&& updFileExt.toLowerCase() != "bmp") {
+				alert("보안 상 첨부파일은 이미지(jpg/gif/png/bmp) 관련 파일만 가능합니다.");
+				return;
+			}
+		}
+
+		if (updImg4.getValue() != "") {
+			strUpdFile = updImg4.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileExt = updFileName.split(".")[1].toString();
+
+			if (updFileExt.toLowerCase() != "jpg"
+					&& updFileExt.toLowerCase() != "gif"
+					&& updFileExt.toLowerCase() != "png"
+					&& updFileExt.toLowerCase() != "bmp") {
+				alert("보안 상 첨부파일은 이미지(jpg/gif/png/bmp) 관련 파일만 가능합니다.");
+				return;
+			}
+		}
+
+		if (sbxSiteGb.getValue() == "" || sbxSiteArea.getValue() == ""
+				|| sbxSitePwPlt.getValue() == "") {
+			alert("댐명을 정확히 입력하세요.");
+			return;
+		}
+		if (sbxEqpMjCat.getValue() == "") {
+			alert("장비분류명을 정확히 입력하세요.");
+			return;
+		}
+		if (ibxCount == "") {
+			alert("수량을 입력하세요.");
+			return;
+		}
+		if (ibxLocation.getValue() == "") {
+			alert("설치장소를 입력하세요.");
+			return;
+		}
+		return true;
+	};
+
+	/*
+	 ** 장비목록추가 버튼 click 이벤트
+	 * 장비목록 팝업 오픈
+	 * 
+	 * @function scwin.btnOpenRegistPopup_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnOpenRegistPopup_onclick = function(e) {
+		requires("uiplugin.popup");
+
+		var params = {
+			"equipNo" : ibxEquipNo.getValue()
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "sulbiRegistPop",
+			type : "window",
+			width : "850px",
+			height : "580px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "장비목록추가",
+			modal : true,
+			useIFrame : false,
+
+			dataObject : dataObj
+		};
+		$w.openPopup("../gr/gr040102.xml", options);
+	};
+
+	/*
+	 ** 기기이력조회 버튼 click 이벤트
+	 * 기기이력조회 팝업 오픈
+	 * 
+	 * @function scwin.btnOpenSearchPopup_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnOpenSearchPopup_onclick = function(e) {
+		requires("uiplugin.popup");
+
+		var params = {
+			"equipNo" : ibxEquipNo.getValue()
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "sulbiSearchListPop",
+			type : "window",
+			width : "800px",
+			height : "620px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "기기이력",
+			modal : true,
+			useIFrame : false,
+
+			dataObject : dataObj
+		};
+
+		if (ibxEquipNo.getValue() == "") {
+			alert("장비 번호 값이 없습니다.");
+			return;
+		} else {
+			$w.openPopup("../gr/gr040103.xml", options);
+		}
+	};
+
+	/*
+	 ** 저장 버튼 click 이벤트
+	 * "insert" : 등록 submit 실행
+	 * "update" : 수정 submit 실행
+	 * 
+	 * @function scwin.btnSave_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSave_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			//입력데이터 검증
+			var insertSwIdx = 1;
+
+			for (var i = 0; i < 6; i++) {
+				if ($p.getComponentById("ibxSw" + i) != undefined
+						&& $p.getComponentById("ibxSw" + i).getValue() != "") {
+					sulbiDetail.set("F_SW_0" + insertSwIdx, $p.getComponentById("ibxSw" + i).getValue());
+					insertSwIdx += 1;
+				} else {
+					continue;
+				}
+			}
+			if (ibxStatus.getValue() == "insert") {
+				//설비현황 등록
+				if (updImg1.getValue() != "" || updImg2.getValue() != ""
+						|| updImg3.getValue() != "" || updImg4.getValue()) {
+					if (updImg1.getValue() != "") {
+						strPhotoName01 = updImg1.getValue().toString();
+						updImg1.submit();
+					}
+					if (updImg2.getValue() != "") {
+						strPhotoName02 = updImg2.getValue().toString();
+						updImg2.submit();
+					}
+					if (updImg3.getValue() != "") {
+						strPhotoName03 = updImg3.getValue().toString();
+						updImg3.submit();
+					}
+					if (updImg4.getValue() != "") {
+						strPhotoName04 = updImg4.getValue().toString();
+						updImg4.submit();
+					}
+				} else {
+					$p.executeSubmission("subSulbiRegist");
+				}
+			} else {
+				//설비현황 수정
+				if (updImg1.getValue() != "" || updImg2.getValue() != ""
+						|| updImg3.getValue() != "" || updImg4.getValue()) {
+					if (updImg1.getValue() != "") {
+						strPhotoName01 = updImg1.getValue().toString();
+						updImg1.submit();
+					}
+					if (updImg2.getValue() != "") {
+						strPhotoName02 = updImg2.getValue().toString();
+						updImg2.submit();
+					}
+					if (updImg3.getValue() != "") {
+						strPhotoName03 = updImg3.getValue().toString();
+						updImg3.submit();
+					}
+					if (updImg4.getValue() != "") {
+						strPhotoName04 = updImg4.getValue().toString();
+						updImg4.submit();
+					}
+				} else {
+					if (updImg1.getValue() == "") {
+						if ($p.getComponentById("achDownImg1") == undefined) {
+
+						} else {
+							if ($p.getComponentById("achDownImg1").getValue() == "") {
+								sulbiDetail.set("ISCHANGEDIMG01", "Y");
+								sulbiDetail.set("F_PHOTO_01", "");
+								sulbiDetail.set("F_PHOTO_PATH_01", "");
+							}
+						}
+					}
+					if (updImg2.getValue() == "") {
+						if ($p.getComponentById("achDownImg2") == undefined) {
+
+						} else {
+							if ($p.getComponentById("achDownImg2").getValue() == "") {
+								sulbiDetail.set("ISCHANGEDIMG02", "Y");
+								sulbiDetail.set("F_PHOTO_02", "");
+								sulbiDetail.set("F_PHOTO_PATH_02", "");
+							}
+						}
+					}
+					if (updImg3.getValue() == "") {
+						if ($p.getComponentById("achDownImg3") == undefined) {
+
+						} else {
+							if ($p.getComponentById("achDownImg3").getValue() == "") {
+								sulbiDetail.set("ISCHANGEDIMG03", "Y");
+								sulbiDetail.set("F_PHOTO_03", "");
+								sulbiDetail.set("F_PHOTO_PATH_03", "");
+							}
+						}
+					}
+					if (updImg4.getValue() == "") {
+						if ($p.getComponentById("achDownImg4") == undefined) {
+
+						} else {
+							if ($p.getComponentById("achDownImg4").getValue() == "") {
+								sulbiDetail.set("ISCHANGEDIMG04", "Y");
+								sulbiDetail.set("F_PHOTO_04", "");
+								sulbiDetail.set("F_PHOTO_PATH_04", "");
+							}
+						}
+					}
+					$p.executeSubmission("subSulbiUpdate");
+				}
+			}
+		}
+
+	};
+
+	/*
+	 ** 삭제 버튼 click 이벤트
+	 * 삭제 submit 실행
+	 * 
+	 * @function scwin.btnDelete_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnDelete_onclick = function(e) {
+		if (confirm("삭제하시겠습니까?")) {
+			var strEquipNo = ibxEquipNo.getValue();
+			if (strEquipNo.trim() != "") {
+				$p.executeSubmission("subSulbiDelete");
+			} else {
+				alert("장비번호 값이 없습니다.");
+			}
+		}
+	};
+
+	/*
+	 ** 복구 버튼 click 이벤트
+	 * 삭제 submit 실행
+	 * 
+	 * @function scwin.btnRestore_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnRestore_onclick = function(e) {
+		if (confirm("복구하시겠습니까?")) {
+			var strEquipNo = ibxEquipNo.getValue();
+			if (strEquipNo.trim() != "") {
+				$p.executeSubmission("subSulbiRestore");
+			} else {
+				alert("장비번호 값이 없습니다.");
+			}
+		}
+	};
+
+	/*
+	 ** 취소 버튼 click 이벤트
+	 * 팝업창 닫기
+	 * 
+	 * @function scwin.btnCancel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subSulbiDelete_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subSulbiDelete_submitdone = function(e) {
+		var opener = parent.opener || parent;
+
+		alert("삭제되었습니다.");
+		opener.closePopup("sulbiModify");
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subSulbiRestore_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subSulbiRestore_submitdone = function(e) {
+		var opener = parent.opener || parent;
+
+		alert("복구되었습니다.");
+		opener.closePopup("sulbiModify");
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subSulbiRegist_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subSulbiRegist_submitdone = function(e) {
+		var result = e.responseJSON;
+		var opener = parent.opener || parent;
+
+		if (e.responseReasonPhrase == "No Content") {
+			alert("해당 장비를 찾을 수 없어 등록에 실패하였습니다.");
+			return;
+		}
+
+		if (result.ok) {
+			alert("세부설비현황이 등록되었습니다.");
+			opener.closePopup("sulbiRegist");
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	/*
+	 ** 파일 업로드 ondone 이벤트
+	 * 다른 업로드할 파일이 없을 경우 파일 업로드 후 submission 실행
+	 * 다른 업로드할 파일이 있을 경우 return
+	 * 
+	 * @function scwin.updImg1_ondone
+	 * @param {?} retXml
+	 * @returns {}
+	 */
+	scwin.updImg1_ondone = function(retXml) {
+		strPhoto01 = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+
+		sulbiDetail.set("F_PHOTO_01", strPhoto01);
+		sulbiDetail.set("F_PHOTO_PATH_01", strPhotoName01);
+		sulbiDetail.set("ISCHANGEDIMG01", "Y");
+
+		sulbiDetail.set("F_PHOTO_02", strPhoto02);
+		sulbiDetail.set("F_PHOTO_PATH_02", strPhotoName02);
+
+		sulbiDetail.set("F_PHOTO_03", strPhoto03);
+		sulbiDetail.set("F_PHOTO_PATH_03", strPhotoName03);
+
+		sulbiDetail.set("F_PHOTO_04", strPhoto04);
+		sulbiDetail.set("F_PHOTO_PATH_04", strPhotoName04);
+
+		if (updImg2.getValue() != "" || updImg3.getValue() != ""
+				|| updImg4.getValue() != "") {
+			return;
+		} else {
+			if (sulbiDetail.get("F_EQUIP_NO") != "") {
+				$p.executeSubmission("subSulbiUpdate");
+			} else {
+				$p.executeSubmission("subSulbiRegist");
+			}
+		}
+	};
+
+	/*
+	 ** 파일 업로드 ondone 이벤트
+	 * 다른 업로드할 파일이 없을 경우 파일 업로드 후 submission 실행
+	 * 다른 업로드할 파일이 있을 경우 return
+	 * 
+	 * @function scwin.updImg2_ondone
+	 * @param {?} retXml
+	 * @returns {}
+	 */
+	scwin.updImg2_ondone = function(retXml) {
+		strPhoto02 = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+
+		sulbiDetail.set("F_PHOTO_01", strPhoto01);
+		sulbiDetail.set("F_PHOTO_PATH_01", strPhotoName01);
+
+		sulbiDetail.set("F_PHOTO_02", strPhoto02);
+		sulbiDetail.set("F_PHOTO_PATH_02", strPhotoName02);
+		sulbiDetail.set("ISCHANGEDIMG02", "Y");
+
+		sulbiDetail.set("F_PHOTO_03", strPhoto03);
+		sulbiDetail.set("F_PHOTO_PATH_03", strPhotoName03);
+
+		sulbiDetail.set("F_PHOTO_04", strPhoto04);
+		sulbiDetail.set("F_PHOTO_PATH_04", strPhotoName04);
+
+		if (updImg3.getValue() != "" || updImg4.getValue() != "") {
+			return;
+		} else {
+			if (sulbiDetail.get("F_EQUIP_NO") != "") {
+				$p.executeSubmission("subSulbiUpdate");
+			} else {
+				$p.executeSubmission("subSulbiRegist");
+			}
+		}
+	};
+
+	/*
+	 ** 파일 업로드 ondone 이벤트
+	 * 다른 업로드할 파일이 없을 경우 파일 업로드 후 submission 실행
+	 * 다른 업로드할 파일이 있을 경우 return
+	 * 
+	 * @function scwin.updImg3_ondone
+	 * @param {?} retXml
+	 * @returns {}
+	 */
+	scwin.updImg3_ondone = function(retXml) {
+		strPhoto03 = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+
+		sulbiDetail.set("F_PHOTO_01", strPhoto01);
+		sulbiDetail.set("F_PHOTO_PATH_01", strPhotoName01);
+
+		sulbiDetail.set("F_PHOTO_02", strPhoto02);
+		sulbiDetail.set("F_PHOTO_PATH_02", strPhotoName02);
+
+		sulbiDetail.set("F_PHOTO_03", strPhoto03);
+		sulbiDetail.set("F_PHOTO_PATH_03", strPhotoName03);
+		sulbiDetail.set("ISCHANGEDIMG03", "Y");
+
+		sulbiDetail.set("F_PHOTO_04", strPhoto04);
+		sulbiDetail.set("F_PHOTO_PATH_04", strPhotoName04);
+
+		if (updImg4.getValue() != "") {
+			return;
+		} else {
+			if (sulbiDetail.get("F_EQUIP_NO") != "") {
+				$p.executeSubmission("subSulbiUpdate");
+			} else {
+				$p.executeSubmission("subSulbiRegist");
+			}
+		}
+	};
+
+	/*
+	 ** 파일 업로드 ondone 이벤트
+	 * 다른 업로드할 파일이 없을 경우 파일 업로드 후 submission 실행
+	 * 다른 업로드할 파일이 있을 경우 return
+	 * 
+	 * @function scwin.updImg4_ondone
+	 * @param {?} retXml
+	 * @returns {}
+	 */
+	scwin.updImg4_ondone = function(retXml) {
+		strPhoto04 = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+
+		sulbiDetail.set("F_PHOTO_01", strPhoto01);
+		sulbiDetail.set("F_PHOTO_PATH_01", strPhotoName01);
+
+		sulbiDetail.set("F_PHOTO_02", strPhoto02);
+		sulbiDetail.set("F_PHOTO_PATH_02", strPhotoName02);
+
+		sulbiDetail.set("F_PHOTO_03", strPhoto03);
+		sulbiDetail.set("F_PHOTO_PATH_03", strPhotoName03);
+
+		sulbiDetail.set("F_PHOTO_04", strPhoto04);
+		sulbiDetail.set("F_PHOTO_PATH_04", strPhotoName04);
+		sulbiDetail.set("ISCHANGEDIMG04", "Y");
+
+		if (sulbiDetail.get("F_EQUIP_NO") != "") {
+			$p.executeSubmission("subSulbiUpdate");
+		} else {
+			$p.executeSubmission("subSulbiRegist");
+		}
+	};
+
+	/*
+	 ** submission 완료 후 실행 함수
+	 * alert창 띄운 후 팝업창 닫기
+	 * 
+	 * @function scwin.subSulbiUpdate_submitdone
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.subSulbiUpdate_submitdone = function(e) {
+		var opener = parent.opener || parent;
+
+		alert("저장되었습니다.");
+		opener.closePopup("sulbiModify");
+	};
+
+	/*
+	 ** 추가 버튼 click 이벤트
+	 * 설치 S/W form 추가(최대 6개)
+	 * 
+	 * @function scwin.btnAdd_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnAdd_onclick = function(e) {
+		if (grdSwCnt < 6) {
+			var insertIdx = grdSwCnt;
+			var grdSwId = "grpSw" + insertIdx;
+			var btnDeleteId = "btnDeleteSw" + insertIdx;
+
+			for (var i = 0; i < 6; i++) {
+				if ($p.getComponentById(scwin.$w.getFrameId() + "_grpSw" + i) == null) {
+					insertIdx = i;
+					grdSwId = "grpSw" + insertIdx;
+					btnDeleteId = "btnDeleteSw" + insertIdx;
+					break;
+				}
+			}
+
+			$p.dynamicCreate(("grpSw" + insertIdx), "group", {
+				style : "width: 100%; margin-bottom: 5px;"
+			}, grpSw);
+
+			$p.dynamicCreate(("ibxSw" + insertIdx), "input", {
+				style : "width: 80%;"
+			}, $p.getComponentById(grdSwId));
+			$p.dynamicCreate(("btnDeleteSw" + insertIdx), "group", {
+				tagname : "button",
+				style : "float:right;"
+			}, $p.getComponentById(grdSwId));
+			document.getElementById($p.getComponentById("btnDeleteSw" + insertIdx).getID()).textContent = "삭제";
+			$p.getComponentById("btnDeleteSw" + insertIdx).addClass("btn btn-delete-on");
+			$p.getComponentById(btnDeleteId).bind("onclick", function() {
+				grdSwCnt = grdSwCnt - 1;
+				var rmvGrdSwId = "grpSw" + insertIdx;
+				$p.getComponentById(grdSwId).remove();
+			});
+
+			grdSwCnt += 1;
+		} else {
+			alert("설치 S/W는 최대 6개까지 추가 가능합니다.");
+			return;
+		}
+	};
+
+	/*
+	 ** 초기화 버튼 click 이벤트
+	 * upload 파일 초기화
+	 * 
+	 * @function scwin.btnResetImg_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnResetImg_onclick = function(i) {
+		$p.getComponentById("updImg" + i).reset();
+	};
+
+	/*
+	 ** 파일 삭제 버튼 click 이벤트
+	 * 업로드 된 파일 명 초기화
+	 * 
+	 * @function scwin.btnDeleteImg_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnDeleteImg_onclick = function(i) {
+		$p.getComponentById("achDownImg" + i).setValue("");
+		$p.getComponentById("grpDownImg" + i).setStyle("height", "0");
+		$p.getComponentById("btnDeleteImg" + i).setStyle("visibility", "hidden");
+		$p.getComponentById("imgView" + i).addClass("display-none");
+	};
+
+	scwin.mk_getImage = function(fileName, idx) {
+		let submissionObj = {
+			id : "getImage",
+			action : "/gr/get-image?fileName=" + fileName,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			submitDoneHandler : function(e) {
+				$p.getComponentById("imgView" + idx).setSrc(e.responseText);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.sbxSiteGb_onviewchange = function(info) {
+		grComm.changeGbCd("5", scwin.$w.getFrameId() + "_sbxSiteGb",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePwPlt",
+			scwin.$w.getFrameId() + "_sbxEqpMjCat",
+			scwin.$w.getFrameId() + "_sbxEqpSbCat",
+			scwin.$w.getFrameId() + "_sbxEqpHost", 1);
+	};
+
+	scwin.sbxSiteArea_onviewchange = function(info) {
+		grComm.changeGbCd("5", scwin.$w.getFrameId() + "_sbxSiteGb",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePwPlt",
+			scwin.$w.getFrameId() + "_sbxEqpMjCat",
+			scwin.$w.getFrameId() + "_sbxEqpSbCat",
+			scwin.$w.getFrameId() + "_sbxEqpHost", 2);
+	};
+
+	scwin.sbxEqpMjCat_onviewchange = function(info) {
+		grComm.changeGbCd("5", scwin.$w.getFrameId() + "_sbxSiteGb",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePwPlt",
+			scwin.$w.getFrameId() + "_sbxEqpMjCat",
+			scwin.$w.getFrameId() + "_sbxEqpSbCat",
+			scwin.$w.getFrameId() + "_sbxEqpHost", 4);
+	};
+
+	scwin.sbxEqpSbCat_onviewchange = function(info) {
+		grComm.changeGbCd("5", scwin.$w.getFrameId() + "_sbxSiteGb",
+			scwin.$w.getFrameId() + "_sbxSiteArea",
+			scwin.$w.getFrameId() + "_sbxSitePwPlt",
+			scwin.$w.getFrameId() + "_sbxEqpMjCat",
+			scwin.$w.getFrameId() + "_sbxEqpSbCat",
+			scwin.$w.getFrameId() + "_sbxEqpHost", 5);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group style="padding:10px;">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="설비 관리"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btnBox search-box padding-b-5p">
+				<xf:group class="btn-wrap float-r margin-r-gr">
+					<xf:group id="btnOpenRegistPopup" class="btn btn-border-150" tagname="button" ev:onclick="scwin.btnOpenRegistPopup_onclick">
+						<w2:span class="btn-text" label="장비목록추가"></w2:span>
+					</xf:group>
+					<xf:group id="btnOpenSearchPopup" class="btn btn-border-150" tagname="button" ev:onclick="scwin.btnOpenSearchPopup_onclick">
+						<w2:span class="btn-text" label="기기이력조회"></w2:span>
+					</xf:group>
+				</xf:group>
+				<w2:span label="장비 번호"></w2:span>
+				<xf:input id="ibxEquipNo" class="ibx" adjustMaxLength="false" style="width: 100px;margin-left: 47px;border: none;" readOnly="true"
+					ref="data:sulbiDetail.F_EQUIP_NO"></xf:input>
+				<xf:input id="ibxStatus" class="ibx" adjustMaxLength="false" readOnly="true" style="width:0px;margin-left:10px;visibility:hidden;">
+				</xf:input>
+				<xf:input id="ibxAddCheck" class="ibx" adjustMaxLength="false" readOnly="true" style="width:0px;margin-left:10px;visibility:hidden;">
+				</xf:input>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group class="multi_th" tagname="col" style="width:10%;"></xf:group>
+						<xf:group tagname="col" style="width:40%;"></xf:group>
+						<xf:group class="multi_th" tagname="col" style="width:10%;"></xf:group>
+						<xf:group tagname="col" style="width:40%;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							현장분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxSiteGb" class="sbx" visibleRowNum="15" submenuSize="auto" disabled="false" direction="auto" appearance="minimal"
+								disabledClass="w2selectbox_disabled" ref="data:sulbiDetail.F_SITE_GBN" style="width:100%;" ev:onviewchange="scwin.sbxSiteGb_onviewchange">
+								<xf:choices></xf:choices>
+							</xf:select1>
+							<xf:select1 id="sbxSiteArea" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ref="data:sulbiDetail.F_SITE_AREA" submenuSize="auto" style="width:100%;" ev:onviewchange="scwin.sbxSiteArea_onviewchange">
+								<xf:choices></xf:choices>
+							</xf:select1>
+							<xf:select1 id="sbxSitePwPlt" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ref="data:sulbiDetail.F_SITE_PLANT" submenuSize="auto" style="width:100%;">
+								<xf:choices></xf:choices>
+							</xf:select1>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							장비분류
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxEqpMjCat" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ref="data:sulbiDetail.F_EQUIP_MAJOR_CATEGORY" submenuSize="auto" style="width:100%;"
+								ev:onviewchange="scwin.sbxEqpMjCat_onviewchange">
+								<xf:choices></xf:choices>
+							</xf:select1>
+							<xf:select1 id="sbxEqpSbCat" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ref="data:sulbiDetail.F_EQUIP_SUB_CATEGORY" submenuSize="auto" style="width:100%;"
+								ev:onviewchange="scwin.sbxEqpSbCat_onviewchange">
+								<xf:choices></xf:choices>
+							</xf:select1>
+							<xf:select1 id="sbxEqpHost" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ref="data:sulbiDetail.F_EQUIP_HOST" submenuSize="auto" style="width:100%;">
+								<xf:choices></xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							제작사
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="ibxCompany" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:sulbiDetail.F_COMPANY"></xf:input>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							운영체제
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="ibxOs" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:sulbiDetail.F_OS"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							모델명
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="ibxModel" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:sulbiDetail.F_MODEL"></xf:input>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							OS&amp;nbsp;라이센스
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="ibxOsLics" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:sulbiDetail.F_OS_LICENSE"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							시스템&amp;nbsp;S/N
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="ibxSystem" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:sulbiDetail.F_SYSTEM_SN"></xf:input>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							IP&amp;nbsp;주소
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="ibxIp" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:sulbiDetail.F_IP"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							수량
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="ibxCount" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:sulbiDetail.F_COUNT" dataType="number"></xf:input>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							설치위치
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="ibxLocation" class="ibx" adjustMaxLength="false" style="width:100%;" ref="data:sulbiDetail.F_SETUP_LOCATION"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							설치일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<w2:inputCalendar calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false" id="icaSetDate"
+								renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" style="width:100%;" ref="data:sulbiDetail.F_SETUP_DATE">
+							</w2:inputCalendar>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							변경일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<w2:inputCalendar calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false" id="icaMoifyDate"
+								renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" style="width:100%;" ref="data:sulbiDetail.F_CHANGE_DATE">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							기반시설&amp;nbsp;대상
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="sbxInfYn" class="sbx" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ref="data:sulbiDetail.F_INFRASTRUCTURE_YN" submenuSize="auto" style="width:100%;">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							진단여부
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="sbxDiagYn" class="sbx width-100" visibleRowNum="15" appearance="minimal" direction="auto" disabled="false"
+								disabledClass="w2selectbox_disabled" ref="data:sulbiDetail.F_DIAGNOSISL_YN" submenuSize="auto">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							규격
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:textarea id="txaStandard" ref="data:sulbiDetail.F_STANDARD" style="width:100%;height:155px;"></xf:textarea>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							설치&amp;nbsp;S/W
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:group class="btn-wrap float-r">
+								<xf:group id="btnAdd" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnAdd_onclick">
+									<w2:span class="btn-text" label="추가"></w2:span>
+								</xf:group>
+							</xf:group>
+							<xf:group id="grpSw" style="margin-top:30px;">
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사진입력#1
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:group id="grdUploadImg1" style="height:40px;">
+								<w2:upload id="updImg1" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+									inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/g0703" ev:ondone="scwin.updImg1_ondone">
+								</w2:upload><!-- subDir="gr" -->
+							</xf:group>
+							<xf:group id="grpDownImg1" style="overflow:visible;height:auto;"></xf:group>
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnResetImg1" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetImg_onclick('1')">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+								<xf:group id="btnDeleteImg1" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDeleteImg_onclick('1')">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							사진입력#2
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:group id="grdUploadImg2" style="height:40px;">
+								<w2:upload id="updImg2" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+									inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/g0703" ev:ondone="scwin.updImg2_ondone">
+								</w2:upload><!-- subDir="gr" -->
+							</xf:group>
+							<xf:group id="grpDownImg2" style="overflow:visible;"></xf:group>
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnResetImg2" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetImg_onclick('2')">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+								<xf:group id="btnDeleteImg2" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDeleteImg_onclick('2')">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사진입력#3
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:group id="grdUploadImg3" style="height:40px;">
+								<w2:upload id="updImg3" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+									inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/g0703" ev:ondone="scwin.updImg3_ondone">
+								</w2:upload><!-- subDir="gr" -->
+							</xf:group>
+							<xf:group id="grpDownImg3" style="overflow:visible;height:auto;"></xf:group>
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnResetImg3" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetImg_onclick('3')">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+								<xf:group id="btnDeleteImg3" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDeleteImg_onclick('3')">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							사진입력#4
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:group id="grdUploadImg4" style="height:40px;">
+								<w2:upload id="updImg4" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+									inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/g0703" ev:ondone="scwin.updImg4_ondone">
+								</w2:upload><!-- subDir="gr" -->
+							</xf:group>
+							<xf:group id="grpDownImg4" style="overflow:visible;height:auto;"></xf:group>
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnResetImg4" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetImg_onclick('4')">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+								<xf:group id="btnDeleteImg4" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDeleteImg_onclick('4')">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사진 미리보기
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+							</w2:attributes>
+							<xf:image id="imgView1" class="width-25 display-none" />
+							<xf:image id="imgView2" class="width-25 display-none" />
+							<xf:image id="imgView3" class="width-25 display-none" />
+							<xf:image id="imgView4" class="width-25 display-none" />
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-grs">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+					<xf:group class="icon-delete-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="삭제"></w2:span>
+				</xf:group>
+				<xf:group id="btnRestore" class="btn btn-delete-on display-none" ev:onclick="scwin.btnRestore_onclick" tagname="button" style="">
+					<xf:group class="icon-delete-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="복구"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

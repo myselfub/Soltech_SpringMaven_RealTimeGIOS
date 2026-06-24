@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.mb.mb02to03.mapper.Mb02To03Mapper">
+
+	<select id="selectMb02To03MenuList" parameterType="giosMenuDTO" resultType="giosMenuDTO">
+		SELECT
+			menu_id<if test='upp_menu_id.startsWith("02")'>||'_'||plant_code_char AS MENU_ID</if>,
+			menu_name, replace(url, '/gios') url, view_name, menu_lvl, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		<if test='upp_menu_id.startsWith("02")'>
+		LEFT JOIN
+			(SELECT DISTINCT plant_name, plant_code_char FROM RGIOS.t_gbn_code)
+		ON
+			menu_name = plant_name
+		</if>
+		WHERE
+			UPPER(upp_menu_id) = 'MB'||#{upp_menu_id}||'00'
+		ORDER BY
+			srt_no
+	</select>
+
+</mapper>

@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.al.al02.mapper.Al02Mapper">
+	<select id="selectAl02ArmList" parameterType="al02DTO" resultType="al02DTO">
+		WITH M_CODE_DAM AS
+		(
+			SELECT 
+				PLANT_CODE_CHAR  AS C_CODE, 
+				MAX(PLANT_NAME) AS C_NAME,
+				DECODE(GBN_CODE, '09','DAM', '04','BO', '06','GDAM', '01', 'DAM') AS C_GUBUN,
+				MAX(GEN_CODE) AS C_SORT
+			FROM RGIOS.T_GBN_CODE
+				WHERE GBN_CODE IN ('04','06','09','01')  /*09 : 댐, 04 : 보, 06 : 중소 ,*/
+				GROUP BY PLANT_CODE_CHAR, GBN_CODE
+			UNION
+			SELECT 'HO' AS C_CODE, '댐본사' AS C_NAME, 'DAM' AS C_GUBUN, '000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FO' AS C_CODE, '보본사' AS C_NAME, 'BO' AS C_GUBUN, '000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'SO' AS C_CODE, '중소규모댐본사' AS C_NAME, 'GDAM' AS C_GUBUN, '000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HH' AS C_CODE, '한강유역' AS C_NAME, 'DAM' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HG' AS C_CODE, '금영섬유역' AS C_NAME, 'DAM' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HN' AS C_CODE, '낙동유역' AS C_NAME, 'DAM' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FH' AS C_CODE, '한강유역' AS C_NAME, 'BO' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FG' AS C_CODE, '금영섬유역' AS C_NAME, 'BO' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FN' AS C_CODE, '낙동유역' AS C_NAME, 'BO' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'DR' AS C_CODE, '재해복구센터' AS C_NAME, 'DAM' AS C_GUBUN, '099' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HS' AS C_CODE, '횡성댐' AS C_NAME, 'GDAM' AS C_GUBUN, '059' AS C_SORT FROM DUAL
+		)
+		SELECT MIN(no) over() first_cnt
+			, MAX(no) over() last_cnt
+			, y.*
+		FROM (
+			SELECT *
+			FROM (SELECT max(ROWNUM) OVER() totalCount, ROWNUM AS no, x.*
+				FROM (
+					SELECT
+						H.TAG_NO,
+						H.MSG,
+						H.DATE_LAST AS DATE_LAST,
+						D.C_NAME,
+						H.CODE AS C_CODE,
+						H.VALUE,
+						H.STATE,
+						H.PRIORITY,
+						DECODE(H.ALARM_TYPE, 'SYS', '시스템', 'OPR', '운영', '설비') AS TYPE,
+						CASE WHEN R.C_ALARM_TYPE IS NULL THEN 'NONE' ELSE R.C_ALARM_TYPE END AS C_ALARM_TYPE,
+						CASE WHEN R.C_ALARM_TYPE IS NULL THEN '-' WHEN R.C_ALARM_TYPE = 'NONE' THEN '-' ELSE ( SELECT A.C_ALRAM_NM FROM RGIOS.M_CODE_ALRAM A WHERE A.C_ALRAM_CD = R.C_ALARM_TYPE) END AS C_ALRAM_NM,
+						CASE WHEN R.C_ALARM_REASON IS NULL THEN '-' WHEN R.C_ALARM_REASON IS NOT NULL THEN R.C_ALARM_REASON END AS REASON,
+						CASE WHEN R.C_ALARM_ACTION IS NULL THEN '-' WHEN R.C_ALARM_ACTION IS NOT NULL THEN R.C_ALARM_ACTION END AS ACTION,
+						CAST(NVL(R.C_TYPE_SYSTEM,'0') AS NUMBER) AS C_TYPE_SYSTEM,
+						CAST(NVL(R.C_TYPE_TEST,'0') AS NUMBER) AS C_TYPE_TEST
+					FROM 
+					(
+						SELECT 
+						TAG_NO,
+						MSG,
+						DATE_LAST,
+						SUBSTR(TAG_NO, 1, 2) AS CODE,
+						VALUE,
+						STATE,
+						PRIORITY,
+						ALARM_TYPE
+						FROM <include refid="mapper.CommonSQL.common_schema_name"></include><include refid="mapper.CommonSQL.common_table_name"></include>
+						WHERE DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00.0' AND #{searchTo} || ' 23:59:59.9'
+					) H,
+					(
+						SELECT 
+						C_TAG,
+						C_DATETIME,
+						C_ALARM_TYPE,
+						C_ALARM_REASON,
+						C_ALARM_ACTION,
+						C_TYPE_SYSTEM,
+						C_TYPE_TEST
+						FROM <include refid="mapper.CommonSQL.common_schema_name2"></include>M_ALARM_RAW
+						WHERE C_DATETIME BETWEEN #{searchFrom} || ' 00:00:00.0' AND #{searchTo} || ' 23:59:59.9'
+					) R,
+					M_CODE_DAM D
+					WHERE 1 = 1
+						AND UPPER(PRIORITY) IN (''
+						<if test='high != "" and high != null'>
+							,'HIGH'
+						</if>
+						<if test='mid != "" and mid != null'>
+							,'MID'
+						</if>
+						<if test='low != "" and low != null'>
+							,'LOW'
+						</if>
+						<if test='high == "" and mid == "" and low == ""'>
+							,'HIGH','MID','LOW'
+						</if>
+						)
+						<if test='ok != null and ok != ""'>
+							AND STATE &lt;&gt; #{ok}
+						</if>
+					AND H.TAG_NO = R.C_TAG (+) AND H.DATE_LAST = R.C_DATETIME (+)
+					AND H.CODE = D.C_CODE
+					AND D.C_GUBUN = 
+						<if test='schemaName == "SGIOS" and tableName == "T_ALARM_HIST"'>
+							'DAM'
+						</if>
+						<if test='schemaName == "SGIOS_F" and tableName == "T_ALARM_HIST"'>
+							'BO'
+						</if>
+						<if test='schemaName == "SGIOS_F" and tableName == "T_ALARM_HIST_SO"'>
+							'GDAM'
+						</if>
+					<if test='searchTagName != null and searchTagName != ""'>
+						AND TAG_NO LIKE UPPER(replace(replace(#{searchTagName}, '*', '%'), '?', '_'))
+					</if>
+					<if test='searchState != null and searchState != ""'>
+						AND STATE = #{searchState}
+					</if>
+					<if test='searchMsg != null and searchMsg != ""'>
+						AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+					</if>
+					<if test='damlist != null and damlist != ""'>
+						AND TAG_NO LIKE #{damlist}||'%'
+					</if>
+					<if test='type != null and type != ""'>
+						AND ALARM_TYPE LIKE '%'||#{type}||'%'
+					</if>
+					ORDER BY H.DATE_LAST 
+					<if test='sort == "DESC"'>
+					DESC
+					</if>
+					, H.TAG_NO
+					) x
+				)
+				WHERE no &lt;= #{pageNo} * #{rowPerPage} AND no &gt; (#{pageNo} - 1) * #{rowPerPage}
+			) y
+	</select>
+
+	<select id="selectAl02ArmAllList" parameterType="al02DTO" resultType="al02DTO">
+		WITH M_CODE_DAM AS
+		(
+			SELECT 
+				PLANT_CODE_CHAR  AS C_CODE,
+				MAX(PLANT_NAME) AS C_NAME,
+				DECODE(GBN_CODE, '09','DAM', '04','BO', '06','GDAM', '01', 'DAM') AS C_GUBUN,
+				MAX(GEN_CODE) AS C_SORT
+			FROM RGIOS.T_GBN_CODE
+				WHERE GBN_CODE IN ('04','06','09','01')  /*09 : 댐, 04 : 보, 06 : 중소 ,*/
+				GROUP BY PLANT_CODE_CHAR, GBN_CODE
+			UNION
+			SELECT 'HO' AS C_CODE, '댐본사' AS C_NAME, 'DAM' AS C_GUBUN, '000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FO' AS C_CODE, '보본사' AS C_NAME, 'BO' AS C_GUBUN, '000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'SO' AS C_CODE, '중소규모댐본사' AS C_NAME, 'GDAM' AS C_GUBUN, '000' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HH' AS C_CODE, '한강유역' AS C_NAME, 'DAM' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HG' AS C_CODE, '금영섬유역' AS C_NAME, 'DAM' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HN' AS C_CODE, '낙동유역' AS C_NAME, 'DAM' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FH' AS C_CODE, '한강유역' AS C_NAME, 'BO' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FG' AS C_CODE, '금영섬유역' AS C_NAME, 'BO' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'FN' AS C_CODE, '낙동유역' AS C_NAME, 'BO' AS C_GUBUN, '001' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'DR' AS C_CODE, '재해복구센터' AS C_NAME, 'DAM' AS C_GUBUN, '099' AS C_SORT FROM DUAL
+			UNION
+			SELECT 'HS' AS C_CODE, '횡성댐' AS C_NAME, 'GDAM' AS C_GUBUN, '059' AS C_SORT FROM DUAL
+		)
+		SELECT MIN(no) over() first_cnt
+			, MAX(no) over() last_cnt
+			, y.*
+		FROM (
+			SELECT * 
+			FROM (SELECT max(ROWNUM) OVER() totalCount, ROWNUM AS no, x.*
+				FROM (
+					SELECT
+						H.TAG_NO,
+						H.MSG,
+						SUBSTR(H.DATE_LAST,1,19) AS DATE_LAST,
+						D.C_NAME,
+						H.CODE AS C_CODE,
+						H.VALUE,
+						H.STATE,
+						H.PRIORITY,
+						DECODE(H.ALARM_TYPE, 'SYS', '시스템', 'OPR', '운영', '설비') AS TYPE,
+						CASE WHEN R.C_ALARM_TYPE IS NULL THEN 'NONE' ELSE R.C_ALARM_TYPE END AS C_ALARM_TYPE,
+						CASE WHEN R.C_ALARM_TYPE IS NULL THEN '-' WHEN R.C_ALARM_TYPE = 'NONE' THEN '-' ELSE ( SELECT A.C_ALRAM_NM FROM RGIOS.M_CODE_ALRAM A WHERE A.C_ALRAM_CD = R.C_ALARM_TYPE) END AS C_ALRAM_NM,
+						CASE WHEN R.C_ALARM_REASON IS NULL THEN '-' WHEN R.C_ALARM_REASON IS NOT NULL THEN R.C_ALARM_REASON END AS REASON,
+						CASE WHEN R.C_ALARM_ACTION IS NULL THEN '-' WHEN R.C_ALARM_ACTION IS NOT NULL THEN R.C_ALARM_ACTION END AS ACTION,
+						CAST(NVL(R.C_TYPE_SYSTEM,'0') AS NUMBER) AS C_TYPE_SYSTEM,
+						CAST(NVL(R.C_TYPE_TEST,'0') AS NUMBER) AS C_TYPE_TEST
+					FROM 
+					(
+						SELECT 
+						TAG_NO,
+						MSG,
+						DATE_LAST,
+						SUBSTR(TAG_NO, 1, 2) AS CODE,
+						VALUE,
+						STATE,
+						PRIORITY,
+						ALARM_TYPE
+						FROM <include refid="mapper.CommonSQL.common_schema_name"></include><include refid="mapper.CommonSQL.common_table_name"></include>
+						WHERE DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00.0' AND #{searchTo} || ' 23:59:59.9'
+					) H,
+					(
+						SELECT 
+						C_TAG,
+						C_DATETIME,
+						C_ALARM_TYPE,
+						C_ALARM_REASON,
+						C_ALARM_ACTION,
+						C_TYPE_SYSTEM,
+						C_TYPE_TEST
+						FROM <include refid="mapper.CommonSQL.common_schema_name2"></include>M_ALARM_RAW
+						WHERE C_DATETIME BETWEEN #{searchFrom} || ' 00:00:00.0' AND #{searchTo} || ' 23:59:59.9'
+					) R,
+					M_CODE_DAM D
+					WHERE 1 = 1
+						AND UPPER(PRIORITY) IN (''
+						<if test='high != "" and high != null'>
+							,'HIGH'
+						</if>
+						<if test='mid != "" and mid != null'>
+							,'MID'
+						</if>
+						<if test='low != "" and low != null'>
+							,'LOW'
+						</if>
+						<if test='high == "" and mid == "" and low == ""'>
+							,'HIGH','MID','LOW'
+						</if>
+						)
+						<if test='ok != null and ok != ""'>
+							AND STATE &lt;&gt; #{ok}
+						</if>
+					AND H.TAG_NO = R.C_TAG (+) AND H.DATE_LAST = R.C_DATETIME (+)
+					AND H.CODE = D.C_CODE
+					AND D.C_GUBUN =
+						<if test='schemaName == "SGIOS" and tableName == "T_ALARM_HIST"'>
+							'DAM'
+						</if>
+						<if test='schemaName == "SGIOS_F" and tableName == "T_ALARM_HIST"'>
+							'BO'
+						</if>
+						<if test='schemaName == "SGIOS_F" and tableName == "T_ALARM_HIST_SO"'>
+							'GDAM'
+						</if>
+					<if test='searchTagName != null and searchTagName != ""'>
+						AND TAG_NO LIKE replace(replace(#{searchTagName}, '*', '%'), '?', '_')
+					</if>
+					<if test='searchState != null and searchState != ""'>
+						AND STATE = #{searchState}
+					</if>
+					<if test='searchMsg != null and searchMsg != ""'>
+						AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+					</if>
+					<if test='damlist != null and damlist != ""'>
+						AND TAG_NO LIKE #{damlist}||'%'
+					</if>
+					<if test='type != null and type != ""'>
+						AND ALARM_TYPE LIKE '%'||#{type}||'%'
+					</if>
+					ORDER BY H.DATE_LAST
+					<if test='sort == "DESC"'>
+					DESC
+					</if>
+					, H.TAG_NO
+					) x
+				)
+			) y
+	</select>
+
+	<update id="upsertAl02RsAt" parameterType="al02DTO">
+		MERGE INTO RGIOS.M_ALARM_RAW raw_
+		USING (
+			SELECT
+				#{tag_no} c_tag,
+				#{date_last} c_datetime,
+				#{reason} c_alarm_reason,
+				#{action} c_alarm_action
+				<!-- '1' c_type_system, -->
+				<!-- '1' c_type_test -->
+			FROM
+				DUAL
+			) dual_
+		ON (
+			raw_.c_tag = dual_.c_tag AND
+			raw_.c_datetime = dual_.c_datetime
+		)
+		WHEN MATCHED THEN UPDATE SET
+			raw_.c_alarm_reason = dual_.c_alarm_reason,
+			raw_.c_alarm_action = dual_.c_alarm_action
+		WHEN NOT MATCHED THEN
+			INSERT (
+				raw_.c_datetime,
+				raw_.c_damcode,
+				raw_.c_tag,
+				raw_.c_alarm_type,
+				raw_.c_alarm_reason,
+				raw_.c_alarm_action,
+				raw_.c_type_system,
+				raw_.c_type_test
+			)
+			VALUES (
+				dual_.c_datetime,
+				SUBSTRING(dual_.c_tag, 0, 2),
+				dual_.c_tag,
+				'NONE', <!--raw_.c_alarm_type,  -->
+				dual_.c_alarm_reason,
+				dual_.c_alarm_action,
+				'0', <!--dual_.c_type_system, -->
+				'0' <!--dual_.c_type_test -->
+			)
+	</update>
+
+	<select id="selectAl02EventList" parameterType="al02DTO" resultType="al02DTO">
+<!-- 		SELECT -->
+<!-- 			no, date_last, msg -->
+<!-- 		FROM -->
+<!-- 			( -->
+<!-- 			SELECT -->
+<!-- 				ROWNUM no, date_last, msg -->
+<!-- 			FROM -->
+<!-- 				( -->
+<!-- 				SELECT -->
+<!-- 					date_last, msg -->
+<!-- 				FROM -->
+<!-- 					<include refid="mapper.CommonSQL.common_schema_name"></include><include refid="mapper.CommonSQL.common_table_name"></include> -->
+<!-- 				WHERE -->
+<!-- 					DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59' -->
+<!-- 					<if test='searchMsg != null and searchMsg != ""'> -->
+<!-- 						AND MSG LIKE '%' || replace(#{searchMsg}, '*', '%') || '%' -->
+<!-- 					</if> -->
+<!-- 					ORDER BY date_last desc -->
+<!-- 				) -->
+<!-- 			) -->
+<!-- 		WHERE -->
+<!-- 			no &lt;= #{pageNo} * #{rowPerPage} AND no &gt; (#{pageNo} - 1) * #{rowPerPage} -->
+		SELECT
+			no, date_last, msg
+		FROM
+			(
+			<if test='radGbn == "09"'>
+			SELECT
+				ROWNUM no, date_last, msg
+			FROM
+				(
+				SELECT
+					date_last, msg
+				FROM
+					SGIOS.T_EVENT_HIST
+				WHERE
+					DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59'
+					<if test='searchMsg != null and searchMsg != ""'>
+						AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+					</if>
+					ORDER BY date_last desc
+				)
+			)
+			</if>
+			<if test='radGbn == "04"'>
+			SELECT
+				ROWNUM no, date_last, msg
+			FROM (
+				SELECT
+					date_last, msg
+				FROM
+					(
+					SELECT
+						date_last, msg
+					FROM
+						SGIOS_F.T_EVENT_HIST
+					WHERE
+						DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59'
+						<if test='searchMsg != null and searchMsg != ""'>
+							AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+						</if>
+					UNION ALL
+					SELECT
+						date_last, msg
+					FROM
+						SGIOS_F.T_EVENT_HIST_SO
+					WHERE
+						DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59'
+						<if test='searchMsg != null and searchMsg != ""'>
+							AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+						</if>
+				)
+				ORDER BY date_last desc
+				)
+			)
+			</if>
+		WHERE
+			no &lt;= #{pageNo} * #{rowPerPage} AND no &gt; (#{pageNo} - 1) * #{rowPerPage}
+	</select>
+
+	<select id="selectAl02EventAllList" parameterType="al02DTO" resultType="al02DTO">
+<!-- 			SELECT -->
+<!-- 				date_last, msg -->
+<!-- 			FROM -->
+<!-- 				<include refid="mapper.CommonSQL.common_schema_name"></include><include refid="mapper.CommonSQL.common_table_name"></include> -->
+<!-- 			WHERE -->
+<!-- 				DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59' -->
+<!-- 				<if test='searchMsg != null and searchMsg != ""'> -->
+<!-- 					AND MSG LIKE '%' || replace(#{searchMsg}, '*', '%') || '%' -->
+<!-- 				</if> -->
+		<if test='radGbn == "09"'>
+			SELECT
+				date_last, msg
+			FROM
+				SGIOS.T_EVENT_HIST
+			WHERE
+				DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59'
+				<if test='searchMsg != null and searchMsg != ""'>
+					AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+				</if>
+				ORDER BY date_last desc
+		</if>
+		<if test='radGbn == "04"'>
+			SELECT
+				date_last, msg
+			FROM
+				(
+				SELECT
+					date_last, msg
+				FROM
+					SGIOS_F.T_EVENT_HIST
+				WHERE
+					DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59'
+					<if test='searchMsg != null and searchMsg != ""'>
+						AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+					</if>
+				UNION ALL
+				SELECT
+					date_last, msg
+				FROM
+					SGIOS_F.T_EVENT_HIST_SO
+				WHERE
+					DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59'
+					<if test='searchMsg != null and searchMsg != ""'>
+						AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+					</if>
+				)
+			ORDER BY date_last desc
+		</if>
+	</select>
+
+	<select id="selectAlEventCount" parameterType="al02DTO" resultType="al02DTO">
+		SELECT
+			count(*) AS totalCount, #{rowPerPage} AS rowPerPage, #{pagePerPage} AS pagePerPage
+		FROM
+		<if test='searchRadGbn == "09"'>
+			<include refid="mapper.CommonSQL.common_schema_name"></include><include refid="mapper.CommonSQL.common_table_name"></include>
+		WHERE
+			DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59'
+			<if test='searchMsg != null and searchMsg != ""'>
+				AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+			</if>
+		</if>
+		<if test='searchRadGbn == "04"'>
+			(
+			SELECT
+				date_last, msg
+			FROM
+				SGIOS_F.T_EVENT_HIST
+			WHERE
+				DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59'
+				<if test='searchMsg != null and searchMsg != ""'>
+					AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+				</if>
+			UNION ALL
+			SELECT
+				date_last, msg
+			FROM
+				SGIOS_F.T_EVENT_HIST_SO
+			WHERE
+				DATE_LAST BETWEEN #{searchFrom} || ' 00:00:00' AND #{searchTo} || ' 23:59:59'
+				<if test='searchMsg != null and searchMsg != ""'>
+					AND MSG LIKE replace(replace(#{searchMsg}, '*', '%'), '?', '_')
+				</if>
+			)
+		</if>
+	</select>
+
+	<select id="selectAl02SmsList" parameterType="al02DTO" resultType="al02DTO">
+	<!--  2024.09.26 카카오로 변경 -->
+		SELECT MIN(id) over() first_cnt
+			, MAX(id) over() last_cnt
+			, y.*
+		FROM (
+			SELECT * 
+			FROM (SELECT max(ROWNUM) OVER() totalCount, ROWNUM AS id, x.*
+				FROM (
+						SELECT DECODE(SUBSTR(NVL(REPLACE(RSRVD_ID,'PRTG_',''), ' '),1,2),'DC', '대청',
+																	'NK', '남강',
+																	'YD', '용담',
+																	'AD', '안동',
+																	'IH', '임하',
+																	'SY', '소양',
+																	'CJ', '충주',
+																	'HC', '합천',
+																	'JA', '주암',
+																	'ZZ', 'ALL',
+																	'HO', '본사',
+																	'SH', '시화',
+																	'HS', '횡성',
+																	'FQ','기술지원',
+																	'HH', '한강유역','HG', '금강유역', 'HY', '영섬유역', 'HN', '낙동강유역','FH', '한강유역','FG', '금강유역', 'FY', '영섬유역', 'FN', '낙동강유역', 'DB', '본사',
+																	SUBSTR(NVL(RSRVD_ID, ' '),1,2)) sms_damfind,
+							SUBSTR(NVL(CMP_SND_DTTM, ' '),1,4)||'-'||SUBSTR(NVL(CMP_SND_DTTM, ' '),5,2)||'-'||SUBSTR(NVL(CMP_SND_DTTM, ' '),7,2)
+							||' '||SUBSTR(NVL(CMP_SND_DTTM, ' '),9,2)||':'||SUBSTR(NVL(CMP_SND_DTTM, ' '),11,2)||':'||SUBSTR(NVL(CMP_SND_DTTM, ' '),13,2) sms_sendtime,
+							SUBSTR(NVL(CMP_RCV_DTTM, ' '),1,4)||'-'||SUBSTR(NVL(CMP_RCV_DTTM, ' '),5,2)||'-'||SUBSTR(NVL(CMP_RCV_DTTM, ' '),7,2)
+							||' '||SUBSTR(NVL(CMP_RCV_DTTM, ' '),9,2)||':'||SUBSTR(NVL(CMP_RCV_DTTM, ' '),11,2)||':'||SUBSTR(NVL(CMP_RCV_DTTM, ' '),13,2) sms_receivetime,
+							NVL(RSRVD_WD, ' ')	sms_sendnm,
+							NVL(RCV_PHN_ID, ' ')	sms_phonenum,
+							RCV_MNO_CD sms_agency,
+							DECODE(RSLT_VAL,-100,'전송 성공',
+											90,'전송실패',
+											99,'전송 중', ' ') sms_sendresult,
+							NVL(SND_MSG, ' ') sms_msg
+						FROM <include refid="mapper.CommonSQL.common_schema_name"></include>ARREO_SMS
+						WHERE CMP_SND_DTTM BETWEEN #{searchFrom}||'000000' AND #{searchTo}||'240000'
+						<if test='searchMsg != null and searchMsg != ""'>
+							AND SMS_ST = #{searchMsg}
+						</if>
+						<if test='sms_sendnm != null and sms_sendnm != ""'>
+							<!-- AND RSRVD_WD LIKE replace(replace(#{sms_sendnm}, '*', '%'), '?', '_')  -->
+							AND RSRVD_WD LIKE replace(#{sms_sendnm}, '*', '%')
+						</if>
+						<if test='send != null and send.size() > 0'>
+							AND RSLT_VAL IN (
+							<foreach collection="send" item="sendItem" separator=",">
+								#{sendItem}
+							</foreach>
+							)
+						</if>
+						<if test='damlist_ != null and damlist_.size() > 0'>
+							AND substr(REPLACE(RSRVD_ID,'PRTG_',''),1,2) IN (
+							<foreach collection="damlist_" item="damlist_Item" separator=",">
+								#{damlist_Item}
+							</foreach>
+							)
+						</if>
+						ORDER BY CMP_SND_DTTM
+					) x
+				)
+				WHERE id &lt;= #{pageNo} * #{rowPerPage} AND id &gt; (#{pageNo} - 1) * #{rowPerPage}
+		) y
+	</select>
+
+	<select id="selectAl02SmsAllList" parameterType="al02DTO" resultType="al02DTO">
+		SELECT MIN(id) over() first_cnt
+		, MAX(id) over() last_cnt
+		, y.*
+	FROM (
+			SELECT * 
+			FROM (SELECT max(ROWNUM) OVER() totalCount, ROWNUM AS id, x.*
+				FROM (
+						SELECT DECODE(SUBSTR(NVL(RSRVD_ID, ' '),1,2),'DC', '대청',
+																	'NK', '남강',
+																	'YD', '용담',
+																	'AD', '안동',
+																	'IH', '임하',
+																	'SY', '소양',
+																	'CJ', '충주',
+																	'HC', '합천',
+																	'JA', '주암',
+																	'ZZ', 'ALL',
+																	'HO', '본사',
+																	'SH', '시화',
+																	'HS', '횡성',
+																	SUBSTR(NVL(RSRVD_ID, ' '),1,2)) sms_damfind,
+							SUBSTR(NVL(CMP_SND_DTTM, ' '),1,4)||'-'||SUBSTR(NVL(CMP_SND_DTTM, ' '),5,2)||'-'||SUBSTR(NVL(CMP_SND_DTTM, ' '),7,2)
+							||' '||SUBSTR(NVL(CMP_SND_DTTM, ' '),9,2)||':'||SUBSTR(NVL(CMP_SND_DTTM, ' '),11,2)||':'||SUBSTR(NVL(CMP_SND_DTTM, ' '),13,2) sms_sendtime,
+							SUBSTR(NVL(CMP_RCV_DTTM, ' '),1,4)||'-'||SUBSTR(NVL(CMP_RCV_DTTM, ' '),5,2)||'-'||SUBSTR(NVL(CMP_RCV_DTTM, ' '),7,2)
+							||' '||SUBSTR(NVL(CMP_RCV_DTTM, ' '),9,2)||':'||SUBSTR(NVL(CMP_RCV_DTTM, ' '),11,2)||':'||SUBSTR(NVL(CMP_RCV_DTTM, ' '),13,2) sms_receivetime,
+							NVL(RSRVD_WD, ' ')	sms_sendnm,
+							NVL(RCV_PHN_ID, ' ')	sms_phonenum,
+							RCV_MNO_CD sms_agency,
+							DECODE(RSLT_VAL,-100,'전송 성공',
+											90,'전송실패',
+											99,'전송 중', ' ') sms_sendresult,
+							NVL(SND_MSG, ' ') sms_msg
+						FROM <include refid="mapper.CommonSQL.common_schema_name"></include>ARREO_SMS
+						WHERE CMP_SND_DTTM BETWEEN #{searchFrom}||'000000' AND #{searchTo}||'240000'
+						<if test='searchMsg != null and searchMsg != ""'>
+							AND SMS_ST = #{searchMsg}
+						</if>
+						<if test='sms_sendnm != null and sms_sendnm != ""'>
+							AND RSRVD_WD LIKE replace(replace(#{sms_sendnm}, '*', '%'), '?', '_')
+						</if>
+						<if test='send != null and send.size() > 0'>
+							AND rslt_val IN (
+							<foreach collection="send" item="sendItem" separator=",">
+								#{sendItem}
+							</foreach>
+							)
+						</if>
+						<if test='damlist_ != null and damlist_.size() > 0'>
+							AND substr(RSRVD_ID,1,2) IN (
+							<foreach collection="damlist_" item="damlist_Item" separator=",">
+								#{damlist_Item}
+							</foreach>
+							)
+						</if>
+						ORDER BY CMP_SND_DTTM
+					) x
+				)
+	) y
+	</select>
+</mapper>

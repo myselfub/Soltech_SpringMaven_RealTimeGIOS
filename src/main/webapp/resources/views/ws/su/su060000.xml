@@ -1,0 +1,833 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/su/su06.css" type="text/css"?>
+<?xml-stylesheet href="/resources/css/payment/payment.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="commuteList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_worker_nm" name="이름" dataType="text"></w2:column>
+						<w2:column id="f_worker_location" name="근무지" dataType="text"></w2:column>
+						<w2:column id="f_worker_level" name="등급" dataType="text"></w2:column>
+						<w2:column id="f_work_date" name="근무일" dataType="text"></w2:column>
+						<w2:column id="f_work_stemp" name="출근체온" dataType="text"></w2:column>
+						<w2:column id="f_work_etemp" name="퇴근체온" dataType="text"></w2:column>
+						<w2:column id="f_work_site" name="현장" dataType="text"></w2:column>
+						<w2:column id="f_work_reason" name="사유" dataType="text"></w2:column>
+						<w2:column id="f_work_start" name="출근시각" dataType="text"></w2:column>
+						<w2:column id="f_work_end" name="퇴근시각" dataType="text"></w2:column>
+						<w2:column id="f_work_code" name="상태" dataType="text"></w2:column>
+						<w2:column id="f_rep_worker_no" name="대체근무자" dataType="text"></w2:column>
+						<w2:column id="f_cre_date" name="생성일" dataType="text"></w2:column>
+						<w2:column id="f_worker_no" name="아이디" dataType="text"></w2:column>
+						<w2:column id="f_payment_date" name="승인요청일" dataType="text"></w2:column>
+						<w2:column id="f_payment_status" name="승인상태" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap id="commuteDelete" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="f_work_date" dataType="text" name="근무일"></w2:key>
+						<w2:key id="f_worker_no" dataType="text" name="아이디"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="commuteUsrList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_worker_no" name="아이디" dataType="text"></w2:column>
+						<w2:column id="f_worker_nm" name="이름" dataType="text"></w2:column>
+					</w2:columnInfo>
+				<w2:data use="false"></w2:data></w2:dataList>
+				<w2:dataList id="commuteUsrInfo" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_usr_id" name="아이디" dataType="text"></w2:column>
+						<w2:column id="f_commute_alarm_yn" name="근태승인권한" dataType="text"></w2:column>
+						<w2:column id="f_worker_role" name="사용자역활" dataType="text"></w2:column>
+					</w2:columnInfo>
+				<w2:data use="true"></w2:data></w2:dataList>
+				<w2:dataList baseNode="list" id="paymentStatusList" repeatNode="map" saveRemovedData="true" style="">
+					<w2:columnInfo>
+						<w2:column id="payment_receiver" dataType="text" name="결재 수신인"></w2:column>
+						<w2:column id="payment_seq" dataType="text" name="결재 순서"></w2:column>
+						<w2:column id="payment_date" dataType="text" name="결재 대상일"></w2:column>
+						<w2:column id="payment_status" dataType="text" name="결재 상태"></w2:column>
+						<w2:column id="dept_name" name="부서명" dataType="text"></w2:column>
+						<w2:column id="usr_nm" name="유저명" dataType="text"></w2:column>
+						<w2:column id="ins_date" dataType="text" name="결재 요청일"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbmCommuteDelete" ref="data:json,commuteDelete" action="/su/su060000" method="delete" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submit="scwin.sbmCommuteDelete_submit" ev:submitdone="scwin.sbmCommuteDelete_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.payment_type = "SU06";
+	scwin.onpageload = function() {
+		scwin.mk_sbmCommuteUsrList();
+		observeClassName();
+		scwin.mk_sbmCommuteUsrInfo(sessionStorage.usr_id);
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	function observeClassName() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId(), 55, 9 * 2);
+					grdCommuteList.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_sbmCommuteUsrList = function(flag) {
+		var submissionObj = {
+			id : "sbmCommuteUsrList",
+			target : "data:json,commuteUsrList",
+			action : "/su/su060000-usrList?flag=" + flag,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.setCommuteUsrList("commuteUsrList");
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmCommuteUsrList");
+	};
+
+	scwin.mk_sbmCommuteUsrInfo = function(usr_id) {
+		var submissionObj = {
+			id : "sbmCommuteUsrInfo",
+			target : "data:json,commuteUsrInfo",
+			action : "/su/su060000-usrInfo?usr_id=" + usr_id,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.btnSearch_onclick();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmCommuteUsrInfo");
+	};
+
+	scwin.mk_sbmCommuteList = function(usr_id, searchFrom, searchTo) {
+		scwin.searchFrom = searchFrom;
+		var submissionObj = {
+			id : "sbmCommuteList",
+			target : "data:json,commuteList",
+			action : "/su/su060000?usr_id=" + usr_id
+					 + "&searchFrom=" + searchFrom
+					 + "&searchTo=" + searchTo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.setDisabled();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmCommuteList");
+	};
+
+	scwin.setDisabled = function() {
+		// 삭제버튼 disabled 처리
+		btnDelete.setDisabled(true);
+		btnDelete.removeClass("btn-delete-on");
+		btnDelete.addClass("btn-delete-off");
+		iconDelete.removeClass("icon-delete-on");
+		iconDelete.addClass("icon-delete-off");
+
+		if (icaSearchFrom.getValue() != icaSearchTo.getValue()) {
+			// 타이틀 변경
+			spnSearchTitle.setLabel(" 출퇴근 내역 : "
+				+ icaSearchFrom.getValue().substring(0, 4) + "."
+				+ icaSearchFrom.getValue().substring(4, 6) + "."
+				+ icaSearchFrom.getValue().substring(6, 8) + " ~ "
+				+ icaSearchTo.getValue().substring(0, 4) + "."
+				+ icaSearchTo.getValue().substring(4, 6) + "."
+				+ icaSearchTo.getValue().substring(6, 8)
+			);
+		} else {
+			spnSearchTitle.setLabel(" 출퇴근 내역 : "
+				+ icaSearchFrom.getValue().substring(0, 4) + "."
+				+ icaSearchFrom.getValue().substring(4, 6) + "."
+				+ icaSearchFrom.getValue().substring(6, 8)
+			);
+
+			var today = $p.getCurrentServerDate("yyyyMMdd");
+			if (today == icaSearchFrom.getValue()) {
+				var dataList = commuteList.getAllJSON();
+				var user = commuteUsrInfo.getAllJSON()[0].f_usr_id;
+
+				for (obj of dataList) {
+					if (obj.f_worker_nm == user) {
+						btnDelete.setDisabled(false);
+						btnDelete.removeClass("btn-delete-off");
+						btnDelete.addClass("btn-delete-on");
+						iconDelete.removeClass("icon-delete-off");
+						iconDelete.addClass("icon-delete-on");
+						break;
+					}
+				}
+			}
+		}
+	};
+
+	/*
+		 ** 결재 라인 및 상태 조회 submission
+		 * 
+		 * @function scwin.mk_sbmGetLastPayment
+		 * @returns {}
+	 */
+	scwin.mk_sbmGetLastPayment = function() {
+		var submissionObj = {
+			id : "sbmGetLastPayment",
+			target : "data:json,paymentStatusList",
+			action : "/payment/line-status"
+				+ "?payment_type=" + scwin.payment_type + "&payment_target_date=" + icaSearchFrom.getValue(),
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var userList = paymentStatusList.getAllJSON();
+
+				var paymentDeptLines = document.querySelectorAll("td.su.payment-line-dept");
+				var paymentUserLines = document.querySelectorAll("td.su.payment-line-user");
+				var paymentStatusLines = document.querySelectorAll("td.su.payment-line-status");
+
+				//결재라인 값 초기화
+				for (var i = 0; i < 5; i++) {
+					paymentDeptLines[i].innerHTML = "";
+					paymentUserLines[i].innerHTML = "";
+					paymentStatusLines[i].innerHTML = "";
+				}
+
+				//결재라인 값 삽입
+				if (userList.length > 0) {
+					//20230919 jgs 추가 PM 결재라인 추가
+					paymentDeptLines[0].innerHTML = "시스템실";
+					paymentUserLines[0].innerHTML = "PM";
+					paymentStatusLines[0].innerHTML = userList[0].ins_date.substring(5,10).replace("-", ".") + " 결재";
+					for (var user of userList) {
+						var userSeqNo = user.payment_seq;
+						var userName = user.usr_nm;
+						var userDeptName = user.dept_name;
+						var userStatus = "";
+						if (user.payment_status == "C") {
+							userStatus = user.payment_date.substring(5,10) + " 결재";
+						}
+						paymentDeptLines[Number(userSeqNo) + 1].innerHTML = userDeptName;
+						paymentUserLines[Number(userSeqNo) + 1].innerHTML = userName;
+						paymentStatusLines[Number(userSeqNo) + 1].innerHTML = userStatus.replace("-", ".");
+					}
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGetLastPayment");
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_sbmCommuteList(sbxUsrlist.getValue(), icaSearchFrom.getValue(), icaSearchTo.getValue());
+		scwin.viewChangePayment();
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		var params = {
+			"current_date" : $p.getCurrentServerDate("yyyyMMddHHmmss"),
+			"today" : $p.getCurrentServerDate("yyyyMMdd")
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+		
+		//height : "310px",
+		var options = {
+			id : "commuteRegist",
+			type : "window",
+			width : "435px",
+			height : "380px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "출퇴근 등록",
+			modal : true,
+			useIFrame : false,
+			dataObject : dataObj,
+		};
+		WebSquare.util.openPopup("../su/su060100.xml", options);
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		if (confirm("저장된 근태내역을 삭제하시겠습니까")) {
+			var delPrompt = prompt('삭제를 원하시면 "delete"를 입력해 주시기 바랍니다.',"");
+			if ("delete" == delPrompt) {
+				$p.executeSubmission("sbmCommuteDelete");
+			}
+		}
+	};
+
+	scwin.sbmCommuteDelete_submit = function(e) {
+		var dataList = commuteList.getAllJSON();
+		var user = commuteUsrInfo.getAllJSON()[0].f_usr_id;
+
+		for (obj of dataList) {
+			if (obj.f_worker_nm == user) {
+				commuteDelete.set("f_work_date", obj.f_work_date);
+				commuteDelete.set("f_worker_no", obj.f_worker_no);
+				break;
+			}
+		}
+	};
+
+	scwin.sbmCommuteDelete_submitdone = function(e) {
+		scwin.showAlert("삭제되었습니다.");
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.btnExcel_onclick = function() {
+		scwin.excelChangePayment();
+	};
+
+	scwin.setCommuteUsrList = function(dataListId) {
+		var usrList = $p.getComponentById(dataListId).getAllJSON();
+		var componentId = "sbxUsrlist";
+		scwin.$w.getComponentById(componentId).removeAll();
+		scwin.$w.getComponentById(componentId).changeChooseOption("", "전체")
+		for (var i in usrList) {
+			scwin.$w.getComponentById(componentId).addItem(
+				usrList[i].f_worker_no,
+				usrList[i].f_worker_nm);
+		}
+	};
+
+	scwin.grdCommuteList_oncellclick = function(row, col, colId) {
+		var usrInfo = $p.getComponentById("commuteUsrInfo").getAllJSON();
+
+		if (usrInfo != null && usrInfo[0].f_commute_alarm_yn != "Y" ) {
+			return false;
+		}
+		
+		//if (usrInfo[0].f_worker_role != "PM") {
+		//	return false;
+		//}
+
+		requires("uiplugin.popup");
+
+		var params = {
+			"f_worker_no" : grdCommuteList.getCellData(row, "f_worker_no"),
+			"f_worker_nm" : grdCommuteList.getCellData(row, "f_worker_nm"),  
+			"f_cre_date" : grdCommuteList.getCellData(row, "f_cre_date"),
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "commuteModify",
+			type : "window",
+			width : "435px",
+			height : "470px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "출퇴근 수정",
+			modal : true,
+			useIFrame : false,
+			dataObject : dataObj,
+
+		};
+		WebSquare.util.openPopup("../su/su060200.xml", options);
+	};
+
+	//근태승인 버튼 클릭
+	scwin.btnReq_onclick = function(e) {
+		requires("uiplugin.popup");
+
+		var params = {
+			"from" : scwin.searchFrom,
+			"payment_type" : scwin.payment_type
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "commuteModify",
+			type : "window",
+			width : "1400px",
+			height : "470px",
+			top : "150px",
+			left : "250px",
+
+			popupName : "근태승인관리",
+			modal : true,
+			useIFrame : false,
+			dataObject : dataObj,
+
+		};
+		WebSquare.util.openPopup("../su/su060300.xml", options);
+	};
+
+	scwin.showAlert = function(msg) {
+		alert(msg);
+	};
+
+	scwin.btnManager_onclick = function(e) {
+		var options = {
+			id : "commuteManager",
+			type : "window",
+			width : "1000px",
+			height : "800px",
+			top : "100px",
+			left : "200px",
+
+			popupName : "근무자 관리",
+			modal : true,
+			useIFrame : false,
+			dataObject : "",
+
+		};
+		WebSquare.util.openPopup("../su/su060400.xml", options);
+	};
+
+	//결재 라인에 따른 View 변경
+	scwin.viewChangePayment = function() {
+		if (icaSearchFrom.getValue() == icaSearchTo.getValue()) {
+			scwin.mk_sbmGetLastPayment();
+			tblPaymentLine.removeClass("display-none");
+			grpTitle.addClass("width-70");
+			grpTitle.removeClass("width-100");
+			grpTitle.removeClass("line-h-30p");
+			grpTitle.addClass("line-h-125p");
+			grdCommuteList.addClass("h320p");
+			//grdCommuteList.addClass("h600p");
+			grdCommuteList.removeClass("h670p");
+		} else {
+			tblPaymentLine.addClass("display-none");
+			grpTitle.addClass("width-100");
+			grpTitle.removeClass("width-30");
+			grpTitle.addClass("line-h-40p");
+			grpTitle.removeClass("line-h-125p");
+			grdCommuteList.removeClass("h320p");
+			//grdCommuteList.removeClass("h600p");
+			grdCommuteList.addClass("h670p");
+		}
+	};
+
+	//결재 라인에 따른 엑셀양식 변경
+	scwin.excelChangePayment = function() {
+		if (icaSearchFrom.getValue() == icaSearchTo.getValue()) {
+			var excelOptions = {
+				"fileName" : spnSearchTitle.getValue().replaceAll(".","").replaceAll("출퇴근 내역 : ","").replaceAll(" ","") + "_출퇴근 내역.xls",
+				"sheetName" : "출퇴근 내역",
+				"removeColumns" : "1, 12, 13",
+				"startRowIndex" : 8,
+				"headerColor" : "LIGHT_TURQUOISE",
+				"headerFontSize" : "12",
+				"showProcess" : true,
+				"autoSizeColumn" : "false"
+			};
+			var infoArr = [{
+				"rowIndex" : 1,
+				"colIndex" : 0,
+				"rowSpan" : 6,
+				"colSpan" : 7,
+				"text" : "<" + spnSearchTitle.getLabel() + ">",
+				"textAlign" : "center",
+				"fontSize" : "16px",
+				"fontName" : "",
+				"color" : "black",
+				"fontWeight" : "bold",
+				"drawBorder" : "false",
+				"borderColor" : "black",
+				"brderWidth" : "thin",
+				"wordWrap" : "false",
+				"bgColor" : "white"
+			},
+			{
+				"rowIndex" : 1,
+				"colIndex" : 7,
+				"rowSpan" : 6,
+				"colSpan" : 0,
+				"text" : "결재",
+				"textAlign" : "center",
+				"fontSize" : "16px",
+				"fontName" : "",
+				"color" : "black",
+				"fontWeight" : "normal",
+				"drawBorder" : "true",
+				"borderColor" : "black",
+				"brderWidth" : "thin",
+				"wordWrap" : "true",
+				"bgColor" : "white"
+			}];
+
+			var lineDept = document.querySelectorAll("td.su.payment-line-dept");
+			var lineUser = document.querySelectorAll("td.su.payment-line-user");
+			var lineStatus = document.querySelectorAll("td.su.payment-line-status");
+
+			//dept
+			for (var i = 0; i < lineDept.length; i++) {
+				var deptStr = " ";
+				if (lineDept[i].innerHTML != "") {
+					deptStr = lineDept[i].innerHTML; 
+				}
+				infoArr.push({
+					"rowIndex" : 1,
+					"colIndex" : 8 + i,
+					"rowSpan" : 0,
+					"colSpan" : 0,
+					"text" : deptStr,
+					"textAlign" : "center",
+					"fontSize" : "10px",
+					"fontName" : "",
+					"color" : "black",
+					"fontWeight" : "normal",
+					"drawBorder" : "true",
+					"borderColor" : "black",
+					"brderWidth" : "thin",
+					"wordWrap" : "false",
+					"bgColor" : "white"
+				});
+			}
+			//user
+			for (var i = 0; i < lineUser.length; i++) {
+				var userStr = " ";
+				if (lineUser[i].innerHTML != "") {
+					userStr = lineUser[i].innerHTML; 
+				}
+				infoArr.push({
+					"rowIndex" : 2,
+					"colIndex" : 8 + i,
+					"rowSpan" : 4,
+					"colSpan" : 0,
+					"text" : userStr,
+					"textAlign" : "center",
+					"fontSize" : "10px",
+					"fontName" : "",
+					"color" : "black",
+					"fontWeight" : "normal",
+					"drawBorder" : "true",
+					"borderColor" : "black",
+					"brderWidth" : "thin",
+					"wordWrap" : "false",
+					"bgColor" : "white"
+				});
+			}
+			//status
+			for (var i = 0; i < lineStatus.length; i++) {
+				var statusStr = " ";
+				if (lineStatus[i].innerHTML != "") {
+					statusStr = lineStatus[i].innerHTML; 
+				}
+				infoArr.push({
+					"rowIndex" : 6,
+					"colIndex" : 8 + i,
+					"rowSpan" : 0,
+					"colSpan" : 0,
+					"text" : statusStr,
+					"textAlign" : "center",
+					"fontSize" : "10px",
+					"fontName" : "",
+					"color" : "black",
+					"fontWeight" : "normal",
+					"drawBorder" : "true",
+					"borderColor" : "black",
+					"brderWidth" : "thin",
+					"wordWrap" : "false",
+					"bgColor" : "white"
+				});
+			}
+			grdPaymentList.advancedExcelDownload(excelOptions, infoArr);
+		} else {
+			var excelOptions = {
+				"fileName" : spnSearchTitle.getValue().replaceAll(".","").replaceAll("출퇴근 내역 : ","").replaceAll(" ","") + "_출퇴근 내역.xls",
+				"sheetName" : "출퇴근 내역",
+				"removeColumns" : "1, 12, 13",
+				"startRowIndex" : 2,
+				"headerColor" : "LIGHT_TURQUOISE",
+				"headerFontSize" : "12",
+				"showProcess" : true,
+				"autoSizeColumn" : "false"
+			};
+			var infoArr = [{
+				"rowIndex" : 0,
+				"colIndex" : 0,
+				"rowSpan" : 0,
+				"colSpan" : 13,
+				"text" : "<" + spnSearchTitle.getLabel() + ">",
+				"textAlign" : "center",
+				"fontSize" : "16px",
+				"fontName" : "",
+				"color" : "black",
+				"fontWeight" : "bold",
+				"drawBorder" : "false",
+				"borderColor" : "black",
+				"brderWidth" : "thin",
+				"wordWrap" : "false",
+				"bgColor" : "white"
+			}];
+			grdCommuteList.advancedExcelDownload(excelOptions, infoArr);
+		}
+	};
+
+	scwin.btnDateAdd_onclick = function(offset) {
+		icaSearchFrom.setValue(common_js.addDay(icaSearchFrom.getValue(), offset));
+		icaSearchTo.setValue(common_js.addDay(icaSearchTo.getValue(), offset));
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="기간"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:trigger class="btn-date-add-l" type="button" ev:onmouseup="scwin.btnDateAdd_onclick('-1')">
+							<xf:label>◀</xf:label>
+						</xf:trigger>
+						<w2:inputCalendar id="icaSearchFrom" class="ica" calendarValueType="yearMonthDate" renderDiv="true" setCurrentDate="true">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar id="icaSearchTo" class="ica" calendarValueType="yearMonthDate" renderDiv="true" setCurrentDate="true">
+						</w2:inputCalendar>
+						<xf:trigger class="btn-date-add-r" type="button" ev:onmouseup="scwin.btnDateAdd_onclick('1')">
+							<xf:label>▶</xf:label>
+						</xf:trigger>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="근무자"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxUsrlist" class="sbx" submenuSize="auto" disabledClass="w2selectbox_disabled">
+							<xf:choices></xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnReq" class="btn btn-border-100" ev:onclick="scwin.btnReq_onclick" tagname="button">
+							<w2:span class="btn-text" label="근태승인"></w2:span>
+						</xf:group>
+						<xf:group id="btnSearch" class="btn btn-search-on" ev:onclick="scwin.btnSearch_onclick" tagname="button">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnRegist" class="btn btn-regist-on" ev:onclick="scwin.btnRegist_onclick" tagname="button">
+							<xf:group class="icon-regist-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="등록"></w2:span>
+						</xf:group>
+						<xf:group id="btnDelete" class="btn btn-delete-on" ev:onclick="scwin.btnDelete_onclick" tagname="button" style="">
+							<xf:group id="iconDelete" class="icon-delete-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="삭제"></w2:span>
+						</xf:group>
+						<xf:group id="btnManager" class="btn btn-border-100" ev:onclick="scwin.btnManager_onclick" tagname="button">
+							<w2:span class="btn-text" label="근무자관리"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group id="paymentLineBox" class="width-99 payment-line-box margin-b-5p">
+					<xf:group id="grpTitle" class="title-menu" tagname="h1" style="height:40px;text-align: center;display:inline-block;">
+						<w2:span label="&lt;"></w2:span>
+						<w2:span id="spnSearchTitle" label="출퇴근 내역"></w2:span>
+						<w2:span label="&gt;"></w2:span>
+					</xf:group>
+					<xf:group id="tblPaymentLine" tagname="table" class="w2tb tbl width-30 float-r">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="caption"></xf:group>
+						<xf:group tagname="colgroup">
+							<xf:group tagname="col" style="width:7.5%"></xf:group>
+							<xf:group tagname="col" style="width:18.5%"></xf:group>
+							<xf:group tagname="col" style="width:18.5%"></xf:group>
+							<xf:group tagname="col" style="width:18.5%"></xf:group>
+							<xf:group tagname="col" style="width:18.5%"></xf:group>
+							<xf:group tagname="col" style="width:18.5%"></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td payment-text">
+								<w2:attributes>
+									<w2:rowspan>3</w2:rowspan>
+								</w2:attributes>
+								결 재
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-dept"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-dept"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-dept"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-dept"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-dept"></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td su payment-line-user"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-user"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-user"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-user"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-user"></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td su payment-line-status"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-status"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-status"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-status"></xf:group>
+							<xf:group tagname="td" class="w2tb_td su payment-line-status"></xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<xf:group style="display:flex;">
+					<xf:group class="width-100">
+						<w2:gridView id="grdCommuteList" readOnly="true" dataList="data:commuteList" autoFit="allColumn"
+							 rowNumVisible="true" ev:oncellclick="scwin.grdCommuteList_oncellclick">
+							<w2:caption id="caption2" value="this is a grid caption."></w2:caption>
+							<w2:header id="header2">
+								<w2:row id="row3">
+									<w2:column id="f_worker_nm_h" value="이름" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_worker_location_h" value="근무지" width="120" inputType="text" hidden="true" style="height:40px"></w2:column>
+									<w2:column id="f_worker_level_h" value="등급" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_date_h" value="근무일" width="150" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_start_h" value="출근시각" width="150" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_stemp_h" value="체온" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_end_h" value="퇴근시각" width="150" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_etemp_h" value="체온" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_code_h" value="상태" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_site_h" value="현장" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_reason_h" value="사유" width="150" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_rep_worker_no_h" value="대체근무자" width="80" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_cre_date_h" value="생성일" width="70" inputType="text" hidden="true" style="height:40px"></w2:column>
+									<w2:column id="f_worker_no_h" value="아이디" width="70" inputType="text" hidden="true" style="height:40px"></w2:column>
+									<w2:column id="f_payment_date_h" value="승인요청일" width="150" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_payment_status_h" value="승인상태" width="70" inputType="text" style="height:40px"></w2:column>
+								</w2:row>
+							</w2:header>
+							<w2:gBody id="gBody2">
+								<w2:row id="row4">
+									<w2:column id="f_worker_nm" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_worker_location" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_worker_level" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_date" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_start" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_stemp" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_end" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_etemp" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_code" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_site" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_reason" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_rep_worker_no" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_cre_date" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_worker_no" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_payment_date" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_payment_status" width="70" inputType="text" style="height:24px"></w2:column>
+								</w2:row>
+							</w2:gBody>
+						</w2:gridView>
+					</xf:group>
+					<xf:group class="display-none">
+						<w2:gridView id="grdPaymentList" readOnly="true" dataList="data:commuteList" autoFit="allColumn"
+							rowNumVisible="true">
+							<w2:caption id="caption2" value="this is a grid caption."></w2:caption>
+							<w2:header id="header2">
+								<w2:row id="row3">
+									<w2:column id="f_worker_nm_h" value="이름" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_worker_location_h" value="근무지" width="120" inputType="text" hidden="true" style="height:40px"></w2:column>
+									<w2:column id="f_worker_level_h" value="등급" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_date_h" value="근무일" width="150" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_start_h" value="출근시각" width="150" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_stemp_h" value="체온" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_end_h" value="퇴근시각" width="150" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_etemp_h" value="체온" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_code_h" value="상태" width="70" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_site_h" value="현장" width="120" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_work_reason_h" value="사유" width="120" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_rep_worker_no_h" value="대체근무자" width="120" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_cre_date_h" value="생성일" width="70" inputType="text" hidden="true" style="height:40px"></w2:column>
+									<w2:column id="f_worker_no_h" value="아이디" width="70" inputType="text" hidden="true" style="height:40px"></w2:column>
+									<w2:column id="f_payment_date_h" value="승인요청일" width="120" inputType="text" style="height:40px"></w2:column>
+									<w2:column id="f_payment_status_h" value="승인상태" width="120" inputType="text" style="height:40px"></w2:column>
+								</w2:row>
+							</w2:header>
+							<w2:gBody id="gBody2">
+								<w2:row id="row4">
+									<w2:column id="f_worker_nm" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_worker_location" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_worker_level" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_date" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_start" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_stemp" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_end" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_etemp" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_code" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_site" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_work_reason" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_rep_worker_no" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_cre_date" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_worker_no" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_payment_date" width="70" inputType="text" style="height:24px"></w2:column>
+									<w2:column id="f_payment_status" width="70" inputType="text" style="height:24px"></w2:column>
+								</w2:row>
+							</w2:gBody>
+						</w2:gridView>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

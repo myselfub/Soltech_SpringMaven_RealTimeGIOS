@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="list" id="workReqRegist" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="f_work_no" name="f_work_no" datatype="text" />
+						<w2:key id="f_work_title" name="f_work_title" datatype="text" />
+						<w2:key id="f_work_content" name="f_work_content" datatype="text" />
+						<w2:key id="f_request_date" name="f_request_date" datatype="text" />
+						<w2:key id="f_work_start" name="f_work_start" datatype="text" />
+						<w2:key id="f_work_end" name="f_work_end" datatype="text" />
+						<w2:key id="f_add_file_1" name="f_add_file_1" datatype="text" />
+						<w2:key id="f_add_file_2" name="f_add_file_2" datatype="text" />
+						<w2:key id="f_add_file_3" name="f_add_file_3" datatype="text" />
+						<w2:key id="f_add_file_4" name="f_add_file_4" datatype="text" />
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap baseNode="list" id="workReqWorkNo" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="f_work_no" name="f_work_no" datatype="text" />
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection />
+			<xf:submission id="subWorkReqRegist" ref="data:json,workReqRegist" action="/gr/gr090001" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.subWorkReqRegist_submitdone" ev:submiterror="scwin.subWorkReqRegist_submiterror">
+			</xf:submission>
+		</xf:model>
+		<script src="/resources/js/ckeditor5/build/ckeditor.js"></script>
+		<script src="/resources/js/ckeditor/ckeditor.js"></script>
+		<script lazy="false" type="text/javascript"><![CDATA[
+	let contentEditor = "";
+	const MAX_BYTE = 3758096384; //3.5GB
+
+	scwin.onpageload = function() {
+		CKEDITOR.basePath = '/resources/js/ckeditor/';
+		CKEDITOR.replace($p.getFrameId() + '_edit1',{
+			customConfig:'/resources/js/ckeditor/config.js',
+			height: 550,
+			enterMode : CKEDITOR.ENTER_P , // 엔터키를 <br> 로 적용함.
+			shiftEnterMode : CKEDITOR.ENTER_P , // 쉬프트 + 엔터를 <p> 로 적용함.
+			toolbarCanCollapse : true ,
+			removePlugins : "elementspath", // DOM 출력하지 않음
+			resize_enabled : false
+		});
+
+		/*
+		contentEditor = new CKSource.EditorWatchdog();
+		window.contentEditor = contentEditor;
+		contentEditor.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		contentEditor.setDestructor(editor => {
+			return editor.destroy();
+		});
+		contentEditor.on("error", handleError);
+		contentEditor.create(document.getElementById($p.getFrameId() + "_txaWorkContents"), {
+			licensecontentEditorextraPlugins: ["Enter"],
+			removePlugins: ["Markdown"]
+		}).catch(handleError);
+
+		function handleError(error) {
+			console.error(error);
+		}
+
+		common_js.ckEditorObserve($p.getFrameId() + "_txaWorkContents");
+		*/
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	var targetObj = {"input_file1":false, "input_file2":false, "input_file3":false, "input_file4":false};
+	var targetProxy = new Proxy(targetObj, {
+		set: function (target, key, value) {
+			if (target[key] != "undefined") {
+				target[key] = value;
+				var isAllTrue = true;
+				for (objKeys of Object.keys(targetObj)) {
+					if (!target[objKeys]) {
+						isAllTrue = false;
+						break;
+					}
+				}
+				if (isAllTrue) {
+					$p.executeSubmission(subWorkReqRegist);
+				}
+			}
+		}
+	});
+
+	/*
+	 ** 작업의뢰 번호 중복 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subWorkReqWorkNo
+	 * @param {string} searchWorkNo : 작업의뢰 코드
+	 * @returns {}
+	 */
+	scwin.mk_subWorkReqWorkNo = function(searchWorkNo) {
+		let submissionObj = {
+			id : "subWorkReqWorkNo",
+			target : "data:json,workReqWorkNo",
+			action : "/gr/gr090001-workno?" + "searchWorkNo=" + searchWorkNo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (workReqWorkNo.getJSON().f_work_no) {
+					alert("해당 작업의뢰 번호가 이미 존재합니다.");
+					document.getElementById($p.getFrameId() + "_iptWorkNo").focus();
+				} else {
+					if (scwin.validateRegistData()) {
+						//var txaWorkContentsData = document.getElementById($p.getFrameId() + "_txaWorkContents").innerHTML;
+						var txaWorkContentsData = CKEDITOR.instances[$p.getFrameId() + '_edit1'].getData();
+						//workReqRegist.set("f_work_content", common_js.ckEditorTextChange(txaWorkContentsData, "4data"));
+						workReqRegist.set("f_work_content", txaWorkContentsData.replaceAll("  ", "&nbsp; "));
+
+						if (input_file1.getValue() != "") {
+							input_file1.submit();
+						} else {
+							targetProxy.input_file1 = true;
+						}
+						if (input_file2.getValue() != "") {
+							input_file2.submit();
+						} else {
+							targetProxy.input_file2 = true;
+						}
+						if (input_file3.getValue() != "") {
+							input_file3.submit();
+						} else {
+							targetProxy.input_file3 = true;
+						}
+						if (input_file4.getValue() != "") {
+							input_file4.submit();
+						} else {
+							targetProxy.input_file4 = true;
+						}
+					}
+				}
+				workReqWorkNo.set("f_work_no", "");
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 데이터 검증 함수
+	 * 
+	 * @function scwin.validateRegistData
+	 * @param {event} event
+	 * @returns {}
+	 */
+	 scwin.validateRegistData = function() {
+		if (iptWorkNo.getValue() == null || iptWorkNo.getValue() == "") {
+			alert("작업 번호를 입력하세요.");
+			return;
+		}
+
+		if (iptWorkTitle.getValue() == null || iptWorkTitle.getValue() == "") {
+			alert("제목을 입력하세요.");
+			return;
+		}
+
+		if (icaFromDate.getValue() > icaToDate.getValue()) {
+			alert("작업 일자를 확인하세요.(※ 시작일 <= 종료일)");
+			return;
+		}
+
+		//let contents = document.getElementById($p.getFrameId() + "_txaWorkContents").innerHTML;
+		let contents = CKEDITOR.instances[$p.getFrameId() + '_edit1'].getData();
+		const contentsByteLen = scwin.getByte(contents);
+		if (contents == null || contents == "" || contents =='<p><br data-cke-filler="true"></p>'
+			|| contentsByteLen < 1) {
+			alert("작업 내용을 입력하세요.");
+			return;
+		}
+		if (contentsByteLen > MAX_BYTE) {
+			alert("글 내용이 최대길이를 초과하였습니다.");
+			return;
+		}
+
+		return true;
+	};
+
+	scwin.btnSave_onclick = function(e) {
+		var searchWorkNo = iptWorkNo.getValue();
+		scwin.mk_subWorkReqWorkNo(searchWorkNo);
+		$p.executeSubmission("subWorkReqWorkNo");
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	scwin.subWorkReqRegist_submitdone = function(e) {
+		var result = e.responseJSON;
+
+		if (result.ok) {
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			alert("작업 의뢰가 등록되었습니다.");
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.subWorkReqRegist_submiterror = function(e) {
+		alert("통신오류가 발생하였습니다.");
+	};
+
+	scwin.down_onclick = function(e) {
+		var fileName = workReqRegist.get(e);
+		var url = "/gr/gr09-file-download?fileName=" + fileName;
+		var link = document.createElement("a");
+		document.body.appendChild(link);
+		link.href = url;
+		link.download = fileName;
+		link.click();
+	};
+
+	scwin.upd_ondone1 = function(retXml) {
+		var str = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		workReqRegist.set("f_add_file_1", str);
+		targetProxy.input_file1 = true;
+	};
+
+	scwin.upd_ondone2 = function(retXml) {
+		var str = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		workReqRegist.set("f_add_file_2", str);
+		targetProxy.input_file2 = true;
+	};
+
+	scwin.upd_ondone3 = function(retXml) {
+		var str = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		workReqRegist.set("f_add_file_3", str);
+		targetProxy.input_file3 = true;
+	};
+
+	scwin.upd_ondone4 = function(retXml) {
+		var str = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		workReqRegist.set("f_add_file_4", str);
+		targetProxy.input_file4 = true;
+	};
+
+	scwin.btnResetFile_onclick = function(e) {
+		e.reset();
+	};
+
+	scwin.getByte = function(str) {
+		const contents = str;
+		let str_character;
+		let int_char_count = 0;
+		let int_contents_length = contents.length;
+
+		for (k = 0; k < int_contents_length; k++) {
+			str_character = contents.charAt(k);
+			if (escape(str_character).length > 4) {
+				int_char_count += 2;
+			} else {
+				int_char_count++;
+			}
+		}
+
+		return int_char_count;
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="작업의뢰 등록"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group class="w2tb width-100" tagname="table">
+					<w2:attributes>
+						<w2:summary />
+					</w2:attributes>
+					<xf:group tagname="caption" />
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" class="multi_th" style="width:15%;" />
+						<xf:group tagname="col" style="width:85%;" />
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">*작업의뢰&amp;nbsp;번호
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:input id="iptWorkNo" class="ibx" adjustMaxLength="false" ref="data:workReqRegist.f_work_no">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							요청일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:inputCalendar calendarValueType="yearMonthDate" displayFormat="yyyy-MM-dd" focusOnDateSelect="false" footerDiv="false"
+								id="icaRequestDate" ref="data:workReqRegist.f_request_date" renderDiv="true" renderType="component" rightAlign="false"
+								setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">작업&amp;nbsp;기간
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<w2:inputCalendar id="icaFromDate" calendarValueType="yearMonthDate" displayFormat="yyyy-MM-dd" focusOnDateSelect="false"
+								footerDiv="false" ref="data:workReqRegist.f_work_start" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+							</w2:inputCalendar>
+							<w2:span label="&amp;ensp;~&amp;ensp;" />
+							<w2:inputCalendar id="icaToDate" calendarValueType="yearMonthDate" displayFormat="yyyy-MM-dd" focusOnDateSelect="false"
+								footerDiv="false" ref="data:workReqRegist.f_work_end" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							*제목
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="iptWorkTitle" class="ibx width-100" adjustMaxLength="false" ref="data:workReqRegist.f_work_title">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">*작업&amp;nbsp;내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<!-- <xf:group id="txaWorkContents" ref="data:workReqRegist.f_work_content" style="height:37rem;"></xf:group> -->
+							<xf:textarea id="edit1" name="contents" style="cursor:default;resize:none;"></xf:textarea>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">작업의뢰서</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:upload id="input_file1" class="upd width-70" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+								inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/gr09" ev:ondone="scwin.upd_ondone1">
+							</w2:upload>
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnClear1" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetFile_onclick(input_file1)">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+							</xf:group>
+							<w2:textbox id="f_add_file_1" class="width-100 float-l" ref="data:workReqRegist.f_add_file_1" ev:onclick="scwin.down_onclick('f_add_file_1')"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">작업계획서</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:upload id="input_file2" class="upd width-70" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+								inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/gr09" ev:ondone="scwin.upd_ondone2">
+							</w2:upload>
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnClear2" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetFile_onclick(input_file2)">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+							</xf:group>
+							<w2:textbox id="f_add_file_2" class="width-100 float-l" ref="data:workReqRegist.f_add_file_2" ev:onclick="scwin.down_onclick('f_add_file_2')"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">결과보고서</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:upload id="input_file3" class="upd width-70" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+								inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/gr09" ev:ondone="scwin.upd_ondone3">
+							</w2:upload>
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnClear3" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetFile_onclick(input_file3)">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+							</xf:group>
+							<w2:textbox id="f_add_file_3" class="width-100 float-l" ref="data:workReqRegist.f_add_file_3" ev:onclick="scwin.down_onclick('f_add_file_3')">
+							</w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">기타 첨부파일</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:upload id="input_file4" class="upd width-70" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+								inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/gr9" ev:ondone="scwin.upd_ondone4">
+							</w2:upload>
+							<xf:group class="btn-wrap btn-wrap-middle float-r">
+								<xf:group id="btnClear4" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetFile_onclick(input_file4)">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+							</xf:group>
+							<w2:textbox id="f_add_file_4" class="width-100 float-l" ref="data:workReqRegist.f_add_file_4" ev:onclick="scwin.down_onclick('f_add_file_4')">
+							</w2:textbox>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="w2group btn-wrap btn-wrap-bottom float-r margin-r-auto">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

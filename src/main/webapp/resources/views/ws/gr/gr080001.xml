@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="list" repeatNode="map" id="reportDetail" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="F_SEQ" name="F_SEQ" dataType="text"></w2:key>
+						<w2:key id="F_SUBJECT" name="F_SUBJECT" dataType="text"></w2:key>
+						<w2:key id="F_CONTENTS" name="F_CONTENTS" dataType="text"></w2:key>
+						<w2:key id="F_INS_USR_ID" name="F_INS_USR_ID" dataType="text"></w2:key>
+						<w2:key id="F_UPD_USR_ID" name="F_UPD_USR_ID" dataType="text"></w2:key>
+						<w2:key id="F_REPORT_DATE" name="F_REPORT_DATE" dataType="text"></w2:key>
+						<w2:key id="F_REPORT_TYPE" name="F_REPORT_TYPE" dataType="text"></w2:key>
+						<w2:key id="F_REPORT_NAME" name="F_REPORT_NAME" dataType="text"></w2:key>
+						<w2:key id="F_REPORT_PATH" name="F_REPORT_PATH" dataType="text"></w2:key>
+					</w2:keyInfo>
+					<w2:data></w2:data>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="subReportInsert" ref="data:json,reportDetail" action="/gr/gr080001" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.subReportInsert_submitdone">
+			</xf:submission>
+			<xf:submission id="subReportUpdate" ref="data:json,reportDetail" action="/gr/gr080001" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submitdone="scwin.subReportUpdate_submitdone">
+			</xf:submission>
+			<xf:submission id="subReportDelete" ref="data:json,reportDetail" action="/gr/gr080001" method="delete" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submitdone="scwin.subReportDelete_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var callType = "";
+	var searchSeq = 0;
+
+	/*
+	 ** 월간/연간 보고서 상세 조회(설비관리) submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subReportDetail
+	 * @param {string} searchSeq : 보고서 번호
+	 * @returns {}
+	 */
+	scwin.mk_subReportDetail = function(searchSeq) {
+		let submissionObj = {
+			id : "subReportDetail",
+			target : "data:json,reportDetail",
+			action : "/gr/gr080001?searchSeq=" + searchSeq,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				icaReportDate.setValue(reportDetail.get("F_REPORT_DATE").replaceAll("-", ""));
+
+				$p.dynamicCreate("achDownReport", "anchor", {
+					//style : "width:100%;height:50px;margin-top:18px;font-size:13px;overflow:visible;"
+					style : "width:100%;font-size:13px;overflow:visible;"
+				}, grpDownReport);
+				achDownReport.setHref("/gr/gr-file-down?fileName=" + reportDetail.get("F_REPORT_NAME"));
+				achDownReport.setValue(reportDetail.get("F_REPORT_NAME"));
+
+				$p.dynamicCreate("btnReset", "group", {
+					tagname : "button",
+					//style : "margin-top:10px;"
+				}, grpDownReport);
+				document.getElementById($p.getComponentById("btnReset").getID()).textContent = "초기화";
+				$p.getComponentById("btnReset").addClass("btn btn-reset-on width-40");
+				$p.getComponentById("btnReset").bind("onclick", function() {
+					updReport.reset();
+				});
+
+				reportDetail.set("F_UPD_USR_ID", sessionStorage.usr_id);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+
+	};
+
+	scwin.onpageload = function() {
+		//ibxRegister.setValue(sessionStorage.usr_id);
+
+		callType = $p.getParameter("paramJson").callType;
+
+		if (callType == "I") {
+			ibxRegister.setValue(sessionStorage.usr_id);
+			btnDelete.setDisabled(true);
+		} else if (callType == "U") {
+			searchSeq = $p.getParameter("paramJson").searchSeq;
+			btnDelete.setDisabled(false);
+			scwin.mk_subReportDetail(searchSeq);
+			$p.executeSubmission("subReportDetail");
+		}
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	/*
+	 ** 데이터 검증 함수
+	 * 
+	 * @function scwin.validateRegistData
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.validateRegistData = function() {
+		if (ibxSubject.getValue() == "") {
+			alert("제목을 입력하세요.");
+			return;
+		}
+		if (updReport.getValue() == "") {
+			if (reportDetail.get("F_REPORT_NAME") == "") {
+				alert("보고서를 업로드하세요.");
+				return;
+			} else {
+
+			}
+		} else {
+			strUpdFile = updReport.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileExt = updFileName.split(".")[updFileName.split(".").length - 1].toString();
+			if (updFileExt.toLowerCase() != "hwp"
+					&& updFileExt.toLowerCase() != "xls"
+					&& updFileExt.toLowerCase() != "xlsx"
+					&& updFileExt.toLowerCase() != "pdf"
+					&& updFileExt.toLowerCase() != "docx") {
+				alert("보안 상 첨부파일은 hwp/xls/xlsx/pdf/docx 관련 파일만 가능합니다.");
+				return;
+			} else {
+				reportDetail.set("F_REPORT_TYPE", updFileExt.toLowerCase());
+			}
+		}
+		if (icaReportDate.getValue() == "") {
+			alert("보고서 일자를 입력하세요.");
+			return;
+		}
+		return true;
+	};
+
+	/*
+	 ** 저장 버튼 click 이벤트
+	 * 업로드 할 파일 있을 경우 업로드 먼저
+	 * 
+	 * @function btnSave_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSave_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			if (updReport.getValue() == "") {
+				reportDetail.set("F_REPORT_NAME", "");
+				reportDetail.set("F_REPORT_PATH", "");
+
+				$p.executeSubmission("subReportUpdate");
+			} else {
+				updReport.submit();
+			}
+		}
+	};
+
+	scwin.updReport_ondone = function(retXml) {
+		var strReport = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+
+		reportDetail.set("F_REPORT_NAME", strReport);
+		reportDetail.set("F_REPORT_PATH", updReport.getValue().toString());
+		if (callType == "U") {
+			$p.executeSubmission("subReportUpdate");
+		} else if (callType == "I") {
+			$p.executeSubmission("subReportInsert");
+		}
+	};
+
+	scwin.subReportInsert_submitdone = function(e) {
+		var result = e.responseJSON;
+		var opener = parent.opener || parent;
+
+		if (result.ok) {
+			alert("보고서가 등록되었습니다.");
+			opener.closePopup("reportRegist");
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.subReportUpdate_submitdone = function(e) {
+		var result = e.responseJSON;
+		var opener = parent.opener || parent;
+
+		if (result.ok) {
+			alert("보고서 번호 : " + ibxSeq.getValue() + " 값이 변경되었습니다.");
+		} else {
+			alert(result.msg);
+		}
+		opener.closePopup("reportModify");
+	};
+
+	scwin.subReportDelete_submitdone = function(e) {
+		var result = e.responseJSON;
+		var opener = parent.opener || parent;
+
+		if (result.ok) {
+			alert("보고서 번호 : " + ibxSeq.getValue() + " 값이 삭제되었습니다.");
+		} else {
+			alert(result.msg);
+		}
+		opener.closePopup("reportModify");
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		if (ibxSeq.getValue() == "") {
+			return;
+		} else {
+			$p.executeSubmission("subReportDelete");
+		}
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span class="title-top" label="월간/연간 보고서 관리"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btnBox">
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group tagname="table" style="width:100%;" class="w2tb">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" class="single_th"></xf:group>
+						<xf:group tagname="col"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							보고서&amp;nbsp;번호
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input adjustMaxLength="false" id="ibxSeq" style="width:100%;" readOnly="true" ref="data:reportDetail.F_SEQ"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							제목
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:input adjustMaxLength="false" id="ibxSubject" style="width:100%;" ref="data:reportDetail.F_SUBJECT"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							작성자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input adjustMaxLength="false" id="ibxRegister" style="width:100%;" disabled="true" ref="data:reportDetail.F_INS_USR_ID">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:textarea id="txaContents" style="width:100%;height:150px;" ref="data:reportDetail.F_CONTENTS"></xf:textarea>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							보고서
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:upload id="updReport" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+								inputStyle="vertical-align:middle;word-wrap:break-word" subDir="gr/g0703" ev:ondone="scwin.updReport_ondone">
+							</w2:upload><!-- subDir="gr" -->
+							<xf:group id="grpDownReport"></xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							보고서&amp;nbsp;일자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<w2:inputCalendar id="icaReportDate" footerDiv="false" style="width:100%;" renderDiv="true" focusOnDateSelect="false"
+								calendarValueType="yearMonth" rightAlign="false" renderType="component" displayFormat="yyyy-MM" setCurrentDate="true"
+								ref="data:reportDetail.F_REPORT_DATE">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap-bottom">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+					<xf:group class="icon-delete-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="삭제"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="demandResponseList" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="댐구분" dataType="text"></w2:column>
+						<w2:column id="dr_date" name="날짜" dataType="text"></w2:column>
+						<w2:column id="dr_starttime" name="시작시간" dataType="text"></w2:column>
+						<w2:column id="dr_endtime" name="종료시간" dataType="text"></w2:column>
+						<w2:column id="dr_content" name="내용" dataType="text"></w2:column>
+						<w2:column id="ins_date" name="생성일" dataType="text"></w2:column>
+						<w2:column id="upd_date" name="수정일" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="map" id="demandResponseCntList">
+					<w2:columnInfo>
+						<w2:column id="cnt" name="cnt" dataType="text"></w2:column>
+						<w2:column id="dr_date" name="date" dataType="text"></w2:column>
+						<w2:column id="plant_name" name="plant_name" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data></w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" id="demandGetPlant" repeatNode="map" saveRemovedData="true" style="">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="dr_plant" name="발전소 목록"></w2:column>
+						<w2:column dataType="text" id="plant_name" name="발전소 이름"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/chartjs/chart.js"></script>
+		<script type="text/javascript" src="/resources/js/chartjs/chartjs-plugin-labels/chartjs-plugin-labels.min.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.searchType = "date";
+	scwin.config3;
+	scwin.chart3;
+	scwin.onpageload = function() {
+		scwin.mk_sbmGetPlant($p.getParameter("tabParam").url);
+		$p.executeSubmission("sbmGetPlant");
+		//scwin.mk_sbmDemandResponseList(icaFromDt.getValue(), icaToDt.getValue());
+		radDateType.setSelectedIndex(0);
+		var ctx3 = document.getElementById("cht3");
+		scwin.config3 = {
+			type : "bar",
+			data : {
+				labels : [],
+				datasets : [{
+					label : "급전지시 기록 수",
+					data : [],
+					backgroundColor : ["rgba(255, 99, 132, 0.2)",
+						"rgba(54, 162, 235, 0.2)",
+						"rgba(255, 206, 86, 0.2)",
+						"rgba(75, 192, 192, 0.2)",
+						"rgba(153, 102, 255, 0.2)",
+						"rgba(255, 159, 64, 0.2)"
+					],
+					borderColor : "#333333",
+					borderWidth : 1
+				}]
+			},
+			options : {
+				maintainAspectRatio : false,
+				plugins : {
+					legend: {
+						display : false
+					},
+					title : {
+						display : true,
+						text : "일별 급전지시기록 수"
+					}
+				},
+				scales : {
+					x : {
+						title : {
+							display : true,
+							text : "기록일"
+						}
+					},
+					y : {
+						title : {
+							display : true,
+							text : "급전지시기록 수"
+						}
+					}
+				},
+			}
+		};
+		scwin.chart3 = new Chart(ctx3, scwin.config3);
+		nv.addGraph();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_sbmGetPlant = function(url) {
+		var submissionObj = {
+			id : "sbmGetPlant",
+			target : "data:json,demandGetPlant",
+			action : url + "-getPlant",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitHandler : function(e) {
+			},
+			submitDoneHandler : function(e) {
+				scwin.plantList = "";
+				var plant = demandGetPlant.getAllJSON();
+				for (var i = 0; i < plant.length; i++) {
+					scwin.plantList += plant[i].dr_plant;
+					if (i != plant.length-1) {
+						scwin.plantList += ",";
+					}
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmDemandResponse");
+	};
+
+	scwin.mk_sbmDemandResponseList = function(searchFromDate, searchToDate) {
+		let submissionObj = {
+			id : "sbmDemandResponseList",
+			target : "data:json,demandResponseList",
+			action : "/ts/ts090000?gbn_code=" + 01
+				+ "&searchFromDate=" + searchFromDate + "&searchToDate=" + searchToDate,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmDemandResponseList");
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		if (scwin.searchType == "date") {
+			if (radDateType.getValue() == "day") {
+				scwin.config3.options.plugins["title"].text = "일별 급전지시기록 수";
+			} else {
+				scwin.config3.options.plugins["title"].text = "월별 급전지시기록 수";
+			}
+			scwin.config3.options.scales.x.title.text = "기록일";
+		} else if (scwin.searchType == "plant") {
+			scwin.config3.options.plugins["title"].text = "발전소별 급전지시기록 수";
+			scwin.config3.options.scales.x.title.text = "발전소";
+		}
+		scwin.mk_sbmDemandResponseCntList(icaFromDt.getValue(), icaToDt.getValue(), scwin.searchType, radDateType.getValue());
+	};
+
+	scwin.mk_sbmDemandResponseCntList = function(searchFrom, searchTo, searchType, dateType) {
+		var submissionObj = {
+			id : "sbmDemandResponseCntList",
+			target : "data:json,demandResponseCntList",
+			action : "/ts/ts090000-cnt?searchFrom=" + searchFrom
+				+ "&searchTo=" + searchTo + "&searchType=" + searchType + "&dateType=" + dateType + "&plantList=" + scwin.plantList,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var length = demandResponseCntList.getAllJSON().length;
+				if (demandResponseCntList.getAllJSON()[0].dr_date != ''){
+				for (var i = 0; i < length; i++) {
+					scwin.config3.data.labels.push(demandResponseCntList.getAllJSON()[i].dr_date);
+					scwin.config3.data.datasets[0].data.push(demandResponseCntList.getAllJSON()[i].cnt);
+				}
+				} else {
+					for (var i = 0; i < length; i++) {
+						for (var j = 0; j < demandGetPlant.getAllJSON().length; j++) {
+							if (demandGetPlant.getAllJSON()[j].dr_plant == demandResponseCntList.getAllJSON()[i].plant_name) {
+								scwin.config3.data.labels.push(demandGetPlant.getAllJSON()[j].plant_name);
+							}
+						}
+						scwin.config3.data.datasets[0].data.push(demandResponseCntList.getAllJSON()[i].cnt);
+					}
+				}
+				scwin.chart3.update();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+				scwin.config3.data.labels = [];
+				scwin.config3.data.datasets[0].data = [];
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmDemandResponseCntList");
+	};
+
+	scwin.radSearchType_onviewchange = function(info) {
+		if (radSearchType.getValue() == "") {
+			scwin.searchType = "date";
+			radDateType.removeClass("display-none");
+		} else {
+			scwin.searchType = "plant";
+			radDateType.addClass("display-none");
+			icaFromDt.setCalendarValueType("yearMonthDate");
+			icaToDt.setCalendarValueType("yearMonthDate");
+			icaFromDt.setValue($p.getCurrentServerDate("yyyyMMdd"));
+			icaToDt.setValue($p.getCurrentServerDate("yyyyMMdd"));
+			
+		}
+	};
+
+	scwin.radDateType_onchange = function() {
+		if (radDateType.getValue() == "day") {
+			icaFromDt.setCalendarValueType("yearMonthDate");
+			icaToDt.setCalendarValueType("yearMonthDate");
+			icaFromDt.setValue($p.getCurrentServerDate("yyyyMMdd"));
+			icaToDt.setValue($p.getCurrentServerDate("yyyyMMdd"));
+		} else if (radDateType.getValue() == "month") {
+			icaFromDt.setCalendarValueType("yearMonth");
+			icaToDt.setCalendarValueType("yearMonth");
+			icaFromDt.setValue($p.getCurrentServerDate("yyyyMM"));
+			icaToDt.setValue($p.getCurrentServerDate("yyyyMM"));
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="search-box">
+			<xf:group tagname="dt">
+				<w2:span label="조건"></w2:span>
+			</xf:group>
+			<xf:group tagname="dd">
+				<xf:select1 id="radSearchType" class="w180p" renderType="radiogroup" appearance="full" selectedIndex="0" ev:onviewchange="scwin.radSearchType_onviewchange">
+					<xf:choices>
+						<xf:item>
+							<xf:label><![CDATA[기간별]]></xf:label>
+							<xf:value><![CDATA[]]>
+							</xf:value>
+						</xf:item>
+						<xf:item>
+							<xf:label><![CDATA[발전소별]]></xf:label>
+							<xf:value><![CDATA[plant]]></xf:value>
+						</xf:item>
+					</xf:choices>
+				</xf:select1>
+			</xf:group>
+			<xf:group tagname="dt">
+				<w2:span label="기간"></w2:span>
+			</xf:group>
+			<xf:group tagname="dd">
+				<xf:select1 id="radDateType" class="w180p" renderType="radiogroup" appearance="full" selectedIndex="-1" ev:onchange="scwin.radDateType_onchange">
+					<xf:choices>
+						<xf:item>
+							<xf:label><![CDATA[일별]]></xf:label>
+							<xf:value><![CDATA[day]]></xf:value>
+						</xf:item>
+						<xf:item>
+							<xf:label><![CDATA[월별]]></xf:label>
+							<xf:value><![CDATA[month]]></xf:value>
+						</xf:item>
+					</xf:choices>
+				</xf:select1>
+			</xf:group>
+			<xf:group tagname="dl">
+				<xf:group tagname="dt">
+				</xf:group>
+				<xf:group tagname="dd">
+					<w2:inputCalendar id="icaFromDt" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+						renderDiv="true" renderType="component" rightAlign="false">
+					</w2:inputCalendar>
+					<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+					<w2:inputCalendar id="icaToDt" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+						renderDiv="true" renderType="component" rightAlign="false">
+					</w2:inputCalendar>
+				</xf:group>
+				<xf:group class="btn-wrap float-r" tagname="dd">
+					<xf:group class="btn btn-search-on" ev:onclick="scwin.btnSearch_onclick" id="btnSearch" tagname="button">
+						<xf:group class="icon-search-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="조회"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box" style="width:99%;height:765px;">
+			<canvas id="cht3" style="width:100%;height:100%;"></canvas>
+		</xf:group>
+	</body>
+</html>

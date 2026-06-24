@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/commons.css" type="text/css"?>
+<?xml-stylesheet href="/resources/css/login.css" type="text/css"?>
+<?xml-stylesheet href="/resources/css/mb/mb.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="loginData" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="usr_id" name="아이디" dataType="text"></w2:key>
+						<w2:key id="usr_pw" name="비밀번호" dataType="text"></w2:key>
+						<w2:key id="login_otp_code" name="아이디" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap id="resultMsg" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="code" name="오류 코드" dataType="text"></w2:key>
+						<w2:key id="msg" name="메세지" dataType="text"></w2:key>
+						<w2:key id="status" name="상태" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.btnLogin_onclick = function(e) {
+		//$p.executeSubmission("sbmLogin");
+		if (scwin.validateRegistData()) {
+			ibxId.setReadOnly(true);
+			ibxPwd.setReadOnly(true);
+			scwin.mk_sbmLoginFirst();
+		}
+	};
+
+	scwin.btnLoginOTP_onclick = function(e) {
+		if (scwin.validateLoginOTPData()) {
+			scwin.mk_sbmLoginOTP();
+		}
+	};
+
+	scwin.validateRegistData = function(e) {
+		if (ibxId.getValue() == "") {
+			alert("아이디을 입력하세요.");
+			ibxId.focus();
+			return;
+		}
+		if (ibxPwd.getValue() == "") {
+			alert("비밀번호을 입력하세요.");
+			ibxPwd.focus();
+			return;
+		}
+		return true;
+	};
+
+	scwin.validateLoginOTPData = function(e) {
+		if (ibxId.getValue() == "") {
+			alert("아이디을 입력하세요.");
+			ibxId.focus();
+			return;
+		}
+		if (ibxPwd.getValue() == "") {
+			alert("비밀번호을 입력하세요.");
+			ibxPwd.focus();
+			return;
+		}
+		if (ibxSecCode.getValue() == "") {
+			alert("인증번호를 입력하세요.");
+			ibxSecCode.focus();
+			return;
+		}
+		return true;
+	};
+
+	scwin.ibxId_onkeyup = function(e) {
+		if (e.keyCode == 13) {
+			ibxPwd.focus();
+		}
+	};
+
+	scwin.ibxPwd_onkeyup = function(e) {
+		if (e.keyCode == 13) {
+			btnLogin.focus();
+			scwin.btnLogin_onclick();
+		}
+	};
+
+	scwin.mk_sbmLogin = function() {
+		var loginJSON = loginData.getJSON();
+		var reqData = "usr_id=" + loginJSON["usr_id"] + "&" + "usr_pw=" + loginJSON["usr_pw"];
+		var ajaxObj = {
+			requestData : reqData,
+			action : "/login",
+			method : "post",
+			mediatype : commonSettings.FORM_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			success : function(e) {
+				resultMsg.setJSON(e.responseJSON.resultMsg);
+				if (resultMsg.get("code") == "01") {
+					location.href = "/login";
+				} else {
+					if (resultMsg.get("code") == "02") {
+						ibxId.focus();
+					} else if (resultMsg.get("code") == "03") {
+						ibxPwd.setValue("");
+						ibxPwd.focus();
+					}
+					alert(resultMsg.get("msg"));
+				}
+			},
+			error : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.ajax(ajaxObj);
+	};
+
+	scwin.mk_sbmLoginFirst = function() {
+		var submissionObj = {
+			id : "sbmLoginFirst",
+			ref : "data:json,loginData",
+			action : "/login-mobile",
+			method : "post",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				resultMsg.setJSON(e.responseJSON.resultMsg);
+				if (resultMsg.get("status") == "success") {
+					btnLogin.addClass("display-none");
+					scwin.MsgCountDown();
+					$(".login-box-otp").removeClass("display-none");
+					btnLoginOTP.removeClass("display-none");
+					ibxSecCode.focus();
+				} else {
+					if (resultMsg.get("errorItem") == "ID") {
+						ibxId.focus();
+					} else if (resultMsg.get("errorItem") == "PASSWORD") {
+						ibxPwd.setValue("");
+						ibxPwd.focus();
+					} else if (resultMsg.get("errorItem") == "MOBILEPHONE") {
+
+					}
+					ibxId.setReadOnly(false);
+					ibxPwd.setReadOnly(false);
+					alert(resultMsg.get("msg"));
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmLoginFirst");
+	};
+
+	scwin.mk_sbmLoginOTP = function() {
+		var submissionObj = {
+			id : "sbmLoginOTP",
+			ref : "data:json,loginData",
+			action : "/login-otp",
+			method : "post",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				resultMsg.setJSON(e.responseJSON.resultMsg);
+				if (resultMsg.get("status") == "success") {
+					scwin.mk_sbmLogin();
+				} else {
+					alert(resultMsg.get("msg"));
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmLoginOTP");
+	};
+
+	scwin.isEmpty = function(value) {
+		if ((typeof value === "undefined") || (value === null)
+				|| (value === "")) {
+			return true;
+		} else {
+			return false;
+		}
+	};
+
+	scwin.mk_sbmSetSession = function() {
+		var submissionObj = {
+			id : "sbmSetSession",
+			action : "/login",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (sessionStorage.getItem("usr_id") != null) {
+					$p.top().scwin.loginToLogout();
+					$w.closePopup();
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmSetSession");
+	};
+
+	scwin.MsgCountDown = function() {
+		var countDownDate = new Date();
+		countDownDate.setMinutes(countDownDate.getMinutes() + 5);
+
+		var countDownTimer = setInterval(function() {
+			var now = new Date().getTime();
+			var diff = countDownDate - now;
+			var minutes = Math.floor((diff % (60 * 60 * 1000)) / (60 * 1000));
+			var seconds = Math.floor((diff % (60 * 1000)) / 1000);
+			minutes = String(minutes).length < 2 ? "0" + minutes : minutes;
+			$p.getComponentById($p.getFrameId() + "_countDown").setValue("인증번호 ( " + minutes + ":" + seconds + " )");
+
+			if (diff < 0) {
+				clearInterval(countDownTimer);
+				location.href = "/";
+			}
+		}, 1000);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="login-wrap">
+			<xf:group class="login">
+				<w2:span class="login-title" label="Login"></w2:span>
+				<xf:group class="login-box-id">
+					<w2:span class="login-sub-title" label="사 번"></w2:span>
+					<xf:input id="ibxId" class="login-id ibx" adjustMaxLength="false" placeholder="ID" ev:onkeyup="scwin.ibxId_onkeyup" ref="data:loginData.usr_id">
+						<w2:attributes>
+							<w2:autofocus>autofocus</w2:autofocus>
+						</w2:attributes>
+					</xf:input>
+				</xf:group>
+				<xf:group class="login-box-pw">
+					<w2:span class="login-sub-title" label="비밀번호"></w2:span>
+					<xf:secret id="ibxPwd" class="login-pw ibx" type="password" adjustMaxLength="false" placeholder="PASSWORD" ev:onkeyup="scwin.ibxPwd_onkeyup"
+						ref="data:loginData.usr_pw">
+					</xf:secret>
+				</xf:group>
+				<xf:group class="login-box-otp display-none">
+					<w2:span id="countDown" class="login-sub-title" label="인증번호 ( 05:00 )"></w2:span>
+					<xf:input id="ibxSecCode" class="login-otp ibx" adjustMaxLength="false" placeholder="인증번호" ev:onkeyup="scwin.ibxId_onkeyup"
+						ref="data:loginData.login_otp_code">
+					</xf:input>
+				</xf:group>
+				<xf:group class="text-center login-bottom" tagname="p" text="관리자 : 수자원운영처 전력계획부 (내선:3540, 3539)">
+				</xf:group>
+				<xf:group class="submit">
+					<xf:group id="btnLogin" class="btn btn-login-on" tagname="button" ev:onclick="scwin.btnLogin_onclick">
+						<xf:group class="icon-login-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="LOGIN"></w2:span>
+					</xf:group>
+					<xf:group id="btnLoginOTP" class="btn btn-login-on display-none" tagname="button" ev:onclick="scwin.btnLoginOTP_onclick">
+						<xf:group class="icon-login-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="인증완료"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

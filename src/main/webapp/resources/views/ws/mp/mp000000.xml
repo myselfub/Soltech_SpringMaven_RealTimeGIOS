@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/mp/mp.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="siteMapList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="메뉴ID" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="메뉴명" dataType="text"></w2:column>
+						<w2:column id="menu_desc" name="MENU_DESC" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="메뉴레벨" dataType="text"></w2:column>
+						<w2:column id="upp_menu_id" name="상위메뉴" dataType="text"></w2:column>
+						<w2:column id="url" name="메뉴URL" dataType="text"></w2:column>
+						<w2:column id="view_name" name="View 파일 이름" dataType="text"></w2:column>
+						<w2:column id="roll_code" name="접근 권한" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="메뉴 표시 여부" dataType="text"></w2:column>
+						<w2:column id="isLast" name="마지막 여부" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+			<xf:submission id="getSiteMapList" action="/mp/site-map" method="get" target="data:json,siteMapList" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" ev:submitdone="scwin.getSiteMapList_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		$p.executeSubmission("getSiteMapList");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.getSiteMapList_submitdone = function(e) {
+		var siteMapData = siteMapList.getAllJSON();
+		var htmlCode = "";
+		for (i = 0; i < siteMapData.length; i++) {
+			var htmlCode = "";
+			var datas = siteMapData[i];
+			htmlCode += '<div class="';
+			if (datas.dsp_yn = "Y") {
+				if (datas.menu_lvl == "1") {
+					var group = document.createElement("div");
+					group.setAttribute("data-id", datas.menu_id);
+					group.classList.add("mp-box-group");
+					$("#" + $p.getFrameId() + "_siteMap").append(group);
+					htmlCode += 'mp-box-title">' + datas.menu_name + "</div>";
+					$('[data-id="' + datas.menu_id + '"]').append(htmlCode);
+					var htmlCode = "";
+				}
+				if (datas.menu_lvl == "2") {
+					htmlCode += 'mp-box-list"><a href="' + datas.url.replace("/gios", "") 
+						+ '" name="' + datas.menu_name
+						+ '" data-view="' + datas.view_name
+						+ '" data-desc="' + datas.menu_desc
+						+ '" data-roll="' + datas.roll_code + '">'
+						+ datas.menu_name + "</a></div>";
+					$('[data-id="' + datas.upp_menu_id + '"]').append(htmlCode);
+				}
+			}
+		}
+		scwin.clickMenu();
+	};
+
+	scwin.clickMenu = function() {
+		$(".mp-box-list > a").click(function(e) {
+			e.preventDefault();
+			e.stopPropagation();
+			var roll_code = sessionStorage["roll_grp_id"] || "00";
+			if (e.currentTarget.getAttribute("data-roll") > roll_code) {
+				if (!sessionStorage["usr_id"]) {
+					document.querySelector(".top-menu-area > .menu-top > li a#LOGIN").click();
+				} else {
+					com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00403"]);
+					return;
+				}
+			} else {
+				var emt = document.querySelectorAll('.top-menu-area > .menu-top > '
+					+ 'li a[href="' + $(this).attr("href") + '"]'
+					+ '[data-view="' + $(this).attr("data-view") + '"]'
+				);
+				emt[emt.length - 1].click();
+			}
+		});
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="text-center">
+			<xf:group id="siteMap" class="mp-box-main">
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

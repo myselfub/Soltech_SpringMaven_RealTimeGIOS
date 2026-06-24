@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="registAmt" ref="data:json,dataList" action="/su//su070100-insert" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.registAmt_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/su/quickList.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.spillway = $p.getParameter("rowJSON").spill_way;
+		scwin.damNm = $p.getParameter("rowJSON").dam_nm;
+		scwin.damGbn = $p.getParameter("rowJSON").dam_gb;
+		//scwin.observeClassName();
+		var spillway_title = "";
+		if (scwin.spillway == "0") {
+			spillway_title = " 여수로";
+		} else if (scwin.spillway == "2") {
+			spillway_title = " 비상방류관";
+		} else if (scwin.damGbn == "SG") {
+			spillway_title = " 치수능력증대여수로";
+		} else if (scwin.damGbn == "SD") {
+			spillway_title = " 비상방류관";
+		} else {
+			spillway_title = " 보조여수로";
+		}
+		if (scwin.damGbn == "YD" && scwin.spillway == "1") spillway_title = " 제1발전소 비상방류"; 
+		if (scwin.damGbn == "YD" && scwin.spillway == "2") spillway_title = " 제2발전소 비상방류"; 
+		dam_text.setLabel(scwin.damNm + spillway_title + " 조견표");
+		scwin.selectDam(scwin.damGbn);
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId());
+					grdList.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	//동적으로 datList 생성
+	scwin.makeDataList = function(id, obj) {
+		if (WebSquare.util.getComponentById(id) != "undefined") {
+			$w.data.remove(id);
+		}
+		$w.data.create({
+			"id" : id,
+			"type" : "dataList",
+			"option" : {
+				"useData" : false
+			},
+			"columnInfo" : obj
+		});
+	};
+
+	scwin.selectDam = function(dam) {
+		switch(dam) {
+			//9개댐
+			case "SY" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(SY_X, SY_Y, SY1);
+				} else if (scwin.spillway == "1") {
+					scwin.setColumnID(SY_X, SY_Y, SY2);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(SY_X3, SY_Y3, SY3);
+				}
+				break;
+			case "DC" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(DC_X1, DC_Y, DC1);
+					//scwin.setColumnID(DC_X1, DC_Y1, DC1);
+				} else if (scwin.spillway == "1") {
+					scwin.setColumnID(DC_X2, DC_Y, DC2);
+				} else if (scwin.spillway == "2") {
+					autoCreateTable(dam);
+				}
+				break;
+			case "YD" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(YD_X, YD_Y, YD1);
+				} else if (scwin.spillway == "1") {
+					scwin.setColumnID(YD_X2, YD_Y2, YD2);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(YD_X3, YD_Y3, YD3);
+				}
+				break;
+			case "AD" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(AD_X, AD_Y, AD1);
+				} else if (scwin.spillway == "1") {
+					scwin.setColumnID(AD_X, AD_Y, AD2);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(AD_X3, AD_Y3, AD3);
+				}
+				break;
+			case "IH" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(IH_X1, IH_Y, IH1);
+				} else if (scwin.spillway == "1") {
+					scwin.setColumnID(IH_X2, IH_Y, IH2);
+				} else if (scwin.spillway == "2") {
+					autoCreateTable(dam);
+				}
+				break;
+			case "HC" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(HC_X, HC_Y, HC1);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(HC_X3, HC_Y3, HC3);
+				}
+				break;
+			case "JA" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(JA_X, JA_Y, JA1);
+				} else if (scwin.spillway == "1") {
+					scwin.setColumnID(JA_X, JA_Y, JA2);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(JA_X3, JA_Y3, JA3);
+				}
+				break;
+			case "NK" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(NK_X1, NK_Y1, NK1);
+				} else {
+					scwin.setColumnID(NK_X1, NK_Y1, NK1);
+				}
+				break;
+			case "CJ" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(CJ_X, CJ_Y, CJ1);
+				} else if (scwin.spillway == "2") {
+					autoCreateTable(dam);
+				}
+				break;
+			//중소규모댐
+			case "GB" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(GB_X, GB_Y, GB1);
+				} else if (scwin.spillway == "2") {
+					autoCreateTable(dam);
+				}
+				break;
+			case "BH" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(BH_X, BH_Y, BH1);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(BH_X3, BH_Y3, BH3);
+				}
+				break;
+			case "SG" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(SG_X1, SG_Y1, SG1);
+				} else if (scwin.spillway == "1") {
+					scwin.setColumnID(SG_X2, SG_Y2, SG2);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(SG_X3, SG_Y3, SG3);
+					$("#" + $p.getFrameId() + "_grdData").css("width", "6000px");
+				}
+				break;
+			case "SD" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(SD_X1, SD_Y1, SD1);
+				} else if (scwin.spillway == "1") {
+					scwin.setColumnID(SD_X2, SD_Y2, SD2);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(SD_X3, SD_Y3, SD3);
+				}
+				break;
+			case "GW" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(GW_X, GW_Y, GW1);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(GW_X3, GW_Y3, GW3);
+				}
+				break;
+			case "YU" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(YU_X1, YU_Y1, YU1);
+				} else if (scwin.spillway == "1") {
+					scwin.setColumnID(YU_X2, YU_Y2, YU2);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(YU_X3, YU_Y3, YU3);
+				}
+				break;
+			case "HS" :
+				if (scwin.spillway == "0") {
+					scwin.setColumnID(HS_X, HS_Y, HS1);
+				} else if (scwin.spillway == "2") {
+					scwin.setColumnID(HS_X3, HS_Y3, HS3);
+				}
+				break;
+		}
+		return result;
+	};
+
+	scwin.setColumnID = function(x, y, data) {
+		var column = {};
+		var columnArr = [];
+		var gridHeader ="", gridBody="";
+		//저수위/개도 항목을 미리 만들어줌
+		column["id"] = "lw";
+		column["dataType"] = "text";
+		columnArr.push(column);
+		gridHeader +='<w2:column blockSelect="false" id="' + 'h' + 'lw'
+			+ '" style="height:20px" inputType="text" width="70" value="'
+			+ '저수위/개도'
+			+ '"></w2:column>';
+		gridBody += '<w2:column blockSelect="false" id="' + 'lw'
+			+ '" style="height:20px" inputType="text" width="70"></w2:column>'
+		for (var k in x) {
+			column = {};
+			column["id"] = k;
+			column["dataType"] = "text";
+			columnArr.push(column);
+			//gridView의 컬럼 정보 정의
+			gridHeader +='<w2:column blockSelect="false" id="' + 'h' + k
+				+ '" style="height:20px" inputType="text" width="70" value="' + x[k]
+				+ '"></w2:column>';
+			gridBody += '<w2:column blockSelect="false" id="' + k
+				+ '" style="height:20px" inputType="text" width="70"></w2:column>'
+		}
+		scwin.makeDataList("dataList1", columnArr);
+
+		var gridStr = '<w2:gridView xmlns:w2="http://www.inswave.com/websquare" xmlns:ev="http://www.w3.org/2001/xml-events" dataList="dataList1" scrollByColumn="false" id="grdData" style="width: 100%;height: 150px;" fixedColumnWithHidden="true" useShiftKey="false" autoFit="allColumn" readOnly="true">'
+			+ '<w2:header id="header1">'
+			+ '<w2:row id="row1">'
+			+ gridHeader
+			+ '</w2:row>'
+			+ '</w2:header>'
+			+ '<w2:gBody id="gBody1">'
+			+ '<w2:row id="row2">'
+			+ gridBody
+			+ '</w2:row>'
+			+ '</w2:gBody>'
+			+ '</w2:gridView>';
+
+		grdData.setGridStyle(WebSquare.xml.parse(gridStr, true));
+		var arr = [];
+		for (var i = 0; i < y.length; i++) {
+			var obj = {};
+			obj.lw = y[i];
+			for (var j = 0; j < x.length; j++) {
+				obj[j] = data[i][j];
+			}
+			arr.push(obj);
+		}
+		dataList1.setJSON(arr);
+		var size = common_js.getContentAbleSize($p.getFrameId());
+		grdData.setStyle("height", "700px");
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="조견표 확인"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="search-box">
+				<xf:group class="btn-wrap float-l">
+					<w2:span id="dam_text" label="댐"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<w2:gridView id="grdData" class="width-100 h670p" readOnly="true" autoFit="allColumn" baseNode="vector" evenRowBackgroundColor="#F8F8F8"
+					fixedColumnWithHidden="true" repeatNode="data/INFO" rowMouseOverColor="#FAFCFF" useShiftKey="true">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="h_lw" displayMode="label" inputType="text" removeBorderStyle="false" value="저수위/개도" width="100">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="flw" displayMode="label" headers="grdUser_usr_name_h" inputType="text" width="100">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

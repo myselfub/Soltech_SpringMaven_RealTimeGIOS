@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gi.gi01.mapper.Gi0106Mapper">
+	<select id="selectGiData010600_01_01" parameterType="gridDataDTO" resultType="egovMap">
+		SELECT
+			E AS C, F AS D, G AS E, H AS F, I AS G, J AS H, K AS I
+		FROM(
+			WITH LIST AS (
+		SELECT '01_저수위' AS title
+			, '07'		AS dt_gbn
+			, '금	일' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.rwl,2) AS VAL
+			, '-'			AS VAL2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.dubhrdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsdh = #{searchDate}||'07'
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '01_저수위' AS title
+			, '08'		AS dt_gbn
+			, '전	일' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.rwl,2) AS VAL
+			, '-'			AS VAL2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '01_저수위' AS title
+			, '09'		AS dt_gbn
+			, '전년대비' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.rwl - T3.vyrwl,2) AS VAL
+			, '-'						AS VAL2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T3
+			ON T1.item_cd = T3.damcd
+		AND T3.obsymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '01_저수위' AS title
+			, '10'		AS dt_gbn
+			, '평균대비' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.rwl - T3.oyrwl,2) AS VAL
+			, '-'						AS VAL2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T3
+			ON T1.item_cd = T3.damcd
+		AND T3.obsymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+			UNION ALL
+		SELECT '02_유입량' AS title
+			, '12'		AS dt_gbn
+			, '금	일' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.iqty07,1) AS VAL
+			, SGIOS.FN_SET_FM(SUM(T2.iqty07) OVER(),2) AS VAL2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd = TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '02_유입량' AS title
+			, '13'		AS dt_gbn
+			, '전	일' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.iqty,1)
+			, SGIOS.FN_SET_FM(SUM(T2.iqty) OVER(),2)
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '02_유입량' AS title
+			, '14'		AS dt_gbn
+			, '금월평균' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.maviqty,1)
+			, SGIOS.FN_SET_FM(SUM(T2.maviqty) OVER(),2)
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+			UNION ALL
+		SELECT '03_사용수량' AS title
+			, '16'		AS dt_gbn
+			, '금	일'	AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.use_level,2)
+			, SGIOS.FN_SET_FM(SUM(T2.use_level) OVER(),2)
+		FROM RGIOS_F.T_REPORT_ITEM T1
+		LEFT OUTER
+		JOIN SGIOS_F.T_G10004_SO T2
+			ON T1.item2_cd = T2.dam_cd
+		AND T2.ymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.gubun = '1'
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '03_사용수량' AS title
+			, '18'		AS dt_gbn
+			, '금월평균'	AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(AVG(T2.use_level),2)
+			, SGIOS.FN_SET_FM(SUM(ROUND(AVG(T2.use_level),1)) OVER(),2)
+		FROM RGIOS_F.T_REPORT_ITEM T1
+		LEFT OUTER
+		JOIN SGIOS_F.T_G10004_SO T2
+			ON T1.item2_cd = T2.dam_cd
+		AND T2.ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')||'01'
+					AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.gubun = '1'
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		GROUP BY T1.mapp_cd
+			UNION ALL
+		SELECT '04_수문방류' AS title
+			, '19'		AS dt_gbn
+			, '방 류 량'	AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.spdqty,1) AS VAL
+			, SGIOS.FN_SET_FM(SUM(T2.spdqty) OVER(),2)
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+			UNION ALL
+		SELECT '05_송전량' AS title
+			, '24'		AS dt_gbn
+			, '전일누계' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.genmsr_val/1000000,1) AS val
+			, SGIOS.FN_SET_FM(SUM(T2.genmsr_val/1000000) OVER(),2)
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.t_gen_tot T2
+			ON T1.item3_cd = T2.pwrpln_cd
+		AND T2.stndrd_ymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.sttdiv_cd = '0001'
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '05_송전량' AS title
+			, '25'		AS dt_gbn
+			, '전일시간' AS nm_gbn
+			, T1.mapp_cd
+			, LPAD(NVL(T2.ohh1,0),2,'0')||':'||LPAD(NVL(T2.omm1,0),2,'0') AS val
+			, '-'
+		FROM RGIOS_F.T_REPORT_ITEM T1
+		LEFT OUTER
+		JOIN SGIOS_F.T_G10006_SO T2
+			ON T1.item2_cd = T2.dam_cd
+		AND T2.ymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.dam_cd BETWEEN 'AA' AND 'ZZ'
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '05_송전량' AS title
+			, '26'	AS dt_gbn
+			, '월 누 계' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(SUM(T2.genmsr_val/1000000),1) AS val
+			, SGIOS.FN_SET_FM(SUM(SUM(T2.genmsr_val/1000000)) OVER(),2)
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.t_gen_tot T2
+			ON T1.item3_cd = T2.pwrpln_cd
+		AND T2.stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')||'01'
+							AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.sttdiv_cd = '0001'
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		GROUP BY T1.mapp_cd
+		UNION ALL
+		<!-- 2018.02.05 항목수정 한유정대리
+		SELECT '05_송전량' AS title
+			, '27'	AS dt_gbn
+			, '월대비(%)' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(DECODE(NVL(MAX(T3.wp),0),0,0,SUM(T2.genmsr_val/10000) / MAX(T3.wp)),1) AS val
+			, SGIOS.FN_SET_FM(DECODE(MAX(T4.wp),0,0,SUM(SUM(T2.genmsr_val/10000)) OVER()/MAX(T4.wp)),2) AS val2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.t_gen_tot T2
+			ON T1.item3_cd = T2.pwrpln_cd
+		AND T2.stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')||'01'
+							AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.sttdiv_cd = '0001'
+		LEFT OUTER
+		JOIN RGIOS_F.T_GEN_PLAN_MON T3
+			ON T1.item2_cd = T3.damcd
+		AND T3.ymd	= TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')
+		LEFT OUTER
+		JOIN (
+			SELECT 'U' AS mapp_cd
+				, SUM(wp) AS wp
+				FROM RGIOS_F.T_GEN_PLAN_MON
+			WHERE ymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')
+			) T4
+			ON T1.mapp_cd = T4.mapp_cd
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		GROUP BY T1.mapp_cd 
+		UNION ALL
+		-->
+		SELECT '05_송전량' AS title
+			, '28'		AS dt_gbn
+			, '연 누 계' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(SUM(T2.genmsr_val)/1000000,0) AS val
+			, SGIOS.FN_SET_FM(SUM(SUM(T2.genmsr_val)/1000000) OVER(),0) AS val2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.t_gen_tot T2
+			ON T1.item3_cd = T2.pwrpln_cd
+		AND T2.stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'0101'
+							AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.sttdiv_cd = '0001'
+		WHERE 1=1
+		AND T1.menu_id	= 'G021107'
+		AND T1.grup_cd	= '01'
+		GROUP BY T1.mapp_cd
+		UNION ALL
+		<!-- 2018.02.05 항목수정 한유정대리
+		SELECT '05_송전량' AS title
+			, '29'		AS dt_gbn
+			, '연 계 획' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(SUM(T2.wp),0) AS val
+			, SGIOS.FN_SET_FM(SUM(SUM(T2.wp)) OVER(),0) AS val2
+		FROM RGIOS_F.T_REPORT_ITEM		T1
+		LEFT OUTER
+		JOIN RGIOS_F.T_GEN_PLAN_MON T2
+			ON T1.item2_cd = T2.damcd
+		AND T2.ymd LIKE TO_CHAR(TO_DATE(#{searchDate}),'YYYY')||'%'
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		GROUP BY T1.mapp_cd
+		UNION ALL
+		SELECT '05_송전량' AS title
+			, '30'		AS dt_gbn
+			, '연대비(%)' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(DECODE(T3.wp,0,0,T2.genmsr_val/T3.wp*100),1) AS val
+			, SGIOS.FN_SET_FM(DECODE(SUM(T3.wp) OVER(),0,0,SUM(T2.genmsr_val) OVER() / SUM(T3.wp) OVER())*100,2) AS val2
+		FROM RGIOS_F.T_REPORT_ITEM T1
+		LEFT OUTER
+		JOIN (
+			SELECT pwrpln_cd
+				, ROUND(SUM(genmsr_val)/1000000,0) AS genmsr_val
+				FROM SGIOS.t_gen_tot
+				WHERE 1=1
+				AND stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'0101'
+								AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+				AND sttdiv_cd = '0001'
+				GROUP BY pwrpln_cd
+			) T2
+			ON T1.item3_cd = T2.pwrpln_cd
+		LEFT OUTER
+		JOIN (
+			SELECT damcd
+				, ROUND(NVL(SUM(wp),0),0) AS wp
+				FROM RGIOS_F.T_GEN_PLAN_MON
+				WHERE 1=1
+				AND ymd LIKE TO_CHAR(TO_DATE(#{searchDate}),'YYYY')||'%'
+				GROUP BY damcd
+			) T3
+			ON T1.item2_cd = T3.damcd
+		WHERE 1=1
+		AND T1.menu_id	= 'G021107'
+		AND T1.grup_cd	= '01'
+		UNION ALL
+		SELECT '05_송전량'	AS title
+			, '31'		AS dt_gbn
+			, '누계대비(%)' AS nm_gbn
+			, mapp_cd
+			, SGIOS.FN_SET_FM(val,1) AS val
+			, SGIOS.FN_SET_FM(val2,2) AS val2
+		FROM (
+			SELECT M1.mapp_cd, M1.genmsr_val, M2.wp, M3.sumwp
+				, DECODE(M2.wp,0,0,(M1.genmsr_val)/(M3.sumwp+(M2.wp*TO_CHAR(TO_DATE(#{searchDate})-1,'DD')/TO_CHAR(LAST_DAY(TO_DATE(#{searchDate})-1),'DD')))*100) AS val
+				, SUM(M1.genmsr_val) OVER()/(SUM(M3.sumwp) OVER()+(SUM(M2.wp) OVER()*TO_CHAR(TO_DATE(#{searchDate})-1,'DD')/TO_CHAR(LAST_DAY(TO_DATE(#{searchDate})-1),'DD')))*100 AS val2
+				FROM (
+					SELECT T1.mapp_cd, T2.pwrpln_cd, T1.item2_cd, T1.item_cd
+						, SUM(T2.genmsr_val)/1000000 AS genmsr_val
+						, SUM(SUM(T2.genmsr_val)/1000000) OVER() AS val2
+					FROM RGIOS_F.T_REPORT_ITEM	T1
+					LEFT OUTER
+					JOIN SGIOS.t_gen_tot T2
+						ON T1.item3_cd = T2.pwrpln_cd
+						AND T2.stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'0101'
+										AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+						AND T2.sttdiv_cd = '0001'
+					WHERE 1=1
+						AND T1.menu_id	= 'G021107'
+						AND T1.grup_cd	= '01'
+					GROUP BY T1.mapp_cd, T2.pwrpln_cd, T1.item2_cd, T1.item_cd
+					) M1
+				LEFT OUTER
+				JOIN RGIOS_F.T_GEN_PLAN_MON M2
+				ON M1.item2_cd = M2.damcd
+				AND M2.ymd	= TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')
+				LEFT OUTER
+				JOIN (
+							SELECT damcd, SUM(wp) AS sumwp
+							FROM RGIOS_F.T_GEN_PLAN_MON
+							WHERE ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'01'
+											AND DECODE(TO_CHAR(TO_DATE(#{searchDate})-1,'MM')-1,00,TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'01',TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')-1)
+							GROUP BY damcd									) M3
+					ON M1.item2_cd = M3.damcd
+				GROUP BY mapp_cd, genmsr_val, wp, sumwp
+		)
+		UNION ALL
+		-->
+		SELECT '06_강수량' AS title
+			, '32'		AS dt_gbn
+			, '금	일' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM((T2.rf07),1) AS val
+			, SGIOS.FN_SET_FM(SUM(CASE T1.mapp_cd WHEN 'E' THEN T2.rf07*82
+									WHEN 'F' THEN T2.rf07*32.61
+									WHEN 'G' THEN T2.rf07*763
+									WHEN 'H' THEN T2.rf07*41.3
+									WHEN 'I' THEN T2.rf07*87.5
+									WHEN 'J' THEN T2.rf07*500
+									ELSE 0 END) OVER()/1506.41,2) AS VAL2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd = TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '06_강수량' AS title
+			, '33'		AS dt_gbn
+			, '전일누계' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(SUM(T2.rf),1) AS val
+			, SGIOS.FN_SET_FM(SUM(CASE T1.mapp_cd WHEN 'E' THEN SUM(T2.rf)*82
+									WHEN 'F' THEN SUM(T2.rf)*32.61
+									WHEN 'G' THEN SUM(T2.rf)*763
+									WHEN 'H' THEN SUM(T2.rf)*41.3
+									WHEN 'I' THEN SUM(T2.rf)*87.5
+									WHEN 'J' THEN SUM(T2.rf)*500
+									ELSE 0 END) OVER()/1506.41,2) AS VAL2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		GROUP BY T1.mapp_cd
+		UNION ALL
+		SELECT '06_강수량' AS title
+			, '34'		AS dt_gbn
+			, '월 누 계' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(SUM(T2.rf),1) AS val
+			, SGIOS.FN_SET_FM(SUM(CASE T1.mapp_cd WHEN 'E' THEN SUM(T2.rf)*82
+									WHEN 'F' THEN SUM(T2.rf)*32.61
+									WHEN 'G' THEN SUM(T2.rf)*763
+									WHEN 'H' THEN SUM(T2.rf)*41.3
+									WHEN 'I' THEN SUM(T2.rf)*87.5
+									WHEN 'J' THEN SUM(T2.rf)*500
+									ELSE 0 END) OVER()/1506.41,2) AS VAL2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')||'01'
+						AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		GROUP BY T1.mapp_cd
+		UNION ALL
+		SELECT '06_강수량' AS title
+			, '35'		AS dt_gbn
+			, '연 누 계' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(SUM(T2.pyacurf),1) AS val
+			, SGIOS.FN_SET_FM(SUM(CASE T1.mapp_cd WHEN 'E' THEN SUM(T2.pyacurf)*82
+									WHEN 'F' THEN SUM(T2.pyacurf)*32.61
+									WHEN 'G' THEN SUM(T2.pyacurf)*763
+									WHEN 'H' THEN SUM(T2.pyacurf)*41.3
+									WHEN 'I' THEN SUM(T2.pyacurf)*87.5
+									WHEN 'J' THEN SUM(T2.pyacurf)*500
+									ELSE 0 END) OVER()/1506.41,2) AS VAL2
+		FROM RGIOS_F.T_REPORT_ITEM	T1
+		LEFT OUTER
+		JOIN SGIOS.duadtdamif T2
+			ON T1.item_cd = T2.damcd
+		AND T2.obsymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		GROUP BY T1.mapp_cd
+		UNION ALL
+		SELECT '06_수익'	AS title
+			, '45'		AS dt_gbn
+			, '단	가' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.genunt_val,2)			AS val
+			<!-- , SGIOS.FN_SET_FM(ROUND(SUM(T2.genunt_val) OVER(),2)/(COUNT(*) OVER()-1),2) AS val2 
+			, SGIOS.FN_SET_FM(ROUND(SUM(T2.genunt_val) OVER(),2)/SUM(CASE WHEN T2.genunt_val > 0 THEN 1 ELSE 0 END) OVER(),2) AS val2 -->
+			, CASE WHEN T2.genunt_val > 0 THEN SGIOS.FN_SET_FM(ROUND(SUM(T2.genunt_val) OVER(),2)/SUM(CASE WHEN T2.genunt_val > 0 THEN 1 ELSE 0 END) OVER(),2) ELSE '0' END AS val2
+		FROM RGIOS_F.T_REPORT_ITEM T1
+		LEFT OUTER
+		JOIN SGIOS.t_gen_tot	T2
+			ON T1.item3_cd = T2.pwrpln_cd
+		AND T2.stndrd_ymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.sttdiv_cd = '0001'
+		WHERE 1=1
+		AND T1.menu_id	= 'G021107'
+		AND T1.grup_cd	= '01'
+		UNION ALL
+		SELECT '06_수익'	AS title
+			, '46'		AS dt_gbn
+			, '일 누 계' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(T2.gentot_val/1000000,2) AS val
+			, SGIOS.FN_SET_FM(SUM(ROUND(T2.gentot_val/1000000,2)) OVER(),2) AS val2
+		FROM RGIOS_F.T_REPORT_ITEM T1
+		LEFT OUTER
+		JOIN SGIOS.t_gen_tot	T2
+			ON T1.item3_cd = T2.pwrpln_cd
+		AND T2.stndrd_ymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.sttdiv_cd = '0001'
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '06_수익'	AS title
+			, '47'		AS dt_gbn
+			, '월 누 계' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(SUM(T2.gentot_val)/1000000,2) AS val
+			, SGIOS.FN_SET_FM(SUM(ROUND(SUM(T2.gentot_val)/1000000,2)) OVER(),2) AS val2
+		FROM RGIOS_F.T_REPORT_ITEM T1
+		LEFT OUTER
+		JOIN SGIOS.t_gen_tot	T2
+			ON T1.item3_cd = T2.pwrpln_cd
+		AND T2.stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')||'01'
+							AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.sttdiv_cd = '0001'
+		WHERE 1=1
+		AND T1.menu_id	= 'G021107'
+		AND T1.grup_cd	= '01'
+		GROUP BY T1.mapp_cd
+		UNION ALL
+		SELECT '06_수익'	AS title
+			, '48'		AS dt_gbn
+			, '연 누 계' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(SUM(T2.gentot_val)/1000000,2) AS val
+			, SGIOS.FN_SET_FM(SUM(ROUND(SUM(T2.gentot_val)/1000000,2)) OVER(),2) AS val2
+		FROM RGIOS_F.T_REPORT_ITEM T1
+		LEFT OUTER
+		JOIN SGIOS.t_gen_tot	T2
+			ON T1.item3_cd = T2.pwrpln_cd
+		AND T2.stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'0101'
+							AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+		AND T2.sttdiv_cd = '0001'
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		GROUP BY T1.mapp_cd
+	<!-- 2018.02.05 항목수정 한유정대리
+		UNION ALL			SELECT '06_수익'	AS title
+			, '49'		AS dt_gbn
+			, '연 계 획' AS nm_gbn
+			, T1.mapp_cd
+			, SGIOS.FN_SET_FM(wp*danga/1000,2) AS val
+			, SGIOS.FN_SET_FM(SUM(ROUND(wp*danga/1000,2)) OVER(),2) AS val2
+		FROM RGIOS_F.T_REPORT_ITEM T1
+		LEFT OUTER
+		JOIN (
+			SELECT damcd
+				, SUM(wp) AS wp
+				FROM RGIOS_F.T_GEN_PLAN_MON
+				WHERE 1=1
+				AND ymd LIKE TO_CHAR(TO_DATE(#{searchDate}),'YYYY')||'%'
+				GROUP BY damcd
+			) T2
+			ON T1.item2_cd = T2.damcd
+		LEFT OUTER
+		JOIN (
+			SELECT T1.item2_cd	AS damcd
+				, NVL(T2.danga, 0) AS danga
+				FROM RGIOS_F.T_REPORT_ITEM		T1
+				LEFT OUTER
+				JOIN RGIOS_F.T_GEN_PLAN_MON T2
+				ON T1.item2_cd = T2.damcd
+				AND T2.ymd	= TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')
+				WHERE 1=1
+				AND T1.menu_id = 'G021107'
+				AND T1.grup_cd = '01'
+			) T3
+			ON T1.item2_cd = T3.damcd
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL
+		SELECT '06_수익'	AS title
+			, '50'		AS dt_gbn
+			, '월대비(%)' AS nm_gbn
+			, T1.mapp_cd
+			, decode(T3.wp,0,'0.0',SGIOS.FN_SET_FM(T2.gentot_val / (T3.wp * T3.danga) * 1000 * 100,1)) AS val
+			, SGIOS.FN_SET_FM(T4.val2,1) AS val2
+		FROM RGIOS_F.T_REPORT_ITEM T1
+		LEFT OUTER
+		JOIN (
+			SELECT pwrpln_cd
+				, SUM(gentot_val)/1000000 AS gentot_val
+				FROM SGIOS.t_gen_tot
+				WHERE 1=1
+				AND stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')||'01'
+								AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+				AND sttdiv_cd = '0001'
+				GROUP BY pwrpln_cd
+			) T2
+			ON T1.item3_cd = T2.pwrpln_cd
+		LEFT OUTER
+		JOIN (
+			SELECT damcd, wp, danga
+				FROM RGIOS_F.T_GEN_PLAN_MON
+				WHERE ymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')
+			) T3
+			ON T1.item2_cd = T3.damcd
+		LEFT OUTER
+		JOIN (
+			SELECT 'U' AS mapp_cd
+				, income_mon_tot/income_plnmosum_tot*100 AS val2
+				FROM (
+					SELECT 'U' AS mapp_cd
+						, SUM(ROUND(gentot_val/1000,0)) AS Income_mon_tot
+					FROM SGIOS.t_gen_tot
+					WHERE pwrpln_cd IN (SELECT item3_cd FROM RGIOS_F.T_REPORT_ITEM
+									WHERE menu_id = 'G021107' AND grup_cd = '01')
+						AND stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')||'01'
+									AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+						AND sttdiv_cd = '0001'
+					) M
+				LEFT OUTER
+				JOIN (
+					SELECT SUM(wp*danga) AS Income_PLNMOSUM_tot
+					FROM RGIOS_F.T_GEN_PLAN_MON
+					WHERE ymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')
+					) N
+				ON 1=1
+			) T4
+			ON T1.mapp_cd = T4.mapp_cd
+		WHERE 1=1
+		AND T1.menu_id = 'G021107'
+		AND T1.grup_cd = '01'
+		UNION ALL			SELECT '06_수익' AS title
+			, '51'	AS dt_gbn
+			, '연대비(%)' AS nm_gbn
+			, A.mapp_cd
+			, decode(AVG(wp),0,'0.0',SGIOS.FN_SET_FM(((SUM(A.gentot_val)/1000000)/(AVG(wp)*AVG(danga)/1000))*100, 1)) AS val
+			, decode(AVG(wp),0,'0.0',SGIOS.FN_SET_FM(((SUM(ROUND(SUM(A.gentot_val)/1000000, 2)) OVER())/(SUM(ROUND(AVG(wp)*AVG(danga)/1000, 2)) OVER()))*100, 1)) AS val2
+		FROM (
+					SELECT T1.mapp_cd AS mapp_cd
+						, T2.gentot_val AS gentot_val
+					FROM RGIOS_F.T_REPORT_ITEM T1
+					LEFT OUTER
+					JOIN SGIOS.t_gen_tot T2
+						ON T1.item3_cd = T2.pwrpln_cd
+						AND T2.stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'0101'
+												AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+						AND T2.sttdiv_cd = '0001'
+					WHERE 1=1
+						AND T1.menu_id = 'G021107'
+						AND T1.grup_cd = '01'
+				) A
+		LEFT OUTER
+		JOIN (
+					SELECT T1.mapp_cd AS mapp_cd
+						, wp AS wp
+						, danga AS danga
+					FROM RGIOS_F.T_REPORT_ITEM T1
+					LEFT OUTER
+					JOIN (
+								SELECT damcd
+									, SUM(wp) AS wp
+								FROM RGIOS_F.T_GEN_PLAN_MON
+								WHERE 1=1
+									AND ymd LIKE TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'%'
+								GROUP BY damcd
+							) T2
+						ON T1.item2_cd = T2.damcd
+					LEFT OUTER
+					JOIN (
+								SELECT T1.item2_cd AS damcd
+									, NVL(T2.danga, 0) AS danga
+								FROM RGIOS_F.T_REPORT_ITEM T1
+								LEFT OUTER
+								JOIN RGIOS_F.T_GEN_PLAN_MON T2
+									ON T1.item2_cd = T2.damcd
+									AND T2.ymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')
+								WHERE 1=1
+									AND T1.menu_id = 'G021107'
+									AND T1.grup_cd = '01'
+							) T3
+						ON T1.item2_cd = T3.damcd
+					WHERE 1=1
+						AND T1.menu_id = 'G021107'
+						AND T1.grup_cd = '01'
+				) B
+			ON A.mapp_cd = B.mapp_cd
+		GROUP BY A.mapp_cd
+		UNION ALL			SELECT '06_수익'	AS title
+			, '52'		AS dt_gbn
+			, '누계대비(%)' AS nm_gbn
+			, mapp_cd
+			, SGIOS.FN_SET_FM(val, 1) AS val
+			, SGIOS.FN_SET_FM(val2, 1) AS val2
+		FROM (
+					SELECT M1.mapp_cd
+							, M1.gentot_val
+							, M2.wp
+							, M3.wp
+							, M3.danga
+							, decode(((M2.wp + (M3.wp / TO_CHAR(LAST_DAY(TO_DATE(#{searchDate})-1),'DD') * TO_CHAR(TO_DATE(#{searchDate})-1,'DD')))*M3.danga/1000), 0, 0, (M1.gentot_val / 1000000) / ((M2.wp + (M3.wp / TO_CHAR(LAST_DAY(TO_DATE(#{searchDate})-1),'DD') * TO_CHAR(TO_DATE(#{searchDate})-1,'DD')))*M3.danga/1000) * 100) AS val
+							, decode( M2.wp + M3.wp, 0, 0, SUM(M1.gentot_val / 1000000) OVER() / SUM((M2.wp + (M3.wp / TO_CHAR(LAST_DAY(TO_DATE(#{searchDate})-1),'DD') * TO_CHAR(TO_DATE(#{searchDate})-1,'DD')))*M3.danga / 1000) OVER() * 100) AS val2
+						FROM (
+								SELECT T1.mapp_cd AS mapp_cd
+									, SUM(T2.gentot_val) AS gentot_val
+								FROM RGIOS_F.T_REPORT_ITEM T1
+								LEFT OUTER
+								JOIN SGIOS.t_gen_tot T2
+									ON T1.item3_cd = T2.pwrpln_cd
+									AND T2.stndrd_ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'0101'
+															AND TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')
+									AND T2.sttdiv_cd = '0001'
+								WHERE 1=1
+									AND T1.menu_id = 'G021107'
+									AND T1.grup_cd = '01'
+								GROUP BY T1.mapp_cd
+							) M1
+					LEFT OUTER
+					JOIN (
+								SELECT T1.mapp_cd AS mapp_cd
+									, SUM(wp) AS wp
+								FROM RGIOS_F.T_REPORT_ITEM T1
+								LEFT OUTER
+								JOIN (
+											SELECT damcd
+												, wp
+												, danga
+											FROM RGIOS_F.T_GEN_PLAN_MON
+											WHERE 1=1
+												AND ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'01'
+																AND DECODE(TO_CHAR(TO_DATE(#{searchDate})-1,'MM')-1,00,TO_CHAR(TO_DATE(#{searchDate})-1,'YYYY')||'01',TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')-1)
+										) T2
+									ON T1.item2_cd = T2.damcd
+								WHERE 1=1
+									AND T1.menu_id = 'G021107'
+									AND T1.grup_cd = '01'
+								GROUP BY T1.mapp_cd
+							) M2
+						ON M1.mapp_cd = M2.mapp_cd
+					LEFT OUTER
+					JOIN (
+								SELECT T1.mapp_cd AS mapp_cd
+									, T2.wp AS wp
+									, NVL(T2.danga, 0) AS danga
+								FROM RGIOS_F.T_REPORT_ITEM T1
+								LEFT OUTER
+								JOIN RGIOS_F.T_GEN_PLAN_MON T2
+									ON T1.item2_cd = T2.damcd
+									AND T2.ymd = TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMM')
+								WHERE 1=1
+									AND T1.menu_id = 'G021107'
+									AND T1.grup_cd = '01'
+							) M3
+						ON M1.mapp_cd = M3.mapp_cd
+				)
+				-->
+	)
+	SELECT title
+		, nm_gbn
+		, MAX(DECODE(mapp_cd, 'E', val)) AS E
+		, MAX(DECODE(mapp_cd, 'F', val)) AS F
+		, MAX(DECODE(mapp_cd, 'G', val)) AS G
+		, MAX(DECODE(mapp_cd, 'H', val)) AS H
+		, MAX(DECODE(mapp_cd, 'I', val)) AS I
+		, MAX(DECODE(mapp_cd, 'J', val)) AS J
+		, MAX(DECODE(mapp_cd, 'K', val2)) AS K
+	FROM LIST
+	GROUP BY title, dt_gbn, nm_gbn
+	ORDER BY dt_gbn
+	)
+	</select>
+</mapper>

@@ -1,0 +1,85 @@
+@CHARSET "UTF-8";
+
+.content {
+	font-size: 15px;
+	margin: 15px;
+}
+
+.btn {
+	/* color: #4c4c4c;
+	border: 1px solid #4c4c4c;
+	border-radius: 5px;
+	width: 70px;
+	height: 28px;
+	background: #ffffff; */
+	border: none;
+	outline: none;
+	background: transparent;
+	cursor: pointer;
+}
+/* 
+.btn:hover{
+	background: #efefef;
+} */
+.top {
+	border: 1px solid #004098;
+	border-radius: 5px;
+	background: #e5ecf4;
+	padding: 5px;
+	padding-left: 15px;
+	margin-top: 15px;
+	height: 33px;
+}
+
+.top select {
+	width: 100px;
+	height: 30px;
+}
+
+table {
+	border: 1px solid #4c4c4c;
+	border-collapse: collapse;
+	width: 100%;
+	margin-top: 15px;
+}
+
+th, td {
+	border: 1px solid #4c4c4c;
+	/* text-align: center; */
+	height: 30px;
+}
+
+th {
+	background: #f4f4f4;
+	width: 21%;
+	text-align: left;
+	padding-left: 10px;
+	font-size: 13px;
+}
+
+table input {
+	width: 100%;
+	border: none;
+	font-size: 12px;
+	padding: 0 9px;
+}
+
+table input:focus {
+	outline: none;
+}
+
+table select {
+	width: 100%;
+}
+
+#tagInfo th {
+	background: #f4f4f4;
+	width: 20%;
+	text-align: left;
+	padding-left: 10px;
+	cursor: default;
+}
+
+#tagInfo td {
+	cursor: default;
+}

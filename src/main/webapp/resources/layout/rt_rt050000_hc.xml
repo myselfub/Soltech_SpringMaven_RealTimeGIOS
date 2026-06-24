@@ -1,0 +1,3399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BizNexus width="634" height="475" backColor="16777215" backImage="" valueRequestInterval="0">
+    <rectangle name="" left="380.03098" top="297.86194" width="245" height="40" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0.5</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>10724259</fillColor>
+            <fillOpacity>51</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="446.06366" top="155.13809" width="179.20148" height="40" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0.5</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>10724259</fillColor>
+            <fillOpacity>51</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="5" top="61.138092" width="620" height="40" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0.5</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>10724259</fillColor>
+            <fillOpacity>51</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="5" top="155.13809" width="424" height="40" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0.5</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>10724259</fillColor>
+            <fillOpacity>51</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="5" top="5.1220036" width="620" height="50" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>1</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>12419407</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="16" top="17" width="79" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>15</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>합천댐</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="327" top="17" width="25" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>예</text>
+            <image>EMS_ON.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>vHC_EMS2</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="=">EMS_ON.png</image>
+            <image operValue="1" operSymbol="=">EMS_OFF.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="420.07959" top="215.52731" width="21.939251" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12334381</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="300" top="17" width="25" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>주</text>
+            <image>EMS_ON.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>vHC_EMS1</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="=">EMS_ON.png</image>
+            <image operValue="1" operSymbol="=">EMS_OFF.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="230.9223" top="423.49539" width="40" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>cm</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="317" top="425.64594" width="40" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>cms</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="453" top="115" width="32" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>(%)</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName></tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="185.72583" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>1</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD1AISP1OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="215" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>2</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD1AISP2OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="245" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>3</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD1AISP3OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="275" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>4</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD1AISP4OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="305" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>5</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD1AISP5OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="380" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>F1</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD2AISP1OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="410" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>F2</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD2AISP2OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="440" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>1</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD2AISP3OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="500" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>3</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD2AISP5OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="530" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>4</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD2AISP6OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="560" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>5</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD2AISP7OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="470" top="342" width="30" height="75" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>2</text>
+            <image>SUMUN_OFF.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>HCD2AISP4OPEN01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="&lt;=">SUMUN_OFF.png</image>
+            <image operValue="0" operSymbol="&gt;">SUMUN_ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="556" top="19" width="18.799999" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>Microsoft Sans Serif</fontFamily>
+            <fontSize>15</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>:</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="452.56369" top="305.36194" width="83.038605" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>조정지</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="249.7619" top="16.884827" width="60.56131" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>15</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>EMS</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="514" top="19" width="45" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>13</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>:</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHC_HOUR</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="573" top="19" width="45" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>13</fontSize>
+            <textColor>16777215</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>:</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHC_MIN</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="10.733406" top="68.138092" width="90" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>저수위(EL.m)</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="118.71786" top="68" width="90" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>방수위(EL.m)</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="250.9223" top="68" width="90" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>유입량(cms)</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="370.12671" top="68" width="100" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>저수량(MCM)</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="504.33112" top="68" width="90" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>강우량(mm)</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="10" top="162" width="100" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>발전출력(MW)</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="118.31079" top="162" width="105" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>무효전력(MVar)</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="221.58353" top="162" width="100" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>발전전압(kV)</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="323.12897" top="162" width="100" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>사용수량(cms)</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="448.647" top="162" width="80" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>일사용수량</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="536.27502" top="162.63809" width="80" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>일발전량</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="22" top="115" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHCD1AIRESLEVE01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="128" top="115" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1AITAILEVE01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="239" top="115" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAWMS1MIN07</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="282" top="115" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAWMS1MIN40</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="364" top="115" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAWMS1MIN05</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="406" top="115" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAWMS1MIN06</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="483" top="115" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAWMS1MIN06</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="531" top="115" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAWMS1MIN47</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="571.27502" top="115" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAWMS1MIN38</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="5" top="209" width="25" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>8</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>1</text>
+            <image>DESK.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>vHC1_G01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="=">OFF.png</image>
+            <image operValue="1" operSymbol="=">ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="5" top="247" width="25" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>8</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>2</text>
+            <image>DESK.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>vHC1_G02</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="=">OFF.png</image>
+            <image operValue="1" operSymbol="=">ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="38" top="207" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHCD1AIG01ACTI01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="38" top="247" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHCD1AIG02ACTI01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="130" top="207" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHCD1AIG01REAC01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="130" top="247" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHCD1AIG02REAC01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="240" top="207" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1AIG01VOLT01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="240" top="247" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1AIG02VOLT01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="340" top="207" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAG01OUTF01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="340" top="247" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAG02OUTF01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="420" top="207" width="40" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>실적</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="420" top="247" width="40" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>계획</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="511.84192" top="207.58997" width="30" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>cms</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="511" top="247" width="30" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>cms</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="590" top="207" width="40" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>MWh</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="590" top="247" width="40" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>MWh</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="458" top="207" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAG01OUTF20</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="458" top="247" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12334381</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAGC1OUTF13</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="539" top="207" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHCD1VATLCCOUN03</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="539" top="247" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12334381</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAGC1COUN13</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="5" top="297.13809" width="154" height="40" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0.5</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>10724259</fillColor>
+            <fillOpacity>51</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="24.585388" top="305.36194" width="109" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>소수력</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="5" top="361" width="25" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>8</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>1</text>
+            <image>DESK.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>vHC2_G01</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="=">OFF.png</image>
+            <image operValue="1" operSymbol="=">ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="5" top="425" width="25" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>8</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>255</fillOpacity>
+            <text>2</text>
+            <image>DESK.png</image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByImagelist>
+            <tagName>vHC2_G02</tagName>
+            <dataType></dataType>
+            <image operValue="0" operSymbol="=">OFF.png</image>
+            <image operValue="1" operSymbol="=">ON.png</image>
+        </effectByImagelist>
+    </rectangle>
+    <rectangle name="" left="35" top="361" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHCD2AIG01ACTI01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>3</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="35" top="425" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHCD2AIG02ACTI01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>3</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="100" top="361" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD2VAG01OUTF01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="100" top="425" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD2VAG02OUTF01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="185" top="297.86194" width="178.76877" height="40" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>0</textAlignVert>
+            <textAlignHorz>0</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0.5</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>10724259</fillColor>
+            <fillOpacity>51</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="221" top="305.36194" width="109" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>1</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>여수로</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="178.21786" top="425.49539" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vOPEN</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="265.5" top="425.64594" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD1VAWMS1MIN13</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="446.14148" top="423.64594" width="40" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>cm</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="538.4165" top="423.64594" width="40" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>cms</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="398" top="445" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>저수위</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="495.84192" top="445" width="46" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>10</fontSize>
+            <textColor>0</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text>총방류량</text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+    </rectangle>
+    <rectangle name="" left="393.647" top="423.49539" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD2CASP2OPEN01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>0</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="485.83112" top="423.64594" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>1</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD2VAWMS1MIN13</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>1</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="437" top="444" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>vHCD2AIRESLEVE01</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <rectangle name="" left="529" top="444" width="55" height="25" rotateAngle="0" flipVert="0" flipHorz="0">
+        <font>
+            <fontFamily>맑은 고딕</fontFamily>
+            <fontSize>11</fontSize>
+            <textColor>12414720</textColor>
+            <fontStyle>0</fontStyle>
+            <textAlignVert>1</textAlignVert>
+            <textAlignHorz>2</textAlignHorz>
+            <textDirection>0</textDirection>
+        </font>
+        <line>
+            <lineColor>0</lineColor>
+            <lineOpacity>255</lineOpacity>
+            <lineWidth>0</lineWidth>
+            <lineRadius>0</lineRadius>
+            <lineStyle>0</lineStyle>
+            <lineStartCap>0</lineStartCap>
+            <lineEndCap>0</lineEndCap>
+        </line>
+        <fill>
+            <fillColor>16777215</fillColor>
+            <fillOpacity>0</fillOpacity>
+            <text></text>
+            <image></image>
+        </fill>
+        <shadow>
+            <shadowDirection>1</shadowDirection>
+            <shadowColor>13882323</shadowColor>
+            <shadowOffset>0</shadowOffset>
+        </shadow>
+        <effectByValue>
+            <tagName>HCD2VAWMS1MIN50</tagName>
+            <prefix></prefix>
+            <unit></unit>
+            <decPos>2</decPos>
+            <commaDelimited>1</commaDelimited>
+            <length>0</length>
+        </effectByValue>
+    </rectangle>
+    <jsScript><![CDATA[
+var A = getVal("HCD2AIRESLEVE01");
+
+if ( Number(A) < 53.00 || Number(A) > 57.45 ) {
+	setVal("vHC2_SILJEOK_BLINK",1);
+}
+else {
+	setVal("vHC2_SILJEOK_BLINK",0);
+}
+
+var A = getVal("HCD1AIRESLEVE01");
+
+if ( Number(A) < 100 ) {
+	setVal("vHCD1AIRESLEVE01",0);
+}
+else {
+	setVal("vHCD1AIRESLEVE01",Number(A) );
+}
+
+var A = getVal("HCD1AIG01ACTI01");
+
+if ( Number(A) < 0.3 ) {
+	setVal("vHCD1AIG01ACTI01",0);
+}
+else {
+	setVal("vHCD1AIG01ACTI01",Number(A) );
+}
+
+var A = getVal("HCD1AIG02ACTI01");
+
+if ( Number(A) < 0.3 ) {
+	setVal("vHCD1AIG02ACTI01",0);
+}
+else {
+	setVal("vHCD1AIG02ACTI01",Number(A) );
+}
+
+var A = getVal("HCD1AIG01REAC01");
+
+if ( Number(A) < -72 ) {
+	setVal("vHCD1AIG01REAC01",0);
+}
+else {
+	setVal("vHCD1AIG01REAC01",Number(A) );
+}
+
+var A = getVal("HCD1AIG02REAC01");
+
+if ( Number(A) < -72 ) {
+	setVal("vHCD1AIG02REAC01",0);
+}
+else {
+	setVal("vHCD1AIG02REAC01",Number(A) );
+}
+
+var A = getVal("HCD1VATLCCOUN03");
+
+vHCD1VATLCCOUN03 = Number(A) / 1000;
+
+setVal("vHCD1VATLCCOUN03",vHCD1VATLCCOUN03);
+
+var A = getVal("HCD1DIG01MAST01");
+var B = getVal("HCD1DIG01CIRC01");
+
+if ( Number(A) == 0 ) {
+	setVal("vHC1_G01",2);
+}
+else if ( Number(B) == 1) {
+	setVal("vHC1_G01",1);
+}
+else {
+	setVal("vHC1_G01",0);
+}
+
+var A = getVal("HCD1DIG02MAST01");
+var B = getVal("HCD1DIG02CIRC01");
+
+if ( Number(A) == 0 ) {
+	setVal("vHC1_G02",2);
+}
+else if ( Number(B) == 1) {
+	setVal("vHC1_G02",1);
+}
+else {
+	setVal("vHC1_G02",0);
+}
+
+var A = getVal("HCD1DISSCCIRC01");
+var B = getVal("HCD1DISSCCIRC02");
+var C = getVal("HCD1DITL1CIRC01");
+var D = getVal("HCD1DITL2CIRC01");
+var E = getVal("HCD1DITL1CIRC02");
+var F = getVal("HCD1DITL2CIRC02");
+
+var G = getVal("HCD1DISSCCIRC15");
+var H = getVal("HCD1DISSCCIRC04");
+var I = getVal("HCD1DISSCCIRC03");
+
+if ( ( ( Number(A) == 1 && Number(B) == 1 ) || ( Number(C) == 1 || Number(D) == 1 ) ) && ( Number(E) == 1 || Number(F) == 1 ) ) {
+	setVal("vHC_TL_LINE",0);			// 154kV //
+}
+else if ( Number(G) == 1 && Number(H) == 1 && Number(I) == 1 ) {
+	setVal("vHC_TL_LINE",1);			// 22.9kV //
+}
+else {
+	setVal("vHC_TL_LINE",2);			// NONE //
+}
+
+var A = getVal("HCD1DIEMS1COMM01");
+var B = getVal("HCD1DIEMS2COMM01");
+
+if ( Number(A) == 1 || Number(B) == 1 ) {
+	setVal("vHC_EMS1",1);
+}
+else {
+	setVal("vHC_EMS1",0);
+}
+
+var A = getVal("HCD1DIEMS1COMM02");
+var B = getVal("HCD1DIEMS2COMM02");
+
+if ( Number(A) == 1 || Number(B) == 1 ) {
+	setVal("vHC_EMS2",1);
+}
+else {
+	setVal("vHC_EMS2",0);
+}
+
+var A1 = getVal("HCD1AIG01ACTI01");
+var A2 = getVal("HCD1AIG02ACTI01");
+
+var A = getVal("HCD1VAGC1COUN13");
+var B = getVal("HCD1VATLCCOUN03");
+
+var C = getVal("HCD1VAGC1OUTF13");
+var D = getVal("HCD1VAG01OUTF03");
+var E = getVal("HCD1VAG02OUTF03");
+var F = getVal("HCD1VAG01OUTF01");
+var G = getVal("HCD1VAG02OUTF01");
+
+var SIK1 = ( Number(A) - (Number(B) / 1000) ) / 90;
+var SIK2 = ( Number(C) - ( Number(D) + Number(E) ) ) / ( ( Number(F) + Number(G) ) / 24 );
+
+if ( Number(A1) + Number(A2) < 3) {
+var vHC_HOUR = parseInt( SIK1 );
+}
+else { 
+var vHC_HOUR = parseInt( SIK2 );
+}
+
+setVal("vHC_HOUR",vHC_HOUR);
+
+var A1 = getVal("HCD1AIG01ACTI01");
+var A2 = getVal("HCD1AIG02ACTI01");
+
+var A = getVal("HCD1VAGC1COUN13");
+var B = getVal("HCD1VATLCCOUN03");
+
+var C = getVal("HCD1VAGC1OUTF13");
+var D = getVal("HCD1VAG01OUTF03");
+var E = getVal("HCD1VAG02OUTF03");
+var F = getVal("HCD1VAG01OUTF01");
+var G = getVal("HCD1VAG02OUTF01");
+
+var SIK1 = ( Number(A) - (Number(B) / 1000) ) / 90;
+var SIK2 = ( Number(C) - ( Number(D) + Number(E) ) ) / ( ( Number(F) + Number(G) ) / 24 );
+
+if ( Number(A1) + Number(A2) < 3) {
+var vHC_MIN = parseInt( ( SIK1 - parseInt(SIK1) ) * 60 );
+}
+else { 
+var vHC_MIN = parseInt( ( SIK2 - parseInt(SIK2) ) * 60 );
+}
+
+setVal("vHC_MIN",vHC_MIN);
+
+var A = getVal("HCD2DIG01MAST01");
+var B = getVal("HCD2DIG01CIRC01");
+
+if ( Number(A) == 0  ) {
+	setVal("vHC2_G01",2);
+}
+else if ( Number(B) == 1) {
+	setVal("vHC2_G01",1);
+}
+else {
+	setVal("vHC2_G01",0);
+}
+
+var A = getVal("HCD2AIG01ACTI01");
+
+vHCD2AIG01ACTI01 = Number(A) / 10000;
+
+if ( vHCD2AIG01ACTI01 < 0.01 ) {
+	setVal("vHCD2AIG01ACTI01",0);
+}
+else {
+	setVal("vHCD2AIG01ACTI01",vHCD2AIG01ACTI01);
+}
+
+var A = getVal("HCD2DIG02MAST01");
+var B = getVal("HCD2DIG02CIRC01");
+
+if ( Number(A) == 0  ) {
+	setVal("vHC2_G02",2);
+}
+else if ( Number(B) == 1) {
+	setVal("vHC2_G02",1);
+}
+else {
+	setVal("vHC2_G02",0);
+}
+
+var A = getVal("HCD2AIG02ACTI01");
+
+vHCD2AIG02ACTI01 = Number(A) / 10000;
+
+if ( vHCD2AIG02ACTI01 < 0.01 ) {
+	setVal("vHCD2AIG02ACTI01",0);
+}
+else {
+	setVal("vHCD2AIG02ACTI01",vHCD2AIG02ACTI01);
+}
+
+var A1 = getVal("HCD1AISP1OPEN01");
+var A2 = getVal("HCD1AISP2OPEN01");
+var A3 = getVal("HCD1AISP3OPEN01");
+var A4 = getVal("HCD1AISP4OPEN01");
+var A5 = getVal("HCD1AISP5OPEN01");
+
+vOPEN = ( Number(A1) + Number(A2) + Number(A3) + Number(A4) + Number(A5)  );
+
+setVal("vOPEN",vOPEN);
+
+var A = getVal("HCD2AIRESLEVE01");
+
+vHCD2AIRESLEVE01 = Number(A) / 100;
+
+setVal("vHCD2AIRESLEVE01",vHCD2AIRESLEVE01);
+
+var A = getVal("HCD1AIRESLEVE01");
+
+if ( Number(A) < 100 ) {
+	setVal("vHCD1AIRESLEVE01",0);
+}
+else {
+	setVal("vHCD1AIRESLEVE01",Number(A) );
+}
+]]></jsScript>
+</BizNexus>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.web.utils.mapper.EmailMapper">
+
+<!-- #{receiver} 중 Y인 사람에게만 -->
+<!-- SELECT EMP_NO FROM RGIOS.T_GIOS_USER WHERE EMP_NO IN (
+	SELECT
+		REGEXP_SUBSTR(a.rcv, '[^,]+', 1, LEVEL) AS rcv
+	FROM (
+		SELECT
+			'20172350,19950429,20161557' AS rcv
+		FROM
+			DUAL
+		) A
+	CONNECT BY
+		LEVEL <= LENGTH(REGEXP_REPLACE(a.rcv, '[^,]+', '')) + 1
+)
+AND FAQ_ALARM_YN = 'Y' -->
+
+	<insert id="insertEmail" parameterType="EmailDTO">
+		MERGE INTO
+			RGIOS.t_gios_mail_hist t
+		USING
+		(
+			SELECT 
+				SYSDATE AS REGIST_DT, #{menu_id} AS DIV_VU,
+				#{sender} AS SND_USER,
+			<choose>
+				<when test="receiver != null and '' neq receiver">
+					#{receiver} AS RCV_USERS,
+				</when>
+				<when test="menu_id.substring(0,4) == 'SU03'">
+					(SELECT
+						WM_CONCAT(emp_no) AS EMP_NO
+					FROM
+						RGIOS.t_gios_user
+					WHERE
+						faq_alarm_yn = 'Y'
+						AND emp_no IS NOT NULL
+						AND emp_no != #{sender}
+					) AS RCV_USERS,
+				</when>
+				<when test="menu_id.substring(0,4) == 'SU04'">
+					(SELECT
+						WM_CONCAT(emp_no) AS EMP_NO
+					FROM
+						RGIOS.t_gios_user
+					WHERE
+						notice_alarm_yn = 'Y'
+						AND emp_no IS NOT NULL
+					) AS RCV_USERS,
+				</when>
+				<when test="menu_id.substring(0,4) == 'SU06'">
+					(SELECT
+						WM_CONCAT(emp_no) AS EMP_NO
+					FROM
+						RGIOS.t_gios_user
+					WHERE
+						commute_alarm_yn = 'Y'
+						AND emp_no IS NOT NULL
+					) AS RCV_USERS,
+				</when>
+				<when test="menu_id.substring(0,4) == 'GR03'">
+					(SELECT
+						WM_CONCAT(emp_no) AS EMP_NO
+					FROM
+						RGIOS.t_gios_user
+					WHERE
+						ilbo_alarm_yn = 'Y'
+						AND emp_no IS NOT NULL
+					) AS RCV_USERS,
+				</when>
+				<otherwise>
+					#{receiver} AS RCV_USERS,
+				</otherwise>
+			</choose>
+			#{title} AS MAIL_TITLE, #{contents} AS MAIL_CONTENTS
+			FROM DUAL
+		) S
+		ON (
+			T.REGIST_DT = S.REGIST_DT
+			AND T.DIV_VU = S.DIV_VU
+			AND T.SND_USER = S.SND_USER
+		)
+		WHEN MATCHED THEN
+			UPDATE SET
+				T.RCV_USERS = S.RCV_USERS,
+				T.MAIL_TITLE = S.MAIL_TITLE,
+				T.MAIL_CONTENTS = S.MAIL_CONTENTS,
+				T.SND_DT = NULL,
+				T.SND_FLAG = NULL,
+				T.RESND_DT = NULL,
+				T.RESND_FLAG = NULL
+		WHEN NOT MATCHED THEN
+			INSERT
+				(T.REGIST_DT, T.DIV_VU, T.SND_USER, T.RCV_USERS, T.MAIL_TITLE, T.MAIL_CONTENTS)
+			VALUES
+				(S.REGIST_DT, S.DIV_VU, S.SND_USER, S.RCV_USERS, S.MAIL_TITLE, S.MAIL_CONTENTS)
+	</insert>
+
+	<insert id="insertCompleteEmail" parameterType="EmailDTO">
+		MERGE INTO RGIOS.t_gios_mail_hist t
+		USING
+		(
+			WITH USERLIST AS (
+				SELECT
+					USR_ID,
+					EMP_NO
+				FROM
+					RGIOS.T_GIOS_USER
+				WHERE
+					EMP_NO is not null
+			), DATA AS (
+				SELECT
+					SYSDATE AS REGIST_DT,
+					#{menu_id} AS DIV_VU,
+					#{sender} AS SND_USER,
+					#{receiver} AS RCV_USERS,
+					#{title} AS MAIL_TITLE,
+					#{contents} AS MAIL_CONTENTS
+				FROM DUAL
+			)
+			SELECT
+				B.EMP_NO AS RCV_USERS,
+				#{sender} AS SND_USER,
+				<!-- (SELECT EMP_NO FROM RGIOS.T_GIOS_USER WHERE USR_ID = (SELECT SND_USER FROM DATA)) AS SND_USER, -->
+				A.REGIST_DT,
+				A.DIV_VU,
+				A.MAIL_TITLE, 
+				A.MAIL_CONTENTS
+			FROM DATA A
+				LEFT JOIN USERlIST B
+			ON A.RCV_USERS = B.USR_ID
+			OR A.RCV_USERS = B.EMP_NO
+		) S
+		ON (
+			T.REGIST_DT = S.REGIST_DT
+			AND T.DIV_VU = S.DIV_VU
+			AND T.SND_USER = S.SND_USER
+		)
+		WHEN MATCHED THEN
+		UPDATE SET
+			T.RCV_USERS = S.RCV_USERS,
+			T.MAIL_TITLE = S.MAIL_TITLE,
+			T.MAIL_CONTENTS = S.MAIL_CONTENTS,
+			T.SND_DT = NULL,
+			T.SND_FLAG = NULL,
+			T.RESND_DT = NULL,
+			T.RESND_FLAG = NULL
+		WHEN NOT MATCHED THEN
+		INSERT
+			(T.REGIST_DT, T.DIV_VU, T.SND_USER, T.RCV_USERS, T.MAIL_TITLE, T.MAIL_CONTENTS)
+		VALUES
+			(S.REGIST_DT, S.DIV_VU, S.SND_USER, S.RCV_USERS, S.MAIL_TITLE, S.MAIL_CONTENTS)
+	</insert>
+</mapper>

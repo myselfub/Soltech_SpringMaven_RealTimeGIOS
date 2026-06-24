@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.tm.tm01to04.mapper.Tm01To04Mapper">
+
+	<select id="selectTm01To04TagList" parameterType="tmTagListDTO" resultType="tmTagListDTO">
+		SELECT
+			tagname, description
+		FROM (
+			SELECT
+				a_tag AS tagname, a_desc AS description
+			FROM
+				RGIOS.t_tag_ai
+			UNION ALL
+			SELECT
+				a_tag AS tagname, a_desc AS description
+			FROM
+				RGIOS.t_tag_ao
+			UNION ALL
+			SELECT
+				a_tag AS tagname, a_desc AS description
+			FROM
+				RGIOS.t_tag_ca
+			UNION ALL
+			SELECT
+				a_tag AS tagname, a_desc AS description
+			FROM
+				RGIOS.t_tag_di
+			UNION ALL
+			SELECT
+				a_tag AS tagname, a_desc AS description
+			FROM
+				RGIOS.t_tag_do
+			
+			UNION ALL
+			SELECT
+				a_tag AS tagname, a_desc AS description
+			FROM
+				RGIOS_F.t_tag_ai
+			UNION ALL
+			SELECT
+				a_tag AS tagname, a_desc AS description
+			FROM
+				RGIOS_F.t_tag_ao
+			UNION ALL
+			SELECT
+				a_tag AS tagname, a_desc AS description
+			FROM
+				RGIOS_F.t_tag_ca
+			UNION ALL
+			SELECT
+				a_tag AS tagname, a_desc AS description
+			FROM
+				RGIOS_F.t_tag_di
+			UNION ALL
+			SELECT
+				a_tag AS tagname, a_desc AS description
+			FROM
+				RGIOS_F.t_tag_do
+		)
+		ORDER BY
+			tagname
+	</select>
+
+	<select id="selectTm01To04TagGroup" parameterType="tmTagListDTO" resultType="tmTagListDTO">
+		SELECT
+			root, group_name, tagname, description, range_high, range_low, pen_color, TRIM(nodename) AS nodename
+		FROM
+			RGIOS.t_trend_group
+		UNION ALL
+		SELECT
+			root, group_name, tagname, description, range_high, range_low, pen_color, TRIM(nodename)
+		FROM
+			RGIOS_F.t_trend_group
+		ORDER BY
+			root, group_name, tagname
+	</select>
+
+	<!-- @Deprecated -->
+	<select id="selectTm01To04GroupList" parameterType="tmTagListDTO" resultType="tmTagListDTO">
+		<choose>
+			<when test='root eq null or root eq ""'>
+				SELECT
+					DISTINCT root
+				FROM
+					RGIOS.t_trend_group
+				UNION ALL
+				SELECT
+					DISTINCT root
+				FROM
+					RGIOS_F.t_trend_group
+				ORDER BY
+					root
+			</when>
+			<otherwise>
+				SELECT
+					DISTINCT group_name
+				FROM
+					RGIOS.t_trend_group
+				UNION ALL
+				SELECT
+					DISTINCT group_name
+				FROM
+					RGIOS_F.t_trend_group
+				WHERE
+					root = #{root}
+				ORDER BY
+					group_name
+			</otherwise>
+		</choose>
+	</select>
+
+	<!-- @Deprecated -->
+	<select id="selectTm01To04GroupTag" parameterType="tmTagListDTO" resultType="tmTagListDTO">
+		SELECT
+			tagname, description, TRIM(nodename) AS nodename
+		FROM
+			RGIOS.t_trend_group
+		WHERE
+			root = #{root}
+			AND group_name = #{group_name}
+		UNION ALL
+		SELECT
+			tagname, description, TRIM(nodename)
+		FROM
+			RGIOS_F.t_trend_group
+		WHERE
+			root = #{root}
+			AND group_name = #{group_name}
+		ORDER BY
+			tagname
+	</select>
+
+	<select id="selectTmGrpRoot" resultType="tmTagListDTO">
+		SELECT
+			DISTINCT root, '09' AS schemaName
+		FROM
+			RGIOS.t_trend_group
+		UNION ALL
+		SELECT
+			DISTINCT root, '04' AS schemaName
+		FROM
+			RGIOS_F.t_trend_group
+		ORDER BY
+			root
+	</select>
+
+	<select id="selectTmGrpGroupTag" parameterType="tmTagListDTO" resultType="tmTagListDTO">
+		SELECT
+			root, group_name, pen_index, tagname, description,
+			range_high, range_low, unit, pen_color, pen_width,
+			cal_type, cal_value, TRIM(nodename) AS nodename
+		FROM
+			RGIOS.t_trend_group
+		WHERE
+			root = #{root}
+			AND group_name = #{group_name}
+		UNION ALL
+		SELECT
+			root, group_name, pen_index, tagname, description,
+			range_high, range_low, unit, pen_color, pen_width,
+			cal_type, cal_value, TRIM(nodename) AS nodename
+		FROM
+			RGIOS_F.t_trend_group
+		WHERE
+			root = #{root}
+			AND group_name = #{group_name}
+		ORDER BY
+			pen_index
+	</select>
+
+	<select id="selectTmGrpTag" parameterType="tmTagListDTO" resultType="tmTagListDTO">
+		SELECT
+			TRIM(tagname) AS tagname, description, range_high, range_low,
+			TRIM(eng_unit) AS unit, TRIM(nodename) AS nodename
+		FROM
+			RGIOS.t_mmi_tag_list
+		WHERE type = #{condition}
+		<if test="tagname neq null and tagname neq ''">
+			AND tagname like replace(replace(#{tagname}, '*', '%'), '?', '_')
+		</if>
+		<if test="description neq null and description neq ''">
+			AND description like replace(replace(#{description}, '*', '%'), '?', '_')
+		</if>
+		UNION ALL
+		SELECT
+			TRIM(tagname) AS tagname, description, range_high, range_low,
+			TRIM(eng_unit) AS unit, TRIM(nodename) AS nodename
+		FROM
+			RGIOS_F.t_mmi_tag_list
+		WHERE type = #{condition}
+		<if test="tagname neq null and tagname neq ''">
+			AND tagname like replace(replace(#{tagname}, '*', '%'), '?', '_')
+		</if>
+		<if test="description neq null and description neq ''">
+			AND description like replace(replace(#{description}, '*', '%'), '?', '_')
+		</if>
+		ORDER BY
+			tagname
+	</select>
+
+	<insert id="insertTmGrp" parameterType="List">
+		<bind name="schemaName" value="list.get(0).schemaName"/>
+		INSERT INTO
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_trend_group(root, group_name, pen_index, tagname,
+			description, range_high, range_low, unit, pen_color, pen_width,
+			cal_type, cal_value, nodename)
+		<foreach collection="list" item="dto" separator="UNION ALL ">
+			SELECT
+				#{dto.root} AS root, #{dto.group_name} AS group_name,
+				#{dto.pen_index} AS pen_index, #{dto.tagname} AS tagname,
+				#{dto.description} AS description, #{dto.range_high} AS range_high,
+				#{dto.range_low} AS range_low, #{dto.unit} AS unit,
+				#{dto.pen_color} AS pen_color, #{dto.pen_width} AS pen_width,
+				#{dto.cal_type} AS cal_type, #{dto.cal_value} AS cal_value,
+				#{dto.nodename} AS nodename
+			FROM dual
+		</foreach>
+	</insert>
+
+	<delete id="deleteTmGrp" parameterType="tmTagListDTO">
+		DELETE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_trend_group
+		WHERE
+			root = #{root}
+			AND group_name = #{group_name}
+	</delete>
+
+</mapper>

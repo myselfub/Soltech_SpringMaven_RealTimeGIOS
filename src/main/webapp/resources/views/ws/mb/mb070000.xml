@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/mb/mb.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" id="faqList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="faq_num" name="게시글 idx"></w2:column>
+						<w2:column dataType="text" id="faq_id" name="게시글 번호"></w2:column>
+						<w2:column dataType="text" id="faq_nm" name="게시글 제목"></w2:column>
+						<w2:column dataType="text" id="req_nm" name="요청 이름"></w2:column>
+						<w2:column dataType="text" id="dday_gbn_cd" name="작업기한구분코드"></w2:column>
+						<w2:column dataType="text" id="dday_gbn_nm" name="작업기한구분명"></w2:column>
+						<w2:column dataType="text" id="faq_usr_id" name="게시글 요청자"></w2:column>
+						<w2:column dataType="text" id="faq_dt" name="게시글 요청일시"></w2:column>
+						<w2:column dataType="text" id="wrk_nm" name="작업자 명"></w2:column>
+						<w2:column dataType="text" id="wrk_start_date" name="작업 시작일"></w2:column>
+						<w2:column dataType="text" id="wrk_end_date" name="작업 종료일"></w2:column>
+						<w2:column dataType="text" id="attch_yn" name="첨부파일 여부"></w2:column>
+						<w2:column dataType="text" id="wrk_fnl_gbn_cd" name="최종상태구분코드"></w2:column>
+						<w2:column dataType="text" id="wrk_fnl_gbn_nm" name="최종상태구분명"></w2:column>
+						<w2:column dataType="text" id="rst_attch_pth_nm" name="결과 첨부파일 경로"></w2:column>
+						<w2:column dataType="text" id="rst_attch_nm" name="결과 첨부파일 물리명"></w2:column>
+						<w2:column dataType="text" id="req_attch_pth_nm" name="요청 첨부파일 경로"></w2:column>
+						<w2:column dataType="text" id="req_attch_nm" name="요청 첨부파일 물리명"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="list" id="faqListCnt" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="request_cnt" name="요청건수"></w2:column>
+						<w2:column dataType="text" id="complete_cnt" name="완료건수"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var initCd = true;
+
+	scwin.onpageload = function() {
+		scwin.initSuCd("K10000", "sbxMjrReqClCode");
+		initCd = false;
+		scwin.initSuCd("M10000", "sbxMjrEqpClCode");
+		radWrkFnlGbnCd.click(0);
+		radWrkFnlGbnCdDetail.click(0);
+		scwin.setFromDate();
+		scwin.setChooseOption(0);
+
+		radWrkFnlGbnCdDetail.addItem("06", "완료 요청", 1);
+		radWrkFnlGbnCdDetail.addItem("04", "보류 처리", 1);
+		radWrkFnlGbnCdDetail.addItem("02", "작업 중", 1);
+		radWrkFnlGbnCdDetail.addItem("01", "접수 대기", 1);
+
+		grdFaqList.setStyle("height", "1000px");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	/*
+	 ** selectbox 선택 label 변경
+	 * 
+	 * @function scwin.setChooseOption
+	 * @param {string} gbnType
+	 * @returns {}
+	 */
+	scwin.setChooseOption = function(gbnType) {
+		if (gbnType < 1) {
+			scwin.$w.getComponentById("sbxMjrReqClCode").changeChooseOption("", "댐/보 선택");
+		}
+		if (gbnType < 2) {
+			scwin.$w.getComponentById("sbxMdlReqClCode").changeChooseOption("", "본사/권역 선택");
+		}
+		if (gbnType < 3) {
+			scwin.$w.getComponentById("sbxMmrReqClCode").changeChooseOption("", "발전소 선택");
+		}
+		if (gbnType < 4) {
+			scwin.$w.getComponentById("sbxMjrEqpClCode").changeChooseOption("", "대분류");
+		}
+		if (gbnType < 5) {
+			scwin.$w.getComponentById("sbxMdlEqpClCode").changeChooseOption("", "소분류");
+		}
+		if (gbnType < 6) {
+			scwin.$w.getComponentById("sbxMmrEqpClCode").changeChooseOption("", "설비");
+		}
+	};
+
+	/*
+	 ** 기술지원 코드 목록 조회(공통)
+	 * 
+	 * @function scwin.initSuCd
+	 * @param {string} clCode : 코드
+	 * @param {string} componentId : 아이템 설정할 콤포넌트ID
+	 * @returns {}
+	 */
+	scwin.initSuCd = function(clCode, componentId) {
+		$.ajax({
+			url : "/su/su-code-list",
+			type : "GET",
+			data : {
+				searchClCode : clCode,
+			},
+			dataType : "json",
+			async : false,
+		}).done(function(data) {
+			testCd = data.suCodeList;
+			scwin.$w.getComponentById(componentId).removeAll();
+			scwin.$w.getComponentById(componentId).changeChooseOption("", "전체");
+			for (var i in data.suCodeList) {
+				scwin.$w.getComponentById(componentId).addItem(data.suCodeList[i].code_id,
+					data.suCodeList[i].code_nm);
+			}
+			// 22.11.23 모바일에서 하위 onChanged가 정상 작동하지 않아서 적용
+			if (scwin[componentId + "_onchange"]) {
+				scwin[componentId + "_onchange"]();
+			}
+		});
+	};
+
+	/*
+	 ** 데이터 검증 함수
+	 * 
+	 * @function scwin.validateRegistData
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.validateRegistData = function() {
+		if (icaReqFromDate.getValue() == "") {
+			alert("요청기간의 시작날짜를 선택해주세요.");
+			return;
+		}
+		if (icaReqToDate.getValue() == "") {
+			alert("요청기간의 종료날짜를 선택해주세요.");
+			return;
+		}
+		if (icaReqFromDate.getValue() > icaReqToDate.getValue()) {
+			alert("요청기간의 시작날짜가 더 큽니다.");
+			return;
+		}
+		if (icaCompFromDate.getValue() == "") {
+			alert("완료기간의 시작날짜를 선택해주세요.");
+			return;
+		}
+		if (icaCompToDate.getValue() == "") {
+			alert("완료기간의 종료날짜를 선택해주세요.");
+			return;
+		}
+		if (icaCompFromDate.getValue() > icaCompToDate.getValue()) {
+			alert("완료기간의 시작날짜가 더 큽니다.");
+			return;
+		}
+		return true;
+	};
+
+	/*
+	 ** 기술지원 요청 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subFaqList
+	 * @param {string} searchReqFromDate : 요청기간 시작일자
+	 * @param {string} searchReqToDate : 요청기간 종료일자
+	 * @param {string} searchRequestor : 요청자
+	 * @param {string} searchWrkFnlGbnCd : 처리 구분
+	 * @param {string} searchWrkFnlGbnCdDetail : 처리 구분 상세
+	 * @param {string} searchMjrReqClCode : 댐/보
+	 * @param {string} searchMdlReqClCode : 본사/권역
+	 * @param {string} searchMnrReqClCode : 발전소
+	 * @param {string} searchMjrEqpClCode : 대분류
+	 * @param {string} searchMdlEqpClCode : 소분류
+	 * @param {string} searchMnrEqpClCode : 설비
+	 * @param {string} searchCompDtType : 완료기간 구분
+	 * @param {string} searchCompFromDate : 완료기간 시작일자
+	 * @param {string} searchCompToDate : 완료기간 종료일자
+	 * @param {string} searchWorker : 작업자
+	 * @returns {}
+	 */
+	scwin.mk_subFaqList = function(searchReqFromDate, searchReqToDate, searchRequestor,
+			searchWrkFnlGbnCd, searchWrkFnlGbnCdDetail, searchMjrReqClCode, searchMdlReqClCode,
+			searchMnrReqClCode, searchMjrEqpClCode, searchMdlEqpClCode, searchMnrEqpClCode,
+			searchCompDtType, searchCompFromDate, searchCompToDate, searchWorker) {
+		let submissionObj = {
+			id : "subFaqList",
+			target : "data:json,faqList",
+			action : "/su/su030000?searchReqFromDate=" + searchReqFromDate
+				+ "&searchReqToDate=" + searchReqToDate
+				+ "&searchRequestor=" + searchRequestor
+				+ "&searchWrkFnlGbnCd=" + searchWrkFnlGbnCd
+				+ "&searchWrkFnlGbnCdDetail=" + searchWrkFnlGbnCdDetail
+				+ "&searchMjrReqClCode=" + searchMjrReqClCode
+				+ "&searchMdlReqClCode=" + searchMdlReqClCode
+				+ "&searchMnrReqClCode=" + searchMnrReqClCode
+				+ "&searchMjrEqpClCode=" + searchMjrEqpClCode
+				+ "&searchMdlEqpClCode=" + searchMdlEqpClCode
+				+ "&searchMnrEqpClCode=" + searchMnrEqpClCode
+				+ "&searchCompDtType=" + searchCompDtType
+				+ "&searchCompFromDate=" + searchCompFromDate
+				+ "&searchCompToDate=" + searchCompToDate
+				+ "&searchWorker=" + searchWorker,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var totalCnt = 0;
+				var completeCnt = 0;
+
+				totalCnt = grdFaqList.getDataLength();
+				for (var i = 0; i < grdFaqList.getDataLength(); i++) {
+					if (grdFaqList.getCellDisplayData(i, 3) == "1주일 이내") {
+						grdFaqList.setCellColor(i, 3, "red");
+					} else if (grdFaqList.getCellDisplayData(i, 3) == "2주일 이내") {
+						grdFaqList.setCellColor(i, 3, "blue");
+					} else {
+					}
+
+					if (grdFaqList.getCellDisplayData(i, 10) == "접수 대기") {
+						grdFaqList.setCellColor(i, 10, "red");
+					} else if (grdFaqList.getCellDisplayData(i, 10) == "보류 처리") {
+						grdFaqList.setCellColor(i, 10, "blue");
+					} else {
+					}
+
+					if (grdFaqList.getCellDisplayData(i, 9) != "") {
+						var info = {
+							inputType: "link"
+						}
+						grdFaqList.setCellInputType(i, 9, info);
+					}
+
+					if (grdFaqList.getCellDisplayData(i, 12) == "03") {
+						completeCnt += 1;
+					}
+				}
+				spnCnt.setLabel("기술 지원 목록 (전체건수 : " + totalCnt + "건 / 미완료 건수 : " + (totalCnt-completeCnt) + "건)");
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.sbxMjrReqClCode_onchange = function() {
+		scwin.initSuCd(sbxMjrReqClCode.getValue(), "sbxMdlReqClCode");
+		if (!initCd) {
+			scwin.setChooseOption(1);
+		}
+	};
+
+	scwin.sbxMdlReqClCode_onchange = function() {
+		scwin.initSuCd(sbxMdlReqClCode.getValue(), "sbxMmrReqClCode");
+		scwin.setChooseOption(2);
+	};
+
+	scwin.sbxMjrEqpClCode_onchange = function() {
+		scwin.initSuCd(sbxMjrEqpClCode.getValue(), "sbxMdlEqpClCode");
+		scwin.setChooseOption(3);
+	};
+
+	scwin.sbxMdlEqpClCode_onchange = function() {
+		scwin.initSuCd(sbxMdlEqpClCode.getValue(), "sbxMmrEqpClCode");
+		scwin.setChooseOption(4);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			var searchReqFromDate = icaReqFromDate.getValue();
+			var searchReqToDate = icaReqToDate.getValue();
+			var searchRequestor = ibxRequestor.getValue();
+			var searchWrkFnlGbnCd = radWrkFnlGbnCd.getValue();
+			var searchWrkFnlGbnCdDetail = radWrkFnlGbnCdDetail.getValue();
+			var searchMjrReqClCode = sbxMjrReqClCode.getValue();
+			var searchMdlReqClCode = sbxMdlReqClCode.getValue();
+			var searchMnrReqClCode = sbxMmrReqClCode.getValue();
+			var searchMjrEqpClCode = sbxMjrEqpClCode.getValue();
+			var searchMdlEqpClCode = sbxMdlEqpClCode.getValue();
+			var searchMnrEqpClCode = sbxMmrEqpClCode.getValue();
+			var searchCompDtType = sbxCompDtType.getValue();
+			var searchCompFromDate = icaCompFromDate.getValue();
+			var searchCompToDate = icaCompToDate.getValue();
+			var searchWorker = ibxWorker.getValue();
+
+			scwin.mk_subFaqList(searchReqFromDate, searchReqToDate, searchRequestor,
+					searchWrkFnlGbnCd, searchWrkFnlGbnCdDetail, searchMjrReqClCode, searchMdlReqClCode,
+					searchMnrReqClCode, searchMjrEqpClCode, searchMdlEqpClCode, searchMnrEqpClCode,
+					searchCompDtType, searchCompFromDate, searchCompToDate, searchWorker);
+			$p.executeSubmission("subFaqList");
+		}
+	};
+
+	scwin.radWrkFnlGbnCd_onlabelclick = function(index, value) {
+		for (var i = radWrkFnlGbnCdDetail.getItemCount() - 1; i > 0; i--) {
+			radWrkFnlGbnCdDetail.deleteItem(i);
+		}
+
+		if (value == "01") {
+			radWrkFnlGbnCdDetail.addItem("06", "완료 요청", 1);
+			radWrkFnlGbnCdDetail.addItem("04", "보류 처리", 1);
+			radWrkFnlGbnCdDetail.addItem("02", "작업 중", 1);
+			radWrkFnlGbnCdDetail.addItem("01", "접수 대기", 1);
+		} else if (value == "02") {
+			radWrkFnlGbnCdDetail.addItem("05", "처리 불가", 1);
+			radWrkFnlGbnCdDetail.addItem("03", "완료", 1);
+		} else {
+			radWrkFnlGbnCdDetail.addItem("05", "처리 불가", 1);
+			radWrkFnlGbnCdDetail.addItem("03", "완료", 1);
+			radWrkFnlGbnCdDetail.addItem("06", "완료 요청", 1);
+			radWrkFnlGbnCdDetail.addItem("04", "보류 처리", 1);
+			radWrkFnlGbnCdDetail.addItem("02", "작업 중", 1);
+			radWrkFnlGbnCdDetail.addItem("01", "접수 대기", 1);
+		}
+	};
+
+	closePopup = function(popupId) {
+		scwin.btnSearch_onclick();
+		WebSquare.util.closePopup(popupId);
+	};
+
+	// 22.09.19 등록, 수정, 삭제 기능 삭제
+	
+	scwin.grdFaqList_oncellclick = function(row, col, colId) {
+		console.log(row, col, colId);
+		if (col == 9 && grdFaqList.getCellDisplayData(row, col) == "내려받기") {
+			var link = document.createElement("a");
+			link.href="/su/su-file-down?fileName=" + grdFaqList.getCellDisplayData(row, 11);
+			link.click();
+		} else {
+			const faq_id = grdFaqList.getCellData(row, "faq_id");
+			const wrk_fnl_gbn_cd = grdFaqList.getCellData(row, "wrk_fnl_gbn_cd");
+			const faq_usr_id = grdFaqList.getCellData(row, "faq_usr_id");
+			$p.url("/m/mb070100?faq_id=" + faq_id + "&wrk_fnl_gbn_cd=" + wrk_fnl_gbn_cd
+				+ "&faq_usr_id=" + faq_usr_id);
+		}
+	};
+	
+
+	scwin.setFromDate = function() {
+		var d = new Date();
+		d.setMonth(d.getMonth() + 1 - 3);
+		var year = d.getFullYear();
+		var month = d.getMonth();
+		var yd = new Date(year, month - 1);
+		var ydYear = yd.getFullYear();
+		var ydMonth = ("0" + (1 + yd.getMonth())).slice(-2);
+		icaReqFromDate.setValue(ydYear + ydMonth);
+		icaCompFromDate.setValue(ydYear + ydMonth);
+	};
+
+	// 22.09.19 등록, 수정, 삭제 기능 삭제
+	/*
+	scwin.btnRegist_onclick = function(e) {
+		const faq_usr_id = sessionStorage.getItem("usr_id");
+		$p.url("/m/mb070100?faq_id=" + "" + "&wrk_fnl_gbn_cd=" + "" + "&faq_usr_id=" + faq_usr_id);
+	};
+	*/
+
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group class="width-15" tagname="dt">
+						<w2:span label="처리구분"></w2:span>
+					</xf:group>
+					<xf:group class="width-80" tagname="dd">
+						<xf:select1 id="radWrkFnlGbnCd" class="sbx" appearance="full" ev:onlabelclick="scwin.radWrkFnlGbnCd_onlabelclick"
+							renderType="radiogroup" rows="1" selectedIndex="-1">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[진행]]></xf:label>
+									<xf:value><![CDATA[01]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[완료]]></xf:label>
+									<xf:value><![CDATA[02]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group class="width-15" tagname="dt">
+						<w2:span label="구분상세"></w2:span>
+					</xf:group>
+					<xf:group class="width-80" tagname="dd">
+						<xf:select1 id="radWrkFnlGbnCdDetail" class="sbx" appearance="full" renderType="radiogroup" rows="1" selectedIndex="-1">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group class="width-15" tagname="dt">
+						<w2:span label="요청기간" style="width:7rem;"></w2:span>
+					</xf:group>
+					<xf:group class="width-40" tagname="dd">
+						<w2:inputCalendar id="icaReqFromDate" class="ica" calendarValueType="yearMonth" focusOnDateSelect="false" footerDiv="false"
+							placeholder="선택" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group class="width-40" tagname="dd">
+						<w2:inputCalendar id="icaReqToDate" class="ica width-86" calendarValueType="yearMonth" focusOnDateSelect="false"
+							footerDiv="false" placeholder="선택" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group class="width-15" tagname="dt">
+						<w2:span label="요청자"></w2:span>
+					</xf:group>
+					<xf:group class="width-80" tagname="dd">
+						<xf:input id="ibxRequestor" class="ibx width-47-5" adjustMaxLength="false"></xf:input>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group class="width-15" tagname="dt">
+						<w2:span label="요청분류"></w2:span>
+					</xf:group>
+					<xf:group class="width-25" tagname="dd">
+						<xf:select1 id="sbxMjrReqClCode" class="sbx" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+							ev:onchange="scwin.sbxMjrReqClCode_onchange" submenuSize="auto">
+							<xf:choices></xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group class="width-25" tagname="dd">
+						<xf:select1 id="sbxMdlReqClCode" class="sbx" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+							ev:onchange="scwin.sbxMdlReqClCode_onchange" submenuSize="auto">
+							<xf:choices></xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group class="width-25" tagname="dd">
+						<xf:select1 id="sbxMmrReqClCode" class="sbx" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+							submenuSize="auto">
+							<xf:choices></xf:choices>
+						</xf:select1>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group class="width-15" tagname="dt">
+						<w2:span label="완료기간"></w2:span>
+					</xf:group>
+					<xf:group class="width-25" tagname="dd">
+						<xf:select1 id="sbxCompDtType" class="sbx" submenuSize="auto" appearance="minimal" disabledClass="w2selectbox_disabled"
+							disabled="false" allOption="true" visibleRowNum="25" direction="auto">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[조회일]]></xf:label>
+									<xf:value><![CDATA[01]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group class="width-25" tagname="dd">
+						<w2:inputCalendar id="icaCompFromDate" class="sbx" calendarValueType="yearMonth" focusOnDateSelect="false" footerDiv="false"
+							placeholder="선택" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group class="width-25" tagname="dd">
+						<w2:inputCalendar calendarValueType="yearMonth" class="sbx" focusOnDateSelect="false" footerDiv="false" id="icaCompToDate"
+							placeholder="선택" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group class="width-15" tagname="dt">
+						<w2:span label="장비분류"></w2:span>
+					</xf:group>
+					<xf:group class="width-25" tagname="dd">
+						<xf:select1 id="sbxMjrEqpClCode" class="sbx" submenuSize="auto" appearance="minimal" ev:onchange="scwin.sbxMjrEqpClCode_onchange"
+							disabledClass="w2selectbox_disabled" chooseOption="false" disabled="false" allOption="false" direction="auto">
+						</xf:select1>
+					</xf:group>
+					<xf:group class="width-25" tagname="dd">
+						<xf:select1 id="sbxMdlEqpClCode" class="sbx" submenuSize="auto" appearance="minimal" ev:onchange="scwin.sbxMdlEqpClCode_onchange"
+							disabledClass="w2selectbox_disabled" chooseOption="false" disabled="false" allOption="false" direction="auto">
+						</xf:select1>
+					</xf:group>
+					<xf:group class="width-25" tagname="dd">
+						<xf:select1 id="sbxMmrEqpClCode" class="sbx" submenuSize="auto" appearance="minimal" disabledClass="w2selectbox_disabled"
+							chooseOption="false" disabled="false" allOption="false" direction="auto">
+						</xf:select1>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group class="width-15" tagname="dt">
+						<w2:span label="작업자"></w2:span>
+					</xf:group>
+					<xf:group class="width-80" tagname="dd">
+						<xf:input id="ibxWorker" class="ibx width-47-5" adjustMaxLength="false"></xf:input>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group tagname="i" class="icon-search-on"></xf:group>
+							<w2:span label="조회" class="btn-text"></w2:span>
+						</xf:group>
+						<!-- 22.09.19 등록, 수정, 삭제 기능 삭제 -->
+						<!--
+						<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+							<xf:group tagname="i" class="icon-regist-on"></xf:group>
+							<w2:span label="등록" class="btn-text"></w2:span>
+						</xf:group>
+						-->
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group class="contents-box" id="tempId">
+					<xf:group tagname="dl">
+						<w2:span id="spnCnt" label="기술 지원 목록 (전체건수 : 0건 / 미완료 건수 : 0건)"></w2:span>
+					</xf:group>
+					<w2:gridView id="grdFaqList" class="grd width-100" readOnly="true" autoFit="allColumn" dataList="data:faqList"
+						defaultCellHeight="20" ev:oncellclick="scwin.grdFaqList_oncellclick" scrollByColumn="false" scrollByColumnAdaptive="false"
+						setCellInputTypeCustom="true" style="height:150px;">
+						<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+						<w2:header id="header1">
+							<w2:row id="row1">
+								<w2:column blockSelect="false" displayMode="label" id="column13" inputType="text" removeBorderStyle="false" style="height:20px"
+									value="번호" width="40">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column12" inputType="text" removeBorderStyle="false" style="height:20px"
+									value="제목" width="100">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column11" inputType="text" removeBorderStyle="false" style="height:20px"
+									value="요청 분류" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column10" inputType="text" removeBorderStyle="false" style="height:20px"
+									value="처리기간" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column9" inputType="text" removeBorderStyle="false" style="height:20px"
+									value="요청자" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column8" inputType="text" removeBorderStyle="false" style="height:20px"
+									value="요청일시" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column7" inputType="text" removeBorderStyle="false" style="height:20px"
+									value="작업자" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column6" inputType="text" removeBorderStyle="false" style="height:20px"
+									value="시작[예정]일" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column5" inputType="text" removeBorderStyle="false" style="height:20px"
+									value="완료일" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column3" inputType="text" removeBorderStyle="false" style="height:20px"
+									value="처리 상태" width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" hidden="true" id="column2" inputType="text" removeBorderStyle="false"
+									style="height:20px" width="0">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" hidden="true" id="column1" inputType="text" removeBorderStyle="false"
+									style="height:20px" width="0">
+								</w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody id="gBody1">
+							<w2:row id="row2">
+								<w2:column blockSelect="false" displayMode="label" id="faq_num" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="faq_nm" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="req_nm" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="dday_gbn_nm" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="faq_usr_id" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="faq_dt" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="wrk_nm" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="wrk_start_date" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="wrk_end_date" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="wrk_fnl_gbn_nm" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="faq_id" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="wrk_fnl_gbn_cd" inputType="text" removeBorderStyle="false" style="height:20px"
+									width="70">
+								</w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

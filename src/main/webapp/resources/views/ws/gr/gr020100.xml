@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<script type="module" src="/resources/js/gr/grCommon.js"></script>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="searchFilter" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="searchGbn" name="발전구분" dataType="text"></w2:column>
+						<w2:column id="searchPlant" name="사업장" dataType="text"></w2:column>
+						<w2:column id="searchSystem" name="소프트웨어명" dataType="text"></w2:column>
+						<w2:column id="searchName" name="설치시스템" dataType="text"></w2:column>
+						<w2:column id="searchDateType" name="조회일자조건" dataType="text"></w2:column>
+						<w2:column id="searchFrom" name="조회시작일자" dataType="text"></w2:column>
+						<w2:column id="searchTo" name="조회종료일자" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data>
+						<w2:row></w2:row>
+					</w2:data>
+				</w2:dataList>
+				<w2:dataList baseNode="list" repeatNode="map" id="swList" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="sw_class" name="SW_CLASS" dataType="text"></w2:column>
+						<w2:column id="sw_name" name="SW_NAME" dataType="text"></w2:column>
+						<w2:column id="purchase_date" name="PURCHASE_DATE" dataType="text"></w2:column>
+						<w2:column id="install_date" name="INSTALL_DATE" dataType="text"></w2:column>
+						<w2:column id="plant_name" name="PLANT_NAME" dataType="text"></w2:column>
+						<w2:column id="install_system" name="INSTALL_SYSTEM" dataType="text"></w2:column>
+						<w2:column id="install_quantity" name="INSTALL_QUANTITY" dataType="text"></w2:column>
+						<w2:column id="license_type" name="LICENSE_TYPE" dataType="text"></w2:column>
+						<w2:column id="license_key" name="LICENSE_KEY" dataType="text"></w2:column>
+						<w2:column id="license_term" name="LICENSE_TERM" dataType="text"></w2:column>
+						<w2:column id="sw_id" name="SW_ID" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript"><![CDATA[
+	scwin.onpageload = function() {
+		grComm.initGbnCode("G070000", scwin.$w.getFrameId() + "_sbxGnrCd");
+		grComm.initPlantCode("G070000", scwin.$w.getFrameId() + "_sbxWpCd");
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId(), 13, 9 * 2);
+					grdSw.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	/*
+	 ** 발전구분 selectbox change 이벤트
+	 * 사업장 selectbox 아이템 변경
+	 * 
+	 * @function
+	 * @param {}
+	 * @returns {}
+	 */
+	scwin.sbxDtType_onchange = function() {
+		var gbn_code = sbxDtType.getValue();
+		var plant_code = $p.getComponentById("sbxWpCd");
+
+		sbxWpCd.removeAll(true);
+
+		if (gbn_code == "") {
+			//전체일 경우
+			grComm.initPlantCode("G070000", scwin.$w.getFrameId() + "_sbxWpCd");
+			$("#" + $p.getFrameId() + "_ica").addClass("display-none");
+		} else {
+			//선택할 경우
+			grComm.initGbnCodeDetail("G070000", gbn_code, scwin.$w.getFrameId() + "_sbxWpCd");
+			$("#" + $p.getFrameId() + "_ica").removeClass("display-none");
+		}
+	};
+
+	/*
+	 ** 소프트웨어 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subSwList
+	 * @param {string} searchGbn : 발전구분
+	 * @param {string} searchPlant : 사업장
+	 * @param {string} searchName : 소프트웨어명
+	 * @param {string} searchSystem : 설치시스템
+	 * @param {string} searchDateType : 조회일자구분
+	 * @param {string} searchFrom : 조회시작일자
+	 * @param {string} searchTo : 조회종료일자
+	 * @returns {}
+	 */
+	scwin.mk_subSwList = function(searchGbn, searchPlant, searchName,
+			searchSystem, searchDateType, searchFrom, searchTo) {
+		let submissionObj = {
+			id : "subSwList",
+			target : "data:json,swList",
+			action : "/gr/gr020100?searchGbn=" + searchGbn
+				+ "&searchPlant=" + searchPlant
+				+ "&searchSystem=" + searchSystem
+				+ "&searchName=" + searchName
+				+ "&searchDateType=" + searchDateType
+				+ "&searchFrom=" + searchFrom
+				+ "&searchTo=" + searchTo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (swList.getRowCount() > 0) {
+					btnExcel.setDisabled(false);
+				} else {
+					btnExcel.setDisabled(true);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	/*
+	 ** 조회 버튼 click 이벤트
+	 * 소프트웨어 목록 조회 submission 생성 및 submit
+	 * 
+	 * @function scwin.btnSearch_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_subSwList(sbxGnrCd.getValue(), sbxWpCd.getValue(), ibxSwNm.getValue(),
+			ibxInstSys.getValue(), sbxDtType.getValue(), icaFromDate.getValue(), icaToDate.getValue());
+		$p.executeSubmission("subSwList");
+	};
+
+	/*
+	 ** 등록 버튼 click 이벤트
+	 * 소프트웨어 등록 팝업 오픈
+	 * 
+	 * @function scwin.btnSave_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnSave_onclick = function(e) {
+		var options = {
+			id : "swRegist",
+			type : "window",
+			width : "500px",
+			height : "560px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "소프트웨어 관리",
+			modal : true,
+			useIFrame : false
+
+		}
+		WebSquare.util.openPopup("../gr/gr020101.xml", options);
+	};
+
+	/*
+	 ** 엑셀 버튼 click 이벤트
+	 * 그리드 뷰 데이터 엑셀 파일로 다운로드
+	 * 
+	 * @function scwin.btnExcel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnExcel_onclick = function(e) {
+		var excelOptions = {};
+		excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_소프트웨어관리.xls";
+		excelOptions.removeColumns = "10"; //hidden column 삭제
+
+		grdSw.advancedExcelDownload(excelOptions);
+	};
+
+	/*
+	 ** grdSw 그리드 뷰 oncellclick 이벤트
+	 * 소프트웨어 상세 조회 화면팝업 오픈 및 파라미터 전달
+	 * 
+	 * @function scwin.grdSw_oncellclick
+	 * @param {number} row : 선택한 셀의 row 인덱스
+	 * @param {number} col : 선택한 셀의 col 인덱스
+	 * @param {string} colId : 선택한 셀의 colId
+	 * @returns {}
+	 */
+	scwin.grdSw_oncellclick = function(row, col, colId) {
+		requires("uiplugin.popup");
+
+		var params = {
+			"swId" : grdSw.getCellData(row, "sw_id")
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "swModify",
+			type : "window",
+			width : "500px",
+			height : "620px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "소프트웨어 관리",
+			modal : true,
+			useIFrame : false,
+			dataObject : dataObj
+		};
+		WebSquare.util.openPopup("../gr/gr020102.xml", options);
+	};
+
+	/*
+	 ** 자식창 닫기 및 목록 조회
+	 * 
+	 * @function closePopup
+	 * @param {string} popupId : 자식창ID
+	 * @returns {}
+	 */
+	closePopup = function(popupId) {
+		scwin.btnSearch_onclick();
+		WebSquare.util.closePopup(popupId);
+	};
+
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="설치위치"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxGnrCd" class="sbx" allOption="false" appearance="minimal" chooseOption="true" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" submenuSize="auto" visibleRowNum="25" chooseOptionLabel="전체" ev:onchange="scwin.sbxGnrCd_onchange"
+							ref="">
+						</xf:select1>
+						<w2:span label="&amp;ensp;"></w2:span>
+						<xf:select1 id="sbxWpCd" class="sbx" allOption="false" appearance="minimal" chooseOption="true" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" submenuSize="auto" visibleRowNum="25" chooseOptionLabel="전체">
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="소프트웨어명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxSwNm" class="ibx" adjustMaxLength="false"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="설치시스템"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxInstSys" class="ibx" adjustMaxLength="false"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+				<!-- </xf:group>
+				<xf:group tagname="dl"> -->
+					<xf:group tagname="dt" class="">
+						<w2:span label="조회일"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxDtType" class="sbx" allOption="" appearance="minimal" chooseOption="true" chooseOptionLabel="전체"
+							direction="auto" visibleRowNum="25" disabled="false" disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxDtType_onchange"
+							submenuSize="auto">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[구입일자]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[설치일자]]></xf:label>
+									<xf:value><![CDATA[2]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+						<w2:span label="&amp;ensp;"></w2:span>
+						<xf:group id="ica" tagname="dd" class="display-none">
+							<w2:inputCalendar id="icaFromDate" class="ica" calendarValueType="yearMonthDate" displayFormat="yyyy/MM/dd"
+								focusOnDateSelect="false" footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" defaultDate=""
+								setCurrentDate="true">
+							</w2:inputCalendar>
+							<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+							<w2:inputCalendar id="icaToDate" class="ica" calendarValueType="yearMonthDate" displayFormat="yyyy/MM/dd"
+								focusOnDateSelect="false" footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnSave" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+							<xf:group class="icon-regist-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="등록"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick" disabled="true">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group>
+					<w2:gridView id="grdSw" class="width-100" readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false" dataList="data:swList"
+						autoFit="allColumn" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" ev:oncellclick="scwin.grdSw_oncellclick">
+						<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+						<w2:header>
+							<w2:row>
+								<w2:column removeBorderStyle="false" width="115" inputType="text" id="column1" blockSelect="false" displayMode="label"
+									value="소프트웨어구분">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="140" inputType="text" id="column3" value="소프트웨어명" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="column5" value="구입일자" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="column7" value="설치일자" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="65" inputType="text" id="column9" value="설치위치" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="100" inputType="text" id="column11" value="설치시스템" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="65" inputType="text" id="column13" value="설치수량" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="120" inputType="text" id="column15" value="라이센스키타입" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="200" inputType="text" id="column17" value="라이센스키" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="100" inputType="text" id="column19" value="라이센스기간" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="column21" blockSelect="false" displayMode="label"
+									hidden="true">
+								</w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody>
+							<w2:row>
+								<w2:column removeBorderStyle="false" width="115" inputType="text" id="sw_class" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="140" inputType="text" id="sw_name" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="purchase_date" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="install_date" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="65" inputType="text" id="plant_name" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="100" inputType="text" id="install_system" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="65" inputType="text" id="install_quantity" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="120" inputType="text" id="license_type" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="200" inputType="text" id="license_key" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="100" inputType="text" id="license_term" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="sw_id" blockSelect="false" displayMode="label">
+								</w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

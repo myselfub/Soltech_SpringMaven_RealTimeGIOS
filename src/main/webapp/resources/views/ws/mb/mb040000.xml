@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/gi/gi-commons.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="menuLvl3" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="MENU_ID" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="MENU_NAME" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="MENU_LVL" dataType="text"></w2:column>
+						<w2:column id="url" name="URL" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="DSP_YN" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+				<w2:dataList id="menuLvl4" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="MENU_ID" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="MENU_NAME" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="MENU_LVL" dataType="text"></w2:column>
+						<w2:column id="url" name="URL" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="DSP_YN" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+				<w2:dataMap id="dataColumnMap" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="dataColumnList01" name="테이블1" dataType="text"></w2:key>
+						<w2:key id="dataColumnList02" name="테이블2" dataType="text"></w2:key>
+						<w2:key id="dataColumnList03" name="테이블3" dataType="text"></w2:key>
+						<w2:key id="dataColumnList04" name="테이블4" dataType="text"></w2:key>
+						<w2:key id="dataColumnList05" name="테이블5" dataType="text"></w2:key>
+						<w2:key id="dataColumnList06" name="테이블6" dataType="text"></w2:key>
+						<w2:key id="dataColumnList07" name="테이블7" dataType="text"></w2:key>
+						<w2:key id="dataColumnList08" name="테이블8" dataType="text"></w2:key>
+						<w2:key id="dataColumnList09" name="테이블9" dataType="text"></w2:key>
+						<w2:key id="dataColumnList10" name="테이블10" dataType="text"></w2:key>
+						<w2:key id="dataColumnList11" name="테이블11" dataType="text"></w2:key>
+						<w2:key id="dataColumnList12" name="테이블12" dataType="text"></w2:key>
+						<w2:key id="dataColumnList13" name="테이블13" dataType="text"></w2:key>
+						<w2:key id="dataColumnList14" name="테이블14" dataType="text"></w2:key>
+						<w2:key id="dataColumnList15" name="테이블15" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap id="dataMap" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="dataList01" name="테이블1" dataType="text"></w2:key>
+						<w2:key id="dataList02" name="테이블2" dataType="text"></w2:key>
+						<w2:key id="dataList03" name="테이블3" dataType="text"></w2:key>
+						<w2:key id="dataList04" name="테이블4" dataType="text"></w2:key>
+						<w2:key id="dataList05" name="테이블5" dataType="text"></w2:key>
+						<w2:key id="dataList06" name="테이블6" dataType="text"></w2:key>
+						<w2:key id="dataList07" name="테이블7" dataType="text"></w2:key>
+						<w2:key id="dataList08" name="테이블8" dataType="text"></w2:key>
+						<w2:key id="dataList09" name="테이블9" dataType="text"></w2:key>
+						<w2:key id="dataList10" name="테이블10" dataType="text"></w2:key>
+						<w2:key id="dataList11" name="테이블11" dataType="text"></w2:key>
+						<w2:key id="dataList12" name="테이블12" dataType="text"></w2:key>
+						<w2:key id="dataList13" name="테이블13" dataType="text"></w2:key>
+						<w2:key id="dataList14" name="테이블14" dataType="text"></w2:key>
+						<w2:key id="dataList15" name="테이블15" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/dynamicGridView.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.gridViewMap = {};
+
+	scwin.onpageload = function() {
+		if (!upperMenu) {
+			var lastUri = common_js.parseLastUri();
+			upperMenu = lastUri ? lastUri.substr(0, 6) + "00" : "";
+		}
+		var paramsMap = common_js.parseQueryString(location.search);
+		var queryString = Object.keys(paramsMap).length > 0 && paramsMap["ymd"] ? paramsMap["ymd"] : "";
+		if (queryString) {
+			icaYmd.setValue(common_js.parseDateFormat(queryString, "yyyyMMdd"));
+		}
+		scwin.mk_sbmMenuLvl3(upperMenu.toLowerCase());
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_sbmMenuLvl3 = function(url) {
+		var submissionObj = {
+			id : "sbmMenuLvl3",
+			target : "data:json,menuLvl3",
+			action : "/m/" + url + "00-menu",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				sbxMenuLvl3.setNodeSet("data:menuLvl3", "menu_name", "url");
+				var itemArr = sbxMenuLvl3.getItemArray();
+				var path = location.pathname;
+				path = path.substring(0, path.length - 2);
+				var item = itemArr.find((v) => v["value"].startsWith(path));
+				var sbxIdx = itemArr.indexOf(item);
+				sbxMenuLvl3.selectedIndex = sbxIdx;
+				sbxMenuLvl3.setSelectedIndex(sbxIdx);
+				var gbnCode = upperMenu.toUpperCase();
+				gbnCode = gbnCode.substr(gbnCode.indexOf("MB04") + "MB04".length, 2);
+				if (gbnCode == "01") {
+					$(".menuLvl4").css("display", "none");
+					scwin.mk_sbmDataColumnMap(location.pathname, icaYmd.getValue());
+				} else {
+					var lastUri = common_js.parseLastUri();
+					scwin.mk_sbmMenuLvl4(lastUri.substr(0, upperMenu.length));
+					$p.executeSubmission("sbmMenuLvl4");
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmMenuLvl3");
+	};
+
+	scwin.mk_sbmMenuLvl4 = function(url) {
+		var submissionObj = {
+			id : "sbmMenuLvl4",
+			target : "data:json,menuLvl4",
+			action : "/m/" + url + "00-menu",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				sbxMenuLvl4.setNodeSet("data:menuLvl4", "menu_name", "url");
+				var itemArr = sbxMenuLvl4.getItemArray();
+				var item = itemArr.find((v) => v["value"] == location.pathname);
+				var sbxIdx = itemArr.indexOf(item);
+				sbxMenuLvl4.selectedIndex = sbxIdx;
+				sbxMenuLvl4.setSelectedIndex(sbxIdx);
+				scwin.mk_sbmDataColumnMap(sbxMenuLvl4.getValue(), icaYmd.getValue());
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_sbmDataColumnMap = function(url, ymd) {
+		var menuText = sbxMenuLvl4.getText();
+		if (menuText != null && menuText.includes("월보")) {
+			icaYmd.setCalendarValueType("yearMonth");
+			if (icaYmd.getValue().length >= "yyyyMM".length) {
+				icaYmd.setValue(common_js.parseDateFormat(icaYmd.getValue(), "yyyyMM"));
+			} else {
+				icaYmd.setValue(common_js.parseDateFormat(globalVariable["mb04SelectedYear"] + globalVariable["mb04SelectedMonth"], "yyyyMM"));
+			}
+			ymd = icaYmd.getValue();
+		} else if (menuText != null && (menuText.includes("년보") || menuText.includes("일별실적"))) {
+			icaYmd.setCalendarValueType("year");
+			icaYmd.setValue(common_js.parseDateFormat(icaYmd.getValue(), "yyyy"));
+			ymd = icaYmd.getValue();
+		} else if (menuText != null && menuText.includes("월별실적")) {
+			icaYmd.setCalendarValueType("year");
+			icaYmd.setValue(common_js.parseDateFormat(icaYmd.getValue(), "yyyy"));
+			ymd = icaYmd.getValue();
+		} else {
+			var date = globalVariable["mb04SelectedYear"] + globalVariable["mb04SelectedMonth"] + globalVariable["mb04SelectedDay"];
+			if (icaYmd.options.calendarValueType != "yearMonthDate" && date) {
+				icaYmd.setCalendarValueType("yearMonthDate");
+				icaYmd.setValue(common_js.parseDateFormat(date, "yyyyMMdd"));
+				ymd = icaYmd.getValue();
+			}
+		}
+		url = url.replace("/m/mb04", "/gi/gi");
+
+		var submissionObj = {
+			id : "sbmDataColumnMap",
+			target : "data:json,dataColumnMap",
+			action : url + "-grid-view?ymd=" + ymd,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var lastUri = common_js.parseLastUri();
+				var frameId = $p.getFrameId();
+				var colIdListMap = {};
+				var size = common_js.getContentAbleSize(frameId);
+				var columnList = $p.getComponentById("dataColumnMap");
+				for (var i = 0; i < columnList.getArray().length; i++) {
+					if (columnList.get(i).length > 0) {
+						colIdListMap["grdDynamic_" + i + "_" + lastUri] = columnList.get(i).filter(colId => colId.column_id != null && colId.column_id != " ");
+						var grdDynamic = new DynamicGridView({
+							"dataColumnList" : columnList.get(i),
+							"dataBodyList" : null,
+							"groupId" : frameId + "_grdDynamicGroup",
+							"tableWidth" : "100%",
+							"tableHeight" : size.height + "px",
+							"columnWidth" : "130px",
+							"dataListId" : "dataListId_" + i + "_" + lastUri,
+							"gridViewId" : "grdDynamic_" + i + "_" + lastUri
+						});
+						grdDynamic.createGridView();
+						var gridView = $p.getComponentById("grdDynamic_" + i + "_" + lastUri);
+						var gridViewWidth = gridView ? gridView.gridWidth : 200;
+						if (size.frameWidth > gridViewWidth) {
+							var autoFitOption = {
+								type : "allColumn",
+								minWidth : gridViewWidth
+							}
+							if (gridView) {
+								gridView.setAutoFit(autoFitOption);
+							}
+						}
+						scwin.gridViewMap["grdDynamic_" + i + "_" + lastUri] = grdDynamic;
+					}
+				}
+				scwin.mk_sbmDataMap(url, ymd, colIdListMap);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmDataColumnMap");
+	};
+
+	scwin.mk_sbmDataMap = function(url, ymd, colIdListMap) {
+		var submissionObj = {
+			id : "sbmDataMap",
+			target : "data:json,dataMap",
+			action : url + "-data?ymd=" + ymd,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var changeObj = {};
+				var colIdSetObj = {};
+				//var colIdList = [...document.querySelectorAll("#" + $p.getFrameId() + " tbody [col_id]")];
+				// colIdList.filter(colId => colIdSet.add(colId.getAttribute("col_id")));
+				for (var colIdList of Object.keys(colIdListMap)) {
+					var colIdSet = new Set();
+					colIdListMap[colIdList].filter(colId => colIdSet.add(colId["column_id"]));
+					colIdSetObj[colIdList] = colIdSet;
+				}
+				var dataMapObjs = dataMap.getJSON();
+				var dataMapObjsKeys = Object.keys(dataMapObjs);
+				for (var dataMapObjsKey of dataMapObjsKeys) {
+					var dataMapObj = dataMapObjs[dataMapObjsKey];
+					if (dataMapObj != null && dataMapObj && dataMapObj.length > 0) {
+						var mappingKeys = Object.keys(dataMapObj[0]);
+						for (var mappingKey of mappingKeys) {
+							var mappingKeySplit = mappingKey.split("_");
+							var mappingKeyLast = mappingKeySplit[mappingKeySplit.length - 1];
+							for (var colIdSet of Object.keys(colIdSetObj)) {
+								if ((Number(colIdSet.split("_")[1]) + 1) == Number(dataMapObjsKey.substring(dataMapObjsKey.length - 2))) {
+									for (var colId of colIdSetObj[colIdSet]) {
+										var colIdSplit = colId.split("_");
+										var colIdLast = colIdSplit[colIdSplit.length - 1];
+										if (mappingKeyLast == colIdLast) {
+											changeObj[mappingKey] = colId;
+											break;
+										}
+									}
+								}
+							}
+						}
+
+						for (var dataObjs of dataMapObj) {
+							var dataObjKeys = Object.keys(dataObjs);
+							for (dataObjKey of dataObjKeys) {
+								if (changeObj[dataObjKey] != null && changeObj[dataObjKey]) {
+									dataObjs[changeObj[dataObjKey]] = dataObjs[dataObjKey];
+									delete dataObjs[dataObjKey];
+								}
+							}
+						}
+					}
+				}
+
+				var i = 1;
+				for (var colIdList of Object.keys(colIdListMap)) {
+					var strNum = String(i).length < 2 ? "0" + i : i;
+					scwin.gridViewMap[colIdList].setData(dataMapObjs["dataList" + strNum] || {});
+					i++;
+				}
+				var dynamicGrid = document.querySelectorAll("#" + $p.getFrameId() + ' .contents-box .w2grid[id^="grdDynamic_"]');
+				if (dynamicGrid.length > 0) {
+					dynamicGrid.forEach(dynamicGridItem => {
+						var gridView = $p.getComponentById(dynamicGridItem.id);
+						//gridView.setGridHeight((gridView.head_table.rows.length * 30) + (gridView.getRowCount() * 53) + 18);
+						//gridView.setGridHeight(gridView.head_table.offsetHeight + (gridView.getRowCount() * 53) + 18);
+						gridView.setGridHeight(gridView.body_table.scrollHeight + 18);
+						var gridHeight = dynamicGridItem.style.height;
+						if (gridHeight.includes("vh") || gridHeight.includes("%")) {
+							var dynamicGridHeight = parseInt(document.body.scrollHeight) * parseInt(gridHeight) / 100;
+						} else {
+							var dynamicGridHeight = parseInt(gridHeight);
+						}
+						var dynamicGridTable = document.querySelector("#" + dynamicGridItem.id + ' table[id$="table"]');
+						var dynamicGridTableHeight = dynamicGridTable.scrollHeight;
+						if ((Number(dynamicGridHeight) - Number(dynamicGridTableHeight)) >= 150) {
+							var changeHeight = Number(dynamicGridTableHeight) + 15;
+							dynamicGridItem.style.height = (changeHeight > 150 ? changeHeight : 150) + "px";
+							changeHeight = parseInt(dynamicGridItem.style.height);
+							var dynamicNoResult = document.querySelector("#" + dynamicGridItem.id + ' div[id$="noresult"]');
+							var dynamicNoResultHeight = (changeHeight * 40 / 100) > (changeHeight / 2) ? (changeHeight * 40 / 100) : (changeHeight / 2);
+							dynamicNoResult.style.top = dynamicNoResultHeight + "px";
+						}
+						var dynamicGridGroup = $p.getComponentById(dynamicGridItem.id + "_group");
+						if (dynamicGridGroup) {
+							var beforeWidth = dynamicGridGroup.getStyle("width");
+							var afterWidth = "calc(" + beforeWidth + " + 1px)";
+							dynamicGridGroup.setStyle("width", afterWidth);
+							dynamicGridGroup.setStyle("width", beforeWidth);
+						}
+					});
+					var dynamicGridGroups = document.getElementById(grdDynamicGroup.id);
+					var dynamicGridGroupHeight = 0;
+					for (gridGroups of dynamicGridGroups.children) {
+						dynamicGridGroupHeight += (gridGroups.scrollHeight + 4);
+					}
+					dynamicGridGroups.style.height = (dynamicGridGroupHeight + 100) + "px";
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmDataMap");
+	};
+
+	scwin.sbxMenuLvl3_onchange = function() {
+		var queryString = "";
+		var date = globalVariable["mb04SelectedYear"] + globalVariable["mb04SelectedMonth"] + globalVariable["mb04SelectedDay"];
+		if (date.length == "yyyyMMdd".length) {
+			queryString = "?ymd=" + date;
+		} else {
+			var paramsMap = common_js.parseQueryString(location.search);
+			queryString = Object.keys(paramsMap).length > 0 && paramsMap["ymd"] ? "?ymd=" + paramsMap["ymd"] : "";
+		}
+		location.href = sbxMenuLvl3.getValue() + queryString;
+	};
+
+	scwin.sbxMenuLvl4_onchange = function() {
+		var queryString = "";
+		var date = globalVariable["mb04SelectedYear"] + globalVariable["mb04SelectedMonth"] + globalVariable["mb04SelectedDay"];
+		if (date.length == "yyyyMMdd".length) {
+			queryString = "?ymd=" + date;
+		} else {
+			var paramsMap = common_js.parseQueryString(location.search);
+			queryString = Object.keys(paramsMap).length > 0 && paramsMap["ymd"] ? "?ymd=" + paramsMap["ymd"] : "";
+		}
+		location.href = sbxMenuLvl4.getValue() + queryString;
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		$p.getComponentById("dataColumnMap").setEmptyValue();
+		$p.getComponentById("dataMap").setEmptyValue();
+		while (document.querySelector('[id^="grdDynamic"') != null) {
+			document.querySelector('[id^="grdDynamic"').remove();
+		}
+		if (!upperMenu) {
+			var lastUri = common_js.parseLastUri();
+			upperMenu = lastUri ? lastUri.substr(0, 6) + "00" : "";
+		}
+		var gbnCode = upperMenu.toUpperCase();
+		gbnCode = gbnCode.substr(gbnCode.indexOf("MB04") + "MB04".length, 2);
+		if (gbnCode == "01") {
+			scwin.mk_sbmDataColumnMap(location.pathname, icaYmd.getValue());
+		} else {
+			scwin.mk_sbmDataColumnMap(sbxMenuLvl4.getValue(), icaYmd.getValue());
+		}
+	};
+
+	scwin.icaYmd_onchange = function() {
+		if (!icaYmd.getValue()) {
+			icaYmd.setValue(common_js.parseDateFormat("", "yyyyMMdd"));
+		}
+		var date = icaYmd.getValue();
+		var year = date.substr(0, 4);
+		var month = date.substr(4, 2);
+		var day = date.substr(6, 2);
+		if (year) {
+			globalVariable["mb04SelectedYear"] = year;
+		}
+		if (month) {
+			globalVariable["mb04SelectedMonth"] = month;
+		}
+		if (day) {
+			var checkLastDay = new Date(year, month - 1, 0);
+			if (Number(day) > checkLastDay.getDate()) {
+				day = checkLastDay.getDate();
+			}
+			globalVariable["mb04SelectedDay"] = day;
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group class="title-menu width-45" tagname="dd">
+						<xf:select1 id="sbxMenuLvl3" class="sbx" chooseOption="false" submenuSize="auto" visibleRowNum="25" allOption="false"
+							disabled="false" direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxMenuLvl3_onchange">
+						</xf:select1>
+					</xf:group>
+					<xf:group class="title-menu menuLvl4 width-45" tagname="dd">
+						<xf:select1 id="sbxMenuLvl4" class="sbx" chooseOption="false" submenuSize="auto" visibleRowNum="25" allOption="false"
+							disabled="false" direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxMenuLvl4_onchange">
+						</xf:select1>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group class="width-30" tagname="dd">
+						<w2:inputCalendar id="icaYmd" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+							renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" ev:onchange="scwin.icaYmd_onchange">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group class="width-30" tagname="dd">
+					</xf:group>
+					<xf:group class="btn-wrap width-30 float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on float-r" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group id="grdDynamicGroup"></xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

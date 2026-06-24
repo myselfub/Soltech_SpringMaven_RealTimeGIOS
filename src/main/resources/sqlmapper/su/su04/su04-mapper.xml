@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.su.su04.mapper.Su04Mapper">
+	
+ 	<select id="selectSu04List" parameterType="su04DTO" resultType="su04DTO">
+		SELECT
+			notice_no AS no, notice, usr_name, title, content, ins_date, notice_date, file_yn, views
+		FROM (
+			SELECT
+				notice_no,
+				DECODE(notice, 'Y', '공지', null) AS notice,
+				usr_name,
+				title,
+				content,
+				TO_CHAR(ins_date,'YYYY-MM-DD') AS ins_date,
+				TO_CHAR(notice_date,'YYYY-MM-DD') AS notice_date,
+				DECODE(NVL(add_file1, 'x') || NVL(add_file2, 'x') || NVL(add_file3, 'x'), 'xxx', '', '@') AS file_yn,
+				views
+			FROM  
+				RGIOS.t_gios_notice
+			WHERE 
+				notice = 'Y'
+				AND TO_CHAR(notice_date, 'YYYY-MM-DD') >= TO_CHAR(sysdate, 'YYYY-MM-DD')
+				ORDER BY notice_no DESC
+			)
+		UNION ALL
+		SELECT
+			notice_no AS no, notice, usr_name, title, content, ins_date, notice_date, file_yn, views
+		FROM (
+			SELECT
+				ROWNUM pNo,
+				notice_no,
+				notice,
+				usr_name,
+				title,
+				content,
+				ins_date,
+				notice_date,
+				file_yn,
+				views
+			FROM
+				(
+				SELECT
+					notice_no, '' AS notice, usr_name,	title, content,
+					TO_CHAR(ins_date,'YYYY-MM-DD') AS ins_date,
+					TO_CHAR(notice_date,'YYYY-MM-DD') AS notice_date,
+					DECODE(NVL(add_file1, 'x') || NVL(add_file2, 'x') || NVL(add_file3, 'x'), 'xxx', '', '@') AS file_yn,
+					views
+				FROM
+					RGIOS.t_gios_notice
+				WHERE
+					notice = 'N'
+					OR TO_CHAR(notice_date, 'YYYY-MM-DD') &lt;= TO_CHAR(sysdate, 'YYYY-MM-DD')
+				ORDER BY notice_no DESC
+				)
+				ORDER BY pNo, notice_no DESC
+			)
+			WHERE
+				pNo &lt;= #{pageNo} * #{rowPerPage} AND pNo > (#{pageNo} - 1) * #{rowPerPage}
+				<if test='condition != "" and condition != null'>
+					AND
+					<choose>
+						<when test="condition == 'title'">
+							title
+						</when>
+						<when test="condition == 'content'">
+							content
+						</when>
+						<when test="condition == 'usr_name'">
+							usr_name
+						</when>
+						<otherwise>
+							title
+						</otherwise>
+					</choose>
+					LIKE replace(replace(#{keyword}, '*', '%'), '?', '_')
+				</if>
+	</select>
+
+	<select id="selectSu04" parameterType="su04DTO" resultType="su04DTO">
+		SELECT
+			notice_no AS no, usr_name, title, notice, content, add_file1, add_file2, add_file3, TO_CHAR(notice_date,'YYYY-MM-DD') AS notice_date
+		FROM
+			RGIOS.t_gios_notice
+		WHERE
+			notice_no = #{no}
+	</select>
+
+	<update id="updateViewsSu04" parameterType="su04DTO">
+		UPDATE
+			RGIOS.t_gios_notice
+		SET 
+			views = views + 1
+		WHERE
+			notice_no = #{no}
+	</update>
+ 
+	<insert id="insertSu04" useGeneratedKeys="true" parameterType="su04DTO">
+		<selectKey keyProperty="no" resultType="int" order="BEFORE">
+			SELECT RGIOS.seq_t_gios_notice.NEXTVAL FROM DUAL
+		</selectKey>
+		INSERT INTO
+			RGIOS.t_gios_notice
+			(notice_no, usr_name, notice, title, content, add_file1, add_file2, add_file3, notice_date, views)
+			VALUES(
+				#{no},
+				#{usr_name},
+				#{notice},
+				#{title},
+				#{content},
+				#{add_file1},
+				#{add_file2},
+				#{add_file3},
+				#{notice_date},
+				#{views}
+			)
+	</insert>
+
+	<update id="updateSu04" parameterType="su04DTO">
+		UPDATE
+			RGIOS.t_gios_notice
+		SET 
+			title = #{title},
+			content = #{content},
+			notice = #{notice},
+			add_file1 = #{add_file1},
+			add_file2 = #{add_file2},
+			add_file3 = #{add_file3},
+			notice_date = #{notice_date}
+		WHERE
+			notice_no = #{no}
+	</update>
+
+	<delete id="deleteSu04" parameterType="su04DTO">
+		DELETE
+			RGIOS.t_gios_notice
+		WHERE
+			notice_no = #{no}
+	</delete>
+	
+	<select id="selectSuCount" parameterType="su04DTO" resultType="su04DTO">
+		SELECT
+			count(*) AS totalCount, #{rowPerPage} AS rowPerPage, #{pagePerPage} AS pagePerPage
+		FROM
+			RGIOS.t_gios_notice
+		<if test='condition != "" and condition != null'>
+			WHERE
+			<choose>
+				<when test="condition == 'title'">
+					title
+				</when>
+				<when test="condition == 'content'">
+					content
+				</when>
+				<when test="condition == 'usr_name'">
+					usr_name
+				</when>
+				<otherwise>
+					title
+				</otherwise>
+			</choose>
+				LIKE replace(replace(#{keyword}, '*', '%'), '?', '_')
+		</if>
+	</select>
+
+</mapper>

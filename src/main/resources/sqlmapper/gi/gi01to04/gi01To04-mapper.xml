@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gi.gi01to04.mapper.Gi01To04Mapper">
+
+	<select id="selectGi01To04GbnCode" parameterType="String" resultType="String">
+		SELECT
+			DISTINCT DECODE(gbn_code, '00', '01', gbn_code)
+		FROM
+			RGIOS.t_gbn_code
+		WHERE
+			gbn_name = 
+			(SELECT
+				menu_name
+			FROM
+				RGIOS.t_gios_menu
+			WHERE
+				menu_id LIKE #{gbn_code} || '0000')
+	</select>
+
+	<select id="selectGi01To04GridColumnList" parameterType="gridCustomDTO" resultType="gridCustomDTO">
+		SELECT
+			gbn_code, plant_code, menu_code, table_code, column_id, dsp_name, col_span, row_span,
+			column_srt_y, column_srt_x, rowheader_yn, dsp_yn
+		FROM
+			RGIOS.t_gios_gridview_column
+		WHERE
+			UPPER(dsp_yn) = 'Y'
+			AND UPPER(column_id) = 'TABLE_NAME'
+			AND gbn_code = #{gbn_code} 
+			AND plant_code = #{plant_code}
+			AND menu_code = DECODE(#{menu_code}, '00', '01', #{menu_code})
+			AND table_code = #{table_code}
+		UNION ALL
+		SELECT
+			*
+		FROM (
+			SELECT
+				gbn_code, plant_code, menu_code, table_code, column_id, dsp_name, col_span, row_span,
+				column_srt_y, column_srt_x, rowheader_yn, dsp_yn
+			FROM
+				RGIOS.t_gios_gridview_column
+			WHERE 
+				UPPER(dsp_yn) = 'Y'
+				AND UPPER(column_id) != 'TABLE_NAME'
+				AND gbn_code = #{gbn_code} 
+				AND plant_code = #{plant_code}
+				AND menu_code = DECODE(#{menu_code}, '00', '01', #{menu_code})
+				AND table_code = #{table_code}
+			ORDER BY 
+				TO_NUMBER(column_srt_y), TO_NUMBER(column_srt_x)
+		)
+	</select>
+
+	<select id="selectGi01To04TableCode" parameterType="gridCustomDTO" resultType="String">
+		SELECT
+			DISTINCT(table_code)
+		FROM
+			RGIOS.t_gios_gridview_column
+		WHERE
+			UPPER(dsp_yn) = 'Y'
+			AND gbn_code = #{gbn_code}
+			AND plant_code = #{plant_code}
+			AND menu_code = DECODE(#{menu_code}, '00', '01', #{menu_code})
+		ORDER BY
+			table_code
+	</select>
+
+	<select id="selectGi01To04MenuList" parameterType="String" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, menu_lvl, replace(url, '/gios') url, view_name, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			UPPER(upp_menu_id) = #{gbnNplant} || '00'
+		ORDER BY
+			srt_no, url
+	</select>
+
+</mapper>

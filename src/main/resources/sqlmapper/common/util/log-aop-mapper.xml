@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.web.utils.mapper.LogAopMapper">
+
+	<insert id="insertLog" parameterType="logAopDTO">
+		INSERT INTO
+			RGIOS.t_gios_user_log (
+				user_id, session_id, login_ip, browser, device, uri, http_method, method_name,
+				req_data, console_log, ins_date
+			)
+		VALUES
+			(#{user_id}, #{session_id}, #{login_ip}, #{browser}, #{device}, #{uri}, #{http_method}, #{method_name},
+			TO_CLOB(#{req_data}) || TO_CLOB(#{req_data1}) || TO_CLOB(#{req_data2}) || TO_CLOB(#{req_data3}),
+			#{console_log}, SYSDATE)
+	</insert>
+
+</mapper>

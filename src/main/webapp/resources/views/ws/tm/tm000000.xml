@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/tm/tm00.css" type="text/css"?>
+<?xml-stylesheet href="/resources/js/biz/jquery-ui/jquery-ui.min.css" type="text/css"?>
+<?xml-stylesheet href="/resources/css/jsgrid/jsgrid-theme.css" type="text/css"?>
+<?xml-stylesheet href="/resources/css/jsgrid/jsgrid.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="tagLists" baseNode="map">
+					<w2:columnInfo>
+						<w2:column id="root" name="태그구분" dataType="text"></w2:column>
+						<w2:column id="group_name" name="태그타입" dataType="text"></w2:column>
+						<w2:column id="tagname" name="태그명" dataType="text"></w2:column>
+						<w2:column id="description" name="태그설명" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="tagGroups" baseNode="map">
+					<w2:columnInfo>
+						<w2:column id="root" name="태그구분" dataType="text"></w2:column>
+						<w2:column id="group_name" name="태그타입" dataType="text"></w2:column>
+						<w2:column id="tagname" name="태그명" dataType="text"></w2:column>
+						<w2:column id="description" name="태그설명" dataType="text"></w2:column>
+						<w2:column id="range_high" name="상한값" dataType="text"></w2:column>
+						<w2:column id="range_low" name="하한값" dataType="text"></w2:column>
+						<w2:column id="pen_color" name="펜 색상" dataType="text"></w2:column>
+						<w2:column id="node_name" name="노드명" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/jquery/jquery.validate.min.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/jquery-ui/jquery-ui.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/jsgrid/jsgrid.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/bizManagerCommon.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/biztrend.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/FileSaver.min.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/xlsx.full.min.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.bizTrendObj;
+	scwin.s_url = "req-hdr";
+	scwin.m_tagList = new Array();
+	scwin.m_grpList = new Map();
+	scwin.frameId = "";
+
+	scwin.onpageload = function() {
+		$(document).ready(function() {
+			$("#trend").bizTrend("refreshMode", true);
+
+			var tabParam = $p.getParameter("tabParam")
+			scwin.observeClassName();
+
+			setTimeout(function() {
+				$("#trend").bizTrend("refreshMode", true);
+			}, 500);
+		});
+		scwin.mk_sbmTagLists($p.getParameter("tabParam").url);
+		$p.executeSubmission("sbmTagLists");
+		setTimeout(function() {
+			scwin.mk_sbmTagGroups($p.getParameter("tabParam").url);
+		}, 500);
+
+		onChangeSize = function() {
+			$("#trend").bizTrend("refresh");
+		};
+
+		scwin.frameId = "#" + $p.getFrameId() + "_";
+		scwin.bizTrendObj = $("#trend");
+		$("#trend").bizTrend({
+			span : 24 * 3600,
+			interval : commonSettings.BIZ_LONG_INTERVAL,
+			onTaglistChanged : function(tagList) {
+				let tagData = new Array();
+				for (let tagName in tagList) {
+					tagData.push(tagList[tagName]);
+				}
+				$(scwin.frameId + "trendTagList").jsGrid("option", "data", tagData);
+			},
+			onValueChanged : function(tagList) {
+				let tagData = new Array();
+				for (let tagName in tagList) {
+					tagData.push(tagList[tagName]);
+				}
+				$(scwin.frameId + "trendTagList").jsGrid("option", "data", tagData);
+			},
+			frame : document.getElementById($p.getFrameId())
+		});
+
+		$(scwin.frameId + "trendTagList").jsGrid({
+			width : "100%",
+			height : "19vh",
+			editing : true,
+			rowClick : function(args) {
+				scwin.showTagAttrDlg("Edit", args.item);
+			},
+			onItemUpdated : function() {
+				document.querySelectorAll('table.jsgrid-table > tbody > '
+					+ 'tr > td.js-grid-checkbox > input[type="checkbox"]'
+				).forEach(emt => emt.setAttribute("onclick", "return false;"));
+				$("#trend").bizTrend("refresh");
+			},
+			onOptionChanged : function() {
+				document.querySelectorAll('table.jsgrid-table > tbody > '
+					+ 'tr > td.js-grid-checkbox > input[type="checkbox"]'
+				).forEach(emt => emt.setAttribute("onclick", "return false;"));
+			},
+			deleteConfirm : function(item) {
+				return 'Do you realy want to delete Tag "'
+						+ item.name + '"?';
+			},
+			onItemDeleted : function(args) {
+				$("#trend").bizTrend("delTag", args.item.name);
+			},
+			fields : [{
+					name : "enable",
+					type : "checkbox",
+					css : "js-grid-checkbox",
+					width : 40,
+					title : "Enable",
+					align : "center",
+					editing : true,
+					itemTemplate: function(value) {
+						return this._createCheckbox().prop({
+							checked: value,
+							disabled: false
+						});
+					},
+				},
+				{
+					name : "color",
+					type : "text",
+					width : 50,
+					title : "Color",
+					align : "center",
+					editing : false,
+					itemTemplate : function(value, item) {
+						return '<div style="background-color:' + value
+							+ '">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp</div>';
+					}
+				}, {
+					name : "type",
+					type : "select",
+					items : [{
+						Name : "Line chart",
+						Id : 1
+					}, {
+						Name : "Step chart",
+						Id : 2
+					}],
+					valueField : "Id",
+					width : 80,
+					textField : "Name",
+					title : "Type",
+					align : "center",
+					editing : true
+				}, {
+					name : "source",
+					type : "select",
+					items : [{
+						Name : "RTDB",
+						Id : 1
+					}, {
+						Name : "RDB",
+						Id : 2
+					}],
+					valueField : "Id",
+					width : 40,
+					textField : "Name",
+					title : "Source",
+					align : "center",
+					editing : true
+				},{
+					name : "name",
+					type : "text",
+					width : 130,
+					title : "Tag Name",
+					align : "left",
+					editing : false
+				}, {
+					name : "desc",
+					type : "text",
+					width : 300,
+					title : "Tag Desc",
+					align : "left",
+					editing : false
+				}, {
+					name : "index",
+					type : "text",
+					width : 40,
+					title : "Zone",
+					align : "center",
+					editing : false
+				}, {
+					name : "autoScale",
+					type : "checkbox",
+					width : 40,
+					title : "Auto",
+					align : "center",
+					editing : false
+				}, {
+					name : "scaleMin",
+					type : "number",
+					width : 90,
+					title : "Scale Min",
+					align : "right",
+					editing : false
+				}, {
+					name : "scaleMax",
+					type : "number",
+					width : 90,
+					title : "Scale Max",
+					align : "right",
+					editing : false
+				}, {
+					name : "min",
+					type : "number",
+					width : 90,
+					title : "Min Value",
+					align : "right",
+					editing : false
+				}, {
+					name : "max",
+					type : "number",
+					width : 90,
+					title : "Max Value",
+					align : "right",
+					editing : false
+				}, {
+					name : "time",
+					type : "text",
+					width : 170,
+					title : "Date/Time",
+					align : "center",
+					editing : false
+				}, {
+					name : "val",
+					type : "number",
+					width : 90,
+					title : "Value",
+					align : "right",
+					editing : false
+				}, {
+					type : "control",
+					width : 30,
+					title : "Control",
+					editButton : false,
+					deleteButton : true
+				}]
+		});
+
+		$(scwin.frameId + "trendTagList").on({
+			mouseenter : function() {
+				let item = $(this).data("JSGridItem");
+
+				let tagName = "*";
+				if (typeof (item) != "undefined") {
+					tagName = item.name;
+				}
+
+				$("#trend").bizTrend("setFocus", tagName);
+			},
+			mouseleave : function() {
+				$("#trend").bizTrend("setFocus", "*");
+			}
+		}, "tr");
+
+		$(scwin.frameId + "tagList").jsGrid({
+			width : "100%",
+			height : "50vh",
+			paging : true,
+			pageSize : 1000,
+			pageButtonCount: 10,
+			rowClick : function(args) {
+				args.item.select = args.item.select == false ? true : false;
+				$(scwin.frameId + "tagList").jsGrid("updateItem", args.item);
+			},
+			fields : [{
+				name : "select",
+				type : "checkbox",
+				width : 30,
+				title : "",
+				align : "center",
+				editing : true
+			}, {
+				name : "name",
+				type : "text",
+				width : 130,
+				title : "Tag name",
+				align : "left",
+				editing : false
+			}, {
+				name : "desc",
+				type : "text",
+				width : 300,
+				title : "Tag desc",
+				align : "left",
+				editing : false
+			}]
+		});
+
+		$(scwin.frameId + "tagAttr").dialog({
+			autoOpen : false,
+			resizable : false,
+			width : 420,
+			buttons : {
+				"확인" : function() {
+					scwin.modifyAttr();
+					$(this).dialog("close");
+				},
+				"취소" : function() {
+					$(this).dialog("close");
+				}
+			}
+		});
+
+		$(scwin.frameId + "tagListDlg").dialog({
+			autoOpen : false,
+			resizable : false,
+			width : 600,
+			buttons : {
+				"확인" : function() {
+					scwin.setTagList();
+					$(this).dialog("close");
+				},
+				"취소" : function() {
+					$(this).dialog("close");
+				}
+			}
+		});
+	};
+
+	scwin.onpageunload = function() {
+		scwin.bizTrendObj.bizTrend("setActive", false);
+		scwin.bizTrendObj.bizTrend("clearTagList");
+		scwin.frameId = $p.getFrameId() + "_";
+		$(scwin.frameId + "trendTagList").jsGrid("option", "data", null);
+		$(scwin.frameId + "tagList").jsGrid("option", "data", null);
+		$('div[aria-describedby="' + scwin.frameId + 'tagListDlg"]').remove();
+		$('div[aria-describedby="' + scwin.frameId + 'tagAttr"]').remove();
+		$('div[aria-describedby="' + scwin.frameId + 'dataGridDlg"]').remove();
+		$('div[aria-describedby="' + scwin.frameId + 'modSpanDlg"]').remove();
+		$('div[aria-describedby="' + scwin.frameId + 'modTimeDlg"]').remove();
+		$("#" + scwin.frameId + "trendScript").remove();
+		$("#" + scwin.frameId + "dataGridDlg").remove();
+		$("#" + scwin.frameId + "modSpanDlg").remove();
+		$("#" + scwin.frameId + "modTimeDlg").remove();
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					window.dispatchEvent(new Event("resize"));
+				} else {
+					var frameId = "#" + $p.getFrameId() + "_";
+					$(frameId + "tagListDlg").dialog("close");
+					$(frameId + "tagAttr").dialog("close");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	// tag 넣음
+	scwin.onSelectTags = function(tagList) {
+		let tagInfos = new Array();
+		tagList.forEach(function(tagInfo) {
+			let tag = {};
+			tag.select = false;
+			tag.name = tagInfo.tagname;
+			tag.desc = tagInfo.description;
+			if (tagInfo.color) {
+				tag.color = common_js.decToHexColor(tagInfo.pen_color);
+			}
+			if (tagInfo.range_min) {
+				tag.scaleMin = tagInfo.range_min;
+			}
+			if (tagInfo.range_max) {
+				tag.scaleMax = tagInfo.range_max;
+			}
+			scwin.m_tagList.push(tag);
+			tagInfos.push(tag);
+		});
+		$(scwin.frameId + "tagList").jsGrid("option", "data", tagInfos);
+	};
+
+	// trend Group 처리
+	scwin.onSelectGroups = function(tagGroup) {
+		for (let item of tagGroup) {
+			let root = scwin.m_grpList.get(item.root);
+			if (typeof(root) == "undefined") root = new Map();
+			let grp = root.get(item.group_name);
+			if (typeof(grp) == "undefined") grp = new Array();
+
+			let tag = {};
+			tag.name = item.tagname;
+			tag.desc = item.description;
+			tag.color = common_js.decToHexColor(item.pen_color);
+			tag.scaleMin = item.range_low;
+			tag.scaleMax = item.range_high;
+
+			grp.push(tag);
+
+			root.set(item.group_name, grp);
+			scwin.m_grpList.set(item.root, root);
+		}
+
+		let nameList = new Array();
+		for (let [grpName, item] of scwin.m_grpList) {
+			nameList.push(grpName);
+		}
+
+		nameList.sort();
+		let val = 1;
+		for (let grpName of nameList) {
+			sbxGroup.addItem(val++, grpName);
+		}
+		if (sbxGroup.getSelectedIndex() < 0) {
+			sbxGroup.setSelectedIndex(0);
+		} else {
+			var maxIndex = sbxItem.itemArr.length;
+			var nowIndex = sbxItem.getSelectedIndex();
+			var changeIndex = -1;
+			if (nowIndex + 1 < maxIndex) {
+				changeIndex = nowIndex + 1;
+			} else {
+				changeIndex = nowIndex - 1;
+			}
+			sbxItem.setSelectedIndex(changeIndex);
+			sbxItem.setSelectedIndex(nowIndex);
+		}
+	};
+
+	scwin.setGrid = function(tagList) {
+		for (var i = 0; i < tagList.length; i++) {
+			tagList[i].valueType = s_ValueType[tagList[i].valType];
+		}
+
+		$(scwin.frameId + "trendTagList").jsGrid("option", "data", tagList);
+	};
+
+	scwin.showTagAttrDlg = function(dialogType, tag) {
+		if (typeof (tag) != "undefined") {
+			let lineColor = tag.color.substring(0, 7);
+
+			$(scwin.frameId + "enable").prop("checked", tag.enable);
+			$(scwin.frameId + "tagName").text(tag.name);
+			$(scwin.frameId + "tagDesc").val(tag.desc);
+			$(scwin.frameId + "index").val(tag.index);
+			lineType.setSelectedIndex(tag.type - 1);
+			tagSource.setSelectedIndex(tag.source - 1);
+			$(scwin.frameId + "lineColor").val(lineColor);
+			$(scwin.frameId + "scaleMin").val(tag.scaleMin);
+			$(scwin.frameId + "scaleMax").val(tag.scaleMax);
+			$(scwin.frameId + "autoScale").prop("checked", tag.autoScale);
+		}
+
+		$(scwin.frameId + "tagAttr").dialog("option", "title", "Tag attributes").dialog("open");
+	};
+
+	scwin.isSelected = function(tagName) {
+		let ret = false;
+
+		let trendTagList = $(scwin.frameId + "trendTagList").data("JSGrid").data;
+		trendTagList.forEach(function(tag) {
+			if (tag.name != tagName) {
+				return true;
+			}
+			ret = true;
+			return false;
+		});
+
+		return ret;
+	};
+
+	scwin.showTagListDlg = function(dialogType, tag) {
+		let tagList = $(scwin.frameId + "tagList").data("JSGrid").data;
+		tagList.forEach(function(tag) {
+			tag.select = scwin.isSelected(tag.name);
+		});
+		$(scwin.frameId + "tagList").jsGrid("option", "data", tagList);
+		$(scwin.frameId + "tagListDlg").dialog("option", "title", "태그 목록").dialog("open");
+		$(scwin.frameId + "tagList .jsgrid-grid-body")[0].style.height = "88%";
+	};
+
+	scwin.findRow = function(tagName) {
+		var tag = null;
+		var rows = $(scwin.frameId + "trendTagList").data("JSGrid").data;
+
+		for (var i = 0; i < rows.length; i++) {
+			if (rows[i].name != tagName) {
+				continue;
+			}
+			tag = rows[i];
+			break;
+		}
+
+		return tag;
+	};
+
+	scwin.modifyAttr = function() {
+		let tag = scwin.findRow($(scwin.frameId + "tagName").text());
+		tag.enable = $(scwin.frameId + "enable").is(":checked");
+		tag.index = $(scwin.frameId + "index").val();
+		tag.color = $(scwin.frameId + "lineColor").val();
+		tag.source = Number(tagSource.getValue());
+		tag.type = Number(lineType.getValue());
+
+		tag.autoScale = $(scwin.frameId + "autoScale").is(":checked");
+		tag.scaleMin = $(scwin.frameId + "scaleMin").val();
+		tag.scaleMax = $(scwin.frameId + "scaleMax").val();
+
+		$(scwin.frameId + "trendTagList").jsGrid("updateItem", tag);
+		$("#trend").bizTrend("fetch");
+	};
+
+	scwin.setTagList = function() {
+		let tagInfos = new Array();
+		scwin.m_tagList.forEach(function(tagInfo) {
+			if (tagInfo.select == false) {
+				return true;
+			}
+
+			let tag = {};
+			tag.name = tagInfo.name;
+			tag.desc = tagInfo.desc;
+			if (tagInfo.color) {
+				tag.color = common_js.decToHexColor(tagInfo.color);
+			}
+			if (tagInfo.scaleMin) {
+				tag.scaleMin = tagInfo.scaleMin;
+			}
+			if (tagInfo.scaleMax) {
+				tag.scaleMax = tagInfo.scaleMax;
+			}
+
+			tagInfos.push(tag);
+		});
+
+		$("#trend").bizTrend("setTagList", tagInfos);
+	};
+
+	scwin.mk_sbmTagLists = function(url) {
+		var submissionObj = {
+			id : "sbmTagLists",
+			target : "data:json,tagLists",
+			action : url + "-tags",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.onSelectTags(tagLists.getAllJSON());
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_sbmTagGroups = function(url, root, group) {
+		url += "-groups";
+		// 개별 조회방식
+		/*if (root && root != "") {
+			url += "?root=" + encodeURIComponent(root);
+			if (group && group != "") {
+				url += "&group=" + encodeURIComponent(group);
+			}
+		}*/
+		var submissionObj = {
+			id : "sbmTagGroups",
+			target : "data:json,tagGroups",
+			action : url,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.onSelectGroups(tagGroups.getAllJSON());
+				// 개별 조회방식
+				/*var groups = tagGroups.getAllJSON();
+				if (groups[0]["root"] && groups[0]["root"] != "") {
+					sbxGroup.removeAll();
+					for (var obj of groups) {
+						sbxGroup.addItem(obj["root"], obj["root"]);
+					}
+				} else if (groups[0]["group_name"] && groups[0]["group_name"] != "") {
+					sbxItem.removeAll();
+					for (var obj of groups) {
+						sbxItem.addItem(obj["group_name"], obj["group_name"]);
+					}
+				} else if (groups[0]["tagname"] && groups[0]["tagname"] != "") {
+					var itemList = [];
+					groups.forEach(item => {
+						var tag = {};
+						tag.name = item.tagname;
+						tag.desc = item.description;
+						tag.color = common_js.decToHexColor(item.pen_color);
+						tag.scaleMin = item.range_low;
+						tag.scaleMax = item.range_high;
+						itemList.push(tag);
+					});
+					$("#trend").bizTrend("setTagList", itemList);
+				}*/
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmTagGroups");
+	};
+
+	scwin.btnTags_onclick = function(e) {
+		scwin.showTagListDlg("Edit", args.item);
+	};
+
+	scwin.tag_select = function() {
+		var s_option = selectOption.getValue();
+		var s_name = selectName.getValue();
+
+		let tagInfos = new Array();
+		for (let tag of scwin.m_tagList) {
+			if (s_option == "all" && (tag.name.includes(s_name) == false && tag.desc.includes(s_name) == false)) continue;
+			if (s_option == "tag_name" && tag.name.includes(s_name) == false) continue;
+			if (s_option == "tag_desc" && tag.desc.includes(s_name) == false) continue;
+
+			tagInfos.push(tag);
+		}
+
+		$(scwin.frameId + "tagList").jsGrid("option", "data", tagInfos);
+	};
+
+	scwin.sbxGroup_onchange = function() {
+		let grp = sbxGroup.getText();
+		let itemList = scwin.m_grpList.get(grp);
+
+		let nameList = new Array();
+		for (let [itemName, item] of itemList) {
+			nameList.push(itemName);
+		}
+		nameList.sort();
+
+		sbxItem.removeAll();
+
+		let val = 1;
+		for (let itemName of nameList) {
+			sbxItem.addItem(val++, itemName);
+		}
+		sbxItem.setSelectedIndex(0);
+		// 개별 조회방식
+		//scwin.mk_sbmTagGroups($p.getParameter("tabParam").url, sbxGroup.getValue());
+	};
+
+	scwin.sbxItem_onchange = function() {
+		let grpName = sbxGroup.getText();
+		let itemName = sbxItem.getText();
+
+		let itemList = scwin.m_grpList.get(grpName);
+		let tagList = itemList.get(itemName);
+
+		$("#trend").bizTrend("setTagList", tagList);
+		// 개별 조회방식
+		//scwin.mk_sbmTagGroups($p.getParameter("tabParam").url, sbxGroup.getValue(), sbxItem.getValue());
+	};
+
+	scwin.btnGroupSet_onclick = function(e) {
+		requires("uiplugin.popup");
+		params = {
+			url : $p.getParameter("tabParam").url,
+			root : sbxGroup.getText(),
+			group : sbxItem.getText(),
+			parent : $p.getFrameId()
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "trendGroupSetting",
+			type : "window",
+			width : "1020px",
+			height : "900px",
+			top : "100px",
+			left : "300px",
+
+			popupName : "트렌드 그룹 설정",
+			modal : true,
+			useIFrame : false,
+			dataObject : dataObj,
+		};
+		WebSquare.util.openPopup("../tm/tm000000-group.xml", options);
+	};
+
+	scwin.btnTrend_onclick = function(e) {
+		var targetId = e.target.id;
+		var command = -1;
+		if (targetId.includes("btnAdjViewsDel")) {
+			command = 0;
+		} else if (targetId.includes("btnAdjViewAdd")) {
+			command = 2;
+		} else if (targetId.includes("btnSaveImage")) {
+			command = 4;
+		} else if (targetId.includes("btnShowDataGrid")) {
+			command = 5;
+		} else if (targetId.includes("btnSetSpan")) {
+			command = 10;
+		} else if (targetId.includes("btnStartTime")) {
+			command = 21;
+		} else if (targetId.includes("btnEndTime")) {
+			command = 22;
+		}
+		scwin.bizTrendObj.bizTrend("btnCommandClick", command);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="contents-box">
+			<table id="table-main" class="w2tb" style="width:100%;">
+				<caption></caption>
+				<colgroup>
+					<col style="width:100%"></col>
+				</colgroup>
+				<tr>
+					<td class="w2tb_td title-top">
+						<xf:group tagname="dd">
+							<xf:group id="btnTags" class="btn" tagname="button" ev:onclick="scwin.btnTags_onclick" style="width:6rem;">
+								<w2:span class="btn-text" label="태그 추가"></w2:span>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:select1 id="sbxGroup" class="sbx sbx-largest" chooseOption="false" submenuSize="auto" visibleRowNum="25" allOption="false"
+								disabled="false" direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxGroup_onchange">
+							</xf:select1>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:select1 id="sbxItem" class="sbx sbx-largest" chooseOption="false" submenuSize="auto" visibleRowNum="25" allOption="false"
+								disabled="false" direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxItem_onchange">
+							</xf:select1>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:group id="btnGroupSet" class="btn" tagname="button" ev:onclick="scwin.btnGroupSet_onclick" style="width:6rem;">
+								<w2:span id="btnGroupSet_text" class="btn-text" label="그룹 설정"></w2:span>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:group id="btnAdjViewsDel" class="btn" tagname="button" ev:onclick="scwin.btnTrend_onclick" style="width:6rem;">
+								<w2:span id="btnAdjViewsDel_text" class="btn-text" label="분할 감소"></w2:span>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:group id="btnAdjViewAdd" class="btn" tagname="button" ev:onclick="scwin.btnTrend_onclick" style="width:6rem;">
+								<w2:span id="btnAdjViewAdd_text" class="btn-text" label="분할 증가"></w2:span>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:group id="btnSaveImage" class="btn" tagname="button" ev:onclick="scwin.btnTrend_onclick" style="width:6rem;">
+								<w2:span id="btnSaveImage_text" class="btn-text" label="이미지 저장"></w2:span>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:group id="btnShowDataGrid" class="btn" tagname="button" ev:onclick="scwin.btnTrend_onclick" style="width:6rem;">
+								<w2:span id="btnShowDataGrid_text" class="btn-text" label="데이터 표"></w2:span>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:group id="btnSetSpan" class="btn" tagname="button" ev:onclick="scwin.btnTrend_onclick" style="width:6rem;">
+								<w2:span id="btnSetSpan_text" class="btn-text" label="기간 설정"></w2:span>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:group id="btnStartTime" class="btn" tagname="button" ev:onclick="scwin.btnTrend_onclick" style="width:6rem;">
+								<w2:span id="btnStartTime_text" class="btn-text" label="시작 시간"></w2:span>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:group id="btnEndTime" class="btn" tagname="button" ev:onclick="scwin.btnTrend_onclick" style="width:6rem;">
+								<w2:span id="btnEndTime_text" class="btn-text" label="마지막 시간"></w2:span>
+							</xf:group>
+						</xf:group>
+					</td>
+				</tr>
+				<tr>
+					<td class="w2tb_td" style="height:61vh;">
+						<canvas id="trend" style="width:100%;height:100%;"></canvas>
+					</td>
+				</tr>
+				<tr>
+					<td class="w2tb_td">
+						<xf:group id="trendTagList"></xf:group>
+					</td>
+				</tr>
+			</table>
+		</xf:group>
+		<xf:group id="tagListDlg">
+			<xf:group tagname="dl">
+				<xf:group class="width-70" tagname="dd">
+					<xf:select1 id="selectOption" class="sbx width-20" chooseOption="false" submenuSize="auto" allOption="false" disabled="false"
+						direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" visibleRowNum="25">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[전체]]></xf:label>
+								<xf:value><![CDATA[all]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[태그]]></xf:label>
+								<xf:value><![CDATA[tag_name]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[설명]]></xf:label>
+								<xf:value><![CDATA[tag_desc]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+					<w2:span label="&amp;ensp;"></w2:span>
+					<xf:input id="selectName" class="ibx" placeholder="이름" adjustMaxLength="false"></xf:input>
+				</xf:group>
+				<xf:group class="float-r" tagname="dd">
+					<xf:group id="btnSearch" class="btn" tagname="button" ev:onclick="scwin.tag_select">
+						<w2:span class="btn-text" label="조회"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group id="tagListTable" class="w2tb" tagname="table" style="width:100%;">
+				<w2:attributes>
+					<w2:summary></w2:summary>
+				</w2:attributes>
+				<xf:group tagname="caption"></xf:group>
+				<xf:group tagname="colgroup">
+					<xf:group tagname="col" style="width:100%"></xf:group>
+				</xf:group>
+				<xf:group tagname="tr">
+					<xf:group class="w2tb_td" tagname="td">
+						<xf:group id="tagList"></xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group id="tagAttr">
+			<table id="table-tagAttr" class="w2tb" style="width:100%;">
+				<caption></caption>
+				<colgroup>
+					<col style="width:50%;"></col>
+				</colgroup>
+				<tr style="width:100%;height:100%;">
+					<td class="w2tb_td" style="height:100%;">
+						<w2:textbox label="Enable :" style="width:100%;height:30px;text-align:right;vertical-align:middle;"></w2:textbox>
+					</td>
+					<td class="w2tb_td" style="width:100%;height:100%;" colspan="3">
+						<xf:group id="enable" tagname="input" style="width:16px;height:16px;">
+							<w2:attributes>
+								<w2:type>checkbox</w2:type>
+							</w2:attributes>
+						</xf:group>
+					</td>
+				</tr>
+				<tr style="width:100%;height:100%;">
+					<td class="w2tb_td" style="height:100%;">
+						<w2:textbox label="Zone :" style="width: 100%;height:30px;text-align:right;vertical-align:middle;"></w2:textbox>
+					</td>
+					<td class="w2tb_td" style="width:100%;height:100%;" colspan="3">
+						<xf:group id="index" tagname="input" style="width:50px;height:24px;">
+							<w2:attributes>
+								<w2:type>number</w2:type>
+								<w2:min>1</w2:min>
+								<w2:max>4</w2:max>
+							</w2:attributes>
+						</xf:group>
+					</td>
+				</tr>
+				<tr style="width:100%;height:100%;">
+					<td class="w2tb_td" style="height:100%;">
+						<w2:textbox label="Tag Name :" style="width:100%;height:30px;text-align:right;vertical-align:middle;"></w2:textbox>
+					</td>
+					<td class="w2tb_td" style="width:100%;height:100%;vertical-align:baseline;" colspan="3">
+						<w2:span id="tagName"></w2:span>
+					</td>
+				</tr>
+				<tr style="width:100%;height:100%;">
+					<td class="w2tb_td" style="height:100%;">
+						<w2:textbox label="tag Source :" style="width:100%;height:30px;text-align:right;vertical-align:middle;"></w2:textbox>
+					</td>
+					<td class="w2tb_td" style="width:100%;height:100%;" colspan="3">
+						<xf:select1 id="tagSource" class="sbx overflow-y-hidden" appearance="minimal" direction="auto" visibleRowNum="25"
+							disabled="false" disabledClass="w2selectbox_disabled" style="width:200px;height:30px;" submenuSize="auto">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[RTDB ]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[RDB ]]></xf:label>
+									<xf:value><![CDATA[2]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</td>
+				</tr>
+				<tr style="width:100%;height:100%;">
+					<td class="w2tb_td" style="height:100%;">
+						<w2:textbox label="Line Type :" style="width:100%;height:30px;text-align:right;vertical-align:middle;"></w2:textbox>
+					</td>
+					<td class="w2tb_td" style="width:100%;height:100%;" colspan="3">
+						<xf:select1 id="lineType" class="sbx overflow-y-hidden" appearance="minimal" direction="auto" visibleRowNum="25"
+							disabled="false" disabledClass="w2selectbox_disabled" style="width:200px;height:30px;" submenuSize="auto">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[Line Chart ]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[Step Chart ]]></xf:label>
+									<xf:value><![CDATA[2]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</td>
+				</tr>
+				<tr>
+					<td class="w2tb_td" style="height:100%;">
+						<w2:textbox label="Line Color :" style="width:100%;height:30px;text-align:right;vertical-align:middle;"></w2:textbox>
+					</td>
+					<td class="w2tb_td" style="width:100%;height:100%;" colspan="3">
+						<xf:group id="lineColor" tagname="input" style="width:100px;height:30px;">
+							<w2:attributes>
+								<w2:type>color</w2:type>
+							</w2:attributes>
+						</xf:group>
+					</td>
+				</tr>
+				<tr style="width:100%;height:100%;">
+					<td class="w2tb_td" style="height:100%;">
+						<w2:textbox label="Scale :" style="width:100%;height:30px;text-align:right;vertical-align:middle;"></w2:textbox>
+					</td>
+					<td class="w2tb_td">
+						<xf:group id="scaleMin" tagname="input" style="width:50px;height:24px;">
+							<w2:attributes>
+								<w2:type>number</w2:type>
+							</w2:attributes>
+						</xf:group>
+					</td>
+					<td>
+						<xf:group id="scaleMax" tagname="input" style="width:50px;height:24px;">
+							<w2:attributes>
+								<w2:type>number</w2:type>
+							</w2:attributes>
+						</xf:group>
+					</td>
+					<td class="w2tb_td" style="width:100%;height:100%;" colspan="3">
+						<xf:group id="autoScale" tagname="input" style="width:16px;height:16px;">
+							<w2:attributes>
+								<w2:type>checkbox</w2:type>
+							</w2:attributes>
+							<w2:span label="Auto"></w2:span>
+						</xf:group>
+					</td>
+				</tr>
+			</table>
+		</xf:group>
+	</body>
+</html>

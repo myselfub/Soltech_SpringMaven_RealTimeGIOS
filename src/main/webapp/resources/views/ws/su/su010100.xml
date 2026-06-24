@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="gridData" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="dam_cd1" name="name1" dataType="text"></w2:column>
+						<w2:column id="dam_cd2" name="name2" dataType="text"></w2:column>
+						<w2:column id="dam_nm" name="name3" dataType="text"></w2:column>
+						<w2:column id="hogi_gbn" name="name4" dataType="text"></w2:column>
+						<w2:column id="sum_gen" name="name5" dataType="text"></w2:column>
+						<w2:column id="hh_01" name="name6" dataType="text"></w2:column>
+						<w2:column id="hh_02" name="name7" dataType="text"></w2:column>
+						<w2:column id="hh_03" name="name8" dataType="text"></w2:column>
+						<w2:column id="hh_04" name="name9" dataType="text"></w2:column>
+						<w2:column id="hh_05" name="name10" dataType="text"></w2:column>
+						<w2:column id="hh_06" name="name11" dataType="text"></w2:column>
+						<w2:column id="hh_07" name="name12" dataType="text"></w2:column>
+						<w2:column id="hh_08" name="name13" dataType="text"></w2:column>
+						<w2:column id="hh_09" name="name14" dataType="text"></w2:column>
+						<w2:column id="hh_10" name="name15" dataType="text"></w2:column>
+						<w2:column id="hh_11" name="name16" dataType="text"></w2:column>
+						<w2:column id="hh_12" name="name17" dataType="text"></w2:column>
+						<w2:column id="hh_13" name="name18" dataType="text"></w2:column>
+						<w2:column id="hh_14" name="name19" dataType="text"></w2:column>
+						<w2:column id="hh_15" name="name20" dataType="text"></w2:column>
+						<w2:column id="hh_16" name="name21" dataType="text"></w2:column>
+						<w2:column id="hh_17" name="name22" dataType="text"></w2:column>
+						<w2:column id="hh_18" name="name23" dataType="text"></w2:column>
+						<w2:column id="hh_19" name="name24" dataType="text"></w2:column>
+						<w2:column id="hh_20" name="name25" dataType="text"></w2:column>
+						<w2:column id="hh_21" name="name26" dataType="text"></w2:column>
+						<w2:column id="hh_22" name="name27" dataType="text"></w2:column>
+						<w2:column id="hh_23" name="name28" dataType="text"></w2:column>
+						<w2:column id="hh_24" name="name29" dataType="text"></w2:column>
+						<w2:column id="hh_sum" name="name30" dataType="text"></w2:column>
+						<w2:column id="sort_key1" name="name31" dataType="text"></w2:column>
+						<w2:column id="sort_key2" name="name32" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="armSelect" ref="data:json,armData" action="/su/set-alarm" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="조회 중입니다.">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId());
+					grdData.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_getHistory = function(date) {
+		var submissionObj = {
+			id : "getHistory",
+			target : "data:json,gridData",
+			action : "/su/get-history-data?date=" + date,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		}
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_getHistory(searchDate.getValue());
+		$p.executeSubmission(getHistory);
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="search-box " style="justify-content:space-between">
+			<xf:group tagname="dl">
+				<xf:group tagname="dt">
+					<w2:span label="조회일자"></w2:span>
+				</xf:group>
+				<xf:group tagname="dt">
+					<w2:inputCalendar id="searchDate" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+						ref="data:search.searchFrom" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+					</w2:inputCalendar>
+				</xf:group>
+				<xf:group tagname="dd">
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box">
+			<xf:group id="group1">
+				<w2:gridView id="grdData" class="width-100" readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false" dataList="data:gridData"
+					evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" style="height:300px;">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="h_dam_nm" width="70" inputType="text" value="구분" blockSelect="false" displayMode="label" rowSpan="2">
+							</w2:column>
+							<w2:column id="h_gubun" width="140" inputType="text" value="발전량 계획" blockSelect="false" displayMode="label" rowSpan=""
+								colSpan="2" style="height:0px;">
+							</w2:column>
+							<w2:column id="h_time_gen" width="70" inputType="text" value="발전시간" blockSelect="false" displayMode="label" colSpan="28">
+							</w2:column>
+							<w2:column id="h_unit" width="70" style="border-left: 0px; width: 78px;" value="발전량 실적" displayMode="label" colSpan="2">
+							</w2:column>
+						</w2:row>
+						<w2:row>
+							<w2:column id="h_01" width="70" inputType="text" style="height:20px" value="MWh" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_02" width="70" inputType="text" style="height:20px" value="cms" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_03" width="70" inputType="text" style="height:20px" value="호기" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_04" width="70" inputType="text" style="height:20px" value="발전시간" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_05" width="50" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_06" width="50" inputType="text" style="height:20px" value="0" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_07" width="50" inputType="text" style="height:20px" value="1" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_08" width="50" inputType="text" style="height:20px" value="2" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_09" width="50" inputType="text" style="height:20px" value="3" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_10" width="50" inputType="text" style="height:20px" value="4" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_11" width="50" inputType="text" style="height:20px" value="5" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_12" width="50" inputType="text" style="height:20px" value="6" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_13" width="50" inputType="text" style="height:20px" value="7" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_14" width="50" inputType="text" style="height:20px" value="8" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_15" width="50" inputType="text" style="height:20px" value="9" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_16" width="50" inputType="text" style="height:20px" value="10" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_17" width="50" inputType="text" style="height:20px" value="11" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_18" width="50" inputType="text" style="height:20px" value="12" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_19" width="50" inputType="text" style="height:20px" value="13" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_20" width="50" inputType="text" style="height:20px" value="14" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_21" width="50" inputType="text" style="height:20px" value="15" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_22" width="50" inputType="text" style="height:20px" value="16" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_23" width="50" inputType="text" style="height:20px" value="17" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_24" width="50" inputType="text" style="height:20px" value="18" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="h_sum" width="50" inputType="text" style="height:20px" value="19" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="column5" width="50" inputType="text" style="height:20px" value="20" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="column8" width="50" inputType="text" style="height:20px" value="21" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="column11" width="50" inputType="text" style="height:20px" value="22" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="column14" width="50" inputType="text" style="height:20px" value="23" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="column15" width="50" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="column16" width="70" inputType="text" style="height:20px" value="실적(MWh)" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="column17" width="70" inputType="text" style="height:20px" value="대비(%)" blockSelect="false" displayMode="label">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="dam_nm" width="70" inputType="text" value="" blockSelect="false" displayMode="label" colMerge="true">
+							</w2:column>
+							<w2:column id="hogi_gbn" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="sum_gen" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_01" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_02" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_03" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_04" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_05" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_06" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_07" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_08" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_09" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_10" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_11" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_12" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_13" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_14" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_15" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_16" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_17" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_18" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_19" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_20" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_21" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_22" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_23" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_24" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column id="hh_sum" width="70" inputType="text" style="height:20px" value="" blockSelect="false" displayMode="label">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+			<xf:group id="group2"></xf:group>
+		</xf:group>
+	</body>
+</html>

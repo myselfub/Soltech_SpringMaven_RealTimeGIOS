@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/layout/layout.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.goHome_onclick = function(e) {
+		console.log(commonSettings.getContextPath(), "test");
+		location.href = commonSettings.getContextPath();
+	};
+]]></script>
+	</head>
+	<body class="text-center" ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="error-page-box">
+			<w2:textbox class="error-page-box-title" label=" "></w2:textbox>
+			<w2:textbox class="error-page-box-text1" label="서비스에 접속할 수 없습니다."></w2:textbox>
+			<br />
+			<w2:textbox class="error-page-box-text2" label="서비스 이용에 불편을 드려 죄송합니다."></w2:textbox>
+			<br />
+			<w2:textbox class="error-page-box-text3" label="관리자에게 문의하시거나 잠시 후 다시 시도해 보세요."></w2:textbox>
+		</xf:group>
+		<br />
+		<xf:group class="error-page-btn-home" tagname="button">
+			<w2:span id="goHome" label="홈으로 가기" ev:onclick="scwin.goHome_onclick"></w2:span>
+		</xf:group>
+	</body>
+</html>

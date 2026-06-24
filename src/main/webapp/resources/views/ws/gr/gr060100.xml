@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="dataList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="perspot" name="perspot" dataType="text" />
+						<w2:column id="group" name="group" dataType="text" />
+						<w2:column id="plant" name="plant" dataType="text" />
+						<w2:column id="meter" name="meter" dataType="text" />
+						<w2:column id="method" name="method" dataType="text" />
+						<w2:column id="region" name="region" dataType="text" />
+						<w2:column id="level" name="level" dataType="text" />
+						<w2:column id="model" name="model" dataType="text" />
+						<w2:column id="division" name="division" dataType="text" />
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId(), 9, 9 * 2);
+					grdDataList.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	/*
+	 ** 계량정보 설비현황 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subDataList
+	 * @param {string} searchPerspot : 발전원별
+	 * @param {string} searchGroup : 관리단
+	 * @param {string} searchPlant : 발전소
+	 * @param {string} searchMethod : 통신방식
+	 * @param {string} searchRegion : 지역
+	 * @param {string} searchLevel : 계기계급
+	 * @param {string} searchModel : 계량기모델
+	 * @param {string} searchDivision : 주/비교
+	 * @returns {}
+	 */
+	scwin.mk_subDataList = function(searchPerspot, searchGroup,
+			searchPlant, searchMethod, searchRegion, searchLevel,
+			searchModel, searchDivision) {
+		let submissionObj = {
+			id : "subDataList",
+			target : "data:json,dataList",
+			action : "/gr/gr060100?searchPerspot=" + searchPerspot
+				+ "&searchGroup=" + searchGroup
+				+ "&searchPlant=" + searchPlant
+				+ "&searchMethod=" + searchMethod
+				+ "&searchRegion=" + searchRegion
+				+ "&searchLevel=" + searchLevel
+				+ "&searchModel=" + searchModel
+				+ "&searchDivision=" + searchDivision,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (sulbiList.getRowCount() > 0) {
+					btnExcel.setDisabled(false);
+				} else {
+					btnExcel.setDisabled(true);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		var searchPerspot = sbxPerspot.getValue();
+		var searchGroup = ibxGroup.getValue();
+		var searchPlant = ibxPlant.getValue();
+		var searchMethod = sbxMethod.getValue();
+		var searchRegion = sbxRegion.getValue();
+		var searchLevel = sbxLevel.getValue();
+		var searchModel = sbxModel.getValue();
+
+		var searchDivision = sbxDivision.getValue();
+		scwin.mk_subDataList(searchPerspot, searchGroup,
+			searchPlant, searchMethod, searchRegion, searchLevel,
+			searchModel, searchDivision);
+		$p.executeSubmission("subDataList");
+	};
+
+	scwin.btnExcel_onclick = function(e) {
+		var excelOptions = {};
+		excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_계량정보 설비 현황.xls";
+
+		grdDataList.advancedExcelDownload(excelOptions);
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="발전원별"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxPerspot" class="sbx" visibleRowNum="25" submenuSize="auto" disabled="false" direction="auto" appearance="minimal"
+							disabledClass="w2selectbox_disabled">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[대수력]]></xf:label>
+									<xf:value><![CDATA[대수력]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[소수력]]></xf:label>
+									<xf:value><![CDATA[소수력]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[조력]]></xf:label>
+									<xf:value><![CDATA[조력]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[태양광]]></xf:label>
+									<xf:value><![CDATA[태양광]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[풍력]]></xf:label>
+									<xf:value><![CDATA[풍력]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="관리단"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxGroup" class="ibx"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="발전소" class="margin-r-5p"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxPlant" class="ibx"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="통신방식"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxMethod" class="sbx" visibleRowNum="25" submenuSize="auto" disabled="false" direction="auto" appearance="minimal"
+							disabledClass="w2selectbox_disabled">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[CDMA]]></xf:label>
+									<xf:value><![CDATA[CDMA]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+
+					<xf:group tagname="dt">
+						<w2:span label="지역"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxRegion" class="sbx" visibleRowNum="25" appearance="minimal" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" submenuSize="auto">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[강원]]></xf:label>
+									<xf:value><![CDATA[강원]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[경기]]></xf:label>
+									<xf:value><![CDATA[경기]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[경남]]></xf:label>
+									<xf:value><![CDATA[경남]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[경북]]></xf:label>
+									<xf:value><![CDATA[경북]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[전남]]></xf:label>
+									<xf:value><![CDATA[전남]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[전북]]></xf:label>
+									<xf:value><![CDATA[전북]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[충남]]></xf:label>
+									<xf:value><![CDATA[충남]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[충북]]></xf:label>
+									<xf:value><![CDATA[충북]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="계기계급"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxLevel" class="sbx" visibleRowNum="25" submenuSize="auto" disabled="false" direction="auto" appearance="minimal"
+							disabledClass="w2selectbox_disabled">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[0.2]]></xf:label>
+									<xf:value><![CDATA[0.2]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[0.5]]></xf:label>
+									<xf:value><![CDATA[0.5]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="계량기모델"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxModel" class="sbx w138p" visibleRowNum="25" submenuSize="auto" disabled="false" direction="auto"
+							appearance="minimal" disabledClass="w2selectbox_disabled">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[ABB]]></xf:label>
+									<xf:value><![CDATA[ABB]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[Actaris]]></xf:label>
+									<xf:value><![CDATA[Actaris]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[ION]]></xf:label>
+									<xf:value><![CDATA[ION]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[Landis+Gyr]]></xf:label>
+									<xf:value><![CDATA[Landis+Gyr]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="주/비교"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxDivision" class="sbx" visibleRowNum="25" submenuSize="auto" disabled="false" direction="auto"
+							appearance="minimal" disabledClass="w2selectbox_disabled">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[주계량기]]></xf:label>
+									<xf:value><![CDATA[주계량기]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[비교계량기]]></xf:label>
+									<xf:value><![CDATA[비교계량기]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dd" class="btn-wrap float-r">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group>
+					<w2:gridView id="grdDataList" class="width-100" scrollByColumn="false" scrollByColumnAdaptive="false" autoFit="allColumn"
+						evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" dataList="data:dataList">
+						<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+						<w2:header>
+							<w2:row>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="column1" value="발전원별" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="120" inputType="text" id="column17" value="관리단" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="150" inputType="text" id="column15" value="발전소" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="200" inputType="text" id="column13" value="계량기" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="100" inputType="text" id="column11" value="통신방식" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="50" inputType="text" id="column9" value="지역" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="50" inputType="text" id="column7" value="계기계급" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="100" inputType="text" id="column5" value="계량기모델" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="100" inputType="text" id="column3" value="주/비교 구분" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody>
+							<w2:row>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="perspot" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" style="height:20px" id="group" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" style="height:20px" id="plant" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" style="height:20px" id="meter" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" style="height:20px" id="method" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" style="height:20px" id="region" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" style="height:20px" id="level" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" style="height:20px" id="model" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" style="height:20px" id="division" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

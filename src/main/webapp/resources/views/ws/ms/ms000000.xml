@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/ms/ms.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="chartData" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="msChart020000_0" name="월별발전량 실적" dataType="text"></w2:key>
+						<w2:key id="msChart020000_1" name="발전소별 연간 실적" dataType="text"></w2:key>
+						<w2:key id="msChart020005_0" name="발전소별 실적" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="gjRecord" baseNode="list" repeatNode="map">
+					<w2:columnInfo>
+						<w2:column id="gbn_name" name="구분 이름" datatype="text" />
+						<w2:column id="plant_name" name="댐 이름" datatype="text" />
+						<w2:column id="power_name" name="수력 이름" datatype="text" />
+						<w2:column id="gen_name" name="호기 코드(영문)" datatype="text" />
+						<w2:column id="contents" name="내용" datatype="text" />
+						<w2:column id="start_date" name="시작 날짜" datatype="text" />
+						<w2:column id="end_date" name="종료 날짜" datatype="text" />
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.bizRenderCanvasObj;
+	scwin.chartConfigArr = {};
+	scwin.chartArr = {};
+
+	scwin.onpageload = function() {
+		if ($p.getParameter("tabParam") == null
+				|| $p.getParameter("tabParam") == "") {
+			scwin.renderBiz("ms_ms020000");
+			scwin.observeClassName("ms_ms020000");
+			var layoutID = "ms_ms020000".split("_");
+			setTimeout(() => scwin.createChart(layoutID[layoutID.length - 1].toLowerCase()), 100);
+			grpGJReportBox.removeClass("display-none");
+			scwin.mk_sbmGjRecord();
+			var btnFull = document.getElementById(btnFullMode.getID());
+			btnFull.remove();
+		} else {
+			var btnFull = document.getElementById(btnFullMode.getID());
+			btnFull.remove();
+			grpGJReportBox.addClass("display-none");
+			scwin.observeClassName($p.getParameter("tabParam").url.toLowerCase());
+			if ($p.getParameter("tabParam")["menu_id"].toUpperCase() == "MS020000") {
+				var layoutID = $p.getParameter("tabParam")["menu_id"].split("_");
+				setTimeout(() => scwin.createChart(layoutID[layoutID.length - 1].toLowerCase()), 100);
+			}
+		}
+	};
+
+	scwin.onpageunload = function() {
+		scwin.bizRenderCanvasObj.bizRender("clearTimer");
+	};
+
+	scwin.chart0Size = function() {
+		var charBox0 = document.getElementById($p.getFrameId() + "_msChartBox0");
+		if (charBox0) {
+			charBox0.addEventListener("dblclick", function(e) {
+				if (charBox0.classList.contains("ms-chart-0-big")) {
+					charBox0.classList.remove("ms-chart-0-big");
+				} else {
+					charBox0.classList.add("ms-chart-0-big");
+				}
+			});
+		}
+	};
+
+	scwin.chart1Size = function() {
+		var chartBox1 = document.getElementById($p.getFrameId() + "_msChartBox1");
+		if (chartBox1) {
+			chartBox1.addEventListener("dblclick", function(e) {
+				if (chartBox1.classList.contains("ms-chart-1-big")) {
+					chartBox1.classList.remove("ms-chart-1-big");
+				} else {
+					chartBox1.classList.add("ms-chart-1-big");
+				}
+			});
+		}
+	};
+
+	scwin.chart2Size = function() {
+		var chartBox2 = document.getElementById($p.getFrameId() + "_msChartBox2");
+		if (chartBox2) {
+			chartBox2.addEventListener("dblclick", function(e) {
+				if (chartBox2.classList.contains("ms-chart-2-big")) {
+					chartBox2.classList.remove("ms-chart-2-big");
+				} else {
+					chartBox2.classList.add("ms-chart-2-big");
+				}
+			});
+		}
+	};
+
+	scwin.observeClassName = function(value) {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					if (scwin.bizRenderCanvasObj) {
+						scwin.bizRenderCanvasObj.bizRender("setActive", false);
+						scwin.bizRenderCanvasObj.bizRender("clearTimer");
+					}
+					if (value[0] == "/") {
+						scwin.renderBiz(value.substr(1));
+					} else {
+						scwin.renderBiz(value);
+					}
+					var menuId = $p.getParameter("tabParam") && $p.getParameter("tabParam")["menu_id"] ?
+						$p.getParameter("tabParam")["menu_id"] : "MS020000";
+					if (menuId.toUpperCase() == "MS020000") {
+						scwin.mk_sbmGjRecord();
+						var layoutID = menuId.split("_");
+						scwin.createChart(layoutID[layoutID.length - 1].toLowerCase());
+					}
+				} else {
+					if (scwin.bizRenderCanvasObj) {
+						scwin.bizRenderCanvasObj.bizRender("setActive", false);
+					}
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_sbmGjRecord = function() {
+		var submissionObj = {
+			id : "sbmGjRecord",
+			target : "data:json,gjRecord",
+			action : "/ms/ms-gj-record",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var datas = gjRecord.getAllJSON();
+				var marqueeText = "";
+				var separate = "&emsp;&ensp;";
+				for (var item of datas) {
+					var str = item["plant_name"] + "-"
+						+ item["power_name"] + "-"
+						+ item["gen_name"] + "("
+						+ common_js.parseDateFormat(common_js.parseDate(item["start_date"], "yyyyMMdd"), "yyyy-MM-dd")
+						+ " ~ "
+						+ common_js.parseDateFormat(common_js.parseDate(item["end_date"], "yyyyMMdd"), "yyyy-MM-dd")
+						+ ") "
+						+ item["contents"];
+					marqueeText += str + separate;
+				}
+				if (marqueeText.slice(-(separate.length)) == separate) {
+					marqueeText = marqueeText.slice(0, marqueeText.length - (separate.length));
+				}
+				document.getElementById(mrqGJReport.getID()).innerHTML = marqueeText;
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGjRecord");
+	};
+
+	scwin.mk_sbmChartData = function(url, data) {
+		chartData.setEmptyValue();
+		var queryString = "?";
+		data.forEach(item => {
+			queryString = queryString + "data=" + item + "&";
+		});
+		queryString = queryString.substr(0, queryString.length - 1);
+		var submissionObj = {
+			id : "sbmChartData",
+			target : "data:json,chartData",
+			action : "/ms/" + url + "-chart" + queryString,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var datas = chartData.getJSON();
+				if (datas["msChart020000_0"]) {
+					for (var item of datas["msChart020000_0"]) {
+						scwin.chartConfigArr["msChart020000_0"].data.labels.push(item.ymd);
+						scwin.chartConfigArr["msChart020000_0"].data.datasets[0].data.push(item.rate);
+						scwin.chartConfigArr["msChart020000_0"].data.datasets[1].data.push(item.plan);
+						scwin.chartConfigArr["msChart020000_0"].data.datasets[2].data.push(item.monthsum);
+					}
+					scwin.chartArr["msChart020000_0"].update();
+				}
+
+				if (datas["msChart020000_1"]) {
+					for (var item of datas["msChart020000_1"]) {
+						scwin.chartConfigArr["msChart020000_1"].data.labels.push(item.damnm);
+						scwin.chartConfigArr["msChart020000_1"].data.datasets[0].data.push(item.rate);
+						scwin.chartConfigArr["msChart020000_1"].data.datasets[1].data.push(item.plan);
+						scwin.chartConfigArr["msChart020000_1"].data.datasets[2].data.push(item.val);
+					}
+					scwin.chartArr["msChart020000_1"].update();
+				}
+
+				if (datas["msChart020005_0"]) {
+					for (var item of datas["msChart020005_0"]) {
+						scwin.chartConfigArr["msChart020005_0"].data.labels.push(item.dh24);
+						scwin.chartConfigArr["msChart020005_0"].data.datasets[0].data.push(item.seawWal);
+						scwin.chartConfigArr["msChart020005_0"].data.datasets[1].data.push(item.lkeWal);
+					}
+					scwin.chartArr["msChart020005_0"].update();
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmChartData");
+	};
+
+	scwin.renderBiz = function(bizFileName) {
+		var frameId = $p.getFrameId();
+		var size = common_js.getContentAbleSize(frameId);
+		var comWidth = 1904; // size.width;
+		var comHeight = 809; //size.height;
+//		if (bizFileName.startsWith(commonSettings.getBizUrlPrefix())) {
+//			bizFileName = bizFileName.substr(
+//					commonSettings.getBizUrlPrefix().length).replace("/", "_");
+//		}
+		bizFileName = bizFileName.replace("/", "_");
+		var canvas_id = "#" + frameId + "_realtimeGraphics";
+		var canvas_id_ = canvas_id.substr("#".length);
+		var canvas_new = document.createElement("canvas");
+		canvas_new.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+		canvas_new.id = canvas_id_;
+		canvas_new.style.width = comWidth + "px";
+		canvas_new.style.height = comHeight + "px";
+
+		var canvas_emt = document.getElementById(canvas_id_);
+
+		if (canvas_emt) {
+			var canvas_back = document.getElementById(canvas_id_ + "_back");
+			if (canvas_back) {
+				canvas_back.remove();
+			}
+			canvas_emt.replaceWith(canvas_new);
+		} else {
+			$("#" + frameId + "_realtimeCanvas").append(canvas_new);
+		}
+
+		$(canvas_id).bizRender({
+			width : comWidth,
+			height : comHeight,
+			fileName : bizFileName,
+			layoutPath : commonSettings.getBizLayoutPath(),
+			imagesPath : commonSettings.getBizImagesPath(),
+			urlPrefix : commonSettings.getBizUrlPrefix(),
+			interval : commonSettings.BIZ_LONG_INTERVAL,
+			parentBoxId : frameId + "_realtimeCanvas",
+			shapeNameArr : ["BNT_01_HH", "BTN_01_HG", "BTN_01_HY", "BTN_01_HN",
+				"BTN_02_ALL", "BTN_02_HH", "BTN_02_HH1", "BTN_02_HG", "BTN_02_HG1",
+				"BTN_02_HY", "BTN_02_HY1", "BTN_02_HN", "BTN_02_HN1",
+				"BTN_02_BIG", "BTN_02_BO", "BTN_02_JS", "BTN_02_SIN", "BTN_02_SH",
+				"BTN_03_HH", "BTN_03_HG", "BTN_03_HY", "BTN_03_HN"
+			],
+
+			onTimeChanged : function(time) {
+				baseTime = time;
+				var strTime = baseTime.format("yyyy-MM-dd HH:mm:ss");
+				$("#timestamp").text(strTime);
+			},
+			onItemClick : function(e) {
+				var layoutID = "";
+				switch (e) { //shape Name
+					case "BTN_01_HH" : // 한강
+						globalVariable["ms_gbn"] = "한강";
+						scwin.bizRenderCanvasObj.bizRender("reloadScript");
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_01_HG" : // 금강
+						globalVariable["ms_gbn"] = "금강";
+						scwin.bizRenderCanvasObj.bizRender("reloadScript");
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_01_HY" : // 영섬강
+						globalVariable["ms_gbn"] = "영섬";
+						scwin.bizRenderCanvasObj.bizRender("reloadScript");
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_01_HN" : // 낙동강
+						globalVariable["ms_gbn"] = "낙동강";
+						scwin.bizRenderCanvasObj.bizRender("reloadScript");
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_02_ALL" : // 전체 Main 이동
+						layoutID = "ms_ms020000";
+						grpGJReportBox.removeClass("display-none");
+						break;
+					case "BTN_02_HH" : // 한강
+					case "BTN_02_HH1" :
+						layoutID = "ms_ms020100";
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_02_HG" : // 금강
+					case "BTN_02_HG1" :
+						layoutID = "ms_ms020200";
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_02_HY" : // 영섬강
+					case "BTN_02_HY1" :
+						layoutID = "ms_ms020300";
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_02_HN" : // 낙동강
+					case "BTN_02_HN1" :
+						layoutID = "ms_ms020400";
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_02_BIG" : // 대수력
+						layoutID = "ms_ms020001";
+						grpGJReportBox.removeClass("display-none");
+						break;
+					case "BTN_02_BO" : // 보수력
+						layoutID = "ms_ms020002";
+						grpGJReportBox.removeClass("display-none");
+						break;
+					case "BTN_02_JS" : // 중소규모댐
+						layoutID = "ms_ms020003";
+						grpGJReportBox.removeClass("display-none");
+						break;
+					case "BTN_02_SIN" : // 신재생
+						layoutID = "ms_ms020004";
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_02_SH" : // 시화
+						layoutID = "ms_ms020005";
+						grpGJReportBox.removeClass("display-none");
+						break;
+					case "BTN_03_HH" : // 한강유역 상세보기
+						layoutID = "ms_ms020101";
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_03_HG" : // 금강유역 상세보기
+						layoutID = "ms_ms020201";
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_03_HY" : // 영섬강유역 상세보기
+						layoutID = "ms_ms020301";
+						grpGJReportBox.addClass("display-none");
+						break;
+					case "BTN_03_HN" : // 낙동강유역 상세보기
+						layoutID = "ms_ms020401";
+						grpGJReportBox.addClass("display-none");
+						break;
+					default :
+						break;
+				}
+				if (layoutID) {
+					var layout_id = layoutID.split("_");
+					scwin.createChart(layout_id[layout_id.length - 1].toLowerCase());
+					if (scwin.bizRenderCanvasObj) {
+						scwin.bizRenderCanvasObj.bizRender("setActive", false);
+					}
+					var boxId = $p.getFrameId() + "_realtimeCanvas";
+					var canvasBox = document.getElementById(boxId);
+					var imgs = canvasBox.querySelectorAll('img[id^="' + boxId + '"]');
+					for (var emt of imgs) {
+						emt.remove();
+					}
+					scwin.renderBiz(layoutID);
+				}
+			},
+			onValueChanged : function(tagList) {
+			}
+		});
+
+		if (scwin.bizRenderCanvasObj) {
+			scwin.bizRenderCanvasObj.bizRender("setActive", false);
+		}
+		scwin.bizRenderCanvasObj = $(canvas_id);
+
+
+		//$(canvas_id).bizRender("addServer", "PHD", "[SERVERIP]");
+		//$(canvas_id).bizRender("addServer", "TiGate", "[SERVERIP]");
+
+		//setInterval(function() {
+		//	$(canvas_id).bizRender("setTag", "PIC", 5);
+		//	$(canvas_id).bizRender("setAttr", "FILLTEXT", "PIC", "OFF");
+		//}, 5000);
+	};
+
+	scwin.createChart = function(layoutId) {
+		var data = [];
+		if (layoutId != "ms020000") {
+			var msChartBoxEmt0 = $p.getComponentById($p.getFrameId() + "_msChartBox0");
+			if (msChartBoxEmt0) {
+				msChartBoxEmt0.remove();
+			}
+			var chtMs020000_0Emt = $p.getComponentById($p.getFrameId() + "_chtMs020000_0");
+			if (chtMs020000_0Emt) {
+				chtMs020000_0Emt.remove();
+			}
+			delete scwin.chartConfigArr["msChart020000_0"];
+			delete scwin.chartArr["msChart020000_0"];
+
+			var msChartBoxEmt1 = $p.getComponentById($p.getFrameId() + "_msChartBox1");
+			if (msChartBoxEmt1) {
+				msChartBoxEmt1.remove();
+			}
+			var chtMs020000_1Emt = $p.getComponentById($p.getFrameId() + "_chtMs020000_1");
+			if (chtMs020000_1Emt) {
+				chtMs020000_1Emt.remove();
+			}
+			delete scwin.chartConfigArr["msChart020000_1"];
+			delete scwin.chartArr["msChart020000_1"];
+		}
+		if (layoutId != "ms020005") {
+			var msChartBoxEmt2 = $p.getComponentById($p.getFrameId() + "_msChartBox2");
+			if (msChartBoxEmt2) {
+				msChartBoxEmt2.remove();
+			}
+			var chtMs020005_0Emt = $p.getComponentById($p.getFrameId() + "_chtMs020005_0");
+			if (chtMs020005_0Emt) {
+				chtMs020005_0Emt.remove();
+			}
+			delete scwin.chartConfigArr["msChart020005_0"];
+			delete scwin.chartArr["msChart020005_0"];
+		}
+
+		if (layoutId == "ms020000") {
+			var msChartBoxEmt0 = $p.getComponentById($p.getFrameId() + "_msChartBox0");
+			if (!msChartBoxEmt0) {
+				$p.dynamicCreate("msChartBox0", "group", {}, msContentBox);
+				msChartBox0.addClass("ms-chart-box-0");
+				msChartBox0.addClass("ms-chart-0");
+				msChartBox0.setTitle("더블 클릭시 확대");
+			}
+
+			var chtMs020000_0Emt = $p.getComponentById($p.getFrameId() + "_chtMs020000_0");
+			if (!chtMs020000_0Emt) {
+				$p.dynamicCreate("chtMs020000_0", "group", {
+					tagname : "canvas"
+				}, msChartBox0);
+				chtMs020000_0.addClass("cht");
+			}
+
+			if (!scwin.chartArr["msChart020000_0"]) {
+				var colors = common_js.colorTable("ms_chart");
+				var msChart020000_0 = document.getElementById($p.getComponentById($p.getFrameId() + "_chtMs020000_0").getID());
+				var msChart020000_0_config = {
+					data : {
+						labels : [],
+						datasets : [{
+							type : "line",
+							label : "달성율",
+							yAxisID : "Per",
+							data : [],
+							backgroundColor : colors[2],
+							borderColor : colors[2],
+							borderWidth : 1
+						}, {
+							type : "bar",
+							label : "계획",
+							yAxisID : "MWh",
+							data : [],
+							backgroundColor : colors[0],
+							borderColor : colors[0],
+							borderWidth : 1
+						}, {
+							type : "bar",
+							label : "실적",
+							yAxisID : "MWh",
+							data : [],
+							backgroundColor : colors[1],
+							borderColor : colors[1],
+							borderWidth : 1
+						}
+						]
+					},
+					options : {
+						responsive: true,
+						maintainAspectRatio : false,
+						plugins : {
+							title : {
+								display : true,
+								text : "월별발전량 실적",
+								color : "#222222"
+							}
+						},
+						scales : {
+							MWh : {
+								display: true,
+								position: "left",
+								title : {
+									display : true,
+									text : "MWh",
+									align : "end"
+								}
+							},
+							Per : {
+								display: true,
+								position: "right",
+								ticks: {
+									callback: function(value, index, values) {
+										return value + " %";
+									}
+								}
+							}
+						},
+					}
+				};
+
+				scwin.chartConfigArr["msChart020000_0"] = msChart020000_0_config;
+				scwin.chartArr["msChart020000_0"] = new Chart(msChart020000_0, msChart020000_0_config);
+				data.push("msChart020000_0");
+				scwin.chart0Size();
+			}
+
+			if (!scwin.chartArr["msChart020000_1"]) {
+				var msChartBoxEmt1 = $p.getComponentById($p.getFrameId() + "_msChartBox1");
+				if (!msChartBoxEmt1) {
+					$p.dynamicCreate("msChartBox1", "group", {}, msContentBox);
+					msChartBox1.addClass("ms-chart-box-0");
+					msChartBox1.addClass("ms-chart-1");
+					msChartBox1.setTitle("더블 클릭시 확대");
+				}
+
+				var chtMs020000_1Emt = $p.getComponentById($p.getFrameId() + "_chtMs020000_1");
+				if (!chtMs020000_1Emt) {
+					$p.dynamicCreate("chtMs020000_1", "group", {
+						tagname : "canvas"
+					}, msChartBox1);
+					chtMs020000_1.addClass("cht");
+				}
+
+				var colors = common_js.colorTable("ms_chart");
+				var msChart020000_1 = document.getElementById($p.getComponentById($p.getFrameId() + "_chtMs020000_1").getID());
+				var msChart020000_1_config = {
+					data : {
+						labels : [],
+						datasets : [{
+							type : "line",
+							label : "달성율",
+							yAxisID : "Per",
+							data : [],
+							backgroundColor : colors[2],
+							borderColor : colors[2],
+							borderWidth : 1
+						},
+						{
+							type : "bar",
+							label : "계획",
+							yAxisID : "MWh",
+							data : [],
+							backgroundColor : colors[0],
+							borderColor : colors[0],
+							borderWidth : 1
+						}, {
+							type : "bar",
+							label : "실적",
+							yAxisID : "MWh",
+							data : [],
+							backgroundColor : colors[1],
+							borderColor : colors[1],
+							borderWidth : 1
+						}]
+					},
+					options : {
+						responsive: true,
+						maintainAspectRatio : false,
+						plugins : {
+							title : {
+								display : true,
+								text : "발전소별 연간 실적",
+								color : "#222222"
+							}
+						},
+						scales : {
+							MWh : {
+								display: true,
+								position: "left",
+								title : {
+									display : true,
+									text : "MWh",
+									align : "end"
+								}
+							},
+							Per : {
+								display: true,
+								position: "right",
+								ticks: {
+									callback: function(value, index, values) {
+										return value + " %";
+									}
+								}
+							}
+						},
+					}
+				};
+
+				scwin.chartConfigArr["msChart020000_1"] = msChart020000_1_config;
+				scwin.chartArr["msChart020000_1"] = new Chart(msChart020000_1, msChart020000_1_config);
+				data.push("msChart020000_1");
+				scwin.chart1Size();
+			}
+		} else if (layoutId == "ms020005") {
+			var msChartBoxEmt2 = $p.getComponentById($p.getFrameId() + "_msChartBox2");
+			if (!msChartBoxEmt2) {
+				$p.dynamicCreate("msChartBox2", "group", {}, msContentBox);
+				msChartBox2.addClass("ms-chart-box-2");
+				msChartBox2.addClass("ms-chart-2");
+				msChartBox2.setTitle("더블 클릭시 확대");
+			}
+
+			var chtMs020005_0Emt = $p.getComponentById($p.getFrameId() + "_chtMs020005_0");
+			if (!chtMs020005_0Emt) {
+				$p.dynamicCreate("chtMs020005_0", "group", {
+					tagname : "canvas"
+				}, msChartBox2);
+				chtMs020005_0.addClass("cht");
+			}
+
+			if (!scwin.chartArr["msChart020005_0"]) {
+				var colors = common_js.colorTable(1);
+				var msChart020005_0 = document.getElementById($p.getComponentById($p.getFrameId() + "_chtMs020005_0").getID());
+				var msChart020005_0_config = {
+					data : {
+						labels : [],
+						datasets : [{
+							type : "line",
+							label : "해수위",
+							data : [],
+							backgroundColor : colors[0],
+							borderColor : colors[0],
+							borderWidth : 1,
+							pointRadius : 1
+						}, {
+							type : "line",
+							label : "호수위",
+							data : [],
+							backgroundColor : colors[1],
+							borderColor : colors[1],
+							borderWidth : 1,
+							pointRadius : 1
+						}]
+					},
+					options : {
+						responsive: true,
+						maintainAspectRatio : false,
+						plugins : {
+							title : {
+								display : true,
+								text : "조력 수위 정보",
+								color : "#222222"
+							}
+						},
+						scales : {
+							x : {
+								title : {
+									display : true,
+									text : "시간",
+									align : "start"
+								}
+							},
+							y : {
+								title : {
+									display : true,
+									text : "수위",
+									align : "end"
+								}
+							}
+						},
+					}
+				};
+
+				scwin.chartConfigArr["msChart020005_0"] = msChart020005_0_config;
+				scwin.chartArr["msChart020005_0"] = new Chart(msChart020005_0, msChart020005_0_config);
+				data.push("msChart020005_0");
+				scwin.chart2Size();
+			}
+		}
+		if (data && data.length > 0) {
+			var menuId = $p.getParameter("tabParam") && $p.getParameter("tabParam")["menu_id"] ?
+				$p.getParameter("tabParam")["menu_id"] : "MS020000";
+			scwin.mk_sbmChartData(menuId.toLowerCase(), data);
+		}
+	};
+
+	scwin.btnFullMode_onclick = function(e) {
+		// ToDo: 삭제예정
+		scwin.bizRenderCanvasObj.bizRender("setActive", false);
+		//$("#topMenu").toggleClass("display-none");
+		$p.main().topMenu.toggleClass("display-none");
+		$p.main().subMenu.toggleClass("display-none");
+		//$("#tabContainer").toggleClass("height-100");
+		$p.main().tabContainer.toggleClass("height-100");
+		if ($("#topMenu").hasClass("display-none")) {
+			$("html").css("overflow", "hidden");
+			btnFullMode.setValue("초기화");
+		} else {
+			$("html").css("overflow", "auto");
+			btnFullMode.setValue("전체모드");
+		}
+	};
+]]></script>
+		<script type="text/javascript" src="/resources/js/chartjs/chart.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/bizrender.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/contextmenu.js"></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group id="msContentBox" class="contents-box position-absolute">
+				<xf:group id="realtimeCanvas" class="text-center"></xf:group>
+			</xf:group>
+			<xf:group id="btnFullMode" class="btn btn-border-100 display-none" tagname="button" ev:onclick="scwin.btnFullMode_onclick" style="position:absolute;top:25px;right:30px;">
+				<w2:span class="btn-text" label="전체모드"></w2:span>
+			</xf:group>
+			<xf:group id="grpGJReportBox" class="gj-report-box">
+				<xf:group id="mrqGJReport" tagname="marquee">
+					<w2:attributes>
+						<w2:width>100%</w2:width>
+						<w2:height>100%</w2:height>
+						<w2:scrolldelay>12</w2:scrolldelay>
+						<w2:scrollamount>8</w2:scrollamount>
+						<w2:behavior>scroll</w2:behavior>
+						<w2:direction>left</w2:direction>
+						<w2:loop>0</w2:loop>
+						<w2:onmouseover>this.stop()</w2:onmouseover>
+						<w2:onmouseout>this.start()</w2:onmouseout>
+					</w2:attributes>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

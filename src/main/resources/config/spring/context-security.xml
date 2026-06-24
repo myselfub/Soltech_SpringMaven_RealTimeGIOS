@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:egov-security="http://www.egovframe.go.kr/schema/egov-security"
+	xmlns:security="http://www.springframework.org/schema/security"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-4.0.xsd
+		http://www.springframework.org/schema/security http://www.springframework.org/schema/security/spring-security-4.0.xsd
+		http://www.egovframe.go.kr/schema/egov-security http://www.egovframe.go.kr/schema/egov-security/egov-security-3.7.xsd">
+
+	<security:http pattern="/favicon.ico" security="none" />
+	<security:http pattern="/img/**" security="none" />
+	<security:http pattern="/themes/**" security="none" />
+	<security:http pattern="/tiles/**" security="none" />
+	<security:http pattern="/updates/**" security="none" />
+	<security:http pattern="/jsp/**" security="none" />
+	<security:http pattern="/cm/**" security="none" />
+	<security:http pattern="/css/**" security="none" />
+	<security:http pattern="/file/**" security="none" />
+	<security:http pattern="/font/**" security="none" />
+	<security:http pattern="/images/**" security="none" />
+	<security:http pattern="/js/**" security="none" />
+	<security:http pattern="/layout/**" security="none" />
+	<security:http pattern="/table/**" security="none" />
+	<security:http pattern="/templates/**" security="none" />
+	<security:http pattern="/views/**" security="none" />
+	<!-- <security:http pattern="/websquare/**" security="none" /> -->
+
+	<security:http pattern="/" security="none" />
+	<security:http auto-config="true" use-expressions="true">
+		<!-- Login Page Port 설정 -->
+		<security:port-mappings>
+			<security:port-mapping http="8443" https="8080" />
+		</security:port-mappings>
+
+		<!-- !authenticated -->
+		<security:intercept-url pattern="/login" access="isAnonymous()" method="POST" />
+		<security:access-denied-handler ref="securityService" />
+
+		<security:headers>
+			<security:frame-options policy="SAMEORIGIN" />
+		</security:headers>
+
+		<!-- MS -->
+		<security:intercept-url pattern="/ms/**" access="permitAll" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/ms/**" access="permitAll" requires-channel="https" />
+
+		<!-- RT -->
+		<security:intercept-url pattern="/rt/**" access="permitAll" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/rt/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')"
+			requires-channel="https" />
+
+		<!-- GI -->
+		<security:intercept-url pattern="/gi/**" access="permitAll" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/gi/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')"
+			requires-channel="https" />
+
+		<!-- SR -->
+		<security:intercept-url pattern="/sr/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/sr/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')"
+			requires-channel="https" />
+
+		<!-- TS -->
+		<security:intercept-url pattern="/ts/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/ts/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')"
+			requires-channel="https" />
+
+		<!-- AL -->
+		<security:intercept-url pattern="/al/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/al/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')"
+			requires-channel="https" />
+
+		<!-- TM -->
+		<security:intercept-url pattern="/tm/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/tm/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')"
+			requires-channel="https" />
+
+		<!-- GR -->
+		<security:intercept-url pattern="/gr/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/gr/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')"
+			requires-channel="https" />
+
+		<!-- SU -->
+		<security:intercept-url pattern="/su/su04**" access="permitAll" requires-channel="https" />
+		<security:intercept-url pattern="/su/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/su/su04**" access="permitAll" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/su/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')"
+			requires-channel="https" />
+
+		<!-- AS -->
+		<security:intercept-url pattern="/as/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/as/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')"
+			requires-channel="https" />
+
+		<!-- MN -->
+		<security:intercept-url pattern="/mn/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/mn/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')"
+			requires-channel="https" />
+
+		<!-- SY -->
+		<security:intercept-url pattern="/sy/**" access="hasAnyAuthority('ADMIN')" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/sy/**" access="hasAnyAuthority('ADMIN')" requires-channel="https" />
+
+		<!-- MP -->
+		<security:intercept-url pattern="/mp/**" access="permitAll" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/mp/**" access="permitAll" requires-channel="https" />
+
+		<!-- Mobile MS -->
+		<security:intercept-url pattern="/m/mb01**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<!-- Mobile RT01 -->
+		<security:intercept-url pattern="/m/mb02**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<!-- Mobile RT02 -->
+		<security:intercept-url pattern="/m/mb03**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<!-- Mobile GI -->
+		<security:intercept-url pattern="/m/mb04**" access="hasAnyAuthority('MANAGER','ADMIN')" requires-channel="https" />
+		<!-- Mobile SR -->
+		<security:intercept-url pattern="/m/mb05**" access="hasAnyAuthority('MANAGER','ADMIN')" requires-channel="https" />
+		<!-- Mobile AL -->
+		<security:intercept-url pattern="/m/mb06**" access="hasAnyAuthority('MANAGER','ADMIN')" requires-channel="https" />
+		<!-- Mobile SU03 -->
+		<security:intercept-url pattern="/m/mb07**" access="hasAnyAuthority('MANAGER','ADMIN')" requires-channel="https" />
+		<!-- Mobile MN02 -->
+		<security:intercept-url pattern="/m/mb08**" access="hasAnyAuthority('MANAGER','ADMIN')" requires-channel="https" />
+		<!-- Mobile -->
+		<security:intercept-url pattern="/m/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/mb/mb_login**" access="permitAll" requires-channel="https" />
+		<security:intercept-url pattern="/resources/views/ws/mb/**" access="hasAnyAuthority('USER','MANAGER','ADMIN')" />
+
+		<!--  240923 보안취약점 -->
+		<security:intercept-url pattern="/websquare/uiplugin/grid/upload/fileUpload.html" access="denyAll" requires-channel="https" />
+		<security:intercept-url pattern="/websquare/uiplugin/grid/upload/csvfileUpload.html" access="denyAll" requires-channel="https" />
+		<security:intercept-url pattern="/websquare/uiplugin/grid/upload/csvfileUpload.xml" access="denyAll" requires-channel="https" />
+
+		<security:form-login username-parameter="usr_id" password-parameter="usr_pw" login-page="/login"
+			authentication-success-handler-ref="securityService" authentication-failure-handler-ref="securityService" />
+
+		<security:access-denied-handler ref="securityService" />
+
+		<security:logout logout-url="/logout" success-handler-ref="securityService" invalidate-session="true" />
+
+		<security:session-management invalid-session-url="/">
+			<security:concurrency-control max-sessions="1" expired-url="/" />
+		</security:session-management>
+		<security:csrf disabled="true" />
+	</security:http>
+
+	<security:authentication-manager>
+		<security:authentication-provider ref="securityService" />
+	</security:authentication-manager>
+
+	<security:global-method-security pre-post-annotations="enabled">
+	</security:global-method-security>
+
+</beans>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.al.al04.mapper.Al04Mapper">
+	<select id="selectAl04UserSmsList" parameterType="al04DTO" resultType="al04DTO">
+		SELECT
+			DECODE(rdac,
+					'ZZ','전체',
+					'HO','본사',
+					'HH','한강유역본부(댐)',
+					'FH','한강유역본부(보)',
+					'HG','금강유역본부(댐)',
+					'FG','금강유역본부(보)',
+					'HN','낙동강유역본부(댐)',
+					'FN','낙동강유역본부(보)',
+					'SY','소양강',
+					'CJ','충주',
+					'AD','안동',
+					'HC','합천',
+					'IH','임하',
+					'NK','남강',
+					'DC','대청',
+					'YD','용담',
+					'JA','주암',
+					'YJ','여주보',
+					'IP','이포보',
+					'GC','강천보',
+					'BJ','백제보',
+					'GJ','공주보',
+					'SE','세종보',
+					'SC','승촌보',
+					'JS','죽산보',
+					'SJ','상주보',
+					'ND','낙단보',
+					'GM','구미보',
+					'CG','칠곡보',
+					'GG','강정고령보',
+					'DS','달성보',
+					'CH','합천창녕보',
+					'HA','창녕함안보',
+					'GB','부항댐',
+					'BH','보현산댐',
+					'SG','섬진강댐',
+					'SD','성덕댐',
+					'GW','군위댐',
+					'YU','영주댐',
+					'전체')												dam,
+			RSRVD_WD													receivename,
+			RCV_PHN_ID													phonenum,
+			DECODE(RCV_STATE, 1, 'O', 0, '')							receivechk,
+			DECODE(SUBSTR(RCV_PRIORITY,1,1),'H','H',' ') 				high,
+			CASE WHEN SUBSTR(RCV_PRIORITY,1,1)='M'
+					OR SUBSTR(RCV_PRIORITY,2,1)='M'
+					THEN 'M' ELSE ' ' END								mid,
+			CASE WHEN SUBSTR(RCV_PRIORITY,1,1)='L'
+					OR SUBSTR(RCV_PRIORITY,2,1)='L'
+					OR SUBSTR(RCV_PRIORITY,3,1)='L'
+					THEN 'L' ELSE ' ' END								low,
+			ID															id,
+			ANS															ans,
+			OPR															opr,
+			SYS															sys
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>ARREO_RCV
+		WHERE
+			1 = 1
+		<if test='searchDamlist != null and (searchRadGbn eq "BO" or searchRadGbn eq "LITTLEDAM")'>
+			AND rdac IN (
+				SELECT
+					UPPER(plant_code_char)
+				FROM
+					RGIOS.t_gbn_code
+				WHERE
+					gbn_code = DECODE(#{searchRadGbn}, 'BO', '04', 'LITTLEDAM', '06', '04')
+			)
+		</if>
+		<if test='searchDamlist != null and searchDamlist != ""'>
+				AND rdac like #{searchDamlist}||'%'
+		</if>
+		<if test='searchName != null and searchName != ""'>
+				AND rsrvd_wd like '%'||#{searchName}||'%'
+		</if>
+		ORDER BY rdac, rsrvd_wd
+	</select>
+</mapper>

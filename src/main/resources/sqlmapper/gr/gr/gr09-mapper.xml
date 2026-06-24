@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr09.mapper.Gr09Mapper">
+
+	<select id="selectGr090000WorkReqList" parameterType="gr09DTO" resultType="gr09DTO">
+		SELECT
+			f_work_no,
+			f_work_title,
+			f_work_content,
+			TO_CHAR(TO_DATE(f_request_date), 'YYYY-MM-DD')		AS f_request_date,
+			TO_CHAR(TO_DATE(f_work_start), 'YYYY-MM-DD')		AS f_work_start,
+			TO_CHAR(TO_DATE(f_work_end), 'YYYY-MM-DD')			AS f_work_end
+		FROM
+			RGIOS.t_gios_workreq
+		WHERE
+			1=1
+		<if test="searchWorkNo != null and searchWorkNo != ''">
+			AND f_work_no like replace(replace(#{searchWorkNo}, '*', '%'), '?', '_')
+		</if>
+		<if test="searchCondition != null and searchCondition != '' and searchValue != null and searchValue != ''">
+			<if test="searchCondition == 1">
+			AND f_work_title like replace(replace(#{searchValue}, '*', '%'), '?', '_')
+			</if>
+			<if test="searchCondition == 2">
+			AND f_work_content like replace(replace(#{searchValue}, '*', '%'), '?', '_')
+			</if>
+			<if test="searchCondition == 3">
+			AND (
+					f_work_title like replace(replace(#{searchValue}, '*', '%'), '?', '_')
+					OR f_work_content like replace(replace(#{searchValue}, '*', '%'), '?', '_')
+				)
+			</if>
+		</if>
+		<if test="searchDtType != null and searchDtType != ''">
+			<if test="searchDtType == 1">
+			AND (
+						TO_CHAR(f_work_start, 'YYYYMMDD') &gt;= #{searchFromDate}
+					AND TO_CHAR(f_work_end, 'YYYYMMDD') &lt;= #{searchToDate}
+				)
+			</if>
+			<if test="searchDtType == 2">
+			AND TO_CHAR(f_request_date, 'YYYYMMDD') BETWEEN #{searchFromDate} AND #{searchToDate}
+			</if>
+		</if>
+		ORDER BY
+			f_request_date desc,
+			f_work_no
+	</select>
+
+	<select id="selectGr090001WorkReqWorkNo" parameterType="gr09DTO" resultType="gr09DTO">
+		SELECT
+			f_work_no
+		FROM
+			RGIOS.t_gios_workreq
+		WHERE
+			f_work_no = #{searchWorkNo}
+	</select>
+
+	<insert id="insertGr090001WorkReq" parameterType="gr09DTO">
+		INSERT INTO
+		RGIOS.t_gios_workreq
+		(
+			f_work_no,
+			f_work_title,
+			f_work_content,
+			f_request_date,
+			f_work_start,
+			f_work_end,
+			f_add_file_1,
+			f_add_file_2,
+			f_add_file_3,
+			f_add_file_4
+		)
+		VALUES(
+			#{f_work_no},
+			#{f_work_title},
+			#{f_work_content},
+			TO_DATE(#{f_request_date}, 'YYYYMMDD'),
+			TO_DATE(#{f_work_start}, 'YYYYMMDD'),
+			TO_DATE(#{f_work_end}, 'YYYYMMDD'),
+			#{f_add_file_1},
+			#{f_add_file_2},
+			#{f_add_file_3},
+			#{f_add_file_4}
+		)
+	</insert>
+
+	<select id="selectGr090002WorkReqDetail" parameterType="gr09DTO" resultType="HashMap">
+		SELECT
+			f_work_no,
+			f_work_title,
+			<!--
+			f_work_content,
+			-->
+			dbms_lob.substr(f_work_content, dbms_lob.getlength(f_work_content)) as f_work_content,
+			TO_CHAR(f_request_date, 'YYYYMMDD')	AS f_request_date,
+			TO_CHAR(f_work_start, 'YYYYMMDD')	AS f_work_start,
+			TO_CHAR(f_work_end, 'YYYYMMDD')		AS f_work_end,
+			f_add_file_1,
+			f_add_file_2,
+			f_add_file_3,
+			f_add_file_4
+		FROM
+			RGIOS.t_gios_workreq
+		WHERE
+			f_work_no = #{searchWorkNo}
+	</select>
+
+	<update id="updateGr090002WorkReq" parameterType="gr09DTO">
+		UPDATE
+			RGIOS.t_gios_workreq
+		SET
+			f_work_title	= #{f_work_title},
+			f_work_content	= #{f_work_content},
+			f_request_date	= TO_DATE(#{f_request_date}, 'YYYYMMDD'),
+			f_work_start	= TO_DATE(#{f_work_start}, 'YYYYMMDD'),
+			f_work_end		= TO_DATE(#{f_work_end}, 'YYYYMMDD'),
+			f_add_file_1	= #{f_add_file_1},
+			f_add_file_2	= #{f_add_file_2},
+			f_add_file_3	= #{f_add_file_3},
+			f_add_file_4	= #{f_add_file_4}
+		WHERE
+			f_work_no = #{f_work_no}
+	</update>
+
+	<delete id="deleteGr090002WorkReq" parameterType="gr09DTO">
+		DELETE FROM
+			RGIOS.t_gios_workreq
+		WHERE
+			f_work_no = #{f_work_no}
+	</delete>
+
+</mapper>

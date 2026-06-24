@@ -1,0 +1,20 @@
+@CHARSET "UTF-8";
+
+div[id$=grdGJRecord].w2grid.grd .gridHeaderTableDefault tbody tr td.gridBodyDefault[inputtype="button"] button {
+	cursor: pointer;
+	width: 100%;
+	height: 100%;
+	background: var(--default-white-color);
+	color: #688ED7;
+	border: 1px solid #688ED7;
+	border-radius: 5px;
+	font-weight: bold;
+	text-align: center;
+	font-size: var(--default-font-size);
+}
+
+div[id$=grdGJRecord].w2grid.grd .gridHeaderTableDefault tbody tr td.gridBodyDefault[inputtype="button"] button:hover {
+	background: #688ED7;
+	color: var(--default-white-color);
+	border: 1px solid #688ED7;
+}

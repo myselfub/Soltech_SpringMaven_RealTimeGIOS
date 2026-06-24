@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.rt.rt05.mapper.Rt05Mapper">
+	
+	<select id="selectRt05MenuNGbnList" parameterType="giosMenuDTO" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, menu_lvl, replace(url, '/gios/') url, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			UPPER(DEL_YN) = 'N'
+			AND UPPER(URL) NOT LIKE '%'||#{menu_id}
+			AND UPPER(upp_menu_id) LIKE #{upp_menu_id}
+		ORDER BY
+			srt_no
+	</select>
+
+	<select id="selectRt05PlantList" parameterType="giosMenuDTO" resultType="giosMenuDTO">
+		SELECT
+			upp_menu_id AS menu_id, menu_name, '4' AS menu_lvl, layout_id AS url
+		FROM
+			RGIOS.t_gios_rt_custom_mapping
+		WHERE
+			UPPER(upp_menu_id) LIKE #{upp_menu_id}
+		ORDER BY
+			srt_no
+	</select>
+
+	<select id="selectRt05CustomList" parameterType="rt05DTO" resultType="rt05DTO">
+		SELECT
+			custom_index, layout_id
+		FROM
+			RGIOS.t_gios_rt_custom
+		WHERE
+			usr_id = #{usr_id}
+			AND custom_no = #{custom_no}
+		ORDER BY
+			custom_index
+	</select>
+
+	<select id="selectRt05CustomCount" parameterType="rt05DTO" resultType="rt05DTO">
+		SELECT
+			COUNT(DISTINCT custom_no) AS custom_no
+		FROM
+			RGIOS.t_gios_rt_custom
+		WHERE
+			usr_id = #{usr_id};
+	</select>
+
+	<insert id="insertRt05" parameterType="List">
+		<selectKey resultType="string" keyProperty="cNo" order="BEFORE">
+			SELECT NVL(MAX(custom_no) + 1, 1) FROM RGIOS.t_gios_rt_custom WHERE usr_id = #{list[0].usr_id}
+		</selectKey>
+		INSERT INTO
+			RGIOS.t_gios_rt_custom(usr_id, custom_no, custom_name, custom_index, layout_id)
+		<foreach collection="list" item="dto" separator="UNION ALL ">
+			SELECT
+				#{dto.usr_id} AS usr_id,
+			<choose>
+				<when test='#{list[0].custom_no != null and "" neq list[0].custom_no}'>
+					#{cNo} AS custom_no
+				</when>
+				<otherwise>
+					#{dto.custom_no} AS custom_no
+				</otherwise>
+			</choose>
+				, #{dto.custom_name} AS custom_name,
+				#{dto.custom_index} AS custom_index, #{dto.layout_id} AS layout_id
+			FROM dual
+		</foreach>
+	</insert>
+
+	<delete id="deleteRt05" parameterType="rt05DTO">
+		DELETE FROM
+			RGIOS.t_gios_rt_custom
+		WHERE
+			usr_id = #{usr_id}
+			AND custom_no = #{custom_no}
+	</delete>
+
+</mapper>

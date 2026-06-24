@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="menuLvl4" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="MENU_ID" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="MENU_NAME" dataType="text"></w2:column>
+						<w2:column id="menu_desc" name="MENU_DESC" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="MENU_LVL" dataType="text"></w2:column>
+						<w2:column id="upp_menu_id" name="UPP_MENU_ID" dataType="text"></w2:column>
+						<w2:column id="url" name="URL" dataType="text"></w2:column>
+						<w2:column id="roll_code" name="ROLL_CODE" dataType="text"></w2:column>
+						<w2:column id="srt_no" name="SRT_NO" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="DSP_YN" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.bizRenderCanvasObj;
+	scwin.onpageload = function() {
+		var tabParam = $p.getParameter("tabParam");
+		if (tabParam.menu_id.includes("RT02")) {
+			$("#" + $p.getFrameId() + " .title-menu-box").css("display", "block");
+			scwin.mk_sbmMenuLvl4(tabParam.url);
+			$p.executeSubmission("sbmMenuLvl4");
+		} else {
+			$("#" + $p.getFrameId() + " .title-menu-box").css("display", "none");
+			scwin.observeClassName(tabParam.url);
+		}
+	};
+
+	scwin.onpageunload = function() {
+		scwin.bizRenderCanvasObj.bizRender("clearTimer");
+	};
+
+	scwin.observeClassName = function(value) {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					if (scwin.bizRenderCanvasObj) {
+						scwin.bizRenderCanvasObj.bizRender("setActive", false);
+						scwin.bizRenderCanvasObj.bizRender("clearTimer");
+					}
+
+					if (value[0] == "/") value = value.substring(1);
+					scwin.renderBiz(value);
+					//scwin.renderBiz(sbxMenuLvl4.getValue());
+					if ($p.getParameter("tabParam").menu_id.includes("RT01")) {
+						$(frameId + " .title-menu-box").css("display", "none");
+					} else if ($p.getParameter("tabParam").menu_id.includes("RT02")) {
+						$(frameId + " .title-menu-box").css("display", "block");
+					}
+				} else {
+					if (scwin.bizRenderCanvasObj) {
+						scwin.bizRenderCanvasObj.bizRender("setActive", false);
+					}
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.renderBiz = function(bizFileName) {
+		var frameId = $p.getFrameId();
+		var size = common_js.getContentAbleSize(frameId);
+		var comWidth = 1700; // size.width;
+		var comHeight = 800; //size.height;
+		if (bizFileName.split("/")[1].substr(3,1) == 1) {
+			comWidth += 100; // 2024.05.17 송차장님 범례 추가 요청
+		}
+
+//		if (bizFileName.startsWith(commonSettings.getBizUrlPrefix())) {
+//			bizFileName = bizFileName.substr(
+//					commonSettings.getBizUrlPrefix().length).replace("/", "_");
+//		}
+		bizFileName = bizFileName.replace("/", "_");
+		var canvas_id = "#" + frameId + "_realtimeGraphics";
+		var canvas_id_ = canvas_id.substr("#".length);
+		var canvas_new = document.createElement("canvas");
+		canvas_new.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+		canvas_new.id = canvas_id_;
+		canvas_new.style.width = comWidth + "px";
+		canvas_new.style.height = comHeight + "px";
+
+		var canvas_emt = document.getElementById(canvas_id_);
+		if (canvas_emt) {
+			var canvas_back = document.getElementById(canvas_id_ + "_back");
+			if (canvas_back) {
+				canvas_back.remove();
+			}
+			canvas_emt.replaceWith(canvas_new);
+		} else {
+			$("#" + frameId + "_realtimeCanvas").append(canvas_new);
+		}
+
+		$(canvas_id).bizRender({
+			width : comWidth,
+			height : comHeight,
+			fileName : bizFileName,
+			layoutPath : commonSettings.getBizLayoutPath(),
+			imagesPath : commonSettings.getBizImagesPath(),
+			urlPrefix : commonSettings.getBizUrlPrefix(),
+			interval : commonSettings.BIZ_LONG_INTERVAL,
+
+			onTimeChanged : function(time) {
+				baseTime = time;
+				var strTime = baseTime.format("yyyy-MM-dd HH:mm:ss");
+				$("#timestamp").text(strTime);
+			},
+			onValueChanged : function(tagList) {
+			}
+		});
+
+		if (scwin.bizRenderCanvasObj) {
+			scwin.bizRenderCanvasObj.bizRender("setActive", false);
+		}
+		scwin.bizRenderCanvasObj = $(canvas_id);
+
+		//$(canvas_id).bizRender("addServer", "PHD", "[SERVERIP]");
+		//$(canvas_id).bizRender("addServer", "TiGate", "[SERVERIP]");
+
+		//setInterval(function() {
+		//	$(canvas_id).bizRender("setTag", "PIC", 5);
+		//	$(canvas_id).bizRender("setAttr", "FILLTEXT", "PIC", "OFF");
+		//}, 5000);
+	};
+
+	scwin.mk_sbmMenuLvl4 = function(url) {
+		var submissionObj = {
+			id : "sbmMenuLvl4",
+			target : "data:json,menuLvl4",
+			action : url + "-menu",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				sbxMenuLvl4.setNodeSet("data:menuLvl4", "menu_name", "url");
+				scwin.renderBiz(sbxMenuLvl4.getValue());
+				scwin.observeClassName(sbxMenuLvl4.getValue());
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.sbxMenuLvl4_onchange = function() {
+		if (scwin.bizRenderCanvasObj) {
+			scwin.bizRenderCanvasObj.bizRender("setActive", false);
+		}
+		scwin.renderBiz(sbxMenuLvl4.getValue());
+	};]]></script>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/bizrender.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/contextmenu.js"></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="title-menu-box title-menu">
+				<xf:select1 id="sbxMenuLvl4" class="sbx" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+					submenuSize="auto" visibleRowNum="25" ev:onchange="scwin.sbxMenuLvl4_onchange">
+					<xf:choices></xf:choices>
+				</xf:select1>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group id="realtimeCanvas" class="text-center"></xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

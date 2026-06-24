@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" id="reportList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_seq" name="f_seq" dataType="text" />
+						<w2:column id="f_subject" name="f_subject" dataType="text" />
+						<w2:column id="f_ins_usr_id" name="f_ins_usr_id" dataType="text" />
+						<w2:column id="f_ins_date" name="f_ins_date" dataType="text" />
+						<w2:column id="f_report_name" name="f_report_name" dataType="text" />
+						<w2:column id="f_report_date" name="f_report_date" dataType="text" />
+						<w2:column id="f_report_type" name="f_report_type" dataType="text" />
+					</w2:columnInfo>
+					<w2:data use="true" />
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script src="/resources/js/gr/grCommon.js" type="module" />
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId(), 27, 9 * 2);
+					grdReportList.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	/*
+	 ** 월간/연간 보고서 목록 조회(설비관리) submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subReportList
+	 * @param {string} searchSubject : 게시글 제목
+	 * @param {string} searchReportName : 보고서 명
+	 * @param {string} searchReportType : 보고서 타입
+	 * @param {string} searchRegister : 작성자
+	 * @param {string} searchReportDateType : 보고서 일자 타입
+	 * @param {string} searchReportFromDate : 작성 일자 타입
+	 * @param {string} searchReportToDate : 보고서 조회 시작 일자
+	 * @param {string} searchRegistDateType : 보고서 조회 종료 일자
+	 * @param {string} searchRegistFromDate : 작성 시작 일자
+	 * @param {string} searchRegistToDate : 작성 종료 일자
+	 * @returns {}
+	 */
+	scwin.mk_subReportList = function(searchSubject, searchReportName, searchReportType,
+			searchRegister, searchReportDateType, searchReportFromDate,
+			searchReportToDate, searchRegistDateType, searchRegistFromDate,
+			searchRegistToDate) {
+		let submissionObj = {
+			id : "subReportList",
+			target : "data:json,reportList",
+			action : "/gr/gr080000?searchSubject=" + searchSubject
+				+ "&searchReportName=" + searchReportName
+				+ "&searchReportType=" + searchReportType
+				+ "&searchRegister=" + searchRegister
+				+ "&searchReportDateType=" + searchReportDateType
+				+ "&searchReportFromDate=" + searchReportFromDate
+				+ "&searchReportToDate=" + searchReportToDate
+				+ "&searchRegistDateType=" + searchRegistDateType
+				+ "&searchRegistFromDate=" + searchRegistFromDate
+				+ "&searchRegistToDate=" + searchRegistToDate,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (reportList.getRowCount() > 0) {
+					btnExcel.setDisabled(false);
+				} else {
+					btnExcel.setDisabled(true);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.grdReportList_oncellclick = function(row, col, colId) {
+		requires("uiplugin.popup");
+
+		var params = {
+			callType : "U",
+			searchSeq : grdReportList.getCellData(row, 0)
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "reportModify",
+			type : "window",
+			width : "510px",
+			height : "540px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "월간/연간 보고서",
+			modal : true,
+			useIFrame : false,
+
+			dataObject : dataObj
+		};
+		WebSquare.util.openPopup("../gr/gr080001.xml", options);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		var searchSubject = ibxSubject.getValue();
+		var searchReportName = ibxReportName.getValue();
+		var searchReportType = sbxReportType.getValue();
+		var searchRegister = ibxRegister.getValue();
+
+		var searchReportDateType = "";
+		var searchRegistDateType = "";
+		if (sbxReportDateType.getValue() == 1) {
+			var searchReportDateType = sbxReportDateType.getValue();
+		} else if (sbxReportDateType.getValue() == 2) {
+			var searchRegistDateType = sbxReportDateType.getValue();
+		}
+
+		//var searchReportDateType = sbxReportDateType.getValue();
+		var searchReportFromDate = icaReportFromDate.getValue();
+		var searchReportToDate = icaReportToDate.getValue();
+		//var searchRegistDateType = ""//sbxRegistDateType.getValue();
+		var searchRegistFromDate = icaRegistFromDate.getValue();
+		var searchRegistToDate = icaRegistToDate.getValue();
+
+		scwin.mk_subReportList(searchSubject, searchReportName, searchReportType,
+				searchRegister, searchReportDateType, searchReportFromDate,
+				searchReportToDate, searchRegistDateType, searchRegistFromDate,
+				searchRegistToDate);
+		$p.executeSubmission("subReportList");
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		requires("uiplugin.popup");
+
+		var params = {
+			callType : "I"
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "reportRegist",
+			type : "window",
+			width : "510px",
+			height : "420px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "월간/연간 보고서",
+			modal : true,
+			useIFrame : false,
+
+			dataObject : dataObj
+		};
+		WebSquare.util.openPopup("../gr/gr080001.xml", options);
+	};
+
+	scwin.btnExcel_onclick = function(e) {
+		var excelOptions = {};
+		excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_월간/연간 보고서 관리(설비관리).xls";
+
+		grdReportList.advancedExcelDownload(excelOptions);
+	};
+
+	closePopup = function(popupId) {
+		scwin.btnSearch_onclick();
+		WebSquare.util.closePopup(popupId);
+	};
+
+	scwin.sbxReportDateType_onchange = function() {
+		if (sbxReportDateType.getValue() == 1) {
+			$("#" + $p.getFrameId() + "_monBox").removeClass("display-none");
+			$("#" + $p.getFrameId() + "_dayBox").addClass("display-none");
+		} else if (sbxReportDateType.getValue() == 2) {
+			$("#" + $p.getFrameId() + "_monBox").addClass("display-none");
+			$("#" + $p.getFrameId() + "_dayBox").removeClass("display-none");
+		} else {
+			$("#" + $p.getFrameId() + "_monBox").addClass("display-none");
+			$("#" + $p.getFrameId() + "_dayBox").addClass("display-none");
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="제목"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxSubject" class="ibx w580p"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="보고서 명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxReportName" class="ibx w523p"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="보고서 형식"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxReportType" class="sbx" visibleRowNum="25" submenuSize="auto" disabled="false" direction="auto"
+							appearance="minimal" disabledClass="w2selectbox_disabled">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[엑셀]]></xf:label>
+									<xf:value><![CDATA[xls]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[워드]]></xf:label>
+									<xf:value><![CDATA[docx]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[한글]]></xf:label>
+									<xf:value><![CDATA[hwp]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[PDF]]></xf:label>
+									<xf:value><![CDATA[pdf]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="작성자"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxRegister" class="ibx" adjustMaxLength="false"></xf:input>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="기간"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxReportDateType" class="sbx w181p" visibleRowNum="25" submenuSize="auto" disabled="false" direction="auto"
+							appearance="minimal" disabledClass="w2selectbox_disabled" ev:onchange="scwin.sbxReportDateType_onchange">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[보고서 일자]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[작성 일자]]></xf:label>
+									<xf:value><![CDATA[2]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group id="monBox" class="display-none" tagname="dd">
+						<w2:inputCalendar id="icaReportFromDate" class="w181p" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+							calendarValueType="yearMonth" rightAlign="false" renderType="component" displayFormat="yyyy-MM" setCurrentDate="true">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar id="icaReportToDate" class="w181p" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+							calendarValueType="yearMonth" rightAlign="false" renderType="component" displayFormat="yyyy-MM" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group id="dayBox" class="display-none" tagname="dd">
+						<w2:inputCalendar id="icaRegistFromDate" class="w181p" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+							calendarValueType="yearMonthDate" rightAlign="false" renderType="component" displayFormat="yyyy-MM-dd" setCurrentDate="true">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar id="icaRegistToDate" class="w181p" footerDiv="false" renderDiv="true" focusOnDateSelect="false"
+							calendarValueType="yearMonthDate" rightAlign="false" renderType="component" displayFormat="yyyy-MM-dd" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+							<xf:group class="icon-regist-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="등록"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group tagname="h3">
+				<w2:span label="보고서 현황" class="subH3"></w2:span>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group>
+					<w2:gridView id="grdReportList" class="width-100" scrollByColumn="false" scrollByColumnAdaptive="false" dataList="data:reportList"
+						autoFit="allColumn" readOnly="true" evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" ev:oncellclick="scwin.grdReportList_oncellclick"
+						style="height:300px;">
+						<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+						<w2:header>
+							<w2:row>
+								<w2:column removeBorderStyle="false" width="40" inputType="text" id="column5" blockSelect="false" displayMode="label"
+									hidden="false" value="번호">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="300" inputType="text" id="column19" value="제목" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="200" inputType="text" id="column10" value="보고서 명" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="100" inputType="text" id="column18" value="보고서 일자" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="80" inputType="text" id="column12" value="작성자" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="100" inputType="text" id="column16" value="작성 일자" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="50" inputType="text" id="column14" value="보고서 형식" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody>
+							<w2:row>
+								<w2:column removeBorderStyle="false" width="50" inputType="text" id="f_seq" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="140" inputType="text" style="height:20px" id="f_subject" value="" blockSelect="false"
+									displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="f_report_name" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="f_report_date" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="f_ins_usr_id" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="70" inputType="text" id="f_ins_date" blockSelect="false" displayMode="label">
+								</w2:column>
+								<w2:column removeBorderStyle="false" width="30" inputType="text" id="f_report_type" blockSelect="false" displayMode="label">
+								</w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

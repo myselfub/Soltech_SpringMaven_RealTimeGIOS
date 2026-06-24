@@ -1,0 +1,73 @@
+@CHARSET "UTF-8";
+
+.ms-chart-box-0 {
+	position: absolute;
+	background: var(--default-white-color);
+	width: 29.4rem;
+	height: 20.3rem;
+	box-shadow: 0rem 0.69rem 1.5rem 0.1rem rgb(33 33 33 / 14%);
+	border-radius: 0.5rem;
+	z-index: 51;
+}
+
+.ms-chart-box-2 {
+	position: absolute;
+	background: var(--default-white-color);
+	width: 31.7rem;
+	height: 20.3rem;
+	box-shadow: 0rem 0.69rem 1.5rem 0.1rem rgb(33 33 33 / 14%);
+	border-radius: 0.5rem;
+	z-index: 51;
+}
+
+.ms-chart-0 {
+	bottom: 2rem;
+	left: 2.95rem;
+	z-index: 58;
+	transition-duration: 0.7s;
+}
+
+.ms-chart-1 {
+	bottom: 2rem;
+	right: 56.33rem;
+	z-index: 58;
+	transition-duration: 0.7s;
+}
+
+.ms-chart-2 {
+	top: 9.2rem;
+	right: 2.95rem;
+	z-index: 58;
+	transition-duration: 0.7s;
+}
+
+.ms-chart-0-big {
+	height: 74%;
+	width: 51%;
+	z-index: 59;
+	transition-duration:0.9s;
+}
+
+.ms-chart-1-big {
+	height: 74%;
+	width: 51%;
+	z-index: 59;
+	transition-duration:0.9s;
+}
+
+.ms-chart-2-big {
+	height: 75%;
+	width: 43%;
+	z-index: 59;
+	transition-duration:0.9s;
+}
+
+.gj-report-box {
+	width: 100%;
+	height: 24px;
+	position: absolute;
+	bottom: 0px;
+	background: #A0A0A075;
+	font-size: 1rem;
+	font-weight: bold;
+}

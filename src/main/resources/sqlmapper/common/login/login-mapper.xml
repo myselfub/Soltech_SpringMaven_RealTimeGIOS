@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.common.login.mapper.LoginMapper">
+
+	<select id="loginById" parameterType="loginDTO" resultType="loginDTO">
+		SELECT
+			usr_id, usr_nm, usr_pw, emp_no, duty, roll_grp_id
+		FROM
+			RGIOS.t_gios_user
+		WHERE
+			(UPPER(del_yn) IS NULL OR UPPER(del_yn) = 'N')
+			AND (UPPER(isactive) IS NULL OR UPPER(isactive) = 'Y')
+			AND usr_id = #{usr_id}
+	</select>
+
+	<select id="loginByEmpNo" parameterType="loginDTO" resultType="loginDTO">
+		SELECT
+			usr_id, usr_nm, usr_pw, emp_no, duty, roll_grp_id, usr_pw_date
+		FROM (
+			SELECT
+				usr_id, usr_nm, usr_pw, emp_no, duty, roll_grp_id, usr_pw_date
+			FROM
+				RGIOS.t_gios_user
+			WHERE
+				(UPPER(del_yn) IS NULL OR UPPER(del_yn) = 'N')
+				AND (UPPER(isactive) IS NULL OR UPPER(isactive) = 'Y')
+				AND emp_no = #{emp_no}
+			ORDER BY
+				cre_date DESC
+		)
+		WHERE
+			ROWNUM &lt; 2
+	</select>
+
+	<select id="loginByIdAndPwd" parameterType="loginDTO" resultType="loginDTO">
+		SELECT
+			usr_id, usr_nm, usr_pw, emp_no, duty, mobile_phone, roll_grp_id
+		FROM
+			RGIOS.t_gios_user
+		WHERE
+			(UPPER(del_yn) IS NULL OR UPPER(del_yn) = 'N')
+			AND (UPPER(isactive) IS NULL OR UPPER(isactive) = 'Y')
+			AND usr_id = #{usr_id}
+			AND usr_pw = #{usr_pw}
+	</select>
+
+	<select id="loginByEmpNoAndPwd" parameterType="loginDTO" resultType="loginDTO">
+		SELECT
+			usr_id, usr_nm, usr_pw, emp_no, duty, mobile_phone, roll_grp_id
+		FROM (
+			SELECT
+				usr_id, usr_nm, usr_pw, emp_no, duty, mobile_phone, roll_grp_id
+			FROM
+				RGIOS.t_gios_user
+			WHERE
+				(UPPER(del_yn) IS NULL OR UPPER(del_yn) = 'N')
+				AND (UPPER(isactive) IS NULL OR UPPER(isactive) = 'Y')
+				AND emp_no = #{emp_no}
+				AND usr_pw = #{usr_pw}
+			ORDER BY
+				cre_date DESC
+		)
+		WHERE
+			ROWNUM &lt; 2
+	</select>
+
+	<select id="loginSms" parameterType="Map" statementType="CALLABLE">
+		{
+			CALL RGIOS.PRC_CONFIRM_SMS(
+				#{to_phone_num,mode=IN,jdbcType=VARCHAR},
+				#{to_name,mode=IN,jdbcType=VARCHAR},
+				REPLACE(#{sms_msg,mode=IN,jdbcType=VARCHAR}, '\n\r', CHR(10)||CHR(13)),
+				#{tag_id,mode=IN,jdbcType=VARCHAR},
+				#{from_phone_num,mode=IN,jdbcType=VARCHAR}
+			)
+		}
+	</select>
+
+	<update id="lastLoginTime" parameterType="loginDTO">
+		UPDATE
+			RGIOS.t_gios_user
+		SET
+			last_login_time = SYSDATE
+		WHERE
+			usr_id = #{usr_id}
+	</update>
+
+</mapper>

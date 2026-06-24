@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr08.mapper.Gr08Mapper">
+
+	<select id="selectGr080000ReportList" parameterType="gr08DTO" resultType="gr08DTO">
+		SELECT
+			f_seq,
+			f_subject,
+			f_ins_usr_id,
+			TO_CHAR(TO_DATE(f_ins_date), 'YYYY-MM-DD')				AS f_ins_date,
+			f_report_name,
+			TO_CHAR(TO_DATE(f_report_date, 'YYYYMM'), 'YYYY-MM')	AS f_report_date,
+			f_report_type
+		FROM
+			RGIOS.t_gios_sulbi_report
+		WHERE
+			1=1
+		<if test="searchSubject != null and searchSubject != ''">
+			AND UPPER(f_subject) LIKE replace(replace(UPPER(#{searchSubject}), '*', '%'), '?', '_')
+		</if>
+		<if test="searchReportName != null and searchReportName != ''">
+			AND UPPER(f_report_name) LIKE replace(replace(UPPER(#{searchReportName}), '*', '%'), '?', '_')
+		</if>
+		<if test="searchReportType != null and searchReportType != ''">
+			AND UPPER(f_report_type) LIKE replace(replace(UPPER(#{searchReportType}), '*', '%'), '?', '_')
+		</if>
+		<if test="searchRegister != null and searchRegister != ''">
+			AND UPPER(f_ins_usr_id) LIKE replace(replace(UPPER(#{searchRegister}), '*', '%'), '?', '_')
+		</if>
+		<if test="searchReportDateType != null and searchReportDateType != ''">
+			AND (TO_CHAR(TO_DATE(f_report_date, 'YYYYMM'), 'YYYYMM') BETWEEN #{searchReportFromDate} AND #{searchReportToDate})
+		</if>
+		<if test="searchRegistDateType != null and searchRegistDateType != ''">
+			AND (TO_CHAR(f_ins_date, 'YYYYMMDD') BETWEEN #{searchRegistFromDate} AND #{searchRegistToDate})
+		</if>
+	</select>
+
+	<select id="selectGr080001ReportDetail" parameterType="gr08DTO" resultType="HashMap">
+		SELECT
+			f_seq,
+			f_subject,
+			f_contents,
+			f_ins_usr_id,
+			TO_CHAR(TO_DATE(f_ins_date), 'YYYY-MM-DD')	AS f_ins_date,
+			f_report_name,
+			f_report_path,
+			TO_CHAR(TO_DATE(f_report_date, 'YYYYMM'), 'YYYY-MM')	AS f_report_date
+		FROM
+			RGIOS.t_gios_sulbi_report
+		WHERE
+			f_seq = #{searchSeq}
+	</select>
+
+	<insert id="insertGr080001Report" parameterType="gr08DTO">
+		INSERT INTO
+			RGIOS.t_gios_sulbi_report
+		VALUES(
+			(SELECT NVL(MAX(f_seq), 0) FROM RGIOS.t_gios_sulbi_report)+1,
+			#{f_subject},
+			#{f_contents},
+			#{f_ins_usr_id},
+			SYSDATE,
+			'',
+			'',
+			#{f_report_date},
+			#{f_report_type},
+			#{f_report_name},
+			#{f_report_path}
+		)
+	</insert>
+	
+	<update id="updateGr080001Report" parameterType="gr08DTO">
+		UPDATE
+			RGIOS.t_gios_sulbi_report
+		SET
+			f_subject = #{f_subject},
+			f_contents = #{f_contents},
+			f_report_date = #{f_report_date},
+		<if test="f_report_name != null and f_report_name != ''">
+			f_report_type = #{f_report_type},
+			f_report_name = #{f_report_name},
+			f_report_path = #{f_report_path},
+		</if>
+			f_upd_usr_id = #{f_upd_usr_id},
+			f_upd_date = SYSDATE
+		WHERE
+			f_seq = #{f_seq}
+	</update>
+
+	<delete id="deleteGr080001Report" parameterType="gr08DTO">
+		DELETE FROM
+			RGIOS.t_gios_sulbi_report
+		WHERE
+			f_seq = #{f_seq}
+	</delete>
+	
+</mapper>

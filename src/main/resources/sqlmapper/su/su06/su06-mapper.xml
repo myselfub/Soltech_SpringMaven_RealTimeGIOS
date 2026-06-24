@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.su.su06.mapper.Su06Mapper">
+
+	<select id="selectSu06WorkUsrListAll" resultType="su06DTO" parameterType="su06DTO">
+	SELECT
+		f_worker_no F_WORKER_NO,
+		f_worker_nm F_WORKER_NM
+	FROM 
+		RGIOS.t_gios_worker 
+	WHERE 
+		f_worker_location IN ('DJ','SE')
+	ORDER BY
+		f_worker_location, f_worker_no
+	</select>
+
+	<select id="selectSu06Worker" resultType="su06DTO" parameterType="su06DTO">
+	SELECT
+		f_worker_no F_WORKER_NO,
+		f_worker_nm F_WORKER_NM
+	FROM 
+		RGIOS.t_gios_worker 
+	WHERE 
+		f_worker_nm = #{f_worker_nm}
+		AND f_worker_location != 'TS'
+	</select>
+
+	<select id="selectSu06WorkUsrList" resultType="su06DTO" parameterType="su06DTO">
+	SELECT
+		f_worker_no F_WORKER_NO,
+		f_worker_nm F_WORKER_NM
+	FROM 
+		RGIOS.t_gios_worker 
+	WHERE 
+		1 = 1
+	<if test="'DJ_SE' == flag">
+		AND f_worker_location IN ('DJ','SE')
+	</if>
+	<if test="'DJ' == flag">
+		AND f_worker_location IN ('DJ')
+	</if>
+	<if test="flag != null and '' != flag and 'DJ_SE' != flag">
+		AND f_worker_location = #{flag}
+	</if>
+	ORDER BY
+		1
+	</select>
+
+	<select id="selectSu06WorkUsrInfo" resultType="su06DTO" parameterType="su06DTO">
+	<!-- 2024.09.26 근태 수정권한 PM 역활 추가 -->
+	SELECT
+		U.usr_id AS F_USR_ID,
+		U.commute_alarm_yn AS F_COMMUTE_ALARM_YN,
+		W.f_worker_role AS F_WORKER_ROLE
+	FROM 
+		RGIOS.t_gios_user U
+	LEFT JOIN
+		RGIOS.t_gios_worker W
+	ON
+		U.usr_id = W.f_worker_nm
+	WHERE 
+		usr_id = #{f_usr_id}
+	<!-- 
+	SELECT
+		usr_id AS F_USR_ID,
+		commute_alarm_yn as F_COMMUTE_ALARM_YN
+	FROM 
+		RGIOS.t_gios_user 
+	WHERE 
+		usr_id = #{f_usr_id}
+	 -->
+	</select>
+
+	<select id="selectSu06CommuteList" resultType="su06DTO">
+	SELECT
+		f_worker_no,
+		f_worker_nm,
+		f_worker_location,
+		f_worker_level,
+		NVL(f_work_stemp, '-') AS F_WORK_STEMP,
+		NVL(f_work_etemp, '-') AS F_WORK_ETEMP,
+		NVL(f_work_site, '-') AS F_WORK_SITE,
+		NVL(f_work_reason, '-') AS F_WORK_REASON,
+		TO_CHAR(f_work_date,'yyyy-MM-dd') AS f_work_date,
+		NVL(TO_CHAR(f_work_start, 'YYYY-MM-DD HH24:MI'), '-') AS f_work_start,
+		NVL(TO_CHAR(f_work_end, 'YYYY-MM-DD HH24:MI'), '-') AS f_work_end,
+		NVL(f_rep_worker_nm, '-') AS F_REP_WORKER_NO,
+		f_cre_date,
+		<!-- 22.11.18 자동 처리 삭제 -->
+		<!--
+		CASE WHEN f_work_code = '정상' 
+			THEN CASE WHEN TO_CHAR(f_work_start, 'HH24MI') &gt; '0900' THEN '지각' 
+				WHEN TO_CHAR(f_work_end, 'HH24MI') &lt; '1800' THEN '조퇴' 
+				ELSE '정상' END
+			ELSE f_work_code END AS f_work_code,
+		-->
+		f_work_code AS f_work_code,
+		NVL(TO_CHAR(f_payment_date,'yyyy-MM-dd'), '-') AS f_payment_date,
+		CASE WHEN f_payment_status = 1 THEN '승인요청전' 
+			WHEN f_payment_status = 2 THEN '승인요청중' 
+			WHEN f_payment_status = 3 THEN '승인완료' 
+			WHEN f_payment_status = 4 THEN '승인반려' 
+			WHEN f_payment_status = 5 THEN '승인회수' ELSE NULL END AS f_payment_status
+	FROM (
+		SELECT
+			CM.f_work_date F_WORK_DATE
+			,CM.f_worker_no F_WORKER_NO
+			,CM.f_worker_nm F_WORKER_NM
+			,CM.f_work_code F_WORK_CODE
+			,CM.f_work_stemp
+			,CM.f_work_etemp
+			,CM.f_work_site
+			,CM.f_work_reason
+			,CM.f_work_start F_WORK_START
+			,CM.f_work_end F_WORK_END
+			,CM.f_rep_worker_no F_REP_WORKER_NO
+			,CM.f_worker_location
+			,CM.f_worker_level
+			,WK.f_worker_nm AS F_REP_WORKER_NM
+			,CM.f_cre_date
+			,CM.f_payment_date
+			,CM.f_payment_status
+		FROM (
+			SELECT
+				f_work_date,
+				cm.f_worker_no,
+				f_worker_nm,
+				f_work_code,
+				f_work_stemp,
+				f_work_etemp,
+				f_work_site,
+				f_work_reason,
+				f_work_start,
+				f_work_end,
+				f_cre_date,
+				f_rep_worker_no,
+				f_worker_location,
+				f_worker_level,
+				f_payment_date,
+				f_payment_status
+			FROM
+				RGIOS.t_gios_commute cm
+			LEFT JOIN 
+				RGIOS.t_gios_worker wk
+			ON
+				CM.f_worker_no = WK.f_worker_no) CM
+		LEFT OUTER JOIN (
+			SELECT
+				*
+			FROM
+				RGIOS.t_gios_worker
+			WHERE
+				f_worker_location IN ('DJ', 'SE')
+		) WK
+		ON
+			CM.f_rep_worker_no = WK.f_worker_no 
+		)
+	WHERE
+		f_work_date BETWEEN #{searchFrom} AND #{searchTo}
+		<if test="f_worker_no != null and '' != f_worker_no">
+		AND f_worker_no = #{f_worker_no}
+		</if>
+	ORDER BY
+		f_work_date DESC,
+		f_work_start DESC
+	</select>
+
+	<select id="selectSu06CommuteDetail" resultType="su06DTO">
+	SELECT DISTINCT
+		f_worker_no,
+		f_worker_nm,
+		f_worker_location,
+		TO_CHAR(f_work_date,'YYYYMMDD') f_work_date,
+		f_work_stemp,
+		f_work_etemp,
+		f_work_start,
+		f_work_end,
+		f_work_code,
+		f_work_site,
+		f_work_reason,
+		f_rep_worker_no,
+		f_cre_date
+	FROM
+	(
+		SELECT
+			a.F_WORKER_NO f_worker_no,
+			a.F_WORKER_NM f_worker_nm,
+			a.F_WORKER_LOCATION f_worker_location,
+			b.F_WORK_DATE f_work_date,
+			b.F_WORK_STEMP f_work_stemp,
+			b.F_WORK_ETEMP f_work_etemp,
+			b.F_WORK_START f_work_start,
+			b.F_WORK_END f_work_end,
+			b.F_WORK_CODE f_work_code,
+			b.F_WORK_SITE f_work_site,
+			b.F_WORK_REASON f_work_reason,
+			b.F_REP_WORKER_NO AS f_rep_worker_no,
+			b.F_CRE_DATE AS f_cre_date
+			
+		FROM
+			RGIOS.t_gios_worker a,
+			RGIOS.t_gios_commute b
+		WHERE
+			a.f_worker_no = b.f_worker_no
+		)
+	WHERE
+		f_cre_date = TO_DATE(#{f_cre_date},'YYYY-MM-DD HH24:MI:SS')
+		AND f_worker_no = #{f_worker_no}
+	</select>
+
+	<insert id="insertSu06" parameterType="su06DTO">
+		MERGE INTO RGIOS.T_GIOS_COMMUTE cm_
+		USING (
+			SELECT
+				TO_DATE(#{f_work_date},'YYYYMMDD') AS F_WORK_DATE,
+				#{f_worker_no} AS F_WORKER_NO,
+				#{f_work_code} AS F_WORK_CODE,
+				<if test="f_work_start != null and '' != f_work_start">
+				<!-- TO_DATE(TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI'), 'YYYY-MM-DD HH24:MI:SS') AS F_WORK_START, -->
+				TO_DATE(#{f_work_start}, 'YYYY-MM-DD HH24:MI:SS') AS F_WORK_START,
+				#{f_work_stemp} AS F_WORK_STEMP,
+				</if>
+				<if test="f_work_end != null and '' != f_work_end">
+				TO_DATE(TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI'), 'YYYY-MM-DD HH24:MI:SS') AS F_WORK_END,
+				#{f_work_etemp} AS F_WORK_ETEMP,
+				</if>
+				<if test="f_rep_worker_no != null and '' != f_rep_worker_no">
+					#{f_rep_worker_no} AS F_REP_WORKER_NO,
+				</if>
+				#{f_work_site} AS F_WORK_SITE,
+				#{f_work_reason} AS F_WORK_REASON,
+				SYSDATE AS F_CRE_DATE
+			FROM
+				dual
+		) dual_
+		ON (
+			cm_.f_work_date = dual_.f_work_date
+			AND cm_.f_worker_no = dual_.f_worker_no 
+		)
+		WHEN MATCHED THEN
+			UPDATE SET
+			<if test="f_work_start != null and '' != f_work_start">
+			cm_.f_work_start = dual_.f_work_start,
+			cm_.f_work_stemp = dual_.f_work_stemp,
+			</if>
+			<if test="f_work_end != null and '' != f_work_end">
+			cm_.f_work_end = dual_.f_work_end,
+			cm_.f_work_etemp = dual_.f_work_etemp,
+			</if>
+			<if test="f_rep_worker_no != null and '' != f_rep_worker_no">
+			cm_.f_rep_worker_no = dual_.f_rep_worker_no,
+			</if>
+			<if test="'정상' != f_work_code">
+			cm_.f_work_code = dual_.f_work_code,
+			</if>
+			cm_.f_work_site = dual_.f_work_site,
+			cm_.f_work_reason = dual_.f_work_reason
+		WHEN NOT MATCHED THEN
+			INSERT (
+				cm_.f_work_date,
+				cm_.f_worker_no,
+				cm_.f_work_code,
+				<if test="f_work_start != null and '' != f_work_start">
+				cm_.f_work_start,
+				cm_.f_work_stemp,
+				</if>
+				<if test="f_work_end != null and '' != f_work_end">
+				cm_.f_work_end,
+				cm_.f_work_etemp,
+				</if>
+				<if test="f_rep_worker_no != null and '' != f_rep_worker_no">
+				cm_.f_rep_worker_no,
+				</if>
+				cm_.f_work_site,
+				cm_.f_work_reason,
+				cm_.f_cre_date
+			) VALUES (
+				dual_.f_work_date,
+				dual_.f_worker_no,
+				dual_.f_work_code,
+				<if test="f_work_start != null and '' != f_work_start">
+				dual_.f_work_start,
+				dual_.f_work_stemp,
+				</if>
+				<if test="f_work_end != null and '' != f_work_end">
+				dual_.f_work_end,
+				dual_.f_work_etemp,
+				</if>
+				<if test="f_rep_worker_no != null and '' != f_rep_worker_no">
+				dual_.f_rep_worker_no,
+				</if>
+				dual_.f_work_site,
+				dual_.f_work_reason,
+				dual_.f_cre_date
+			)
+	</insert>
+
+	<update id="updateSu06" parameterType="su06DTO">
+		UPDATE
+			RGIOS.t_gios_commute
+		SET
+			f_work_start = TO_DATE(#{f_work_start},'YYYY-MM-DD HH24:MI:SS'),
+			f_work_end = TO_DATE(#{f_work_end},'YYYY-MM-DD HH24:MI:SS'),
+			f_work_date = TO_DATE(#{f_work_date},'YYYYMMDD'),
+			f_work_stemp = #{f_work_stemp},
+			f_work_etemp = #{f_work_etemp},
+			f_work_site = #{f_work_site},
+			f_work_reason = #{f_work_reason},
+			f_work_code = #{f_work_code},
+			f_rep_worker_no = #{f_rep_worker_no}
+		WHERE
+			f_cre_date = TO_DATE(#{f_cre_date},'YYYY-MM-DD HH24:MI:SS')
+		AND
+			f_worker_no = #{f_worker_no}
+	</update>
+
+	<delete id="deleteSu06" parameterType="su06DTO">
+		DELETE FROM
+			RGIOS.T_GIOS_COMMUTE
+		WHERE
+			f_work_date = TO_DATE(#{f_work_date}, 'YYYY-MM-DD HH24:MI:SS')
+			AND f_worker_no = #{f_worker_no}
+	</delete>
+
+	<!-- 근태승인요청 (1:승인요청전, 2:승인요청중, 3:승인완료, 4:승인반려, 5:승인회수)-->
+	<!-- 사용자가 근태결재승인에 접근할 수 있는지 체크 -->
+	<select id="selectSu06UserPaymentCheck" parameterType="su06DTO" resultType="su06DTO">
+		SELECT
+			U.usr_id AS F_USR_ID,
+			U.commute_alarm_yn AS F_COMMUTE_ALARM_YN,
+			W.f_worker_role AS F_WORKER_ROLE,
+			DECODE(W.f_worker_role, '', '', W.f_worker_no) AS F_WORKER_NO
+		FROM 
+			RGIOS.t_gios_user U
+		LEFT JOIN
+			RGIOS.t_gios_worker W
+		ON
+			U.usr_id = W.f_worker_nm
+		WHERE 
+			usr_id = #{f_usr_id}
+	</select>
+
+	<!-- 해당 날짜의 결재상태를 조회 (99:데이터가 없는 경우)-->
+	<select id="selectSu06IlboPaymentStatus" parameterType="su06DTO" resultType="su06DTO">
+		SELECT
+			FLOOR(NVL(AVG(f_payment_status), '99')) AS F_PAYMENT_STATUS
+		FROM
+			RGIOS.t_gios_commute
+		WHERE
+			f_work_date = TO_DATE(#{searchFrom}, 'YYYYMMDD')
+	</select>
+
+	<select id="selectSu06PaymentStatusCalendar" resultType="su06DTO" parameterType="su06DTO">
+		SELECT
+			TO_CHAR(f_work_date, 'YYYY-MM-DD') AS f_work_date,
+			FLOOR(NVL(AVG(f_payment_status), '99')) AS f_payment_status
+		FROM
+			RGIOS.t_gios_commute
+		WHERE
+			TO_CHAR(f_work_date, 'YYYYMM') = #{searchFrom}
+		GROUP BY
+			F_WORK_DATE
+		ORDER BY
+			F_WORK_DATE
+	</select>
+
+	<!-- 해당 날짜의 결재상태 값 변경 -->
+	<update id="updateSu06IlboPaymentStatus" parameterType="su06DTO">
+		UPDATE
+			RGIOS.t_gios_commute
+		SET
+			f_payment_status = #{f_payment_status}
+			<if test='"2".equals(f_payment_status)'>
+			, f_payment_date = sysdate
+			</if>
+		WHERE
+			f_work_date = TO_DATE(#{searchFrom}, 'YYYYMMDD')
+			<if test='"2".equals(f_payment_status)'>
+			AND f_payment_status IN (1, 4, 5)
+			</if>
+			<if test='"3".equals(f_payment_status) or "4".equals(f_payment_status) or "5".equals(f_payment_status)'>
+			AND f_payment_status IN (2)
+			</if>
+			<if test='f_worker_list != null and f_worker_list.size != 0'>
+			AND f_worker_no IN
+			<foreach collection="f_worker_list" item="item" index="index" open="(" close=")" separator=",">
+			#{item}
+			</foreach>
+			</if>
+	</update>
+
+	<select id="selectSu06WorkerList" resultType="su06DTO" parameterType="su06DTO">
+		SELECT
+			F_WORKER_NO,
+			F_WORKER_NM,
+			F_WORKER_LOCATION,
+			F_WORKER_LEVEL,
+			F_WORKER_ROLE,
+			F_WORKER_PN,
+			F_WORKER_PART,
+			F_WORKER_WORK
+		FROM
+			RGIOS.T_GIOS_WORKER
+		WHERE
+			F_WORKER_LOCATION = #{f_worker_location}
+		ORDER BY
+			<if test="flag == 'su04'">
+				DECODE(F_WORKER_ROLE, 'PM', 1, 'PL', 2),
+			</if>
+			F_WORKER_NO ASC
+	</select>
+
+	<insert id="insertSu06Worker" parameterType="su06DTO">
+		INSERT INTO
+			RGIOS.t_gios_worker
+				(f_worker_no,
+				 f_worker_nm,
+				 f_worker_location,
+				 f_worker_level,
+				 f_worker_role,
+				 f_worker_pn,
+				 f_worker_part,
+				 f_worker_work)
+			VALUES(
+				(SELECT
+					TO_CHAR(F_WORKER_NO + 1) AS F_WORKER_NO
+				FROM (
+					SELECT
+						F_WORKER_NO
+					FROM
+						RGIOS.T_GIOS_WORKER 
+					WHERE
+					<if test="'DJ' == f_worker_location">
+						F_WORKER_NO LIKE '33%'
+					</if>
+					<if test="'SE' == f_worker_location">
+						F_WORKER_NO LIKE '88%'
+					</if>
+					ORDER BY F_WORKER_NO DESC
+					)
+				WHERE ROWNUM = 1),
+				#{f_worker_nm},
+				#{f_worker_location},
+				#{f_worker_level},
+				#{f_worker_role},
+				#{f_worker_pn},
+				#{f_worker_part},
+				#{f_worker_work}
+			)
+	</insert>
+
+	<update id="updateSu06Worker" parameterType="su06DTO">
+		UPDATE
+			RGIOS.t_gios_worker
+		SET
+			f_worker_nm = #{f_worker_nm},
+			f_worker_location = #{f_worker_location},
+			f_worker_level = #{f_worker_level},
+			f_worker_role = #{f_worker_role},
+			f_worker_pn = #{f_worker_pn},
+			f_worker_part = #{f_worker_part},
+			f_worker_work = #{f_worker_work}
+		WHERE
+			f_worker_no = #{f_worker_no}
+	</update>
+
+	<update id="deleteSu06Worker" parameterType="su06DTO">
+		UPDATE
+			RGIOS.t_gios_worker
+		SET
+			f_worker_location = 'TS'
+		WHERE
+			f_worker_no = #{f_worker_no}
+	</update>
+</mapper>

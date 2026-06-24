@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/mb/mb08.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="reqData">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="mn_no" name="매뉴얼 아이디"></w2:key>
+						<w2:key dataType="text" id="mn_version" name="버전"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap baseNode="list" id="menualRegist" repeatNode="map" saveRemovedData="true" style="">
+					<w2:keyInfo>
+						<w2:key dataType="text" id="mn_no" name="매뉴얼 아이디"></w2:key>
+						<w2:key dataType="text" id="mn_title" name="매뉴얼 제목"></w2:key>
+						<w2:key dataType="text" id="mn_content" name="매뉴얼 내용"></w2:key>
+						<w2:key dataType="text" id="ins_usr_id" name="최초작성자"></w2:key>
+						<w2:key dataType="text" id="ins_date" name="최초작성일"></w2:key>
+						<w2:key dataType="text" id="upd_usr_id" name="작성자"></w2:key>
+						<w2:key dataType="text" id="upd_date" name="작성일"></w2:key>
+						<w2:key dataType="text" id="mn_version" name="버전"></w2:key>
+						<w2:key dataType="text" id="flg_delete" name="삭제여부"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="selectMenual" repeatNode="map" saveRemovedData="true" style="">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="mn_no" name="매뉴얼 아이디"></w2:column>
+						<w2:column dataType="text" id="mn_title" name="매뉴얼 제목"></w2:column>
+						<w2:column dataType="text" id="mn_content" name="매뉴얼 내용"></w2:column>
+						<w2:column dataType="text" id="ins_usr_id" name="최초작성자"></w2:column>
+						<w2:column dataType="text" id="ins_date" name="최초작성일"></w2:column>
+						<w2:column dataType="text" id="upd_usr_id" name="작성자"></w2:column>
+						<w2:column dataType="text" id="upd_date" name="작성일"></w2:column>
+						<w2:column dataType="text" id="mn_version" name="버전"></w2:column>
+						<w2:column dataType="text" id="flg_delete" name="삭제여부"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList baseNode="list" id="versionList" repeatNode="map" saveRemovedData="true" style="">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="mn_no" name="매뉴얼 아이디"></w2:column>
+						<w2:column dataType="text" id="mn_version" name="버전"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<!-- 22.09.19 등록, 수정, 삭제 기능 삭제 -->
+			<!--
+			<xf:submission id="sbmMenualRegist" ref="data:json,menualRegist" action="/mn/mn020100" method="post"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다."
+				ev:submitdone="scwin.sbmMenualRegist_submitdone">
+			</xf:submission>
+			<xf:submission id="sbmMenualDelete" ref="data:json,reqData" action="/mn/mn020100/delete" method="delete"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다."
+				ev:submitdone="scwin.sbmMenualDelete_submitdone">
+			</xf:submission>
+			-->
+		</xf:model>
+		<script src="/resources/js/ckeditor5/build/ckeditor.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	let contentEditor;
+	scwin.popupCheck = "";
+	const MAX_BYTE = 3 * 1024 * 1024 * 1024; // 3221225472(3GB)
+
+	scwin.onpageload = function() {
+		contentEditor = new CKSource.EditorWatchdog();
+		window.contentEditor = contentEditor;
+		contentEditor.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		contentEditor.setDestructor(editor => {
+			return editor.destroy();
+		});
+		contentEditor.on("error", handleError);
+		contentEditor.create(document.getElementById($p.getFrameId() + "_txaMenualContents"), {
+			licensecontentEditorextraPlugins: ["Enter"],
+			removePlugins: ["Markdown"]
+		}).catch(handleError);
+
+		function handleError(error) {
+			console.error(error);
+		}
+
+		scwin.popupCheck = $w.getParameter("popupCheck");
+
+		if (scwin.popupCheck == "update") {
+			const mn_no = $w.getParameter("mn_no");
+			const mn_version = $w.getParameter("mn_version");
+
+			iptNo.setValue(mn_no);
+			iptVersion.setValue(mn_version);
+
+			scwin.mk_sbmMenualVersionList(mn_no);
+			$p.executeSubmission("sbmMenualVersionList");
+			scwin.mk_searchMenual(mn_no, mn_version);
+			$p.executeSubmission("searchMenual");
+		} else if (scwin.popupCheck == "insert") {
+			let delArr = document.getElementsByClassName("ins_del");
+			for (var i = 0; i < delArr.length; i++) {
+				delArr[i].style.display = "none";
+			}
+		}
+		common_js.ckEditorObserve($p.getFrameId() + "_txaMenualContents");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_sbmMenualVersionList = function(mn_no) {
+		let submissionObj = {
+			id : "sbmMenualVersionList",
+			target : "data:json,versionList",
+			action : "/mn/mn020100/version?mn_no=" + mn_no,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.sbmMenualVersionList_submitdone();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_searchMenual = function(mn_no, mn_version) {
+		var submissionObj = {
+			id : "searchMenual",
+			target : "data:json,selectMenual",
+			action : "/mn/mn020100?mn_no=" + mn_no + "&mn_version=" + mn_version,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.sbmSelectMenual_submitdone(e.responseJSON.selectMenual[0]);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	// 22.09.19 등록, 수정, 삭제 기능 삭제
+	/*
+	scwin.validateRegistData = function() {
+		if (iptTitle.getValue() == null || iptTitle.getValue() == "") {
+			alert("제목을 입력하세요.");
+			return;
+		}
+
+		let contents = document.getElementById($p.getFrameId() + "_txaMenualContents").innerHTML;
+		const contentsByteLen = scwin.getByte(contents);
+		if (contentsByteLen > (MAX_BYTE)) { // 3GB
+			alert("글 내용이 최대길이를 초과하였습니다.");
+			return;
+		}
+
+		return true;
+	};
+	*/
+
+	scwin.getByte = function(str) {
+		const contents = str;
+		let str_character;
+		let int_char_count = 0;
+		let int_contents_length = contents.length;
+
+		for (k = 0; k < int_contents_length; k++) {
+			str_character = contents.charAt(k);
+			if (escape(str_character).length > 4) {
+				int_char_count += 2;
+			} else {
+				int_char_count++;
+			}
+		}
+
+		return int_char_count;
+	};
+
+	scwin.getStringFromByte = function(str, length) {
+		const contents = str;
+		let str_character;
+		let int_char_count = 0;
+		let int_contents_length = contents.length;
+		let returnValue = "";
+
+		for (k = 0; k < int_contents_length; k++) {
+			str_character = contents.charAt(k);
+			if (escape(str_character).length > 4) {
+				int_char_count += 2;
+			} else {
+				int_char_count++;
+			}
+
+			if (int_char_count > length) {
+				break;
+			}
+			returnValue += str_character;
+		}
+		return returnValue;
+	};
+
+	// 22.09.19 등록, 수정, 삭제 기능 삭제
+	/*
+	scwin.sbmMenualRegist_submitdone = function(e) {
+		alert("저장되었습니다.");
+		$w.url("/m/mb080000");
+	};
+	*/
+
+	// 22.09.19 등록, 수정, 삭제 기능 삭제
+	/*
+	scwin.sbmMenualDelete_submitdone = function(e) {
+		alert("버전이 삭제되었습니다.");
+		$w.url("/m/mb080000");
+	};
+	*/
+
+	scwin.sbmSelectMenual_submitdone = function(resObj) {
+		const mn_no = resObj.mn_no;
+		const mn_title = resObj.mn_title;
+		const mn_content = resObj.mn_content == null ? "" : resObj.mn_content;
+		const ins_usr_id = resObj.ins_usr_id;
+		const ins_date = resObj.ins_date;
+		const upd_usr_id = resObj.upd_usr_id;
+		const upd_date = resObj.upd_date;
+		const mn_version = resObj.mn_version;
+		const flg_delete = resObj.flg_delete;
+
+		menualRegist.set("mn_no", mn_no);
+		menualRegist.set("mn_title", mn_title);
+		menualRegist.set("mn_content", mn_content);
+		menualRegist.set("ins_usr_id", ins_usr_id);
+		menualRegist.set("ins_date", ins_date);
+		menualRegist.set("upd_usr_id", upd_usr_id);
+		menualRegist.set("upd_date", upd_date);
+		menualRegist.set("mn_version", mn_version);
+		menualRegist.set("flg_delete", flg_delete);
+
+		iptNo.setValue(mn_no);
+		iptTitle.setValue(mn_title);
+		contentEditor._elementOrData.ckeditorInstance.setData(common_js.ckEditorTextChange(mn_content, "html"));
+		contentEditor.editor.isReadOnly = true;
+		tbxInsId.setValue(upd_usr_id);
+		iptIns_user.setValue(ins_usr_id);
+		iptIns_date.setValue(ins_date);
+		iptUpd_date.setValue(upd_date);
+		iptVersion.setValue(mn_version);
+		iptFlg_delete.setValue(flg_delete);
+	};
+
+	scwin.sbmMenualVersionList_submitdone = function(e) {
+		versionBox.setNodeSet("data:versionList", "mn_version", "mn_version");
+		versionBox.setValue(iptVersion.getValue());
+	};
+
+	// 22.09.19 등록, 수정, 삭제 기능 삭제
+	/*
+	scwin.btnSave_onclick = function(e) {
+		if (scwin.validateRegistData()) {
+			let contents = document.getElementById($p.getFrameId() + "_txaMenualContents").innerHTML;
+			let contentsByteLen = scwin.getByte(contents);
+			let mn_content = "";
+			if (contentsByteLen > MAX_BYTE) {
+				alert("글 내용이 최대길이를 초과하였습니다.");
+			} else {
+				menualRegist.set("mn_content", common_js.ckEditorTextChange(contents, "data"));
+			}
+
+			$p.executeSubmission("sbmMenualRegist");
+		}
+	};
+	*/
+
+	// 22.09.19 등록, 수정, 삭제 기능 삭제
+	/*
+	scwin.btnDelete_onclick = function(e) {
+		if (confirm("현재 버전을 삭제하시겠습니까?")) {
+			reqData.set("mn_no", Number(iptNo.getValue()));
+			reqData.set("mn_version", iptVersion.getValue());
+			$p.executeSubmission("sbmMenualDelete");
+		}
+	};
+	*/
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.url("/m/mb080000");
+	};
+
+	scwin.versionBox_onchange = function(info) {
+		if (confirm("해당 버전을 불러오시겠습니까?")) {
+			scwin.mk_searchMenual(iptNo.getValue(), info.newValue);
+			$p.executeSubmission("searchMenual");
+		} else {
+			iptVersion.setValue(info.oldValue);
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="매뉴얼 작성"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group>
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:20%;"></xf:group>
+						<xf:group tagname="col" style="width:45%"></xf:group>
+						<xf:group tagname="col" style="width:10%"></xf:group>
+						<xf:group tagname="col" style="width:25%"></xf:group>
+					</xf:group>
+					<xf:group class="ins_del" tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							번호
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:textbox id="tbxMnNo" class="width-100" ref="data:menualRegist.mn_no"></w2:textbox>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							버전
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="versionBox" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								ev:onviewchange="scwin.versionBox_onchange" ref="data:menualRegist.mn_version" submenuSize="auto" visibleRowNum="25">
+								<xf:choices>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							제목
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+							</w2:attributes>
+							<xf:input id="iptTitle" class="ibx width-100" adjustMaxLength="false" ref="data:menualRegist.mn_title" readOnly="true">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							작성자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+							</w2:attributes>
+							<w2:textbox id="tbxInsId" class="width-100" ref="data:menualRegist.upd_usr_id"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+							</w2:attributes>
+							<xf:group id="txaMenualContents" class="manual" ref="data:menualRegist.mn_content">
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group class="ins_del" tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							작성일자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+							</w2:attributes>
+							<w2:textbox id="tbxInsDate" class="width-100" ref="data:menualRegist.ins_date"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group class="ins_del" tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							수정일자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>3</w2:colspan>
+							</w2:attributes>
+							<w2:textbox id="tbxUpdDate" class="width-100" ref="data:menualRegist.upd_date"></w2:textbox>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap-bottom">
+				<!-- 22.09.19 등록, 수정, 삭제 기능 삭제 -->
+				<!--
+					<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+						<xf:group class="icon-save-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="저장"></w2:span>
+					</xf:group>
+				-->
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+				<!-- 22.09.19 등록, 수정, 삭제 기능 삭제 -->
+				<!--
+					<xf:group id="btnDelete" class="btn btn-delete-on ins_del" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+						<xf:group class="icon-delete-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="버전삭제"></w2:span>
+					</xf:group>
+				-->
+			</xf:group>
+			<xf:group style="display:none;">
+				<xf:input id="iptNo" adjustMaxLength="false" ref="data:menualRegist.mn_no" style="visibility:hidden;"></xf:input>
+				<xf:input id="iptIns_user" adjustMaxLength="false" ref="data:menualRegist.ins_usr_id" style="visibility:hidden;"></xf:input>
+				<xf:input id="iptIns_date" adjustMaxLength="false" ref="data:menualRegist.ins_date" style="visibility:hidden;"></xf:input>
+				<xf:input id="iptUpd_date" adjustMaxLength="false" ref="data:menualRegist.upd_date" style="visibility:hidden;"></xf:input>
+				<xf:input id="iptVersion" adjustMaxLength="false" ref="data:menualRegist.mn_version" style="visibility:hidden;"></xf:input>
+				<xf:input id="iptFlg_delete" adjustMaxLength="false" ref="data:menualRegist.flg_delete" style="visibility:hidden;"></xf:input>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

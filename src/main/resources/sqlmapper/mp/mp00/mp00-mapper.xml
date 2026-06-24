@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.mp.mp00.mapper.Mp00Mapper">
+
+	<select id="selectSiteMapList" resultType="giosMenuDTO">
+		SELECT
+			menu_id, menu_name, menu_desc, menu_lvl, upp_menu_id, url, view_name, roll_code, srt_no, dsp_yn
+		FROM
+			RGIOS.t_gios_menu
+		WHERE
+			menu_lvl &lt; 3
+			AND DEL_YN = 'N'
+			AND menu_id NOT LIKE 'LOGIN'
+			AND menu_id NOT LIKE 'LOGOUT'
+			AND menu_id NOT LIKE '%-%'
+			AND menu_id NOT LIKE '%MB%'
+			AND menu_id NOT LIKE '%MP%'
+		ORDER BY
+			srt_no
+	</select>
+
+</mapper>

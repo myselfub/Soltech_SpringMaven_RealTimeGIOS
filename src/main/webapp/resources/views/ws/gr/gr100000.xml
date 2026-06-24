@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet href="/resources/css/gr/gr10.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="gbnCodeList" baseNode="list" repeatNode="map">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="구분 코드" datatype="text" />
+						<w2:column id="gbn_name" name="구분 이름" datatype="text" />
+						<w2:column id="plant_code_char" name="댐 코드(영문)" datatype="text" />
+						<w2:column id="plant_name" name="댐 이름" datatype="text" />
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="recordList" baseNode="list" repeatNode="map">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="구분 코드" datatype="text" />
+						<w2:column id="gbn_name" name="구분 이름" datatype="text" />
+						<w2:column id="plant_code_char" name="댐 코드(영문)" datatype="text" />
+						<w2:column id="plant_name" name="댐 이름" datatype="text" />
+						<w2:column id="power_code" name="수력 코드" datatype="text" />
+						<w2:column id="power_name" name="수력 이름" datatype="text" />
+						<w2:column id="gen_code_char" name="호기 코드(영문)" datatype="text" />
+						<w2:column id="gen_name" name="호기 코드(영문)" datatype="text" />
+						<w2:column id="contents" name="내용" datatype="text" />
+						<w2:column id="start_date" name="시작 날짜" datatype="text" />
+						<w2:column id="end_date" name="종료 날짜" datatype="text" />
+						<w2:column id="active" name="표시 여부" datatype="text" />
+						<w2:column id="usr_id" name="등록자 아이디" datatype="text" />
+						<w2:column id="emp_no" name="등록자 사번" datatype="text" />
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="recordItem" baseNode="list" repeatNode="map">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="구분 코드" datatype="text" />
+						<w2:column id="plant_code_char" name="댐 코드(영문)" datatype="text" />
+						<w2:column id="power_code" name="수력 코드" datatype="text" />
+						<w2:column id="gen_code_char" name="호기 코드(영문)" datatype="text" />
+						<w2:column id="contents" name="내용" datatype="text" />
+						<w2:column id="start_date" name="시작 날짜" datatype="text" />
+						<w2:column id="end_date" name="종료 날짜" datatype="text" />
+						<w2:column id="active" name="표시 여부" datatype="text" />
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection />
+		</xf:model>
+		<script lazy="false" type="text/javascript"><![CDATA[
+	scwin.isAddRow = false;
+
+	scwin.onpageload = function() {
+		/*
+		var now = new Date();
+		var fromDate = common_js.parseDateFormat(now, "yyyyMMdd");
+		var toDate = common_js.parseDateFormat(new Date(now.setDate(now.getDate() + 7)), "yyyyMMdd");
+		icaSearchFrom.setValue(fromDate);
+		icaSearchTo.setValue(toDate);
+		*/
+		scwin.mk_sbmGbnCodeList("");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_sbmGbnCodeList = function(gbn_code) {
+		var url = $p.getParameter("tabParam").url;
+		if (gbn_code == null) {
+			gbn_code = "";
+		}
+		var submissionObj = {
+			id : "sbmGbnCodeList",
+			target : "data:json,gbnCodeList",
+			action : url + "-sbx?gbn=" + gbn_code,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var gbn_code_list = gbnCodeList.getAllJSON();
+				if (!gbn_code && gbn_code_list[0] && gbn_code_list[0]["gbn_code"]) {
+					for (var gbn_code_item of gbn_code_list) {
+						radGbn.addItem(gbn_code_item["gbn_code"], gbn_code_item["gbn_name"]);
+					}
+					radGbn.setSelectedIndex(0);
+				} else {
+					sbxPlantCode.setNodeSet("data:gbnCodeList", "plant_name", "plant_code_char");
+					scwin.btnSearch_onclick();
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGbnCodeList");
+	};
+
+	scwin.mk_sbmGJRecordList = function() {
+		var url = $p.getParameter("tabParam").url;
+		var queryString = "?gbn=" + radGbn.getValue();
+		queryString += "&plant=" + sbxPlantCode.getValue();
+		queryString += "&active=" + radActive.getValue();
+		var submissionObj = {
+			id : "sbmGJRecordList",
+			target : "data:json,recordList",
+			action : url + queryString,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				/*
+				var gen_code_char = item["gen_code_char"] || "";
+				Number(gen_code_char.replace(/[^0-9]/g, "")) + "호기";
+				*/
+				var size = common_js.getContentAbleSize($p.getFrameId());
+				var rowCount = grdGJRecord.getRowCount();
+				var grdHeight = rowCount ?
+					rowCount * (grdGJRecord.body_table.lastChild.firstChild.firstChild.offsetHeight + 1) :
+					"750";
+				grdHeight = grdHeight > "750" ? grdHeight : "750";
+				grdGJRecord.setGridHeight(grdHeight);
+				if (radGbn.getValue() == "100") {
+					btnAdd.removeClass("display-none");
+					grdGJRecord.setColumnVisible("delete", true);
+				} else {
+					btnAdd.addClass("display-none");
+					grdGJRecord.setColumnVisible("delete", false);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGJRecordList");
+	};
+
+	scwin.mk_sbmGJRecordRegist = function() {
+		var url = $p.getParameter("tabParam").url;
+		var submissionObj = {
+			id : "sbmGJRecordRegist",
+			ref : "data:json,recordItem",
+			action : url,
+			method : "post",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_REGIST_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.btnSearch_onclick();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGJRecordRegist");
+	};
+
+	scwin.mk_sbmGJRecordDelete = function() {
+		var url = $p.getParameter("tabParam").url;
+		var submissionObj = {
+			id : "sbmGJRecordRegist",
+			ref : "data:json,recordItem",
+			action : url,
+			method : "delete",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_DELETE_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.btnSearch_onclick();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGJRecordRegist");
+	};
+
+	scwin.radGbn_onchange = function() {
+		scwin.mk_sbmGbnCodeList(radGbn.getValue());
+	};
+
+	scwin.btnAdd_onclick = function() {
+		if (!scwin.isAddRow) {
+			var addRecordItem = {
+				gbn_code : "100",
+				gbn_name : "",
+				plant_code_char : "",
+				plant_name : "",
+				power_code : "",
+				power_name : "",
+				gen_code_char : "",
+				gen_name : "",
+				contents : "",
+				start_date : "",
+				end_date : "",
+				active : "N",
+				emp_no : "",
+				usr_id : ""
+			}
+			recordList.setRowJSON(0, addRecordItem);
+			grdGJRecord.setCellVisible(0, "delete", false);
+			grdGJRecord.setRowReadOnly(0, false);
+			scwin.isAddRow = true;
+		}
+	};
+
+	scwin.btnSearch_onclick = function() {
+		scwin.mk_sbmGJRecordList();
+		scwin.isAddRow = false;
+	};
+
+	scwin.grdGJRecord_oncellclick = function(row, col, colId) {
+		if (colId == "regist") {
+			var startDate = grdGJRecord.getCellData(row, "start_date");
+			var endDate = grdGJRecord.getCellData(row, "end_date");
+			if (!startDate) {
+				alert("시작 날짜를 입력해주세요.");
+				return false;
+			} else if (!endDate) {
+				alert("종료 날짜를 입력해주세요.");
+				return false;
+			} else if (startDate > endDate) {
+				alert("종료 날짜가 시작 날짜보다 빠를 수 없습니다.");
+				return false;
+			}
+			var cellGbnCode = grdGJRecord.getCellData(row, "gbn_code");
+			var cellPlantCodeChar = "";
+			var cellPowerCode = "";
+			var cellGenCodeChar = "";
+			if (cellGbnCode == "100") {
+				cellPlantCodeChar = grdGJRecord.getCellData(row, "plant_name");
+				cellPowerCode = grdGJRecord.getCellData(row, "power_name");
+				cellGenCodeChar = grdGJRecord.getCellData(row, "gen_name");
+				if (!cellPlantCodeChar || "" == cellPlantCodeChar.trim()) {
+					alert("발전소명을 입력해주세요.");
+					return false;
+				} else if (!cellPowerCode || "" == cellPowerCode.trim()) {
+					alert("수력명을 입력해주세요.");
+					return false;
+				} else if (!cellGenCodeChar || "" == cellGenCodeChar.trim()) {
+					alert("호기명을 입력해주세요.");
+					return false;
+				}
+			} else {
+				cellPlantCodeChar = grdGJRecord.getCellData(row, "plant_code_char");
+				cellPowerCode = grdGJRecord.getCellData(row, "power_code");
+				cellGenCodeChar = grdGJRecord.getCellData(row, "gen_code_char");
+			}
+
+			var data = {};
+			data["gbn_code"] = cellGbnCode;
+			data["plant_code_char"] = cellPlantCodeChar;
+			data["power_code"] = cellPowerCode;
+			data["gen_code_char"] = cellGenCodeChar;
+			data["contents"] = grdGJRecord.getCellData(row, "contents");
+			data["start_date"] = startDate;
+			data["end_date"] = endDate;
+			var activeData = grdGJRecord.getCellData(row, "active");
+			data["active"] = activeData == "Y" ? "Y" : "N";
+
+			var cfMsg = grdGJRecord.getCellData(row, "plant_name") + "-"
+				+ grdGJRecord.getCellData(row, "power_name") + "-"
+				+ grdGJRecord.getCellData(row, "gen_name")
+				+ "의 이력을 등록하시겠습니까?"
+				+ "\n(*표시칸에 체크해야 메인화면에 표시됩니다.)";
+			if (confirm(cfMsg)) {
+				recordItem.setJSON([data]);
+				scwin.mk_sbmGJRecordRegist();
+			}
+		} else if (colId == "delete") {
+			var cellGbnCode = grdGJRecord.getCellData(row, "gbn_code");
+			if (cellGbnCode == "100") {
+				var cellPlantCodeChar = grdGJRecord.getCellData(row, "plant_name");
+				var cellPowerCode = grdGJRecord.getCellData(row, "power_name");
+				var cellGenCodeChar = grdGJRecord.getCellData(row, "gen_name");
+
+				var data = {};
+				data["gbn_code"] = cellGbnCode;
+				data["plant_code_char"] = cellPlantCodeChar;
+				data["power_code"] = cellPowerCode;
+				data["gen_code_char"] = cellGenCodeChar;
+
+				var cfMsg = grdGJRecord.getCellData(row, "plant_name") + "-"
+					+ grdGJRecord.getCellData(row, "power_name") + "-"
+					+ grdGJRecord.getCellData(row, "gen_name")
+					+ "의 목록을 삭제하시겠습니까?";
+				if (confirm(cfMsg)) {
+					recordItem.setJSON([data]);
+					scwin.mk_sbmGJRecordDelete();
+				}
+			}
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="구분"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="radGbn" class="rad" appearance="full" renderType="radiogroup" selectedIndex="0" ev:onchange="scwin.radGbn_onchange">
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxPlantCode" class="sbx" chooseOption="false" submenuSize="auto" visibleRowNum="25" allOption="true"
+							disabled="false" direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled">
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="표시"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="radActive" class="rad" appearance="full" renderType="radiogroup" selectedIndex="0">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[전체]]></xf:label>
+									<xf:value><![CDATA[all]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[표시]]></xf:label>
+									<xf:value><![CDATA[Y]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[미표시]]></xf:label>
+									<xf:value><![CDATA[N]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnAdd" class="btn display-none" tagname="button" ev:onclick="scwin.btnAdd_onclick">
+							<w2:span class="btn-text" label="추가"></w2:span>
+						</xf:group>
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<w2:gridView id="grdGJRecord" class="grd width-100" readOnly="true" autoFit="allColumn" dataList="data:recordList"
+					scrollByColumn="false" defaultCellHeight="25" rowMouseOverColor="#FAFCFF" editModeEvent="onclick" style="height:750px" ev:oncellclick="scwin.grdGJRecord_oncellclick">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="h_active" width="25" inputType="text" value="표시">
+							</w2:column>
+							<w2:column id="h_gbn_code" width="0" inputType="text" value="구분" hidden="true">
+							</w2:column>
+							<w2:column id="h_plant_code_char" width="0" inputType="text" value="발전소" hidden="true">
+							</w2:column>
+							<w2:column id="h_plant_name" width="70" inputType="text" value="발전소">
+							</w2:column>
+							<w2:column id="h_power_code" width="0" inputType="text" value="수력" hidden="true">
+							</w2:column>
+							<w2:column id="h_power_name" width="60" inputType="text" value="수력">
+							</w2:column>
+							<w2:column id="gen_code_char" width="0" inputType="text" value="호기" hidden="true">
+							</w2:column>
+							<w2:column id="h_gen_name" width="60" inputType="text" value="호기">
+							</w2:column>
+							<w2:column id="h_start_date" width="105" inputType="text" value="시작 날짜">
+							</w2:column>
+							<w2:column id="h_end_date" width="105" inputType="text" value="종료 날짜">
+							</w2:column>
+							<w2:column id="h_contents" width="475" inputType="text" value="내용">
+							</w2:column>
+							<w2:column id="h_usr_id" width="60" inputType="text" value="등록자">
+							</w2:column>
+							<w2:column id="h_emp_no" width="0" inputType="text" value="사번" hidden="true">
+							</w2:column>
+							<w2:column id="h_regist" width="40" inputType="text" value="등록">
+							</w2:column>
+							<w2:column id="h_delete" width="40" inputType="text" value="삭제" hidden="true">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="active" valueType="other" trueValue="Y" falseValue="N" inputType="checkbox" readOnly="false">
+							</w2:column>
+							<w2:column id="gbn_code" inputType="text" readOnly="true" hideen="true" maxLength="15">
+							</w2:column>
+							<w2:column id="plant_code_char" inputType="text" readOnly="true" hideen="true" maxLength="15">
+							</w2:column>
+							<w2:column id="plant_name" inputType="text" maxLength="15">
+							</w2:column>
+							<w2:column id="power_code" inputType="text" readOnly="true" hidden="true" maxLength="15">
+							</w2:column>
+							<w2:column id="power_name" inputType="text" maxLength="15">
+							</w2:column>
+							<w2:column id="gen_code_char" inputType="text" readOnly="true" hidden="true" maxLength="15">
+							</w2:column>
+							<w2:column id="gen_name" inputType="text" maxLength="15">
+							</w2:column>
+							<w2:column id="start_date" inputType="calendar" readOnly="false">
+							</w2:column>
+							<w2:column id="end_date" inputType="calendar" readOnly="false">
+							</w2:column>
+							<w2:column id="contents" inputType="textarea" readOnly="false" textAlign="left" maxLength="6000">
+							</w2:column>
+							<w2:column id="usr_id" inputType="text" readOnly="true">
+							</w2:column>
+							<w2:column id="emp_no" inputType="text" readOnly="true">
+							</w2:column>
+							<w2:column id="regist" inputType="button" readOnly="false" value="등록">
+							</w2:column>
+							<w2:column id="delete" inputType="button" readOnly="false" value="삭제" hidden="true">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

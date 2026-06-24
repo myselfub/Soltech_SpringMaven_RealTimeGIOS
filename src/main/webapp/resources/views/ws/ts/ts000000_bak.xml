@@ -1,0 +1,1903 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/ts/ts00.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="historyList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="part_gbn" name="업무구분(09:9개댐/04:4대강/01:시화조력/06:중소규모댐)" dataType="text"></w2:key>
+						<w2:key id="pre_ins_ymd_dis" name="작성일 및 교체주기" dataType="text"></w2:key>
+						<w2:key id="pre_ins_ymd" name="작성년월일" dataType="text"></w2:key>
+						<w2:key id="pre_work_grp_id" name="근무조그룹ID" dataType="text"></w2:key>
+						<w2:key id="pre_chg_gb" name="교대구분" dataType="text"></w2:key>
+						<w2:key id="pre_chg_trm" name="교체주기" dataType="text"></w2:key>
+						<w2:key id="pre_work_nm" name="근무자들" dataType="text"></w2:key>
+						<w2:key id="pre_task_cont" name="업무내용" dataType="text"></w2:key>
+						<w2:key id="pre_add_file_1" name="첨부파일명1" dataType="text"></w2:key>
+						<w2:key id="pre_add_file_2" name="첨부파일명2" dataType="text"></w2:key>
+						<w2:key id="pre_add_file_3" name="첨부파일명3" dataType="text"></w2:key>
+						<w2:key id="pre_ins_usr_id" name="등록자ID" dataType="text"></w2:key>
+						<w2:key id="pre_ins_usr_ip" name="등록자IP" dataType="text"></w2:key>
+						<w2:key id="pre_ins_date" name="등록일" dataType="text"></w2:key>
+						<w2:key id="pre_upd_usr_id" name="변경자ID" dataType="text"></w2:key>
+						<w2:key id="pre_upd_usr_ip" name="변경자IP" dataType="text"></w2:key>
+						<w2:key id="pre_upd_date" name="변경일" dataType="text"></w2:key>
+						<w2:key id="ins_ymd_dis" name="작성일 및 교체주기" dataType="text"></w2:key>
+						<w2:key id="ins_ymd" name="작성년월일" dataType="text"></w2:key>
+						<w2:key id="work_grp_id" name="근무조그룹ID" dataType="text"></w2:key>
+						<w2:key id="chg_gb" name="교대구분" dataType="text"></w2:key>
+						<w2:key id="chg_trm" name="교체주기" dataType="text"></w2:key>
+						<w2:key id="work_nm" name="근무자들" dataType="text"></w2:key>
+						<w2:key id="task_cont" name="업무내용" dataType="text"></w2:key>
+						<w2:key id="add_file_1" name="첨부파일명1" dataType="text"></w2:key>
+						<w2:key id="add_file_2" name="첨부파일명2" dataType="text"></w2:key>
+						<w2:key id="add_file_3" name="첨부파일명3" dataType="text"></w2:key>
+						<w2:key id="ins_usr_id" name="등록자ID" dataType="text"></w2:key>
+						<w2:key id="ins_usr_ip" name="등록자IP" dataType="text"></w2:key>
+						<w2:key id="ins_date" name="등록일" dataType="text"></w2:key>
+						<w2:key id="upd_usr_id" name="변경자ID" dataType="text"></w2:key>
+						<w2:key id="upd_usr_ip" name="변경자IP" dataType="text"></w2:key>
+						<w2:key id="upd_date" name="변경일" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap id="boardList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="ins_ymd" name="작성년월일" dataType="text"></w2:key>
+						<w2:key id="big_note" name="대수력" dataType="text"></w2:key>
+						<w2:key id="sml_note" name="소수력및수문" dataType="text"></w2:key>
+						<w2:key id="slu_note" name="특이사항" dataType="text"></w2:key>
+						<w2:key id="etc_note" name="기타사항" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap id="boardRegist" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="ins_ymd" name="작성년월일" dataType="text"></w2:key>
+						<w2:key id="big_note" name="대수력" dataType="text"></w2:key>
+						<w2:key id="sml_note" name="소수력및수문" dataType="text"></w2:key>
+						<w2:key id="slu_note" name="특이사항" dataType="text"></w2:key>
+						<w2:key id="etc_note" name="기타사항" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap id="countData" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="his_tot_cnt" name="인수인계 총개수" dataType="text"></w2:key>
+						<w2:key id="sch_dt_cnt" name="조회 데이터 개수" dataType="text"></w2:key>
+						<w2:key id="memo_yn" name="미확인 메모 개수" dataType="text"></w2:key>
+						<w2:key id="next_cnt" name="NEXT_CNT" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataMap id="workSet" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="ins_ymd" name="등록일" dataType="text"></w2:key>
+						<w2:key id="work_grp_id" name="근무조 급룹ID" dataType="text"></w2:key>
+						<w2:key id="chg_gbn" name="교대구분" dataType="text"></w2:key>
+						<w2:key id="chg_trm" name="교체주기" dataType="text"></w2:key>
+						<w2:key id="pre_ins_ymd" name="등록일" dataType="text"></w2:key>
+						<w2:key id="pre_work_grp_id" name="근무조 그룹ID" dataType="text"></w2:key>
+						<w2:key id="pre_chg_gbn" name="교대구분" dataType="text"></w2:key>
+						<w2:key id="pre_chg_trm" name="교체주기" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="alarmList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="date_in" name="발생일시 처음" dataType="text"></w2:column>
+						<w2:column id="date_last" name="발생일시 마지막" dataType="text"></w2:column>
+						<w2:column id="node_name" name="노드명" dataType="text"></w2:column>
+						<w2:column id="tag_no" name="태그명" dataType="text"></w2:column>
+						<w2:column id="value" name="측정값" dataType="text"></w2:column>
+						<w2:column id="state" name="상태" dataType="text"></w2:column>
+						<w2:column id="msg" name="알람메세지" dataType="text"></w2:column>
+						<w2:column id="priority" name="등급" dataType="text"></w2:column>
+						<w2:column id="totalCount" name="총게시물개수" dataType="text"></w2:column>
+						<w2:column id="pagePerPage" name="페이지항목수" dataType="text"></w2:column>
+						<w2:column id="rowPerPage" name="표시게시물수" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap id="demandResponseData" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="gbn_code" name="댐구분" dataType="text"></w2:key>
+						<w2:key id="dr_date" name="날짜" dataType="text"></w2:key>
+						<w2:key id="dr_starttime" name="시작시간" dataType="text"></w2:key>
+						<w2:key id="dr_endtime" name="종료시간" dataType="text"></w2:key>
+						<w2:key id="dr_plant" name="발전소" dataType="text"></w2:key>
+						<w2:key id="dr_content" name="내용" dataType="text"></w2:key>
+						<w2:key id="ins_date" name="생성일" dataType="text"></w2:key>
+						<w2:key id="upd_date" name="수정일" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="demandGetPlant" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="dr_plant" name="발전소 목록" dataType="text"></w2:column>
+						<w2:column id="plant_name" name="발전소 이름" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbmBoardRegist" ref="data:json,boardRegist" action="/ts/ts01to070000-board" method="post"
+				mediatype="application/json" encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.sbmBoardRegist_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script src="/resources/js/ckeditor5/build/ckeditor.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	//getData2() : 양쪽 데이터가 없을 때 History 조회
+	//getData3() : 데이터가 1개 있을 때 History 조회
+	//getData4() : 데이터가 2개 있을 때 History 조회
+	//getData5() : pre, next 눌렀을 때 History 조회
+
+	scwin.preClickOnceCheck = false;
+	scwin.strFile01 = "";
+	scwin.strFile02 = "";
+	scwin.strFile03 = "";
+	scwin.strFile04 = "";
+	scwin.strFile05 = "";
+	scwin.strFile06 = "";
+	scwin.isFirst = true;
+	scwin.isSearched = false;	// 조회된 값이 있느냐, 조회된 상태이냐
+	scwin.isNextend = false;	// 다음조 일대 긑인 지점
+	scwin.isPrend = false;		// 이전조 일대 긑인 지점
+	scwin.totcnt;				// 인수인계일지 한건이라도 등록 여부
+	scwin.dtcnt;				// 인수인계일지 조회일자에 한건이라도 등록 여부
+	scwin.memoyn;				// 메모수신여부
+	scwin.nextcnt;
+	scwin.onpageload = function() {
+		/* ckEdito */
+		// 참고
+		// (taskContent1, taskContent2)
+		// taskContent1.editor.getData(); // taskContent1._elementOrData.innerHTML;
+		// taskContent1.editor.setData("content");
+		//taskContent1.editor.isReadOnly = true;
+		//taskContent1.editor.isReadOnly = false;
+		const taskContent1 = new CKSource.EditorWatchdog();
+		window.taskContent1 = taskContent1;
+		taskContent1.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		taskContent1.setDestructor(editor => {
+			return editor.destroy();
+		});
+		taskContent1.on("error", scwin.handleError);
+		taskContent1.create(document.getElementById($p.getFrameId() + "_txaTaskContent1"), {
+			licensecontentEditorextraPlugins: ["Enter"],
+			removePlugins: ["Markdown"]
+		}).catch(scwin.handleError);
+
+		const taskContent2 = new CKSource.EditorWatchdog();
+		window.taskContent2 = taskContent2;
+		taskContent2.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		taskContent2.setDestructor(editor => {
+			return editor.destroy();
+		});
+		taskContent2.on("error", scwin.handleError);
+		taskContent2.create(document.getElementById($p.getFrameId() + "_txaTaskContent2"), {
+			licensecontentEditorextraPlugins: ["Enter"],
+			removePlugins: ["Markdown"]
+		}).catch(scwin.handleError);
+
+		const taskContent3 = new CKSource.EditorWatchdog();
+		window.taskContent3 = taskContent3;
+		taskContent3.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		taskContent3.setDestructor(editor => {
+			return editor.destroy();
+		});
+		taskContent3.on("error", scwin.handleError);
+		taskContent3.create(document.getElementById($p.getFrameId() + "_txaTaskContent3"), {
+			licenseKey: "",
+			removePlugins: ["Markdown"]
+		}).catch(scwin.handleError);
+
+		const bigNote = new CKSource.EditorWatchdog();
+		window.bigNote = bigNote;
+		bigNote.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		bigNote.setDestructor(editor => {
+			return editor.destroy();
+		});
+		bigNote.on("error", scwin.handleError);
+		bigNote.create(document.getElementById($p.getFrameId() + "_txaBigNote"), {
+			licenseKey: "",
+			removePlugins: ["Markdown"]
+		}).catch(scwin.handleError);
+
+		const smlNote = new CKSource.EditorWatchdog();
+		window.smlNote = smlNote;
+		smlNote.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		smlNote.setDestructor(editor => {
+			return editor.destroy();
+		});
+		smlNote.on("error", scwin.handleError);
+		smlNote.create(document.getElementById($p.getFrameId() + "_txaSmlNote"), {
+			licenseKey: "",
+			removePlugins: ["Markdown"]
+		}).catch(scwin.handleError);
+
+		const sluNote = new CKSource.EditorWatchdog();
+		window.sluNote = sluNote;
+		sluNote.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		sluNote.setDestructor(editor => {
+			return editor.destroy();
+		});
+		sluNote.on("error", scwin.handleError);
+		sluNote.create(document.getElementById($p.getFrameId() + "_txaSluNote"), {
+			licenseKey: "",
+			removePlugins: ["Markdown"]
+		}).catch(scwin.handleError);
+
+		const etcNote = new CKSource.EditorWatchdog();
+		window.etcNote = etcNote;
+		etcNote.setCreator((element, config) => {
+			return CKSource.Editor.create(element, config).then(editor => {
+				editor.editing.view.change(writer => {
+					writer.setAttribute("spellcheck", "false", editor.editing.view.document.getRoot());
+				});
+				return editor;
+			});
+		});
+		etcNote.setDestructor(editor => {
+			return editor.destroy();
+		});
+		etcNote.on("error", scwin.handleError);
+		etcNote.create(document.getElementById($p.getFrameId() + "_txaEtcNote"), {
+			licenseKey: "",
+			removePlugins: ["Markdown"]
+		}).catch(scwin.handleError);
+
+		scwin.observeClassName();
+		common_js.ckEditorObserve($p.getFrameId() + "_txaEtcNote");
+
+		setTimeout(function() {
+			taskContent1.editor.isReadOnly = true;
+		}, 300);
+
+		scwin.mk_sbmGetPlant($p.getParameter("tabParam").url);
+		$p.executeSubmission("sbmGetPlant");
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					//scwin.contentDisplay();
+					if ($p.getParameter("tabParam").url.split("/")[3].substr(2, 2) != "01") {
+						tbDemandResponse.hide();
+						grpBoard.hide();
+					} else {
+						tbDemandResponse.show();
+						grpBoard.show();
+					}
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_sbmHistoryList = function(url, ymd) {
+		var submissionObj = {
+			id : "sbmHistoryList",
+			target : "data:json,historyList",
+			action : url + "-history?ymd=" + ymd,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmHistoryList");
+	};
+
+	scwin.mk_sbmHistoryList2 = function(url, ymd) {
+		var submissionObj = {
+			id : "sbmHistoryList2",
+			target : "data:json,historyList",
+			action : url + "-history2?ymd=" + ymd,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmHistoryList2");
+	};
+
+	scwin.mk_sbmBoardList = function(ymd) {
+		var submissionObj = {
+			id : "sbmBoardList",
+			target : "data:json,boardList",
+			action : "/ts/ts01to070000-board?ymd=" + ymd,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.setBoard();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmBoardList");
+	};
+
+	scwin.initHistory = function() {
+		taskContent1.editor.setData("");
+		$p.getComponentById("btnDeleteFileAft1").addClass("display-none");
+		$p.getComponentById("btnDeleteFileAft2").addClass("display-none");
+		$p.getComponentById("btnDeleteFileAft3").addClass("display-none");
+		taskContent2.editor.setData("");
+		updFileAft1.reset();
+		updFileAft2.reset();
+		updFileAft3.reset();
+	};
+
+	scwin.setHistory = function() {
+		var task1Text = common_js.ckEditorTextChange(historyList.get("pre_task_cont"), "html");
+		taskContent1.editor.setData(task1Text);
+
+		if (historyList.get("pre_add_file_1") != null && historyList.get("pre_add_file_1") != "") {
+			btnUploadBf1.setValue(historyList.get("pre_add_file_1"));
+		}
+		if (historyList.get("pre_add_file_2") != null && historyList.get("pre_add_file_2") != "") {
+			btnUploadBf2.setValue(historyList.get("pre_add_file_2"));
+		}
+		if (historyList.get("pre_add_file_3") != null && historyList.get("pre_add_file_3") != "") {
+			btnUploadBf3.setValue(historyList.get("pre_add_file_3"));
+		}
+
+		var task2Text = common_js.ckEditorTextChange(historyList.get("task_cont"), "html");
+		taskContent2.editor.setData(task2Text);
+
+		if (historyList.get("add_file_1") != null && historyList.get("add_file_1") != "") {
+			btnUploadAft1.setValue(historyList.get("add_file_1"));
+			$p.getComponentById("btnDeleteFileAft1").removeClass("display-none");
+		}
+		if (historyList.get("add_file_2") != null && historyList.get("add_file_2") != "") {
+			btnUploadAft2.setValue(historyList.get("add_file_2"));
+			$p.getComponentById("btnDeleteFileAft2").removeClass("display-none");
+		}
+		if (historyList.get("add_file_3") != null && historyList.get("add_file_3") != "") {
+			btnUploadAft3.setValue(historyList.get("add_file_3"));
+			$p.getComponentById("btnDeleteFileAft3").removeClass("display-none");
+		}
+	};
+
+	scwin.setBoard = function() {
+		if (boardList != null || boardList != "") {
+			var bigNoteText = common_js.ckEditorTextChange(boardList.get("big_note"), "html");
+				bigNote.editor.setData(bigNoteText);
+			var smlNoteText = common_js.ckEditorTextChange(boardList.get("sml_note"), "html");
+				smlNote.editor.setData(smlNoteText);
+			var sluNoteText = common_js.ckEditorTextChange(boardList.get("slu_note"), "html");
+				sluNote.editor.setData(sluNoteText);
+			var etcNoteText = common_js.ckEditorTextChange(boardList.get("etc_note"), "html");
+				etcNote.editor.setData(etcNoteText);
+		} else {
+			bigNote.editor.setData("<p>저장된 데이터 없음</p>");
+			smlNote.editor.setData("<p>저장된 데이터 없음</p>");
+			sluNote.editor.setData("<p>저장된 데이터 없음</p>");
+			etcNote.editor.setData("<p>저장된 데이터 없음</p>");
+		}
+	};
+
+	scwin.btnBoardSearch_onclick = function(e) {
+		$p.executeSubmission("sbmBoardList");
+	};
+
+	scwin.btnHistorySearch_onclick = function(e) {
+		var hYmd = historyYmd.getValue();
+		scwin.isSearched = true;
+		btnExcelDown.removeClass("btn-excel-off");
+		$p.getComponentById(document.querySelector("#" + btnExcelDown.getID() + " i").id).removeClass("icon-excel-off");
+		btnExcelDown.setDisabled("false");
+		btnPrint.removeClass("btn-print-off");
+		$p.getComponentById(document.querySelector("#" + btnPrint.getID() + " i").id).removeClass("icon-print-off");
+		btnPrint.setDisabled("false");
+		btnHistoryRegist.removeClass("btn-save-off");
+		$p.getComponentById(document.querySelector("#" + btnHistoryRegist.getID() + " i").id).removeClass("icon-save-off");
+		btnHistoryRegist.setDisabled("false");
+
+		$p.executeSubmission("sbmGetAlarmList");
+		scwin.mk_sbmGetData($p.getParameter("tabParam").url, hYmd, "S");
+	};
+
+	scwin.historyYmd_onchange = function() {
+		var hYmd = historyYmd.getValue();
+		scwin.isSearched = false;
+		btnExcelDown.addClass("btn-excel-off");
+		$p.getComponentById(document.querySelector("#" + btnExcelDown.getID() + " i").id).addClass("icon-excel-off");
+		btnExcelDown.setDisabled("true");
+		btnPrint.addClass("btn-print-off");
+		$p.getComponentById(document.querySelector("#" + btnPrint.getID() + " i").id).addClass("icon-print-off");
+		btnPrint.setDisabled("true");
+		scwin.mk_sbmGetAlarmList($p.getParameter("tabParam").url, hYmd, 1);
+		scwin.mk_sbmDemandResponse($p.getParameter("tabParam").url, hYmd);
+	};
+
+	scwin.boardYmd_onchange = function() {
+		var bYmd = boardYmd.getValue();
+		scwin.mk_sbmBoardList(bYmd);
+	};
+
+	scwin.btnMemo_onclick = function(e) {
+		requires("uiplugin.popup");
+		var rowJSON = {
+			"ymd" : historyYmd.getValue(),
+			"url" : $p.getParameter("tabParam").url,
+			"usr_id" : sessionStorage.getItem("usr_id"),
+			"date" : $p.getCurrentServerDate("yyyyMMdd")
+		};
+
+		var dataObject = {
+			"type" : "json",
+			"name" : "rowJSON",
+			"data" : rowJSON
+		};
+
+		var options = {
+			id : "memoList",
+			type : "window",
+			width : "800px",
+			height : "500px",
+			top : "150px",
+			left : "450px",
+			popupName : "메모 목록",
+			modal : false,
+			resizable : true,
+			status : true,
+			menubar : false,
+			scrollbars : false,
+			title : false,
+			dataObject : dataObject
+		};
+
+		WebSquare.util.openPopup("../ts/ts000000_memoList.xml", options);
+	};
+
+	scwin.btnPrev_onclick = function(e) {
+		if (scwin.isPrend) {
+			alert("등록된 정보가 없습니다. ");
+		} else {
+			scwin.mk_sbmHistory_pn($p.getParameter("tabParam").url,
+				historyList.get("pre_ins_ymd"), historyList.get("pre_work_grp_id"),
+				historyList.get("pre_chg_gb"), historyList.get("pre_chg_trm"), "P");
+		}
+	};
+
+	scwin.btnNext_onclick = function(e) {
+		if (scwin.isNextend) {
+			alert("현재 정보 등록 후 다음조를 선택하실 수 있습니다. ");
+		} else {
+			scwin.mk_sbmHistory_pn($p.getParameter("tabParam").url,
+				historyList.get("ins_ymd"), historyList.get("work_grp_id"),
+				historyList.get("chg_gb"), historyList.get("chg_trm"), "N");
+		}
+	};
+
+	scwin.btnPN = function(flag) {
+		if (scwin.isSearched) {
+			if (flag == "N") {
+				scwin.btnNext_onclick();
+			} else {
+				scwin.btnPrev_onclick();
+			}
+		}
+	};
+
+	scwin.handleError = function(error) {
+		console.error(error);
+	};
+
+	scwin.btnPrevBoard_onclick = function(e) {
+		var d = new Date();
+		d.setFullYear(boardYmd.getValue().substr(0, 4));
+		d.setMonth(boardYmd.getValue().substr(4, 2) - 1);
+		d.setDate(boardYmd.getValue().substr(6, 2));
+		var year = d.getFullYear();
+		var month = d.getMonth();
+		var day = d.getDate();
+		var yd = new Date(year, month, day -1);
+		var ydYear = yd.getFullYear();
+		var ydMonth = ("0" + (1 + yd.getMonth())).slice(-2);
+		var ydDay = ("0" + yd.getDate()).slice(-2);
+		boardYmd.setValue(ydYear + ydMonth + ydDay);
+		scwin.btnBoardSearch_onclick();
+	};
+
+	scwin.btnNextBoard_onclick = function(e) {
+		var d = new Date();
+		d.setFullYear(boardYmd.getValue().substr(0, 4));
+		d.setMonth(boardYmd.getValue().substr(4, 2) - 1);
+		d.setDate(boardYmd.getValue().substr(6, 2));
+		var year = d.getFullYear();
+		var month = d.getMonth();
+		var day = d.getDate();
+		var yd = new Date(year, month, day + 1);
+		var ydYear = yd.getFullYear();
+		var ydMonth = ("0" + (1 + yd.getMonth())).slice(-2);
+		var ydDay = ("0" + yd.getDate()).slice(-2);
+		boardYmd.setValue(ydYear + ydMonth + ydDay);
+		scwin.btnBoardSearch_onclick();
+	};
+
+	scwin.mk_sbmHistory_pn = function(url, ymd, grp_id, gb, trm, flag) {
+		var submissionObj = {
+			id : "sbmHistory-pn",
+			target : "data:json,workSet",
+			action : url + "-history-pn?ymd=" + ymd
+				+ "&work_grp_id=" + grp_id
+				+ "&chg_gb=" + gb
+				+ "&chg_trm=" + trm
+				+ "&flag=" + flag,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (flag == "N") {
+					scwin.mk_sbmGetData(url, ymd, flag, workSet.get("ins_ymd"),
+						workSet.get("work_grp_id"), workSet.get("chg_gbn"), workSet.get("chg_trm"));
+				} else if (flag == "P") {
+					scwin.mk_sbmGetData(url, ymd, flag, workSet.get("pre_ins_ymd"),
+						workSet.get("pre_work_grp_id"), workSet.get("pre_chg_gbn"), workSet.get("pre_chg_trm"));
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmHistory-pn");
+	};
+
+	scwin.btnDeleteFileBf1_onclick = function(e) {
+		$p.getComponentById("btnUploadBf1").setValue("");
+		$p.getComponentById("btnDeleteFileBf1").addClass("display-none");
+		historyList.set("pre_add_file_1", "");
+	};
+
+	scwin.btnDeleteFileBf2_onclick = function(e) {
+		$p.getComponentById("btnUploadBf2").setValue("");
+		$p.getComponentById("btnDeleteFileBf2").addClass("display-none");
+		historyList.set("pre_add_file_2", "");
+	};
+
+	scwin.btnDeleteFileBf3_onclick = function(e) {
+		$p.getComponentById("btnUploadBf3").setValue("");
+		$p.getComponentById("btnDeleteFileBf3").addClass("display-none");
+		historyList.set("pre_add_file_3", "");
+	};
+
+	scwin.btnResetFileAft1_onclick = function(e) {
+		updFileAft1.reset();
+	};
+
+	scwin.btnDeleteFileAft1_onclick = function(e) {
+		$p.getComponentById("btnUploadAft1").setValue("");
+		$p.getComponentById("btnDeleteFileAft1").addClass("display-none");
+		historyList.set("add_file_1", "");
+	};
+
+	scwin.btnResetFileAft2_onclick = function(e) {
+		updFileAft2.reset();
+	};
+
+	scwin.btnDeleteFileAft2_onclick = function(e) {
+		$p.getComponentById("btnUploadAft2").setValue("");
+		$p.getComponentById("btnDeleteFileAft2").addClass("display-none");
+		historyList.set("add_file_2", "");
+	};
+
+	scwin.btnResetFileAft3_onclick = function(e) {
+		updFileAft3.reset();
+	};
+
+	scwin.btnDeleteFileAft3_onclick = function(e) {
+		$p.getComponentById("btnUploadAft3").setValue("");
+		$p.getComponentById("btnDeleteFileAft3").addClass("display-none");
+		historyList.set("add_file_3", "");
+	};
+
+	scwin.mk_sbmHistoryRegist = function(url) {
+		var submissionObj = {
+			id : "sbmHistoryRegist",
+			ref: "data:json,historyList",
+			action : url + "-history",
+			method : "post",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				alert("저장되었습니다.");
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmHistoryRegist");
+	};
+
+	scwin.btnHistoryRegist_onclick = function(e) {
+		historyList.set("task_cont", common_js.ckEditorTextChange(taskContent2._elementOrData.innerHTML, "data"));
+		if (scwin.validateRegistData()) {
+			if (updFileAft1.getValue() != "" || updFileAft2.getValue() != ""|| updFileAft3.getValue() != "") {
+				if (updFileAft1.getValue() != "") {
+					updFileAft1.submit();
+				}
+				if (updFileAft2.getValue() != "") {
+					updFileAft2.submit();
+				}
+				if (updFileAft3.getValue() != "") {
+					updFileAft3.submit();
+				}
+			} else {
+				scwin.mk_sbmHistoryRegist($p.getParameter("tabParam").url);
+			}
+		}
+		if (taskContent3.editor.getData()) {
+			scwin.mk_sbmDemandResponseUpsert($p.getParameter("tabParam").url);
+		}
+	};
+
+	scwin.updFileAft1_ondone = function(retXml) {
+		scwin.strFile04 = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		historyList.set("add_file_1", scwin.strFile04);
+		historyList.set("add_file_2", scwin.strFile05);
+		historyList.set("add_file_3", scwin.strFile06);
+
+		if (updFileAft2.getValue() != "" || updFileAft3.getValue() != "") {
+			return;
+		} else {
+			scwin.mk_sbmHistoryRegist($p.getParameter("tabParam").url);
+		}
+	};
+
+	scwin.updFileAft2_ondone = function(retXml) {
+		scwin.strFile05 = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		historyList.set("add_file_1", scwin.strFile04);
+		historyList.set("add_file_2", scwin.strFile05);
+		historyList.set("add_file_3", scwin.strFile06);
+
+		if (updFileAft3.getValue() != "") {
+			return;
+		} else {
+			scwin.mk_sbmHistoryRegist($p.getParameter("tabParam").url);
+		}
+	};
+
+	scwin.updFileAft3_ondone = function(retXml) {
+		scwin.strFile06 = WebSquare.xml.getValue(retXml, "/ret/storedFileList");
+		historyList.set("add_file_1", scwin.strFile04);
+		historyList.set("add_file_2", scwin.strFile05);
+		historyList.set("add_file_3", scwin.strFile06);
+
+		scwin.mk_sbmHistoryRegist($p.getParameter("tabParam").url);
+	};
+
+	scwin.grdUpload_onclick = function(e) {
+		var fileName = historyList.get(e);
+		var url = "/ts/ts-fileDownLoad-history?fName=" + fileName;
+		var link = document.createElement("a");
+		document.body.appendChild(link);
+		link.href = url;
+		link.download = fileName;
+		link.click();
+	};
+
+	scwin.btnSave_onclick = function(e) {
+		boardRegist.set("big_note", bigNote._elementOrData.innerHTML);
+		boardRegist.set("sml_note", smlNote._elementOrData.innerHTML);
+		boardRegist.set("slu_note", sluNote._elementOrData.innerHTML);
+		boardRegist.set("etc_note", etcNote._elementOrData.innerHTML);
+		boardRegist.set("ins_ymd", boardYmd.getValue());
+		$p.executeSubmission("sbmBoardRegist");
+	};
+
+	scwin.btnExcelDown_onclick = function(e) {
+		var url = $p.getParameter("tabParam").url;
+		scwin.mk_sbmHistoryExcel(url);
+	};
+
+	scwin.btnBoardExcel_onclick = function(e) {
+		var url =$p.getParameter("tabParam").url;
+		scwin.mk_sbmBoardExcel(url);
+	};
+
+	scwin.mk_sbmHistoryExcel = function(url) {
+		var submissionObj = {
+			id : "sbmHistoryExcel",
+			ref : "data:json,historyList",
+			action : url + "-excel-file-down",
+			method : "POST",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				location.href = url + "-excel-file-down";
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmHistoryExcel");
+	};
+
+	scwin.mk_sbmBoardExcel = function(url) {
+		var submissionObj = {
+			id : "sbmBoardExcel",
+			ref : "data:json,boardList",
+			action : url + "-board-excel-file-down",
+			method : "POST",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				location.href = url + "-board-excel-file-down";
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmBoardExcel");
+	};
+
+	scwin.sbmBoardRegist_submitdone = function(e) {
+		alert("알림판 저장완료");
+	};
+
+	scwin.mk_sbmGetData = function(url, search_date, flag, ymd, grp_id, gb, trm) {
+		if (flag == "S") {
+			var submissionObj = {
+				id : "sbmGetData",
+				target : "data:json,countData",
+				action : url + "-countdata?search_date=" + search_date,
+				method : "get",
+				mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+				encoding : commonSettings.DEFAULT_ENCODING,
+				mode : commonSettings.DEFAULT_OPTIONS_MODE,
+				processMsg : commonSettings.DEFAULT_PROCESSMSG,
+				submitDoneHandler : function(e) {
+					scwin.distributeSelect(search_date);
+				},
+				submitErrorHandler : function(e) {
+					com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+				}
+			};
+		} else if (flag == "N" || flag == "P") {
+			var submissionObj = {
+				id : "sbmGetData",
+				target : "data:json,countData",
+				action : url + "-countdata1?search_date=" + search_date + "&ymd=" + ymd
+					+ "&work_grp_id=" + grp_id + "&chg_gb=" + gb + "&chg_trm=" + trm,
+				method : "get",
+				mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+				encoding : commonSettings.DEFAULT_ENCODING,
+				mode : commonSettings.DEFAULT_OPTIONS_MODE,
+				processMsg : commonSettings.DEFAULT_PROCESSMSG,
+				submitDoneHandler : function(e) {
+					scwin.distributeNext(url, flag);
+				},
+				submitErrorHandler : function(e) {
+					com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+				}
+			};
+		}
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGetData");
+	};
+
+	scwin.sbmBoardRegist_submitdone = function(e) {
+		alert("알림판 저장완료");
+	};
+
+	scwin.distributeSelect = function (sDate) {
+		scwin.totcnt = countData.get("his_tot_cnt");
+		scwin.dtcnt = countData.get("sch_dt_cnt");
+
+		var hours = Number($p.getCurrentServerDate("hh"));
+
+		if (scwin.totcnt == 0) {
+			scwin.mk_sbmGetData2($p.getParameter("tabParam").url, sDate);
+			scwin.isNextend = true;
+			btnNext.toggleClass("btn-right-off");
+			$p.getComponentById(document.querySelector("#" + btnNext.getID() + " i").id).toggleClass("icon-right-off");
+			scwin.isPrend = true;
+			btnPrev.toggleClass("btn-left-off");
+			$p.getComponentById(document.querySelector("#" + btnPrev.getID() + " i").id).toggleClass("icon-left-off");
+		} else {
+			// 해당 조회일에 1개이거나 데이터가 없을때
+			if (scwin.dtcnt < 2) {
+				//주간  야간 판별
+				/*
+				if (6 <= hours && hours < 18) {
+					scwin.mk_sbmGetData4($p.getParameter("tabParam").url, sDate, "D");
+				} else {
+					scwin.mk_sbmGetData3($p.getParameter("tabParam").url, sDate);
+				}
+				*/
+				scwin.mk_sbmGetData3($p.getParameter("tabParam").url, sDate);
+				scwin.isNextend = true;
+				btnNext.addClass("btn-right-off");
+				$p.getComponentById(document.querySelector("#" + btnNext.getID() + " i").id).addClass("icon-right-off");
+				btnNext.setDisabled("true");
+				scwin.isPrend = false;
+				btnPrev.removeClass("btn-left-off");
+				$p.getComponentById(document.querySelector("#" + btnPrev.getID() + " i").id).removeClass("icon-left-off");
+				btnPrev.setDisabled("false");
+			// 해당 조회일에 데이터가 2개 이상인것
+			} else {
+				//주간  야간 판별
+				/*
+				if (6 <= hours && hours < 18) {
+					scwin.mk_sbmGetData4($p.getParameter("tabParam").url, sDate, "D");
+				} else {
+					scwin.mk_sbmGetData4($p.getParameter("tabParam").url, sDate);
+				}
+				*/
+				scwin.mk_sbmGetData4($p.getParameter("tabParam").url, sDate);
+				scwin.preClickOnceCheck = true;
+				scwin.isNextend = false;
+				btnNext.removeClass("btn-right-off");
+				$p.getComponentById(document.querySelector("#" + btnNext.getID() + " i").id).removeClass("icon-right-off");
+				btnNext.setDisabled("false");
+				scwin.isPrend = false;
+				btnPrev.removeClass("btn-left-off");
+				$p.getComponentById(document.querySelector("#" + btnPrev.getID() + " i").id).removeClass("icon-left-off");
+				btnPrev.setDisabled("false");
+			}
+		}
+	};
+
+	scwin.mk_sbmGetData2 = function(url, search_date) {
+		var submissionObj = {
+			id : "sbmGetData2",
+			target : "data:json,historyList",
+			action : url + "-data2?search_date=" + search_date,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.initHistory();
+				scwin.setHistory();
+				historyYmd.setValue(historyList.get("pre_ins_ymd"));
+				boardYmd.setValue(historyYmd.getValue());
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGetData2");
+	};
+
+	scwin.mk_sbmGetData3 = function(url, search_date) {
+		var submissionObj = {
+			id : "sbmGetData3",
+			target : "data:json,historyList",
+			action : url + "-data3?search_date=" + search_date,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.initHistory();
+				scwin.setHistory();
+				historyYmd.setValue(historyList.get("pre_ins_ymd"));
+				boardYmd.setValue(historyYmd.getValue());
+				var hours = Number($p.getCurrentServerDate("hh"));
+				if (!scwin.preClickOnceCheck && (6 <= hours && hours < 18)) { // 주간
+					btnPrev.click();
+					scwin.preClickOnceCheck = true;
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGetData3");
+	};
+
+	scwin.mk_sbmGetData4 = function(url, search_date, flag) {
+		var submissionObj = {
+			id : "sbmGetData4",
+			target : "data:json,historyList",
+			action : url + "-data4?search_date=" + search_date + "&flag=" + flag,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.initHistory();
+				scwin.setHistory();
+				historyYmd.setValue(historyList.get("pre_ins_ymd"));
+				boardYmd.setValue(historyYmd.getValue());
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGetData4");
+	};
+
+	scwin.mk_sbmGetData5 = function(url, ins_ymd, work_grp_id, chg_gb, chg_trm, pre_ins_ymd,
+		pre_work_grp_id, pre_chg_gb, pre_chg_trm) {
+		var submissionObj = {
+			id : "sbmGetData5",
+			target : "data:json,historyList",
+			action : url + "-data5?ins_ymd=" + ins_ymd + "&work_grp_id=" + work_grp_id
+				+ "&chg_gb=" + chg_gb + "&chg_trm=" + chg_trm + "&pre_ins_ymd=" + pre_ins_ymd
+				+ "&pre_work_grp_id=" + pre_work_grp_id + "&pre_chg_gb=" + pre_chg_gb
+				+ "&pre_chg_trm=" + pre_chg_trm,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.initHistory();
+				scwin.setHistory();
+				historyYmd.setValue(historyList.get("pre_ins_ymd"));
+				boardYmd.setValue(historyYmd.getValue());
+				scwin.mk_sbmGetAlarmList($p.getParameter("tabParam").url, historyYmd.getValue(), 1);
+				$p.executeSubmission("sbmGetAlarmList");
+				scwin.isSearched = true;
+				if (historyList.get("pre_ins_ymd") == historyList.get("ins_ymd")) {
+					btnExcelDown.removeClass("btn-excel-off");
+					$p.getComponentById(document.querySelector("#" + btnExcelDown.getID() + " i").id).removeClass("icon-excel-off");
+					btnExcelDown.setDisabled("false");
+					btnPrint.removeClass("btn-print-off");
+					$p.getComponentById(document.querySelector("#" + btnPrint.getID() + " i").id).removeClass("icon-print-off");
+					btnPrint.setDisabled("false")
+				} else {
+					btnExcelDown.addClass("btn-excel-off");
+					$p.getComponentById(document.querySelector("#" + btnExcelDown.getID() + " i").id).addClass("icon-excel-off");
+					btnExcelDown.setDisabled("true");
+					btnPrint.addClass("btn-print-off");
+					$p.getComponentById(document.querySelector("#" + btnPrint.getID() + " i").id).addClass("icon-print-off");
+					btnPrint.setDisabled("true")
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGetData5");
+	};
+
+	scwin.distributeNext = function(url, flag) {
+		scwin.totcnt	= null;			// 인수인계일지 한건이라도 등록 여부
+		scwin.dtcnt		= null;			// 인수인계일지 조회일자에 한건이라도 등록 여부
+		scwin.memoyn	= null;			// 메모수신여부
+		scwin.nextcnt	= null;			// 다음조 / 이전조 존재하는건이 있는지 유무
+		insymd		= null;				// 작성년월일
+		work		= null;				// 근무조그룹 ID
+		gb			= null;				// 교대주기 1일차 2일차 3일차
+		trm			= null;				// 교체주기 D:09~18시, A:18~24시, N:24~09시, AN:18~09시
+		preinsymd	= null;				// 작성년월일
+		prework		= null;				// 근무조그룹 ID
+		pregb		= null;				// 교대주기 1일차 2일차 3일차
+		pretrm		= null;				// 교체주기 D:09~18시, A:18~24시, N:24~09시, AN:18~09시
+
+		scwin.nextcnt		= countData.get("next_cnt");
+		scwin.dtcnt		= countData.get("sch_dt_cnt");
+		insymd		= workSet.get("ins_ymd");
+		work		= workSet.get("work_grp_id");
+		gb			= workSet.get("chg_gbn");
+		trm			= workSet.get("chg_trm");
+		preinsymd	= workSet.get("pre_ins_ymd");
+		prework		= workSet.get("pre_work_grp_id");
+		pregb		= workSet.get("pre_chg_gbn");
+		pretrm		= workSet.get("pre_chg_trm");
+
+		if (flag =="N") {
+			if (scwin.nextcnt == 0) {
+				scwin.mk_sbmGetData3(url, insymd);
+				scwin.isNextend = true;
+				btnNext.addClass("btn-right-off");
+				$p.getComponentById(document.querySelector("#" + btnNext.getID() + " i").id).addClass("icon-right-off");
+				btnNext.setDisabled("true");
+			} else {
+				if (scwin.dtcnt > 1) {
+				scwin.mk_sbmGetData5(url, insymd, work, gb, trm, preinsymd, prework, pregb, pretrm);
+					scwin.isNextend = false;
+					btnNext.removeClass("btn-right-off");
+					$p.getComponentById(document.querySelector("#" + btnNext.getID() + " i").id).removeClass("icon-right-off");
+					btnNext.setDisabled("false");
+					scwin.isPrend = false;
+					btnPrev.removeClass("btn-left-off");
+					$p.getComponentById(document.querySelector("#" + btnPrev.getID() + " i").id).removeClass("icon-left-off");
+					btnPrev.setDisabled("false");
+				}
+				if (scwin.dtcnt < 2) {
+					scwin.isNextend = true;
+					btnNext.addClass("btn-right-off");
+					$p.getComponentById(document.querySelector("#" + btnNext.getID() + " i").id).addClass("icon-right-off");
+					btnNext.setDisabled("true");
+					scwin.mk_sbmGetData3(url);
+				}
+			}
+		} else {
+			if (scwin.nextcnt == 0) {
+				scwin.mk_sbmGetData5(url, insymd, work, gb, trm, preinsymd, prework, pregb, pretrm);
+				scwin.isPrend = true;
+				btnPrev.addClass("btn-left-off");
+				$p.getComponentById(document.querySelector("#" + btnPrev.getID() + " i").id).addClass("icon-left-off");
+				btnPrev.setDisabled("true");
+			} else {
+				scwin.mk_sbmGetData5(url, insymd, work, gb, trm, preinsymd, prework, pregb, pretrm);
+				scwin.isNextend = false;
+				btnNext.removeClass("btn-right-off");
+				$p.getComponentById(document.querySelector("#" + btnNext.getID() + " i").id).removeClass("icon-right-off");
+				btnNext.setDisabled("false");
+				scwin.isPrend = false;
+				btnPrev.removeClass("btn-left-off");
+				$p.getComponentById(document.querySelector("#" + btnPrev.getID() + " i").id).removeClass("icon-left-off");
+				btnPrev.setDisabled("false");
+			}
+		}
+	};
+
+	scwin.btnPrint_onclick = function(e) {
+		requires("uiplugin.popup");
+		var rowJSON = {
+			"title" : $p.getParameter("tabParam").url,
+			//"ymd" : historyYmd.getValue(),
+			"ymd" : historyYmd.getDisplayValue(),
+			"preinsymd" : historyList.get("pre_ins_ymd_dis"),
+			//"pretaskcont" : historyList.get("pre_task_cont"),
+			"pretaskcont" : taskContent1.editor.getData(),
+			"insymd" : historyList.get("ins_ymd_dis"),
+			//"taskcont" : historyList.get("task_cont"),
+			"taskcont" : taskContent2.editor.getData(),
+			"preaddfile1" : historyList.get("pre_add_file_1"),
+			"preaddfile2" : historyList.get("pre_add_file_2"),
+			"preaddfile3" : historyList.get("pre_add_file_3"),
+			"addfile1" : historyList.get("add_file_1"),
+			"addfile2" : historyList.get("add_file_2"),
+			"addfile3" : historyList.get("add_file_3"),
+			"preworker" : ibxWorkNm1.getValue(),
+			"worker" : ibxWorkNm2.getValue()
+		};
+
+		var dataObject = {
+			"type" : "json",
+			"name" : "rowJSON",
+			"data" : rowJSON
+		};
+
+		var options = {
+			id : "tsPrint",
+			type : "window",
+			width : "950px",
+			height : "900px",
+			top : "150px",
+			left : "450px",
+			popupName : "인수인계일지",
+			modal : false,
+			resizable : true,
+			status : true,
+			menubar : false,
+			scrollbars : false,
+			title : false,
+			dataObject : dataObject
+		};
+
+		WebSquare.util.openPopup("../ts/ts000000_print.xml", options);
+	};
+
+	scwin.validateRegistData = function() {
+		var strUpdFile = "";
+		var updFileTmp = "";
+		var updFileName = "";
+		var updFileNameSplit = "";
+		var updFileExt = "";
+
+		if (updFileAft1.getValue() != "") {
+			strUpdFile = updFileAft1.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileNameSplit = updFileName.split(".");
+			updFileExt = updFileNameSplit[updFileNameSplit.length - 1];
+
+			if (updFileExt.toLowerCase() != "jpg"
+				&& updFileExt.toLowerCase() != "hwp"
+				&& updFileExt.toLowerCase() != "txt"
+				&& updFileExt.toLowerCase() != "pdf"
+				&& updFileExt.toLowerCase() != "doc"
+				&& updFileExt.toLowerCase() != "docx"
+				&& updFileExt.toLowerCase() != "xls"
+				&& updFileExt.toLowerCase() != "xlsx"
+				&& updFileExt.toLowerCase() != "png"
+			) {
+				alert("보안 상 첨부파일은 문서(jpg/png/hwp/txt/pdf/doc/xls) 관련 파일만 가능합니다."
+					+ "\n첨부 불가 파일:실행 파일(exe) 및 쉘 파일(sh) 등");
+				return;
+			}
+		}
+		if (updFileAft2.getValue() != "") {
+			strUpdFile = updFileAft2.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileNameSplit = updFileName.split(".");
+			updFileExt = updFileNameSplit[updFileNameSplit.length - 1];
+
+			if (updFileExt.toLowerCase() != "jpg"
+				&& updFileExt.toLowerCase() != "hwp"
+				&& updFileExt.toLowerCase() != "txt"
+				&& updFileExt.toLowerCase() != "pdf"
+				&& updFileExt.toLowerCase() != "doc"
+				&& updFileExt.toLowerCase() != "docx"
+				&& updFileExt.toLowerCase() != "xls"
+				&& updFileExt.toLowerCase() != "xlsx"
+				&& updFileExt.toLowerCase() != "png"
+			) {
+				alert("보안 상 첨부파일은 문서(jpg/png/hwp/txt/pdf/doc/xls) 관련 파일만 가능합니다.\n첨부 불가 파일:실행 파일(exe) 및 쉘 파일(sh) 등");
+				return;
+			}
+		}
+		if (updFileAft3.getValue() != "") {
+			strUpdFile = updFileAft3.getValue();
+			updFileTmp = strUpdFile.split("\\");
+			updFileName = updFileTmp[updFileTmp.length - 1];
+			updFileNameSplit = updFileName.split(".");
+			updFileExt = updFileNameSplit[updFileNameSplit.length - 1];
+
+			if (updFileExt.toLowerCase() != "jpg"
+				&& updFileExt.toLowerCase() != "hwp"
+				&& updFileExt.toLowerCase() != "txt"
+				&& updFileExt.toLowerCase() != "pdf"
+				&& updFileExt.toLowerCase() != "doc"
+				&& updFileExt.toLowerCase() != "docx"
+				&& updFileExt.toLowerCase() != "xls"
+				&& updFileExt.toLowerCase() != "xlsx"
+				&& updFileExt.toLowerCase() != "png"
+			) {
+				alert("보안 상 첨부파일은 문서(jpg/png/hwp/txt/pdf/doc/xls) 관련 파일만 가능합니다."
+					+ "\n첨부 불가 파일:실행 파일(exe) 및 쉘 파일(sh) 등");
+				return;
+			}
+		}
+
+		if (taskContent2.editor.getData() == null || taskContent2.editor.getData() == ""
+				|| taskContent2.editor.getData() =='<p><br data-cke-filler="true"></p>') {
+			historyList.set("task_cont", "작성한 인수인계 일지가 없습니다.");
+		}
+		return true;
+	};
+
+	scwin.mk_sbmGetAlarmList = function(url, search_date, pageNo) {
+		var submissionObj = {
+			id : "sbmGetAlarmList",
+			target : "data:json,alarmList",
+			action : url + "-alarmlist?search_date=" + search_date + "&pageNo=" + pageNo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var count = alarmList.getAllJSON();
+				pg1.setCount(Math.ceil(count[0].totalCount/ count[0].rowPerPage), true);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.pg1_onchange = function(current, before) {
+		scwin.mk_sbmGetAlarmList($p.getParameter("tabParam").url, historyYmd.getValue(), pg1.getSelectedIndex());
+		$p.executeSubmission("sbmGetAlarmList");
+	};
+
+	scwin.mk_sbmGetPlant = function(url) {
+		var submissionObj = {
+			id : "sbmGetPlant",
+			target : "data:json,demandGetPlant",
+			action : url + "-getPlant",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitHandler : function(e) {
+				chkDemandPlant.removeAll();
+			},
+			submitDoneHandler : function(e) {
+				//급전지시 발전소 표시
+				for (var plant of demandGetPlant.getAllJSON()) {
+					chkDemandPlant.addItem(plant.dr_plant, plant.plant_name);
+				}
+				scwin.btnHistorySearch_onclick();
+				/*
+					댐 선택 자동 체크 정규식
+					var regStr = "(.*)-(.*){0,2}CHAR1(.*){0,2}CHAR1(.*)";
+					var plant_nameSplit = plant_name.split("");
+					regStr = regStr.replace("CHAR1", plant_nameSplit[0]);
+					regStr = regStr.replace("CHAR1", plant_nameSplit[1]);
+					var reg = new RegExp(regStr);
+					reg.test(taskContent3.editor.getData());
+				*/
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmDemandResponse");
+	};
+
+	scwin.mk_sbmDemandResponse = function(url, ymd) {
+		var submissionObj = {
+			id : "sbmDemandResponse",
+			target : "data:json,demandResponseData",
+			action : url + "-demandresponse?dr_date=" + ymd,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitHandler : function(e) {
+				demandResponseData.setEmptyValue();
+				ibxDemandResponseStartTime.setValue("");
+				ibxDemandResponseEndTime.setValue("");
+				taskContent3.editor.setData("");
+			},
+			submitDoneHandler : function(e) {
+				ibxDemandResponseStartTime.setValue(demandResponseData.get("dr_starttime"));
+				ibxDemandResponseEndTime.setValue(demandResponseData.get("dr_endtime"));
+				chkDemandPlant.checkAll(false);
+				var plant = demandResponseData.get("dr_plant");
+				if (plant) {
+					plant = plant.replace(","," ");
+					chkDemandPlant.setValue(plant);
+				}
+				taskContent3.editor.setData(
+					common_js.ckEditorTextChange(demandResponseData.get("dr_content"), "html"));
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmDemandResponse");
+	};
+
+	scwin.mk_sbmDemandResponseUpsert = function(url) {
+		var submissionObj = {
+			id : "sbmDemandResponseUpsert",
+			ref : "data:json,demandResponseData",
+			action : url + "-demandresponse",
+			method : "post",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitHandler : function(e) {
+				demandResponseData.set("dr_date", historyYmd.getValue());
+				demandResponseData.set("dr_starttime", ibxDemandResponseStartTime.getValue());
+				demandResponseData.set("dr_endtime", ibxDemandResponseEndTime.getValue());
+				demandResponseData.set("dr_plant", chkDemandPlant.getValue());
+				demandResponseData.set("dr_content",
+					common_js.ckEditorTextChange(taskContent3._elementOrData.innerHTML, "data"));
+			},
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmDemandResponseUpsert");
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="조회일"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="historyYmd" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+							renderDiv="true" renderType="component" rightAlign="false" ev:onchange="scwin.historyYmd_onchange" dateValidSet="true"
+							dateValidCheck="true" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group class="btn-wrap float-r margin-r-ts" tagname="dd">
+						<xf:group id="btnHistorySearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnHistorySearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnHistoryRegist" class="btn btn-save-on btn-save-off" tagname="button" disabled="true"
+							ev:onclick="scwin.btnHistoryRegist_onclick">
+							<xf:group class="icon-save-on icon-save-off" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="저장"></w2:span>
+						</xf:group>
+					</xf:group>
+					<xf:group class="btn-wrap-l" tagname="dd">
+						<xf:group id="btnPrev" class="btn btn-left-on" tagname="button" ev:onclick="scwin.btnPrev_onclick" disabled="true">
+							<xf:group class="icon-left-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="이전근무조"></w2:span>
+							<xf:group id="btnNext" class="btn btn-right-on" tagname="button" ev:onclick="scwin.btnNext_onclick" disabled="true">
+								<xf:group class="icon-right-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="다음근무조"></w2:span>
+							</xf:group>
+						</xf:group>
+						<w2:span label="메모수신&amp;ensp;"></w2:span>
+						<xf:image id="image1" src="/resources/images/commons/board/icon/icon_memo.gif"></xf:image>
+					</xf:group>
+					<xf:group class="btn-wrap" tagname="dd">
+						<xf:group id="btnMemo" class="btn btn-memo-on" tagname="button" ev:onclick="scwin.btnMemo_onclick">
+							<xf:group class="icon-memo-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="메모장"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcelDown" class="btn btn-excel-on btn-excel-off" tagname="button" disabled="true" ev:onclick="scwin.btnExcelDown_onclick">
+							<xf:group class="icon-excel-on icon-excel-off" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+						<xf:group id="btnPrint" class="btn btn-print-on btn-print-off" tagname="button" disabled="true" ev:onclick="scwin.btnPrint_onclick">
+							<xf:group class="icon-print-on icon-print-off" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="인쇄"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:5%;"></xf:group>
+						<xf:group tagname="col" style="width:33.33%"></xf:group>
+						<xf:group tagname="col" style="width:33.33%"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							구분
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+							<w2:span label="" id="spnInsYmdDis1" ref="data:historyList.pre_ins_ymd_dis"></w2:span>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							<w2:attributes>
+								<w2:scope>col</w2:scope>
+							</w2:attributes>
+							<w2:span id="spnInsYmdDis2" label="" ref="data:historyList.ins_ymd_dis"></w2:span>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							교체주기
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxChgTrm1" class="sbx work-grp" appearance="minimal" direction="auto" disabled="true" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" ref="data:historyList.pre_chg_trm" tabIndex="0">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[주간]]></xf:label>
+										<xf:value><![CDATA[D  ]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[야간]]></xf:label>
+										<xf:value><![CDATA[AN ]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxChgTrm2" class="sbx work-grp" appearance="minimal" direction="auto" disabled="true" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" ref="data:historyList.chg_trm">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[주간]]></xf:label>
+										<xf:value><![CDATA[D  ]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[야간]]></xf:label>
+										<xf:value><![CDATA[AN ]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							근무자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxWorkGrp1" class="sbx work-grp" submenuSize="auto" disabled="true" direction="auto" appearance="minimal"
+								disabledClass="w2selectbox_disabled" ref="data:historyList.pre_work_grp_id">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[1조]]></xf:label>
+										<xf:value><![CDATA[1]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[2조]]></xf:label>
+										<xf:value><![CDATA[2]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[3조]]></xf:label>
+										<xf:value><![CDATA[3]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[4조]]></xf:label>
+										<xf:value><![CDATA[4]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+							<xf:input id="ibxWorkNm1" class="ibx" adjustMaxLength="false" ref="data:historyList.pre_work_nm"></xf:input>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxWorkGrp2" class="sbx work-grp" submenuSize="auto" disabled="true" direction="auto" appearance="minimal"
+								disabledClass="w2selectbox_disabled" ref="data:historyList.work_grp_id">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[1조]]></xf:label>
+										<xf:value><![CDATA[1]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[2조]]></xf:label>
+										<xf:value><![CDATA[2]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[3조]]></xf:label>
+										<xf:value><![CDATA[3]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[4조]]></xf:label>
+										<xf:value><![CDATA[4]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+							<xf:input id="ibxWorkNm2" class="ibx" adjustMaxLength="false" ref="data:historyList.work_nm"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:group id="txaTaskContent1" class="task-content"></xf:group>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:group id="txaTaskContent2" class="task-content"></xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							첨부파일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>3</w2:rowspan>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:anchor id="btnUploadBf1" outerDiv="false" ev:onclick="scwin.grdUpload_onclick('pre_add_file_1')" ref="data:historyList.pre_add_file_1"
+								style="width:100px;">
+								<xf:label><![CDATA[]]>
+								</xf:label>
+							</w2:anchor>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:upload id="updFileAft1" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+								inputStyle="vertical-align:middle;word-wrap:break-word" subDir="ts/g0301" ev:ondone="scwin.updFileAft1_ondone">
+							</w2:upload><!-- subDir="ts" -->
+							<w2:anchor id="btnUploadAft1" outerDiv="false" ev:onclick="scwin.grdUpload_onclick('add_file_1')" ref="data:historyList.add_file_1"
+								style="width:100px;">
+								<xf:label></xf:label>
+							</w2:anchor>
+							<xf:group class="btn-wrap float-r">
+								<xf:group id="btnResetFileAft1" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetFileAft1_onclick">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+								<xf:group id="btnDeleteFileAft1" class="btn btn-delete-on display-none" tagname="button" ev:onclick="scwin.btnDeleteFileAft1_onclick">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:anchor id="btnUploadBf2" outerDiv="false" ev:onclick="scwin.grdUpload_onclick('pre_add_file_2')" ref="data:historyList.pre_add_file_2"
+								style="width:100px;">
+								<xf:label></xf:label>
+							</w2:anchor>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:upload id="updFileAft2" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+								inputStyle="vertical-align:middle;word-wrap:break-word" subDir="ts/g0301" ev:ondone="scwin.updFileAft2_ondone">
+							</w2:upload><!-- subDir="ts" -->
+							<w2:anchor id="btnUploadAft2" outerDiv="false" style="width: 100px;" ev:onclick="scwin.grdUpload_onclick('add_file_2')"
+								ref="data:historyList.add_file_2">
+								<xf:label></xf:label>
+							</w2:anchor>
+							<xf:group class="btn-wrap float-r">
+								<xf:group id="btnResetFileAft2" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetFileAft2_onclick">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+								<xf:group id="btnDeleteFileAft2" class="btn btn-delete-on display-none" tagname="button" ev:onclick="scwin.btnDeleteFileAft2_onclick">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:group id="grdUploadBf3" class="fileUpload"></xf:group>
+							<w2:anchor id="file3" outerDiv="false" style="width: 100px;" ev:onclick="scwin.grdUpload_onclick('pre_add_file_3')" ref="data:historyList.pre_add_file_3">
+								<xf:label></xf:label>
+							</w2:anchor>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:upload id="updFileAft3" class="upd width-100" imageStyle="position:absolute;vertical-align:middle;word-wrap:break-word"
+								inputStyle="vertical-align:middle;word-wrap:break-word" subDir="ts/g0301" ev:ondone="scwin.updFileAft3_ondone">
+							</w2:upload><!-- subDir="ts" -->
+							<w2:anchor id="btnUploadAft3" outerDiv="false" style="width: 100px;" ev:onclick="scwin.down2_onclick('add_file_3')" ref="data:historyList.add_file_3">
+								<xf:label></xf:label>
+							</w2:anchor>
+							<xf:group class="btn-wrap float-r">
+								<xf:group id="btnResetFileAft3" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnResetFileAft3_onclick">
+									<xf:group class="icon-reset-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="초기화"></w2:span>
+								</xf:group>
+								<xf:group id="btnDeleteFileAft3" class="btn btn-delete-on display-none" tagname="button" ev:onclick="scwin.btnDeleteFileAft3_onclick">
+									<xf:group class="icon-delete-on" tagname="i"></xf:group>
+									<w2:span class="btn-text" label="삭제"></w2:span>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							알람발생내역
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td" style="position: relative;">
+							<w2:attributes>
+								<w2:colspan>2</w2:colspan>
+							</w2:attributes>
+							<xf:group id="alarm" style="height:350px;">
+								<w2:gridView id="" class="width-100" readOnly="true" style="height:320px;" scrollByColumn="false" defaultCellHeight="20"
+									scrollByColumnAdaptive="false" dataList="data:alarmList" autoFit="allColumn" rowNumVisible="true" rowNumHeaderValue="NO">
+									<w2:caption id="caption2" value="this is a grid caption."></w2:caption>
+									<w2:header id="header2">
+										<w2:row id="row3">
+											<w2:column id="h_date_in" inputType="text" value="발생일시 처음" width="110" blockSelect="false" displayMode="label"
+												removeBorderStyle="false" style="height:24px">
+											</w2:column>
+											<w2:column id="h_date_last" inputType="text" value="발생일시 마지막" width="110" blockSelect="false" displayMode="label"
+												removeBorderStyle="false" style="height:24px">
+											</w2:column>
+											<w2:column id="h_node_name" inputType="text" value="노드명" width="100" blockSelect="false" displayMode="label"
+												removeBorderStyle="false" style="height:24px">
+											</w2:column>
+											<w2:column id="h_tag_no" inputType="text" value="태그명" width="120" blockSelect="false" displayMode="label"
+												removeBorderStyle="false" style="height:24px">
+											</w2:column>
+											<w2:column id="h_value" inputType="text" value="측정값" width="80" blockSelect="false" displayMode="label"
+												removeBorderStyle="false" style="height:24px">
+											</w2:column>
+											<w2:column id="h_state" inputType="text" value="상태" width="60" blockSelect="false" displayMode="label"
+												removeBorderStyle="false" style="height:24px">
+											</w2:column>
+											<w2:column id="h_msg" inputType="text" value="알람메세지" width="200" blockSelect="false" displayMode="label"
+												removeBorderStyle="false" style="height:24px">
+											</w2:column>
+											<w2:column id="h_priority" inputType="text" value="등급" width="80" blockSelect="false" displayMode="label"
+												removeBorderStyle="false" style="height:24px">
+											</w2:column>
+										</w2:row>
+									</w2:header>
+									<w2:gBody id="gBody2">
+										<w2:row id="row4">
+											<w2:column id="date_in" inputType="text" width="70" blockSelect="false" removeBorderStyle="false" displayMode="label"
+												style="height:22px">
+											</w2:column>
+											<w2:column id="date_last" inputType="text" width="70" blockSelect="false" removeBorderStyle="false" displayMode="label"
+												style="height:22px">
+											</w2:column>
+											<w2:column id="node_name" inputType="text" width="70" blockSelect="false" removeBorderStyle="false" displayMode="label"
+												style="height:22px">
+											</w2:column>
+											<w2:column id="tag_no" inputType="text" width="70" blockSelect="false" removeBorderStyle="false" displayMode="label"
+												style="height:22px">
+											</w2:column>
+											<w2:column id="value" inputType="text" width="70" blockSelect="false" removeBorderStyle="false" displayMode="label"
+												style="height:22px">
+											</w2:column>
+											<w2:column id="state" inputType="text" width="70" blockSelect="false" removeBorderStyle="false" displayMode="label"
+												style="height:22px">
+											</w2:column>
+											<w2:column id="msg" inputType="text" width="70" blockSelect="false" removeBorderStyle="false" displayMode="label"
+												style="height:22px">
+											</w2:column>
+											<w2:column id="priority" inputType="text" width="70" blockSelect="false" removeBorderStyle="false" displayMode="label"
+												style="height:22px">
+											</w2:column>
+										</w2:row>
+									</w2:gBody>
+								</w2:gridView>
+								<w2:pageList id="pg1" pageSize="10" displayButtonType="display" displayFormat="#" ev:onchange="scwin.pg1_onchange"
+									renderType="list" style="width:350px;">
+								</w2:pageList>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="h3">
+					<w2:span label="급전지시" class="subH3" style="margin:0"></w2:span>
+				</xf:group>
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:7.00%;"></xf:group>
+						<xf:group tagname="col" style="width:10.00%"></xf:group>
+						<xf:group tagname="col" style="width:7.00%;"></xf:group>
+						<xf:group tagname="col" style="width:10.00%"></xf:group>
+						<xf:group tagname="col" style="width:7.00%;"></xf:group>
+						<xf:group tagname="col" style="width:59.00%"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							시작&amp;nbsp;시간
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input id="ibxDemandResponseStartTime" class="ibx width-100" type="time" adjustMaxLength="false"></xf:input>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							종료&amp;nbsp;시간
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td" col="3">
+							<xf:input id="ibxDemandResponseEndTime" class="ibx width-100" type="time" adjustMaxLength="false"></xf:input>
+						</xf:group>
+						<xf:group class="w2tb_th" tagname="th">
+							발전소
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select id="chkDemandPlant" class="chk width-100" selectedindex="-1" appearance="full" style="height:25px;" rows="1" ref=""
+								separator="," renderType="checkboxgroup">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[댐]]></xf:label>
+										<xf:value><![CDATA[]]>
+										</xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr" style="height:100px;">
+						<xf:group class="w2tb_th" tagname="th">
+							내용
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes>
+								<w2:colspan>5</w2:colspan>
+							</w2:attributes>
+							<xf:group id="txaTaskContent3" class="dr-content"></xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group id="grpBoard" class="board">
+				<xf:group tagname="h3">
+					<w2:span label="운영자 알림판" class="subH3"></w2:span>
+				</xf:group>
+				<xf:group class="search-box">
+					<xf:group tagname="dl">
+						<xf:group tagname="dt">
+							<w2:span label="조회일"></w2:span>
+						</xf:group>
+						<xf:group tagname="dd">
+							<w2:inputCalendar id="boardYmd" footerDiv="false" rightAlign="false" focusOnDateSelect="false" renderType="component"
+								renderDiv="true" calendarValueType="yearMonthDate" setCurrentDate="true" skipConfirm="" ev:onchange="scwin.boardYmd_onchange">
+							</w2:inputCalendar>
+						</xf:group>
+						<xf:group class="btn-wrap float-r" tagname="dd">
+							<xf:group id="btnBoardSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnBoardSearch_onclick">
+								<xf:group class="icon-search-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="조회"></w2:span>
+							</xf:group>
+							<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+								<xf:group class="icon-save-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="저장"></w2:span>
+							</xf:group>
+						</xf:group>
+						<xf:group class="btn-wrap-l" tagname="dd">
+							<xf:group id="btnPrevBoard" class="btn" tagname="button" ev:onclick="scwin.btnPrevBoard_onclick">
+								<w2:span class="btn-text" label="전일"></w2:span>
+							</xf:group>
+							<xf:group id="btnNextBoard" class="btn" tagname="button" ev:onclick="scwin.btnNextBoard_onclick">
+								<w2:span class="btn-text" label="익일"></w2:span>
+							</xf:group>
+							<xf:group id="btnBoardExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnBoardExcel_onclick">
+								<xf:group class="icon-excel-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="엑셀"></w2:span>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<xf:group id="grpBoardCont" class="contents-box">
+					<xf:group class="w2tb tbl" tagname="table">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="caption"></xf:group>
+						<xf:group tagname="colgroup">
+							<xf:group tagname="col" style="width:25%;"></xf:group>
+							<xf:group tagname="col" style="width:25%;"></xf:group>
+							<xf:group tagname="col" style="width:25%;"></xf:group>
+							<xf:group tagname="col" style="width:25%;"></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group class="w2tb_th" tagname="th">
+								대수력
+								<w2:attributes>
+									<w2:scope>col</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group class="w2tb_th" tagname="th">
+								소수력&amp;nbsp;및&amp;nbsp;수문
+								<w2:attributes>
+									<w2:scope>col</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group class="w2tb_th" tagname="th">
+								특이사항
+								<w2:attributes>
+									<w2:scope>col</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group class="w2tb_th" tagname="th">
+								기타사항
+								<w2:attributes>
+									<w2:scope>col</w2:scope>
+								</w2:attributes>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr" style="height:200px;">
+							<xf:group class="w2tb_td" tagname="td">
+								<xf:group id="txaBigNote" class="note"></xf:group>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<xf:group id="txaSmlNote" class="note"></xf:group>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<xf:group id="txaSluNote" class="note"></xf:group>
+							</xf:group>
+							<xf:group class="w2tb_td" tagname="td">
+								<xf:group id="txaEtcNote" class="note"></xf:group>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+
+	</body>
+</html>

@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" id="smsList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="sms_damfind" name="댐 구분" dataType="text"></w2:column>
+						<w2:column id="sms_sendtime" name="전송한 시간" dataType="text"></w2:column>
+						<w2:column id="sms_receivetime" name="받은 시간" dataType="text"></w2:column>
+						<w2:column id="sms_sendnm" name="수신자 명" dataType="text"></w2:column>
+						<w2:column id="sms_phonenum" name="핸드폰 번호" dataType="text"></w2:column>
+						<w2:column id="sms_msgstatus" name="메시지 상태" dataType="text"></w2:column>
+						<w2:column id="sms_sendresult" name="전송 결과" dataType="text"></w2:column>
+						<w2:column id="sms_msg" name="메시지" dataType="text"></w2:column>
+						<w2:column id="totalCount" name="게시물 수" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	var fromVal;
+	var toVal;
+	var radGbnVal;
+	var damlistVal;
+	var msgstate;
+	var sendres;
+	var pageNo;
+	var rowPerPage = 30;
+
+	scwin.onpageload = function() {
+		damlist.removeAll(false);
+		damlist.addItem("HO", "본사");
+		damlist.addItem("SY", "소양강댐");
+		damlist.addItem("CJ", "충주댐");
+		damlist.addItem("AD", "안동댐");
+		damlist.addItem("HC", "합천댐");
+		damlist.addItem("IH", "임하댐");
+		damlist.addItem("NK", "남강댐");
+		damlist.addItem("DC", "대청댐");
+		damlist.addItem("YD", "용담댐");
+		damlist.addItem("JA", "주암댐");
+		damlist.addItem("SH", "시화조력");
+		damlist.addItem("HH", "한강유역");
+		damlist.addItem("HG", "금강유역");
+		damlist.addItem("HN", "낙동강유역");
+		damlist.checkAll(true);
+		var size = common_js.getContentAbleSize($p.getFrameId());
+		grdSms.setStyle("height", size.height + "px");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_searchSmsList = function(from, to, radGbn, damlist, msg, send, sender, pageNo) {
+		sender = encodeURIComponent(sender);
+		var submissionObj = {
+			id : "searchSmsList",
+			target : "data:json,smsList",
+			action : "/al/al020300?From=" + from + "&To=" + to
+				+ "&radGbn=" + radGbn + "&damlist=" + damlist
+				+ "&msg=" + msg + "&send=" + send + "&sender=" + sender + "&pageNo=" + pageNo,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var count = smsList.getAllJSON();
+				pgSms.setCount(Math.ceil(count[0].totalCount / rowPerPage));
+				pgSms.setSelectedIndex(pageNo);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.radGbn_onchange = function() {
+		if (radGbn.getSelectedIndex() == 0) {
+			damlist.removeAll(false);
+			damlist.addItem("HO", "본사");
+			damlist.addItem("SY", "소양강댐");
+			damlist.addItem("CJ", "충주댐");
+			damlist.addItem("AD", "안동댐");
+			damlist.addItem("HC", "합천댐");
+			damlist.addItem("IH", "임하댐");
+			damlist.addItem("NK", "남강댐");
+			damlist.addItem("DC", "대청댐");
+			damlist.addItem("YD", "용담댐");
+			damlist.addItem("JA", "주암댐");
+			damlist.addItem("SH", "시화조력");
+			damlist.addItem("HH", "한강유역");
+			damlist.addItem("HG", "금강유역");
+			damlist.addItem("HN", "낙동강유역");
+			damlist.checkAll(true);
+		}
+
+		if (radGbn.getSelectedIndex() == 1) {
+			damlist.removeAll(false);
+			damlist.addItem("FO", "본사");
+			damlist.addItem("YJ", "여주보");
+			damlist.addItem("IP", "이포보");
+			damlist.addItem("GC", "강천보");
+			damlist.addItem("BJ", "백제보");
+			damlist.addItem("GJ", "공주보");
+			damlist.addItem("SE", "세종보");
+			damlist.addItem("SC", "승촌보");
+			damlist.addItem("JS", "죽산보");
+			damlist.addItem("SJ", "상주보");
+			damlist.addItem("ND", "낙단보");
+			damlist.addItem("GM", "구미보");
+			damlist.addItem("CG", "칠곡보");
+			damlist.addItem("GG", "강정고령보");
+			damlist.addItem("DS", "달성보");
+			damlist.addItem("CH", "합천창녕보");
+			damlist.addItem("HA", "창녕함안보");
+			damlist.addItem("FH", "한강유역");
+			damlist.addItem("FG", "금강유역");
+			damlist.addItem("FN", "낙동강유역");
+			damlist.checkAll(true);
+		}
+
+		if (radGbn.getSelectedIndex() == 2) {
+			damlist.removeAll(false);
+
+			damlist.addItem("GB", "부항댐");
+			damlist.addItem("BH", "보현산댐");
+			damlist.addItem("SG", "섬진강댐");
+			damlist.addItem("SD", "성덕댐");
+			damlist.addItem("GW", "군위댐");
+			damlist.addItem("YU", "영주댐");
+			damlist.addItem("HS", "횡성댐");
+			damlist.checkAll(true);
+		}
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		fromVal = searchFrom.getValue();
+		toVal = searchTo.getValue();
+		radGbnVal = radGbn.getValue();
+		damlistVal = damlist.getValue(",");
+		msgVal = msgstate.getValue();
+		sendVal = senders.getValue();
+		senderVal = sender.getValue();
+		pageNo = mf_wfContentGrp_pgSms_input.value = 1;
+
+		scwin.mk_searchSmsList(fromVal, toVal, radGbnVal, damlistVal, msgVal,
+				sendVal, senderVal, pageNo);
+		$p.executeSubmission("searchSmsList");
+	};
+
+	scwin.pgSms_onclick = function(idx) {
+		pageNo = idx;
+		scwin.mk_searchSmsList(fromVal, toVal, radGbnVal, damlistVal, msgVal,
+				sendVal, senderVal, pageNo);
+		$p.executeSubmission("searchSmsList");
+	};
+
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="search-box">
+			<xf:group tagname="dl">
+				<xf:group class="width-15" tagname="dt">
+					<w2:span label="조회일"></w2:span>
+				</xf:group>
+				<xf:group class="width-80" tagname="dd">
+					<w2:inputCalendar id="searchFrom" class="ica width-45" setCurrentDate="true" footerDiv="false" renderDiv="true"
+						focusOnDateSelect="false" calendarValueType="yearMonthDate" rightAlign="false" renderType="component">
+					</w2:inputCalendar>
+					<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+					<w2:inputCalendar id="searchTo" class="ica width-45" setCurrentDate="true" footerDiv="false" renderDiv="true"
+						focusOnDateSelect="false" calendarValueType="yearMonthDate" rightAlign="false" renderType="component">
+					</w2:inputCalendar>
+				</xf:group>
+			</xf:group>
+			<xf:group tagname="dl">
+				<xf:group class="width-100" tagname="dt">
+					<w2:span label="메세지상태"></w2:span>
+				</xf:group>
+				<xf:group class="width-100" tagname="dd">
+					<xf:select1 id="msgstate" class="sbx" submenuSize="auto" disabled="false" direction="auto" appearance="minimal"
+						visibleRowNum="25" disabledClass="w2selectbox_disabled">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[전체]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[전송할 메시지]]></xf:label>
+								<xf:value><![CDATA[0]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[아레오로 전송한 메시지]]></xf:label>
+								<xf:value><![CDATA[1]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[메시지 포맷 에러]]></xf:label>
+								<xf:value><![CDATA[2]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[기타 에러]]></xf:label>
+								<xf:value><![CDATA[3]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[중복 전송된 메시지]]></xf:label>
+								<xf:value><![CDATA[4]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[데몬 재가동시 미전송한 메시지]]></xf:label>
+								<xf:value><![CDATA[9]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+				<xf:group class="width-100" tagname="dt">
+					<w2:span label="전송 결과"></w2:span>
+				</xf:group>
+				<xf:group class="width-100" tagname="dd">
+					<xf:select1 id="senders" class="sbx" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+						submenuSize="auto" visibleRowNum="25">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[전체]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[전송 성공]]></xf:label>
+								<xf:value><![CDATA[-100]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[데이타 오류]]></xf:label>
+								<xf:value><![CDATA[1]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[미가입자]]></xf:label>
+								<xf:value><![CDATA[2,3,4]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[번호이동]]></xf:label>
+								<xf:value><![CDATA[10,11,12,13]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[조회실패]]></xf:label>
+								<xf:value><![CDATA[15]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[스팸처리]]></xf:label>
+								<xf:value><![CDATA[60,70]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[전송실패]]></xf:label>
+								<xf:value><![CDATA[5,89,90,91,92,93,94,95,96,97]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[전송 중]]></xf:label>
+								<xf:value><![CDATA[99]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+				<xf:group class="width-100" tagname="dt">
+					<w2:span label="수신자"></w2:span>
+				</xf:group>
+				<xf:group class="width-100" tagname="dd">
+					<xf:input id="sender" class="ibx"></xf:input>
+				</xf:group>
+			</xf:group>
+			<xf:group tagname="dl">
+				<xf:group class="width-20" tagname="dt">
+					<w2:span label="선택"></w2:span>
+				</xf:group>
+				<xf:group class="width-75" tagname="dd">
+					<xf:select1 id="radGbn" class="width-100 height-100" renderType="radiogroup" selectedIndex="0" appearance="full" rows="1"
+						visibleRowNum="25" ev:onchange="scwin.radGbn_onchange">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[댐]]></xf:label>
+								<xf:value><![CDATA[DAM]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[보]]></xf:label>
+								<xf:value><![CDATA[BO]]></xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[중소규모댐]]></xf:label>
+								<xf:value><![CDATA[LITTLEDAM]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+				</xf:group>
+			</xf:group>
+			<xf:group tagname="dl">
+				<xf:group class="width-100 height-100" tagname="dd">
+					<xf:select id="damlist" class="height-100" selectedindex="-1" appearance="full" rows="1" renderType="checkboxgroup">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[소양강댐]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[충주댐]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[안동댐]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[합천댐]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[임하댐]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[남강댐]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[대청댐]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[용담댐]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[주암댐]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[본사]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+							<xf:item>
+								<xf:label><![CDATA[시화조력]]></xf:label>
+								<xf:value><![CDATA[]]>
+								</xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select>
+				</xf:group>
+			</xf:group>
+			<xf:group tagname="dl">
+				<xf:group class="btn-wrap float-r" tagname="dd">
+					<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+						<xf:group class="icon-search-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="조회"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box">
+			<w2:gridView id="grdSms" class="width-100" readOnly="true" scrollByColumn="false" scrollByColumnAdaptive="false" dataList="data:smsList"
+				evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" autoFit="allColumn">
+				<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+				<w2:header>
+					<w2:row>
+						<w2:column id="sms_sendtime_h" inputType="text" value="댐 구분" width="35" removeBorderStyle="false" blockSelect="false"
+							displayMode="label" style="height:20px;">
+						</w2:column>
+						<w2:column id="column3" inputType="text" value="전송한 시간" width="70" removeBorderStyle="false" blockSelect="false"
+							displayMode="label">
+						</w2:column>
+						<w2:column id="column5" removeBorderStyle="false" width="70" inputType="text" value="받은 시간" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="column7" removeBorderStyle="false" width="70" inputType="text" value="수신자 명" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="column9" removeBorderStyle="false" width="70" inputType="text" value="핸드폰 번호" blockSelect="false"
+							displayMode="label">
+						</w2:column>
+						<w2:column id="column11" removeBorderStyle="false" width="70" inputType="text" value="메시지 상태" blockSelect="false"
+							displayMode="label">
+						</w2:column>
+						<w2:column id="column13" removeBorderStyle="false" width="60" inputType="text" value="전송 결과" blockSelect="false"
+							displayMode="label">
+						</w2:column>
+						<w2:column id="column15" removeBorderStyle="false" width="70" inputType="text" value="메시지" blockSelect="false" displayMode="label">
+						</w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody>
+					<w2:row>
+						<w2:column id="sms_damfind" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="sms_sendtime" removeBorderStyle="false" width="70" inputType="text" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="sms_receivetime" removeBorderStyle="false" width="70" inputType="text" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="sms_sendnm" removeBorderStyle="false" width="70" inputType="text" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="sms_phonenum" removeBorderStyle="false" width="70" inputType="text" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="sms_msgstatus" removeBorderStyle="false" width="70" inputType="text" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="sms_sendresult" removeBorderStyle="false" width="70" inputType="text" blockSelect="false" displayMode="label">
+						</w2:column>
+						<w2:column id="sms_msg" removeBorderStyle="false" width="70" inputType="text" blockSelect="false" displayMode="label">
+						</w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+			<w2:pageList id="pgSms" displayButtonType="display" displayFormat="#" displaySearchbox="true" ev:onclick="scwin.pgSms_onclick"
+				pageSize="10" renderType="list" style="width:30vw;position:static;margin-bottom:3rem">
+			</w2:pageList>
+		</xf:group>
+	</body>
+</html>

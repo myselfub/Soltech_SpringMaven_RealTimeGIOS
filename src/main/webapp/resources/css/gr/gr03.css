@@ -1,0 +1,118 @@
+@CHARSET "UTF-8";
+
+.task-content.ck.ck-editor__editable_inline {
+	width: 100%;
+	height: 100%;
+	font-size: 0.93rem;
+	border: 1px solid var(--default-black-color);
+}
+
+.task-content.ck-editor__editable {
+	min-height: 400px;
+	max-height: 400px;
+	max-width: calc(98% - var(--ck-spacing-standard) - 1px);
+}
+
+@media (max-width: 1200px) {
+	.task-content.ck-editor__editable {
+		max-width: calc(98% - var(--ck-spacing-standard) - 1px);
+	}
+	.note.ck-editor__editable {
+		max-width: calc(95% - var(--ck-spacing-standard));
+	}
+}
+
+
+
+
+.payment-legend {
+	line-height: calc(var(--default-font-size) * 2);
+}
+
+.w2calendar .payment-request:not(.w2calendar_selected) {
+	position: relative;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+
+.w2calendar .payment-request:not(.w2calendar_selected):before {
+	content: '';
+	position: absolute;
+	left: 48%;
+	top: 3px;
+	z-index: -1;
+	width: 21px;
+	height: 21px;
+	background: #E6E370;
+	border-radius: 50%;
+	transform: translate(-48%, 0);
+}
+
+.payment-request-legend {
+	content: '';
+	z-index: -1;
+	width: var(--default-font-size);
+	height: var(--default-font-size);
+	background: #E6E370;
+	border-radius: 50%;
+}
+
+.w2calendar .payment-success:not(.w2calendar_selected) {
+	position: relative;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+
+.w2calendar .payment-success:not(.w2calendar_selected):before {
+	content: '';
+	position: absolute;
+	left: 48%;
+	top: 3px;
+	z-index: -1;
+	width: 21px;
+	height: 21px;
+	background: #9DE797;
+	border-radius: 50%;
+	transform: translate(-48%, 0);
+}
+
+.payment-success-legend {
+	content: '';
+	z-index: -1;
+	width: var(--default-font-size);
+	height: var(--default-font-size);
+	background: #9DE797;
+	border-radius: 50%;
+}
+
+.w2calendar .payment-before:not(.w2calendar_selected) {
+	position: relative;
+	color: #FFFFFF;
+	font-weight: bold;
+}
+
+.w2calendar .payment-before:not(.w2calendar_selected):before {
+	content: '';
+	position: absolute;
+	left: 48%;
+	top: 3px;
+	z-index: -1;
+	width: 21px;
+	height: 21px;
+	background: #FF7D7D;
+	border-radius: 50%;
+	transform: translate(-48%, 0);
+}
+
+.payment-before-legend {
+	content: '';
+	z-index: -1;
+	width: var(--default-font-size);
+	height: var(--default-font-size);
+	background: #FF7D7D;
+	border-radius: 50%;
+}
+
+.payment-line-box .w2tb .w2group td.w2tb_td.payment-line-user {
+	height: 3.75rem;
+}

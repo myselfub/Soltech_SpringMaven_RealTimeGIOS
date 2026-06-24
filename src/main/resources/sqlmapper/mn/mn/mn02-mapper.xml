@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.mn.mn02.mapper.Mn02Mapper">
+
+	<select id="selectMn02List" resultType="mn02DTO">
+		SELECT
+			*
+		FROM (
+			SELECT
+				mn_no,
+				mn_title,
+				mn_desc,
+				NVL(mn_content, '') AS mn_content,
+				ins_usr_id,
+				ins_date,
+				upd_usr_id,
+				upd_date,
+				mn_version,
+				DENSE_RANK() OVER (PARTITION BY mn_no ORDER BY mn_version DESC) rank 
+			FROM
+				RGIOS.t_gios_manual
+			WHERE
+				flg_delete = 'N'
+				AND TO_CHAR(upd_date, 'YYYYMMDD') BETWEEN #{searchFrom} AND #{searchTo}
+				<if test="mn_title != null and mn_title != ''">
+					<if test='condition == "all"'>
+						AND (
+							mn_title LIKE replace(replace(#{mn_title}, '*', '%'), '?', '_')
+							OR mn_content LIKE replace(replace(#{mn_content}, '*', '%'), '?', '_')
+							OR mn_desc LIKE replace(replace(#{mn_desc}, '*', '%'), '?', '_')
+							OR upd_usr_id LIKE replace(replace(#{mn_title}, '*', '%'), '?', '_')
+						)
+					</if>
+					<if test='condition == "1"'>
+						AND mn_title LIKE replace(replace(#{mn_title}, '*', '%'), '?', '_')
+					</if>
+					<if test='condition == "2"'>
+						AND mn_desc LIKE replace(replace(#{mn_desc}, '*', '%'), '?', '_')
+					</if>
+					<if test='condition == "3"'>
+						AND mn_content LIKE replace(replace(#{mn_content}, '*', '%'), '?', '_')
+					</if>
+					<if test='condition == "4"'>
+						AND (
+							mn_title LIKE replace(replace(#{mn_title}, '*', '%'), '?', '_')
+							OR mn_content LIKE replace(replace(#{mn_content}, '*', '%'), '?', '_')
+						)
+					</if>
+					<if test='condition == "5"'>
+						AND upd_usr_id LIKE replace(replace(#{mn_title}, '*', '%'), '?', '_')
+					</if>
+				</if>
+		)
+		WHERE
+			rank = 1
+		ORDER BY
+			mn_no DESC
+	</select>
+
+	<select id="selectMn02" parameterType="mn02DTO" resultType="mn02DTO">
+		SELECT
+			mn_no,
+			mn_title,
+			mn_desc,
+			mn_content,
+			ins_usr_id,
+			ins_date,
+			upd_usr_id,
+			upd_date,
+			mn_version
+		FROM
+			RGIOS.t_gios_manual
+		WHERE
+			mn_no = #{mn_no}
+			AND mn_version = #{mn_version}
+	</select>
+
+	<select id="selectMn02Version" parameterType="mn02DTO" resultType="Integer">
+		SELECT 
+			MAX(mn_version) AS mn_version
+		FROM 
+			RGIOS.t_gios_manual
+		WHERE
+			mn_no = #{mn_no}
+	</select>
+
+	<select id="selectMn02No" parameterType="mn02DTO" resultType="Integer">
+		SELECT 
+			MAX(mn_no) AS mn_no
+		FROM 
+			RGIOS.t_gios_manual
+	</select>
+
+	<insert id="insertMn02" parameterType="mn02DTO">
+		INSERT
+			INTO RGIOS.t_gios_manual
+				(mn_no, mn_title, mn_desc, mn_content, ins_usr_id, ins_date, upd_usr_id, upd_date, mn_version, flg_delete)
+		SELECT
+			(
+			SELECT
+				NVL(MAX(mn_no), 1) + 1
+			FROM
+				RGIOS.t_gios_manual
+			) AS mn_no,
+			#{mn_title},
+			#{mn_desc},
+			TO_CLOB(#{mn_content}),
+			#{upd_usr_id},
+			SYSDATE,
+			#{upd_usr_id},
+			SYSDATE,
+			'1',
+			'N'
+		FROM
+			dual
+	</insert>
+
+	<insert id="insertNewVersionMn02" parameterType="mn02DTO">
+		INSERT
+			INTO RGIOS.t_gios_manual
+				(mn_no, mn_title, mn_desc, mn_content, ins_usr_id, ins_date, upd_usr_id, upd_date, mn_version, flg_delete)
+		SELECT
+			#{mn_no},
+			#{mn_title},
+			#{mn_desc},
+			TO_CLOB(#{mn_content}),
+			#{ins_usr_id},
+			TO_DATE(#{ins_date}, 'YYYY-MM-DD HH24:MI:SS') AS ins_date,
+			#{upd_usr_id},
+			SYSDATE,
+			(SELECT
+				MAX(mn_version) + 1
+			FROM
+				RGIOS.t_gios_manual
+			WHERE
+				mn_no = #{mn_no}
+			) AS mn_version,
+			'N'
+		FROM
+			dual
+	</insert>
+
+	<update id="updateMn02" parameterType="mn02DTO">
+		UPDATE
+			RGIOS.t_gios_manual
+		SET
+			mn_title = #{mn_title},
+			mn_desc = #{mn_desc},
+			mn_content = TO_CLOB(#{mn_content}),
+			upd_usr_id = #{upd_usr_id},
+			upd_date = SYSDATE
+		WHERE
+			flg_delete = 'N'
+			AND mn_no = #{mn_no}
+			AND mn_version = #{mn_version}
+	</update>
+
+	<update id="deleteMn02" parameterType="mn02DTO">
+		UPDATE
+			RGIOS.t_gios_manual
+		SET
+			flg_delete = 'Y'
+		WHERE
+			mn_no = #{mn_no}
+	</update>
+
+	<update id="deleteMn02Version" parameterType="mn02DTO">
+		UPDATE
+			RGIOS.t_gios_manual
+		SET
+			flg_delete = 'Y'
+		WHERE
+			mn_no = #{mn_no}
+			AND mn_version = #{mn_version}
+	</update>
+
+	<select id="selectMn02NewVersion" parameterType="mn02DTO" resultType="mn02DTO">
+		SELECT
+			mn_no
+		FROM
+			RGIOS.t_gios_manual
+		WHERE 
+			flg_delete = 'N'
+			AND mn_title = #{mn_title}
+			AND mn_desc = #{mn_desc}
+			AND ins_usr_id = #{upd_usr_id}
+			AND ROWNUM = 1
+		ORDER BY
+			ins_date DESC
+	</select>
+
+	<select id="selectMn02VersionList" resultType="mn02DTO">
+		SELECT
+			mn_no,
+			mn_version
+		FROM
+			RGIOS.t_gios_manual
+		WHERE 
+			flg_delete = 'N'
+			AND mn_no = #{mn_no}
+		ORDER BY
+			mn_version DESC
+	</select>
+</mapper>

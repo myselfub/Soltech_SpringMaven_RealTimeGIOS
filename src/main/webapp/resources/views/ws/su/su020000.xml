@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="dataBodyList1" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo></w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="dataColumnList1" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="part_gbn" name="업무구분" dataType="text"></w2:column>
+						<w2:column id="dam_code" name="댐 코드" dataType="text"></w2:column>
+						<w2:column id="menu_code" name="메뉴이름 코드" dataType="text"></w2:column>
+						<w2:column id="table_code" name="테이블 코드" dataType="text"></w2:column>
+						<w2:column id="column_id" name="그리드뷰 컬럼 ID" dataType="text"></w2:column>
+						<w2:column id="dsp_name" name="그리드뷰 컬럼 표시여부" dataType="text"></w2:column>
+						<w2:column id="col_span" name="열병합 개수" dataType="text"></w2:column>
+						<w2:column id="row_span" name="행병합 개수" dataType="text"></w2:column>
+						<w2:column id="column_srt_y" name="행 인덱스 번호" dataType="text"></w2:column>
+						<w2:column id="column_srt_x" name="열 인덱스 번호" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="컬럼 표시 여부" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/dynamicGridView.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_sbmDataColumnList = function(url, ymd) {
+		var submissionObj = {
+			id : "sbmDataColumnList",
+			target : "data:json,dataColumnList1",
+			action : url + "-grid-view?ymd=" + ymd,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var columnList = $p.getComponentById("dataColumnList1").getAllJSON();
+				var grdDynamic = new DynamicGridView({
+					"dataColumnList" : columnList,
+					"dataBodyList" : dataBodyList,
+					"groupId" : "mf_tac1_contents_"
+						+ $p.getParameter("tabParam").menu_id
+						+ "_body_grdDynamicGroup",
+					"tableWidth" : "100%",
+					"tableHeight" : "300px",
+					"columnWidth" : "80px",
+					"gridViewId" : "grdDynamic"
+						+ $p.getParameter("tabParam").menu_id
+				});
+				grdDynamic.createGridView();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_sbmDataColumnList($p.getParameter("tabParam").url, icaYmd.getValue());
+		$p.executeSubmission("sbmDataColumnList");
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="조회일"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="icaYmd" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+							renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnRevise" class="btn btn-revise-on" tagname="button" ev:onclick="scwin.btnRevise_onclick">
+							<xf:group class="icon-revise-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="보정"></w2:span>
+						</xf:group>
+						<xf:group id="btnFinish" class="btn btn-finish-on" tagname="button" ev:onclick="scwin.btnFinish_onclick">
+							<xf:group class="icon-finish-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="완료"></w2:span>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="input" style="vertical-align:middle;">
+						<w2:attributes>
+							<w2:type>checkbox</w2:type>
+						</w2:attributes>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box display-flex" style="justify-content:space-between">
+			<xf:group class="display-flex" style="width:40%;">
+				<xf:group class="w2tb" tagname="table" style="width:40%;height:45px;">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:100px;"></xf:group>
+						<xf:group tagname="col" style="width:100px;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+							<w2:textbox label="계획 수량" style="font-size:8pt;"></w2:textbox>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:textbox class="width-100"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+							<w2:textbox style="font-size:8pt;" label="전 수 비 "></w2:textbox>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:textbox style="width: 100%;"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th" style="font-size:8pt;">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+							<w2:textbox label="예측 수위"></w2:textbox>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input adjustMaxLength="false" style="width: 100%;"></xf:input>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<xf:group class="w2tb" tagname="table" style="width:40%;height:45px;">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:100px;"></xf:group>
+						<xf:group tagname="col" style="width:100px;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+							<w2:textbox label="예사천 취수량" style="font-size:8pt;"></w2:textbox>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input class="width-100" adjustMaxLength="false"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+							<w2:textbox style="font-size:8pt;" label="1수력 보정계수"></w2:textbox>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input class="width-100" adjustMaxLength="false"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+							<w2:textbox style="font-size:8pt;" label="수문 보정계수"></w2:textbox>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:input class="width-100" adjustMaxLength="false"></xf:input>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="display-flex" style="width:60%;justify-content:space-between;">
+				<xf:group style="border:1px solid black;">
+					<w2:textbox id="damName" clas="width-100" style="font-size:60px;"></w2:textbox>
+				</xf:group>
+				<xf:group style="border:1px solid black;width:200px;height:80px;">
+					<w2:textbox label="설명" style="width:150px;height:25px;"></w2:textbox>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+		<xf:group class="contents-box">
+			<xf:group id="grdDynamicGroup">
+				<w2:gridView readOnly="true" style="height:150px;" scrollByColumn="false" scrollByColumnAdaptive="false"
+					evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF">
+					<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+					<w2:header>
+						<w2:row>
+							<w2:column id="column1" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="column2" inputType="text" width="70" removeBorderStyle="false" blockSelect="false" displayMode="label">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+			<xf:group id="group2">
+				<w2:fusionchart accessibility="false" drawType="javascript" runflashAt="IE6,IE7,IE8" seriesType="simple" chartType="Column2D"
+					style="height:300px;">
+				</w2:fusionchart>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

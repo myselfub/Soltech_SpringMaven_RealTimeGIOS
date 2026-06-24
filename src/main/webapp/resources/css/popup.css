@@ -1,0 +1,23 @@
+@CHARSET "UTF-8";
+
+.w2group .w2tb_th {
+	background: #FFFFFF;
+	text-align: left;
+	border-style: solid none solid none;
+}
+
+.w2group .w2tb_td {
+	border-style: solid none solid none;
+}
+
+.multi_th {
+	width: 18% !important;
+}
+
+.single_th {
+	width: 30% !important;
+}
+
+.w2group .btn-wrap-bottom {
+	float: right;
+}

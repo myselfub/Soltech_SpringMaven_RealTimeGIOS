@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="commuteUsrList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="f_worker_no" name="아이디"></w2:column>
+						<w2:column dataType="text" id="f_worker_nm" name="이름"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataMap id="commuteDetail" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="f_work_date" dataType="text" name="근무일"></w2:key>
+						<w2:key id="f_work_start" dataType="text" name="출근시각"></w2:key>
+						<w2:key id="f_work_end" dataType="text" name="퇴근시각"></w2:key>
+						<w2:key id="f_work_code" dataType="text" name="상태"></w2:key>
+						<w2:key id="f_worker_no" dataType="text" name="아이디"></w2:key>
+						<w2:key id="f_work_stemp" dataType="text" name="출근온도"></w2:key>
+						<w2:key id="f_work_etemp" dataType="text" name="퇴근온도"></w2:key>
+						<w2:key id="f_work_site" dataType="text" name="현장"></w2:key>
+						<w2:key id="f_work_reason" dataType="text" name="사유"></w2:key>
+						<w2:key id="f_rep_worker_no" dataType="text" name="대체근무자 아이디"></w2:key>
+						<w2:key id="f_cre_date" name="생성일" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="commuteRepUsrList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="f_worker_no" name="아이디"></w2:column>
+						<w2:column dataType="text" id="f_worker_nm" name="이름"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sbmCommuteModify" ref="data:json,commuteDetail" action="/su/su060000" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submit="scwin.sbmCommuteModify_submit" ev:submitdone="scwin.sbmCommuteModify_submitdone">
+			</xf:submission>
+			<xf:submission id="sbmCommuteDelete" ref="data:json,commuteDetail" action="/su/su060000" method="delete" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submit="scwin.sbmCommuteDelete_submit" ev:submitdone="scwin.sbmCommuteDelete_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.initWorker("sbxUsrId", $p.getParameter("paramJson").f_worker_nm);
+		scwin.initWorker("sbxRplWkNm", "DJ_SE");
+		scwin.mk_sbmCommuteDetail($p.getParameter("paramJson").f_cre_date, $p.getParameter("paramJson").f_worker_no);
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	scwin.btnSave_onclick = function(e) {
+		$p.executeSubmission("sbmCommuteModify");
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		if (confirm("삭제하시겠습니까 ?")) {
+			$p.executeSubmission("sbmCommuteDelete");
+		}
+	};
+
+	scwin.sbmCommuteDelete_submit = function(e) {
+		//commuteDetail.set("f_cre_date", $p.getParameter("paramJson").f_cre_date);
+	};
+
+	scwin.sbmCommuteModify_submitdone = function(e) {
+		$p.parent().tac1.getWindow().scwin.showAlert("수정되었습니다.");
+		$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+		$w.closePopup();
+	};
+
+	scwin.sbmCommuteDelete_submitdone = function(e) {
+		$p.parent().tac1.getWindow().scwin.showAlert("삭제되었습니다.");
+		$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+		$w.closePopup();
+	};
+
+	scwin.mk_sbmCommuteDetail = function(cre_date, usr_id) {
+		var submissionObj = {
+			id : "sbmCommuteDetail",
+			target : "data:json,commuteDetail",
+			action : "/su/su060000-detail?cre_date=" + cre_date + "&usr_id=" + usr_id,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				sbxRplWkNm.setValue(commuteDetail.get("f_rep_worker_no"));
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmCommuteDetail");
+	};
+
+	scwin.sbxCommuteStatus_onchange = function() {
+	};
+
+	scwin.sbmCommuteModify_submit = function(e) {
+		commuteDetail.set("f_work_code", sbxCommuteStatus.getValue());
+		commuteDetail.set("f_rep_worker_no", sbxRplWkNm.getValue());
+	};
+
+	scwin.initWorker = function(componentId, flag) {
+		if (componentId == "sbxUsrId") {
+			$.ajax({
+				url : "/su/su-worker",
+				type : "GET",
+				data : {
+					f_worker_nm : flag
+				},
+				dataType : "json",
+				async : false,
+			}).done(function(data) {
+				if (data.suWorker != null) {
+					scwin.$w.getComponentById(componentId).addItem(data.suWorker.f_worker_no,
+						data.suWorker.f_worker_nm);
+					scwin.$w.getComponentById(componentId).setSelectedIndex(0);
+				} else {
+					$p.parent().tac1.getWindow().scwin.showAlert("근무자로 등록되어있지 않습니다.");
+					$w.closePopup();
+				}
+			});
+		} else if (componentId == "sbxRplWkNm") {
+			scwin.$w.getComponentById(componentId).addItem("", "없음");
+			scwin.$w.getComponentById(componentId).setSelectedIndex(0);
+			$.ajax({
+				url : "/su/su-workerList",
+				type : "GET",
+				data : {
+					flag : flag
+				},
+				dataType : "json",
+				async : false,
+			}).done(function(data) {
+				for (var i in data.suWorker) {
+					scwin.$w.getComponentById(componentId).addItem(data.suWorker[i].f_worker_no,
+						data.suWorker[i].f_worker_nm);
+				}
+			});
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span class="" label="출퇴근 수정"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group>
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group style="width:30.00%;" tagname="col"></xf:group>
+						<xf:group style="width:70.00%;" tagname="col"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							이름
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxUsrId" class="sbx" appearance="minimal" direction="auto" disabled="true" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" ref="data:commuteDetail.f_worker_no">
+								<xf:choices></xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							상태
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxCommuteStatus" class="sbx" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" ref="data:commuteDetail.f_work_code" ev:onchange="scwin.sbxCommuteStatus_onchange">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[정상]]></xf:label>
+										<xf:value><![CDATA[정상]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[출장]]></xf:label>
+										<xf:value><![CDATA[출장]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[휴가]]></xf:label>
+										<xf:value><![CDATA[휴가]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[반차]]></xf:label>
+										<xf:value><![CDATA[반차]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							근무일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:inputCalendar id="icaWorkDate" class="sbx" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+								readOnly="false" ref="data:commuteDetail.f_work_date" renderDiv="true" renderType="component" rightAlign="false">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group id="trIptStartTemp" tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							출근체온
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:input id="iptStartTemp" class="ibx" ref="data:commuteDetail.f_work_stemp" adjustMaxLength="false"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							출근시각
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:inputCalendar id="icaStartDate" class="sbx" calendarValueType="yearMonthDateTimeSec" focusOnDateSelect="false" footerDiv="false"
+								renderDiv="true" renderType="component" rightAlign="false" ref="data:commuteDetail.f_work_start">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group id="trIptEndTemp" tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							퇴근체온
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:input id="iptEndTemp" class="ibx" ref="data:commuteDetail.f_work_etemp" adjustMaxLength="false"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							퇴근시각
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:inputCalendar id="icaEndDate" class="sbx" calendarValueType="yearMonthDateTimeSec" focusOnDateSelect="false" footerDiv="false"
+								renderDiv="true" renderType="component" rightAlign="false" ref="data:commuteDetail.f_work_end">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+					<xf:group id="trIptSite" tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							현장
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:input id="iptSite" class="ibx" ref="data:commuteDetail.f_work_site" adjustMaxLength="false"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group id="trIptReason" tagname="tr">
+						<xf:group tagname="th" class="w2tb_th">
+							사유
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<xf:input id="iptReason" class="ibx" ref="data:commuteDetail.f_work_reason" adjustMaxLength="false"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							대체&amp;nbsp;근무자
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<xf:select1 id="sbxRplWkNm" class="sbx" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								ref="data:commuteDetail.f_rep_worker_no" submenuSize="auto" ev:onchange="scwin.sbxRplWkNm_onchange"
+								chooseOptionLabel="없음">
+								<xf:choices></xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr" class="display-none">
+						<xf:group class="w2tb_th" tagname="th">
+							등록일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:inputCalendar id="icaCreDate" class="sbx" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+								readOnly="false" ref="data:commuteDetail.f_cre_date" renderDiv="true" renderType="component" rightAlign="false">
+							</w2:inputCalendar>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap-bottom">
+				<xf:group id="btnSave" class="btn btn-save-on" ev:onclick="scwin.btnSave_onclick" tagname="button">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnDelete" class="btn btn-delete-on" ev:onclick="scwin.btnDelete_onclick" tagname="button">
+					<xf:group class="icon-delete-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="삭제"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" ev:onclick="scwin.btnCancel_onclick" tagname="button">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,15 @@
+@CHARSET "UTF-8";
+
+div[id*="SU0"][id$="0000"] .su-chart-box {
+	margin:auto;
+	margin-top: 1rem;
+	text-align:center;
+}
+
+div[id*="SU0"][id$="0000"] .w2grid nobr {
+	padding: 0px !important;
+}
+
+div[id*="SU02"][id$="00"] .w2grid td {
+	user-select: none;
+}

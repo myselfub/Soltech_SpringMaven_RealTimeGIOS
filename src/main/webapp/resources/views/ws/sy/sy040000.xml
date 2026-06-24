@@ -1,0 +1,857 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/sy/sy.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="visitorList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="ins_date" name="name1" dataType="text"></w2:column>
+						<w2:column id="cnt" name="name2" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="pageViewList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="name1" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="name2" dataType="text"></w2:column>
+						<w2:column id="url" name="name3" dataType="text"></w2:column>
+						<w2:column id="cnt" name="name4" dataType="number"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="deviceList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="device" name="디바이스"></w2:column>
+						<w2:column dataType="text" id="cnt" name="접속수"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="browserList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="browser" name="브라우저"></w2:column>
+						<w2:column dataType="text" id="cnt" name="접속수"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="userList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="usr_nm" name="유저명"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/chartjs/chart.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.chartConfigArr = [];
+	scwin.chartArr = [];
+	scwin.onpageload = function() {
+		scwin.mk_userList();
+		radDateType.setSelectedIndex(0);
+		var now = common_js.parseDate($p.getCurrentServerDate("yyyyMMdd"), "yyyyMMdd");
+		var date = common_js.parseDateFormat(new Date(now.setDate(now.getDate() - 7)), "yyyyMMdd");
+		icaSearchFrom.setValue(date);
+
+		var ctx0 = document.getElementById("chtSy04_0");
+		var chart0_config = {
+			type : "bar",
+			data : {
+				labels : [],
+				datasets : [{
+					label : "방문자",
+					data : [],
+					backgroundColor : "#FFB85F",//common_js.colorTable(1),
+					borderColor : "#333333",
+					borderWidth : 1
+				}]
+			},
+			options : {
+				maintainAspectRatio : false,
+				plugins : {
+					title : {
+						display : true,
+						text : "일별 방문자수",
+						font: {
+							size:20
+						}
+					}
+				},
+				scales : {
+					x : {
+						title : {
+							display : true,
+							text : "방문일"
+						}
+					},
+					y : {
+						title : {
+							display : true,
+							text : "방문자수"
+						}
+					}
+				},
+			}
+		};
+
+		// Math.floor((Math.random() * (4 - 0)) + 0)
+		var colors = common_js.colorTable(Math.floor((Math.random() * 4)));
+		var ctx1 = document.getElementById("chtSy04_1");
+		var chart1_config = {
+			type : "bar",
+			data : {
+				labels : [],
+				datasets : [{
+					label : "방문수",
+					data : [],
+					backgroundColor : colors[Math.floor((Math.random() * 6))],
+					borderColor : "#333333",
+					borderWidth : 1
+				}]
+			},
+			options : {
+				maintainAspectRatio : false,
+				plugins : {
+					title : {
+						display : true,
+						text : "페이지별 방문수 TOP 15",
+						font: {
+							size:20
+						}
+					}
+				},
+				scales : {
+					x : {
+						title : {
+							display : true,
+							text : "방문페이지"
+						}
+					},
+					y : {
+						title : {
+							display : true,
+							text : "방문수"
+						}
+					}
+				},
+			}
+		};
+
+		var ctx2 = document.getElementById("chtSy04_2");
+		var chart2_config = {
+			type: "doughnut",
+			data: {
+				labels: [],
+				datasets: [
+					{
+					label: "접속 디바이스",
+					data: [],
+						backgroundColor: [
+							"rgb(255, 99, 132)",
+							"rgb(54, 162, 235)",
+							"rgb(255, 205, 86)",
+							"rgb(54, 255, 185)"
+						],
+					hoverOffset: 4
+					}
+				]
+			},
+			options : {
+				maintainAspectRatio : false,
+				plugins : {
+					title : {
+						display : true,
+						text : "접속 기기별 방문자수",
+						font: {
+							size:20
+						}
+					}
+				},
+			}
+		};
+
+		var ctx3 = document.getElementById("chtSy04_3");
+		var chart3_config = {
+			type: "doughnut",
+			data: {
+				labels: [],
+				datasets: [
+					{
+					label: "접속 브라우저",
+					data: [],
+						backgroundColor: [
+							"rgb(255, 99, 132)",
+							"rgb(54, 162, 235)",
+							"rgb(255, 205, 86)",
+							"rgb(54, 255, 185)"
+						],
+					hoverOffset: 4
+					}
+				]
+			},
+			options : {
+				maintainAspectRatio : false,
+				plugins : {
+					title : {
+						display : true,
+						text : "브라우저별 방문자수",
+						font: {
+							size:20
+						}
+					}
+				},
+			}
+		};
+
+		scwin.chartConfigArr.push(chart0_config);
+		scwin.chartConfigArr.push(chart1_config);
+		scwin.chartConfigArr.push(chart2_config);
+		scwin.chartConfigArr.push(chart3_config);
+		scwin.chartArr.push(new Chart(ctx0, chart0_config));
+		scwin.chartArr.push(new Chart(ctx1, chart1_config));
+		scwin.chartArr.push(new Chart(ctx2, chart2_config));
+		scwin.chartArr.push(new Chart(ctx3, chart3_config));
+
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		if (scwin.dateConfirm() && scwin.userConfirm()) {
+			scwin.searchToggle();
+			//scwin.mk_sbmVisitorList(icaSearchFrom.getValue(), icaSearchTo.getValue(), radDateType.getValue(), radSearchType.getValue(), tbxUserList.getValue());
+			//scwin.mk_sbmPageViewList(icaSearchFrom.getValue(), icaSearchTo.getValue(), radDateType.getValue(), radSearchType.getValue(), tbxUserList.getValue());
+			//scwin.mk_sbmDeviceList(icaSearchFrom.getValue(), icaSearchTo.getValue(), radDateType.getValue(), radSearchType.getValue(), tbxUserList.getValue());
+			//scwin.mk_sbmBrowserList(icaSearchFrom.getValue(), icaSearchTo.getValue(), radDateType.getValue(), radSearchType.getValue(), tbxUserList.getValue());
+			scwin.mk_sbmSerachList(icaSearchFrom.getValue(), icaSearchTo.getValue(), radDateType.getValue(), radSearchType.getValue(), tbxUserList.getValue());
+		}
+	};
+
+	scwin.dateConfirm = function() {
+		var searchFrom = icaSearchFrom.getValue();
+		var searchTo = icaSearchTo.getValue();
+		var dateType = radDateType.getValue();
+
+		if (searchFrom > searchTo) {
+			alert("조회 일자를 확인해주세요.");
+			return false;
+		}
+
+		var toDate = common_js.parseDate(searchTo, "yyyyMMdd");
+		var fromDate = common_js.parseDate(searchFrom, "yyyyMMdd");
+
+		var minDate;
+		var msg;
+		if (dateType == "day") {
+			minDate = new Date(toDate.setMonth(toDate.getMonth() - 6));
+			msg = "일별 조회는 최대 6개월까지 조회 가능합니다.";
+		} else if (dateType == "month") {
+			minDate = new Date(toDate.setFullYear(toDate.getFullYear() - 1));
+			msg = "월별 조회는 최대 1년까지 조회 가능합니다.";
+		}
+		if (fromDate < minDate) {
+			alert(msg);
+			return false;
+		}
+		return true;
+	}
+
+	scwin.userConfirm = function() {
+		if (radSearchType.getValue() == "user") {
+			if (tbxUserList.getValue() == "") {
+				alert("사용자를 선택(입력)해주세요.");
+				return false;
+			}
+		}
+		return true;
+	}
+
+	scwin.searchToggle = function() {
+		if (radSearchType.getValue() == "date") {
+			//contentDate.removeClass("display-none");
+			//contentUser.addClass("display-none");
+
+			scwin.chartConfigArr[0].options.plugins["title"].text = radDateType.getText() + " 방문자수";
+			scwin.chartConfigArr[0].options.scales.y.title.text = "방문자수";
+			document.getElementById($p.getComponentById("grd_0").id + "_cnt_h").innerHTML = "방문자 수";
+			scwin.chartConfigArr[2].options.plugins["title"].text = "접속 기기별 방문자수";
+			document.getElementById($p.getComponentById("grd_2").id + "_cnt_h").innerHTML = "방문자 수";
+			scwin.chartConfigArr[3].options.plugins["title"].text = "브라우저별 방문자수";
+			document.getElementById($p.getComponentById("grd_3").id + "_cnt_h").innerHTML = "방문자 수";
+		} else {
+			//contentDate.addClass("display-none");
+			//contentUser.removeClass("display-none");
+			
+			scwin.chartConfigArr[0].options.plugins["title"].text = radDateType.getText() + " 방문수";
+			scwin.chartConfigArr[0].options.scales.y.title.text = "방문수";
+			document.getElementById($p.getComponentById("grd_0").id + "_cnt_h").innerHTML = "방문 수";
+			scwin.chartConfigArr[2].options.plugins["title"].text = "접속 기기별 방문수";
+			document.getElementById($p.getComponentById("grd_2").id + "_cnt_h").innerHTML = "방문 수";
+			scwin.chartConfigArr[3].options.plugins["title"].text = "브라우저별 방문수";
+			document.getElementById($p.getComponentById("grd_3").id + "_cnt_h").innerHTML = "방문 수";
+		}
+	};
+
+	scwin.mk_userList = function() {
+		var submissionObj = {
+			id : "sbmUserList",
+			target : "data:json,userList",
+			action : "/sy/sy040000-userList",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var userList = e.responseJSON.userList;
+				var length = userList.length;
+				for (var i = 1; i <= length; i++) {
+					sbxUserList.addItem(userList[i].usr_nm, userList[i].usr_nm, i);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+				scwin.chartConfigArr[0].data.labels = [];
+				scwin.chartConfigArr[0].data.datasets[0].data = [];
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmUserList");
+	};
+
+	scwin.mk_sbmVisitorList = function(searchFrom, searchTo, dateType, searchType, searchUser) {
+		var submissionObj = {
+			id : "sbmVisitorList",
+			target : "data:json,visitorList",
+			action : "/sy/sy040000-visitor?searchFrom=" + searchFrom
+				+ "&searchTo=" + searchTo + "&dateType=" + dateType
+				+ "&searchType=" + searchType + "&searchUser=" + searchUser,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var length = visitorList.getAllJSON().length;
+				for (var i = 0; i < length; i++) {
+					scwin.chartConfigArr[0].data.labels.push(visitorList.getAllJSON()[i].ins_date);
+					scwin.chartConfigArr[0].data.datasets[0].data.push(visitorList.getAllJSON()[i].cnt);
+				}
+				scwin.chartArr[0].update();
+				scwin.mk_sbmPageViewList(searchFrom, searchTo, dateType, searchType, searchUser);
+				//scwin.mk_sbmDeviceList(searchFrom, searchTo, dateType, searchType, searchUser);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+				scwin.chartConfigArr[0].data.labels = [];
+				scwin.chartConfigArr[0].data.datasets[0].data = [];
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmVisitorList");
+	};
+
+	scwin.mk_sbmPageViewList = function(searchFrom, searchTo, dateType, searchType, searchUser) {
+		var submissionObj = {
+			id : "sbmPageViewList",
+			target : "data:json,pageViewList",
+			action : "/sy/sy040000-pageview?searchFrom=" + searchFrom
+					+ "&searchTo=" + searchTo + "&dateType=" + dateType
+					+ "&searchType=" + searchType + "&searchUser=" + searchUser,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var length = pageViewList.getAllJSON().length;
+				//TOP 15
+				if (length > 15) {
+					length = 15;
+				}
+				for (var i = 0; i < length; i++) {
+					scwin.chartConfigArr[1].data.labels.push(pageViewList.getAllJSON()[i].menu_name);
+					scwin.chartConfigArr[1].data.datasets[0].data.push(pageViewList.getAllJSON()[i].cnt);
+				}
+				var colors = common_js.colorTable(Math.floor((Math.random() * 4)));
+				scwin.chartConfigArr[1].data.datasets[0].backgroundColor = colors[Math.floor((Math.random() * 6))];
+				scwin.chartArr[1].update();
+
+				scwin.mk_sbmDeviceList(searchFrom, searchTo, dateType, searchType, searchUser);
+				//scwin.mk_sbmBrowserList(searchFrom, searchTo, dateType, searchType, searchUser);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+				scwin.chartConfigArr[1].data.labels = [];
+				scwin.chartConfigArr[1].data.datasets[0].data = [];
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmPageViewList");
+		};
+
+	scwin.mk_sbmDeviceList = function(searchFrom, searchTo, dateType, searchType, searchUser) {
+		var submissionObj = {
+			id : "sbmDeviceList",
+			target : "data:json,deviceList",
+			action : "/sy/sy040000-device?searchFrom=" + searchFrom
+				+ "&searchTo=" + searchTo + "&dateType=" + dateType
+				+ "&searchType=" + searchType + "&searchUser=" + searchUser,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var length = deviceList.getAllJSON().length;
+				for (var i = 0; i < length; i++) {
+					scwin.chartConfigArr[2].data.labels.push(deviceList.getAllJSON()[i].device);
+					scwin.chartConfigArr[2].data.datasets[0].data.push(deviceList.getAllJSON()[i].cnt);
+				}
+				scwin.chartArr[2].update();
+
+				scwin.mk_sbmBrowserList(searchFrom, searchTo, dateType, searchType, searchUser);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+				scwin.chartConfigArr[2].data.labels=[];
+				scwin.chartConfigArr[2].data.datasets[0].data=[];
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmDeviceList");
+	};
+
+	scwin.mk_sbmBrowserList = function(searchFrom, searchTo, dateType, searchType, searchUser) {
+		var submissionObj = {
+			id : "sbmBrowserList",
+			target : "data:json,browserList",
+			action : "/sy/sy040000-browser?searchFrom=" + searchFrom
+				+ "&searchTo=" + searchTo + "&dateType=" + dateType
+				+ "&searchType=" + searchType + "&searchUser=" + searchUser,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var length = browserList.getAllJSON().length;
+				for (var i = 0; i < length; i++) {
+					scwin.chartConfigArr[3].data.labels.push(browserList.getAllJSON()[i].browser);
+					scwin.chartConfigArr[3].data.datasets[0].data.push(browserList.getAllJSON()[i].cnt);
+				}
+				scwin.chartArr[3].update();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+				scwin.chartConfigArr[3].data.labels=[];
+				scwin.chartConfigArr[3].data.datasets[0].data=[];
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmBrowserList");
+	};
+
+	scwin.mk_sbmSerachList = function(searchFrom, searchTo, dateType, searchType, searchUser) {
+		var submissionObj = {
+			id : "sbmSearchList",
+			target : "data:json,browserList",
+			action : "/sy/sy040000-data?searchFrom=" + searchFrom
+				+ "&searchTo=" + searchTo + "&dateType=" + dateType
+				+ "&searchType=" + searchType + "&searchUser=" + searchUser,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				visitorList.setJSON(e.responseJSON.visitorList, false);
+				pageViewList.setJSON(e.responseJSON.pageViewList, false);
+				deviceList.setJSON(e.responseJSON.deviceList, false);
+				browserList.setJSON(e.responseJSON.browserList, false);
+
+				//일별, 사용자별 방문수
+				var length = visitorList.getAllJSON().length;
+				for (var i = 0; i < length; i++) {
+					scwin.chartConfigArr[0].data.labels.push(visitorList.getAllJSON()[i].ins_date);
+					scwin.chartConfigArr[0].data.datasets[0].data.push(visitorList.getAllJSON()[i].cnt);
+				}
+				scwin.chartArr[0].update();
+
+				//페이지별 방문수
+				var length = pageViewList.getAllJSON().length;
+				//TOP 15
+				if (length > 15) {
+					length = 15;
+				}
+				for (var i = 0; i < length; i++) {
+					scwin.chartConfigArr[1].data.labels.push(pageViewList.getAllJSON()[i].menu_name);
+					scwin.chartConfigArr[1].data.datasets[0].data.push(pageViewList.getAllJSON()[i].cnt);
+				}
+				var colors = common_js.colorTable(Math.floor((Math.random() * 4)));
+				scwin.chartConfigArr[1].data.datasets[0].backgroundColor = colors[Math.floor((Math.random() * 6))];
+				scwin.chartArr[1].update();
+
+				//디바이스별 방문수
+				var length = deviceList.getAllJSON().length;
+				for (var i = 0; i < length; i++) {
+					scwin.chartConfigArr[2].data.labels.push(deviceList.getAllJSON()[i].device);
+					scwin.chartConfigArr[2].data.datasets[0].data.push(deviceList.getAllJSON()[i].cnt);
+				}
+				scwin.chartArr[2].update();
+
+				//브라우저별 방문수
+				var length = browserList.getAllJSON().length;
+				for (var i = 0; i < length; i++) {
+					scwin.chartConfigArr[3].data.labels.push(browserList.getAllJSON()[i].browser);
+					scwin.chartConfigArr[3].data.datasets[0].data.push(browserList.getAllJSON()[i].cnt);
+				}
+				scwin.chartArr[3].update();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+				scwin.chartConfigArr[0].data.labels = [];
+				scwin.chartConfigArr[0].data.datasets[0].data = [];
+				
+				scwin.chartConfigArr[1].data.labels = [];
+				scwin.chartConfigArr[1].data.datasets[0].data = [];
+				
+				scwin.chartConfigArr[2].data.labels = [];
+				scwin.chartConfigArr[2].data.datasets[0].data = [];
+				
+				scwin.chartConfigArr[3].data.labels = [];
+				scwin.chartConfigArr[3].data.datasets[0].data = [];
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmSearchList");
+	};
+
+	/* 도넛 -> 바로 변경
+	var ctx2 = document.getElementById("chtSy04_2");
+		var chart2_config = {
+			type: "bar",
+			data: {
+				labels: [],
+				datasets: [
+				]
+			},
+			options : {
+				maintainAspectRatio : false,
+				plugins : {
+					title : {
+						display : true,
+						text : "접속 기기별 방문자수",
+						font: {
+							size:20
+						}
+					}
+				},
+				scales : {
+					x : {
+						title : {
+							display : true,
+							text : "접속 디바이스"
+						}
+					},
+					y : {
+						title : {
+							display : true,
+							text : "방문자수"
+						}
+					}
+				},
+			}
+		};
+
+		scwin.mk_sbmDeviceList = function(searchFrom, searchTo, dateType) {
+		var submissionObj = {
+			id : "sbmDeviceList",
+			target : "data:json,deviceList",
+			action : "/sy/sy040000-device?searchFrom=" + searchFrom
+				+ "&searchTo=" + searchTo + "&dateType=" + dateType ,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var length = deviceList.getAllJSON().length;
+				for (var i = 0; i < length; i++) {
+					var newDataset = {
+						label : deviceList.getAllJSON()[i].device,
+						data : [deviceList.getAllJSON()[i].cnt],
+						borderColor : "#333333",
+						backgroundColor : common_js.colorTable(4)[i],
+					}
+					scwin.chartConfigArr[2].data.datasets.push(newDataset);
+				}
+				scwin.chartConfigArr[2].data.labels.push("");
+				scwin.chartArr[2].update();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+				scwin.chartConfigArr[2].data.labels = [];
+				scwin.chartConfigArr[2].data.datasets = [];
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+*/
+
+	scwin.radSearchType_onchange = function() {
+		if (radSearchType.getValue() == "date") {
+			grpDate.removeClass("display-none");
+			grpUser.addClass("display-none");
+			radDateType.setSelectedIndex(0);
+			sbxUserList.setValue("");
+			tbxUserList.setValue("");
+		} else {
+			grpDate.addClass("display-none");
+			grpUser.removeClass("display-none");
+			radDateType.setSelectedIndex(0);
+		}
+	};
+
+	scwin.radDateType_onchange = function() {
+		//yearMonth, yearMonthDate, yearMonthDateHour, yearMonthDateTime, yearMonthDateTimeSec
+		if (radDateType.getValue() == "day") {
+			icaSearchFrom.setCalendarValueType("yearMonthDate");
+			icaSearchTo.setCalendarValueType("yearMonthDate");
+			icaSearchFrom.setValue($p.getCurrentServerDate("yyyyMMdd"));
+			icaSearchTo.setValue($p.getCurrentServerDate("yyyyMMdd"));
+		} else if (radDateType.getValue() == "month") {
+			icaSearchFrom.setCalendarValueType("yearMonth");
+			icaSearchTo.setCalendarValueType("yearMonth");
+			icaSearchFrom.setValue($p.getCurrentServerDate("yyyyMM"));
+			icaSearchTo.setValue($p.getCurrentServerDate("yyyyMM"));
+		}
+	};
+
+	scwin.sbxUserList_onchange = function() {
+		tbxUserList.setValue(sbxUserList.getValue());
+	};
+
+	scwin.tbxUserList_onviewchange = function(info) {
+		sbxUserList.setValue(tbxUserList.getValue());
+		if (sbxUserList.getValue() == "" && info.newValue != "") {
+			tbxUserList.setValue("");
+			alert("존재하지않는 사용자입니다.");
+		}
+		tbxUserList.focus();
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="조건"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="radSearchType" class="w180p" selectedIndex="0" appearance="full" renderType="radiogroup" ev:onchange="scwin.radSearchType_onchange">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[기간별]]></xf:label>
+									<xf:value><![CDATA[date]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[사용자별]]></xf:label>
+									<xf:value><![CDATA[user]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group id="grpDate">
+						<xf:group tagname="dt">
+							<w2:span label="기간"></w2:span>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:select1 id="radDateType" class="w180p" selectedIndex="0" appearance="full" rows="1" renderType="radiogroup" ev:onchange="scwin.radDateType_onchange">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[일별]]></xf:label>
+										<xf:value><![CDATA[day]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[월별]]></xf:label>
+										<xf:value><![CDATA[month]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="조회일"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="icaSearchFrom" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false"
+							footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar id="icaSearchTo" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+							renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group id="grpUser" class="display-none">
+						<xf:group tagname="dt" class="margin-l-10p">
+							<w2:span label="사용자"></w2:span>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:select1 id="sbxUserList" class="sbx" visibleRowNum="25" ev:onchange="scwin.sbxUserList_onchange">
+								<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[선택]]></xf:label>
+									<xf:value><![CDATA[]]></xf:value>
+								</xf:item>
+								</xf:choices>
+							</xf:select1>
+							<xf:input id="tbxUserList" class="w180p margin-l-10p" ev:onviewchange="scwin.tbxUserList_onviewchange"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group id="contentDate">
+				<xf:group class="contents-box" style="display: flex">
+					<xf:group class="stats-box">
+						<xf:group class="chart-box">
+							<!-- <canvas id="chtSy04_0" style="width:100px;height:100px;"></canvas> -->
+							<canvas id="chtSy04_0" class="chart"></canvas>
+						</xf:group>
+						<w2:gridView id="grd_0" class="gridview" readOnly="true" baseNode="vector" repeatNode="data/INFO" useShiftKey="true"
+							fixedColumnWithHidden="true" dataList="data:visitorList" rowNumVisible="false" rowNumHeaderValue="번호" autoFit="allColumn"
+							evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF">
+							<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+							<w2:header>
+								<w2:row>
+									<w2:column id="ins_date_h" value="날짜" width="100" inputType="text" blockSelect="false"
+										displayMode="label">
+									</w2:column>
+									<w2:column id="cnt_h" value="방문자 수" width="100" inputType="text" blockSelect="false"
+										displayMode="label">
+									</w2:column>
+								</w2:row>
+							</w2:header>
+							<w2:gBody>
+								<w2:row>
+									<w2:column id="ins_date" width="100" inputType="text" blockSelect="false" displayMode="label">
+									</w2:column>
+									<w2:column id="cnt" width="100" inputType="text" blockSelect="false" displayMode="label">
+									</w2:column>
+								</w2:row>
+							</w2:gBody>
+						</w2:gridView>
+					</xf:group>
+					<xf:group class="stats-box">
+						<xf:group class="chart-box">
+							<canvas id="chtSy04_1" class="chart"></canvas>
+						</xf:group>
+						<w2:gridView id="grd_1" class="gridview" readOnly="true" baseNode="vector" repeatNode="data/INFO" useShiftKey="true"
+							fixedColumnWithHidden="true" dataList="data:pageViewList" rowNumVisible="false" rowNumHeaderValue="번호" autoFit="allColumn"
+							evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF">
+							<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+							<w2:header>
+								<w2:row>
+									<w2:column id="menu_name_h" value="메뉴명" width="100" inputType="text" blockSelect="false"
+										displayMode="label">
+									</w2:column>
+									<w2:column id="cnt_h" value="방문 수" width="100" inputType="text" blockSelect="false" displayMode="label">
+									</w2:column>
+								</w2:row>
+							</w2:header>
+							<w2:gBody>
+								<w2:row>
+									<w2:column id="menu_name" width="100" inputType="text" blockSelect="false" displayMode="label">
+									</w2:column>
+									<w2:column id="cnt" width="100" inputType="text" blockSelect="false" displayMode="label">
+									</w2:column>
+								</w2:row>
+							</w2:gBody>
+						</w2:gridView>
+					</xf:group>
+					<xf:group class="stats-box">
+						<xf:group class="chart-box">
+							<canvas id="chtSy04_2" class="chart"></canvas>
+						</xf:group>
+						<w2:gridView id="grd_2" class="gridviewHalf" readOnly="true" baseNode="vector" repeatNode="data/INFO" useShiftKey="true"
+							fixedColumnWithHidden="true" dataList="data:deviceList" rowNumVisible="false" rowNumHeaderValue="번호" autoFit="allColumn"
+							evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF">
+							<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+							<w2:header>
+								<w2:row>
+									<w2:column id="device_h" value="접속장치" width="100" inputType="text" blockSelect="false"
+										displayMode="label">
+									</w2:column>
+									<w2:column id="cnt_h" value="방문자 수" width="100" inputType="text" blockSelect="false"
+										displayMode="label">
+									</w2:column>
+								</w2:row>
+							</w2:header>
+							<w2:gBody>
+								<w2:row>
+									<w2:column id="device" width="100" inputType="text" blockSelect="false" displayMode="label">
+									</w2:column>
+									<w2:column id="cnt" width="100" inputType="text" blockSelect="false" displayMode="label">
+									</w2:column>
+								</w2:row>
+							</w2:gBody>
+						</w2:gridView>
+						<xf:group class="chart-box">
+							<canvas id="chtSy04_3" class="chart"></canvas>
+						</xf:group>
+						<w2:gridView id="grd_3" class="gridviewHalf" readOnly="true" baseNode="vector" repeatNode="data/INFO" useShiftKey="true"
+							fixedColumnWithHidden="true" dataList="data:browserList" rowNumVisible="false" rowNumHeaderValue="번호" autoFit="allColumn"
+							evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF">
+							<w2:caption id="caption1" value="this is a grid caption."></w2:caption>
+							<w2:header>
+								<w2:row>
+									<w2:column id="browser_h" value="브라우저" width="100" inputType="text" blockSelect="false"
+										displayMode="label">
+									</w2:column>
+									<w2:column id="cnt_h" value="방문자 수" width="100" inputType="text" blockSelect="false"
+										displayMode="label">
+									</w2:column>
+								</w2:row>
+							</w2:header>
+							<w2:gBody>
+								<w2:row>
+									<w2:column id="browser" width="100" inputType="text" blockSelect="false" displayMode="label">
+									</w2:column>
+									<w2:column id="cnt" width="100" inputType="text" blockSelect="false" displayMode="label">
+									</w2:column>
+								</w2:row>
+							</w2:gBody>
+						</w2:gridView>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group id="contentUser" class="display-none">
+				
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr05.mapper.Gr05Mapper">
+	<select id="selectGr050100MntnList" parameterType="gr05DTO" resultType="gr05DTO">
+		SELECT
+			part_gbn	AS gbn_code,
+			mntn_id,
+			mntn_nm		AS mntn_name,
+			REPLACE(mntn_cnts,CHR(10),CHR(60)||'br'||CHR(62))	AS mntn_contents,
+			TO_CHAR(TO_DATE(fr_ymd), 'YYYY-MM-DD')					AS fr_ymd,
+			TO_CHAR(TO_DATE(to_ymd), 'YYYY-MM-DD')					AS to_ymd,
+			disp_yn		AS dsp_yn
+		FROM
+			RGIOS.t_gios_mntn
+		WHERE
+			part_gbn		= #{searchGbnCode}
+			AND fr_ymd &gt;= CONCAT(#{searchFromDate}, '0101')
+			AND to_ymd &lt;= CONCAT(#{searchToDate}, '1231')
+		<if test="searchMntnName != null and searchMntnName != ''">
+			AND mntn_nm LIKE CONCAT('%', CONCAT(#{searchMntnName}, '%'))
+		</if>
+		ORDER BY
+			fr_ymd,
+			to_ymd
+	</select>
+
+	<select id="selectGr0501010MntnDetail" parameterType="gr05DTO" resultType="HashMap">
+		SELECT
+			part_gbn		AS gbn_code,
+			mntn_id,
+			mntn_nm			AS mntn_name,
+			mntn_cnts		AS mntn_contents,
+			TO_CHAR(TO_DATE(fr_ymd), 'YYYY-MM-DD') AS fr_ymd,
+			TO_CHAR(TO_DATE(to_ymd), 'YYYY-MM-DD') AS to_ymd,
+			disp_yn			AS dsp_yn 
+		FROM
+			RGIOS.t_gios_mntn
+		WHERE
+			part_gbn		= #{searchGbnCode}
+			AND mntn_id		= #{searchMntnId}
+	</select>
+
+	<insert id="insertGr050101Mntn" parameterType="gr05DTO">
+		MERGE INTO
+			RGIOS.t_gios_mntn x
+		USING (
+			SELECT
+				#{gbn_code}								AS part_gbn,
+				(SELECT
+					LPAD(NVL(MAX(TO_NUMBER(mntn_id)), 0) + 1, 5, '0')
+				FROM
+					RGIOS.t_gios_mntn
+				 WHERE
+					part_gbn = #{gbn_code}
+				)										AS mntn_id,
+				#{mntn_name}							AS mntn_nm,
+				#{mntn_contents}						AS mntn_cnts,
+				REPLACE(#{fr_ymd}, '-', '')				AS fr_ymd,
+				REPLACE(#{to_ymd}, '-', '')				AS to_ymd,
+				#{dsp_yn}								AS disp_yn,
+				#{usr_id}								AS ins_usr_id,
+				''										AS ins_usr_ip,
+				SYSDATE									AS ins_date,
+				#{usr_id}								AS upd_usr_id,
+				''										AS upd_usr_ip,
+				SYSDATE									AS upd_date
+			FROM
+				DUAL
+		) y
+		ON (
+			x.part_gbn		= y.part_gbn
+			AND x.mntn_id	= y.mntn_id
+		)
+		WHEN MATCHED THEN
+		UPDATE SET
+			x.mntn_nm			= y.mntn_nm,
+			x.mntn_cnts			= y.mntn_cnts,
+			x.fr_ymd			= y.fr_ymd,
+			x.to_ymd			= x.to_ymd,
+			x.disp_yn			= y.disp_yn,
+			x.upd_usr_id		= y.upd_usr_id,
+			x.upd_date			= y.upd_date
+		WHEN NOT MATCHED THEN
+		INSERT
+		VALUES (
+			y.part_gbn,
+			y.mntn_id,
+			y.mntn_nm,
+			y.mntn_cnts,
+			y.fr_ymd,
+			y.to_ymd,
+			y.disp_yn,
+			y.ins_usr_id,
+			y.ins_usr_ip,
+			y.ins_date,
+			y.upd_usr_id,
+			y.upd_usr_ip,
+			y.upd_date
+		)
+	</insert>
+
+	<update id="updateGr050101Mntn" parameterType="gr05DTO">
+		UPDATE
+			RGIOS.t_gios_mntn
+		SET
+			mntn_nm			= #{mntn_name},
+			mntn_cnts		= #{mntn_contents},
+			fr_ymd			= REPLACE(#{fr_ymd}, '-', ''),
+			to_ymd			= REPLACE(#{to_ymd}, '-', ''),
+			disp_yn			= #{dsp_yn}
+		WHERE
+			mntn_id			= #{mntn_id}
+			AND part_gbn	= #{gbn_code}
+	</update>
+
+	<delete id="deleteGr050101Mntn" parameterType="gr05DTO">
+		DELETE FROM
+			RGIOS.t_gios_mntn
+		WHERE
+			mntn_id			= #{mntn_id}
+			AND part_gbn	= #{gbn_code}
+	</delete>
+</mapper>

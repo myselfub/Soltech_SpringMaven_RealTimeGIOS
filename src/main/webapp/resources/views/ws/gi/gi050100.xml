@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="sbxList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="업무 구분" dataType="text"></w2:column>
+						<w2:column id="gbn_name" name="업무 이름" dataType="text"></w2:column>
+						<w2:column id="plant_code" name="발전소 코드" dataType="text"></w2:column>
+						<w2:column id="plant_name" name="발전소 이름" dataType="text"></w2:column>
+						<w2:column id="menu_code" name="메뉴 코드" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="메뉴 이름" dataType="text"></w2:column>
+						<w2:column id="table_code" name="테이블 코드" dataType="text"></w2:column>
+						<w2:column id="column_id" name="컬럼, 데이터 맵핑" dataType="text"></w2:column>
+						<w2:column id="dsp_name" name="컬럼 표시 이름" dataType="text"></w2:column>
+						<w2:column id="col_span" name="열 병합 개수" dataType="text"></w2:column>
+						<w2:column id="row_span" name="행 병합 개수" dataType="text"></w2:column>
+						<w2:column id="column_srt_y" name="행 번호" dataType="text"></w2:column>
+						<w2:column id="column_srt_x" name="열 번호" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="cbxList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="업무 구분" dataType="text"></w2:column>
+						<w2:column id="plant_code" name="발전소 코드" dataType="text"></w2:column>
+						<w2:column id="menu_code" name="메뉴 코드" dataType="text"></w2:column>
+						<w2:column id="table_code" name="테이블 코드" dataType="text"></w2:column>
+						<w2:column id="gridview2_column_id" name="컬럼, 데이터 맵핑" dataType="text"></w2:column>
+						<w2:column id="gridview2_dsp_name" name="컬럼 표시 이름" dataType="text"></w2:column>
+						<w2:column id="gridview2_col_span" name="열 병합 개수" dataType="text"></w2:column>
+						<w2:column id="gridview2_row_span" name="행 병합 개수" dataType="text"></w2:column>
+						<w2:column id="gridview2_column_srt_y" name="행 번호" dataType="text"></w2:column>
+						<w2:column id="gridview2_column_srt_x" name="열 번호" dataType="text"></w2:column>
+						<w2:column id="dsp_names" name="표시 이름" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="columnList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="업무 구분" dataType="text"></w2:column>
+						<w2:column id="plant_code" name="발전소 코드" dataType="text"></w2:column>
+						<w2:column id="menu_code" name="메뉴 코드" dataType="text"></w2:column>
+						<w2:column id="table_code" name="테이블 코드" dataType="text"></w2:column>
+						<w2:column id="column_id" name="컬럼, 데이터 맵핑" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="gridColumnList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="업무 구분" dataType="text"></w2:column>
+						<w2:column id="plant_code" name="발전소 코드" dataType="text"></w2:column>
+						<w2:column id="menu_code" name="메뉴 코드" dataType="text"></w2:column>
+						<w2:column id="table_code" name="테이블 코드" dataType="text"></w2:column>
+						<w2:column id="column_id" name="컬럼, 데이터 맵핑" dataType="text"></w2:column>
+						<w2:column id="column_bundle" name="컬럼 묶음 아이디" dataType="text"></w2:column>
+						<w2:column id="col_span" name="열 병합 개수" dataType="text"></w2:column>
+						<w2:column id="row_span" name="행 병합 개수" dataType="text"></w2:column>
+						<w2:column id="column_srt_y" name="행 번호" dataType="text"></w2:column>
+						<w2:column id="column_srt_x" name="열 번호" dataType="text"></w2:column>
+						<w2:column id="dsp_name" name="컬럼 표시 이름" dataType="text"></w2:column>
+						<w2:column id="rowheader_yn" name="행 헤더 유무" dataType="text"></w2:column>
+						<w2:column id="gridview2_column_id" name="컬럼, 데이터 맵핑 Orginal" dataType="text"></w2:column>
+						<w2:column id="ref_column_id" name="컬럼, 데이터 맵핑 Orginal" dataType="text"></w2:column>
+						<w2:column id="gridview2_row_span" name="행 병합 개수" dataType="text"></w2:column>
+						<w2:column id="gridview2_column_srt_y" name="행 번호 Orginal" dataType="text"></w2:column>
+						<w2:column id="gridview2_column_srt_x" name="열 번호 Orginal" dataType="text"></w2:column>
+						<w2:column id="custom_no" name="커스텀 번호" dataType="text"></w2:column>
+						<w2:column id="custom_name" name="커스텀 이름" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/dynamicGridView.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		var menuNo = $p.getParameter("tabParam").menu_id.substr(5, 1);
+		document.getElementById(ibxCustomName.getID()).setAttribute("data-custom-no", Number(menuNo) - 1);
+		scwin.mk_sbmSbxList();
+		if (menuNo != "1") {
+			scwin.mk_sbmCustomList();
+		} else {
+			dtSearch.addClass("display-none");
+			ddSearch.addClass("display-none");
+			btnSearch.addClass("display-none");
+		}
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	/* ----- 메뉴 ----- */
+	scwin.sbmSbxListOnce = false;
+	scwin.mk_sbmSbxList = function(gbn_code, plant_code, menu_code, table_code) {
+		var url = "";
+		if ($p.getParameter("tabParam").url.includes("/gios")) {
+			url = $p.getParameter("tabParam").url.substr(5, 9) + "100";
+		} else {
+			url = $p.getParameter("tabParam").url.substr(0, 9) + "1" + $p.getParameter("tabParam").url.substr(10);
+		}
+		if (typeof gbn_code == "undefined" || !gbn_code) {
+			gbn_code = "";
+		}
+		if (typeof plant_code == "undefined" || !plant_code) {
+			plant_code = "";
+		}
+		if (typeof menu_code == "undefined" || !menu_code) {
+			menu_code = "";
+		}
+		if (typeof table_code == "undefined" || !table_code) {
+			table_code = "";
+		}
+		var submissionObj = {
+			id : "sbmSbxList",
+			target : "data:json,sbxList,cbxList",
+			action : url + "?gbnCode=" + gbn_code + "&plantCode=" + plant_code
+				+ "&menuCode=" + menu_code + "&tableCode=" + table_code,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var sbxDataList = sbxList.getAllJSON();
+				var columnDataList = cbxList.getAllJSON();
+				if (sbxDataList.length) {
+					if (sbxDataList[0].plant_code == "") {
+						sbxDataList.forEach(item => {
+							sbxListGbn.addItem(item.gbn_code, item.gbn_name);
+						});
+					} else if (sbxDataList[0].menu_code == "") {
+						sbxListPlant.setDisabled(false);
+						sbxDataList.forEach(item => {
+							sbxListPlant.addItem(item.plant_code, item.plant_name);
+						});
+					} else if (sbxDataList[0].table_code == "") {
+						sbxListMenu.setDisabled(false);
+						sbxDataList.forEach(item => {
+							sbxListMenu.addItem(item.menu_code, item.menu_name);
+						});
+					} else {
+						sbxListTableLabel.parentControl.removeClass("display-none");
+						sbxListTable.parentControl.removeClass("display-none");
+						sbxDataList.forEach(item => {
+							sbxListTable.addItem(item.table_code, item.dsp_name);
+						});
+					}
+				} else {
+					if (sbxListTable.selectedIndex < 0) {
+						sbxListTableLabel.parentControl.addClass("display-none");
+						sbxListTable.parentControl.addClass("display-none");
+					}
+					if (scwin.sbmSbxListOnce) {
+						scwin.sbmSbxListOnce = false;
+						cbxColumnList.setNodeSet("data:cbxList", "dsp_names", "gridview2_column_id");
+						var table = sbxListTable.getValue() ? sbxListTable.getValue() : "01";
+						var checkedValue = sbxListGbn.getValue() + "_"
+							+ sbxListPlant.getValue() + "_"
+							+ sbxListMenu.getValue() + "_"
+							+ table + "_";
+						Object.keys(scwin.gridColumnObjMap).forEach(valueItem => {
+							cbxColumnList.allItemArr.forEach((item, idx) => {
+								if (valueItem == checkedValue + item["value"] &&
+									!cbxColumnList.getSelectedIndex().split(" ").includes(idx)) {
+										cbxColumnList.setSelectedIndex(idx);
+								}
+							});
+						});
+					} else {
+						scwin.sbmSbxListOnce = true;
+						scwin.mk_sbmSbxList(sbxListGbn.getValue(), sbxListPlant.getValue(), sbxListMenu.getValue(), "01");
+					}
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmSbxList");
+	};
+
+	/* ----- 컬럼 추가 ----- */
+	scwin.gridColumnObjMap = {};
+	scwin.mk_sbmGridColumnList = function(gbn_code, plant_code, menu_code, table_code, column_id, checked_value) {
+		if (!column_id) {
+			alert("체크된 항목이 없습니다.");
+			return;
+		}
+		var url = "";
+		if ($p.getParameter("tabParam").url.includes("/gios")) {
+			url = $p.getParameter("tabParam").url.substr(5, 9) + "100" + "-column";
+		} else {
+			url = $p.getParameter("tabParam").url.substr(0, 9) + "1" + $p.getParameter("tabParam").url.substr(10) + "-column";
+		}
+		var submissionObj = {
+			id : "sbmGridColumnList",
+			target : "data:json,gridColumnList",
+			action : url + "?gbnCode=" + gbn_code
+				+ "&plantCode=" + plant_code + "&menuCode=" + menu_code
+				+ "&tableCode=" + table_code + "&columnId=" + column_id,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.gridColumnObjMap[checked_value] = gridColumnList.getAllJSON();
+				/* ----- Indexing ----- */
+				for (var item of scwin.gridColumnObjMap[checked_value]) {
+					var strY = item["gridview2_column_srt_y"];
+					strY = Number(strY);
+					while (strY > 2) {
+						strY--;
+					}
+					if (strY > 0) {
+						strY--;
+					}
+					if (scwin.gridColumnObjMap[checked_value].length < 2) {
+						item["row_span"] = "2";
+						item["column_srt_x"] = String(scwin.column_srt_x++);
+					} else {
+						item["row_span"] = item["gridview2_row_span"];
+						if (strY > 0) {
+							item["column_srt_x"] = String(scwin.column_srt_x++);
+						} else {
+							item["column_srt_x"] = String(scwin.column_srt_x);
+						}
+					}
+					item["column_srt_y"] = String(strY);
+					item["column_id"] = item["column_id"].trim() ?
+						"gi_" + item["column_srt_y"] + "_" + item["column_srt_x"] :
+						item["column_id"];
+					if (!item["gridview2_column_id"].trim()) {
+						var valueSplit = checked_value.split("_");
+						item["gridview2_column_id"] = valueSplit.slice(valueSplit.length - 3).join("_");
+					}
+					item["column_bundle"] = checked_value;
+					item["ref_column_id"] = item["gridview2_column_id"];
+					var replaceLabel = cbxColumnList.allItemArr.filter(obj => obj["value"] == item["ref_column_id"])[0];
+					if (replaceLabel && Object.keys(replaceLabel).length > 0) {
+						replaceLabel = replaceLabel["label"].replaceAll("_", "&lt;br/&gt;");
+						item["dsp_name"] = replaceLabel;
+					}
+				}
+				scwin.makeDynamicGrid();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGridColumnList");
+	};
+
+	/* ----- 데이터 ----- */
+	scwin.mk_sbmCustomData = function() {
+		//var url = $p.getParameter("tabParam").url.substr(0, 9) + "1" + $p.getParameter("tabParam").url.substr(10) + "-data";
+		var url = $p.getParameter("tabParam").url.substr(5, 9) + "100" + "-data";
+		var dataColumnList = [];
+		for (key of Object.keys(scwin.gridColumnObjMap)) {
+			dataColumnList = dataColumnList.concat(scwin.gridColumnObjMap[key]);
+		}
+		dataColumnList.sort((a, b) => {
+			if (a["column_srt_y"] == b["column_srt_y"]) {
+				return a["column_srt_x"] - b["column_srt_x"];
+			}
+			return a["column_srt_y"] - b["column_srt_y"];
+		});
+		/* ----- JSON화 ----- */
+		var columnJSON = {};
+		for (obj of dataColumnList.filter(obj => obj["column_id"].trim())) {
+			if (!columnJSON[obj["gbn_code"]]) {
+				columnJSON[obj["gbn_code"]] = {};
+			}
+			if (!columnJSON[obj["gbn_code"]][obj["plant_code"]]) {
+				columnJSON[obj["gbn_code"]][obj["plant_code"]] = {};
+			}
+			if (!columnJSON[obj["gbn_code"]][obj["plant_code"]][obj["menu_code"]]) {
+				columnJSON[obj["gbn_code"]][obj["plant_code"]][obj["menu_code"]] = {};
+			}
+			if (!columnJSON[obj["gbn_code"]][obj["plant_code"]][obj["menu_code"]][obj["table_code"]]) {
+				columnJSON[obj["gbn_code"]][obj["plant_code"]][obj["menu_code"]][obj["table_code"]] = {};
+			}
+			columnJSON[obj["gbn_code"]][obj["plant_code"]][obj["menu_code"]][obj["table_code"]][obj["ref_column_id"]] = obj["column_id"];
+		}
+
+		var request = new XMLHttpRequest();
+		request.open("GET", url + "?ymd=" + icaYmd.getValue(), true);
+		request.setRequestHeader("x-grid-column-list", encodeURIComponent(JSON.stringify(columnJSON)));
+		request.responseType = "json";
+		request.onload = function(e) {
+			if (this.status === 200) {
+				var data = this.response;
+				scwin.grdDynamic.setData(data["gridColumnData"] || {});
+			} else {
+				alert("실패하였습니다.");
+			}
+			scwin.disabledFalse();
+		}
+		scwin.disabledTrue();
+		request.send(null);
+	};
+
+	/* ----- 커스텀 컬럼 불러오기 ----- */
+	scwin.mk_sbmCustomList = function() {
+		var customNo = document.getElementById(ibxCustomName.getID()).getAttribute("data-custom-no");
+		customNo = String(Number(customNo) + 1);
+		//var url = $p.getParameter("tabParam").url.substr(5, 6) + customNo + $p.getParameter("tabParam").url.substr(11);
+		var url = $p.getParameter("tabParam").url.substr(5, 6) + $p.getParameter("tabParam").url.substr(11);
+		var submissionObj = {
+			id : "sbmCustomList",
+			target : "data:json,gridColumnList",
+			action : url,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				ibxCustomName.setValue($p.getParameter("tabParam").menu_name);
+				var customList = gridColumnList.getAllJSON();
+				scwin.column_srt_x = Math.max(...customList.map(obj => obj["column_srt_x"])) + 1;
+				var bundleSet = new Set(customList.map(obj => obj["column_bundle"]));
+				bundleSet.forEach(bundle => {
+					scwin.gridColumnObjMap[bundle] = customList.filter(obj => obj["column_bundle"] == bundle);
+				});
+				scwin.makeDynamicGrid();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmCustomList");
+	};
+
+	/* ----- 사용자 정의 저장 ----- */
+	scwin.mk_sbmCustomSave = function(dataColumnList) {
+		var reqData = [];
+		var customNo = document.getElementById(ibxCustomName.getID()).getAttribute("data-custom-no");
+		customNo = customNo ? customNo : "0";
+		customNo = String(Number(customNo) + 1);
+		//var url = $p.getParameter("tabParam").url.substr(0, 9) + customNo + $p.getParameter("tabParam").url.substr(10);
+		var url = $p.getParameter("tabParam").url.replace("/gios", "");
+		if (dataColumnList && dataColumnList.length > 0) {
+			dataColumnList.forEach((value, idx) => {
+				var jsonObj = {
+					"custom_name" : ibxCustomName.getValue().trim() ? ibxCustomName.getValue().trim() : "사용자 정의 운영자료",
+					"gbn_code" : value["gbn_code"],
+					"plant_code" : value["plant_code"],
+					"menu_code" : value["menu_code"],
+					"table_code" : value["table_code"],
+					"column_id" : value["column_id"],
+					"column_bundle" : value["column_bundle"],
+					"dsp_name" : value["dsp_name"],
+					"col_span" : value["col_span"],
+					"row_span" : value["row_span"],
+					"column_srt_y" : value["column_srt_y"],
+					"column_srt_x" : value["column_srt_x"],
+					"ref_column_id" : value["gridview2_column_id"],
+					"rowheader_yn" : value["rowheader_yn"]
+				};
+				reqData.push(jsonObj);
+			});
+		} else {
+			var jsonObj = {
+				"custom_no" : customNo
+			};
+			reqData.push(jsonObj);
+		}
+		gridColumnList.removeAll();
+		gridColumnList.setJSON(reqData);
+		var submissionObj = {
+			id : "sbmCustomSave",
+			ref : "data:json,gridColumnList",
+			action : url,
+			method : "post",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (e.responseStatusCode == "202") {
+					alert("사용자 정의 운영자료 등록은 최대 3개까지 지원합니다.");
+				} else if (e.responseStatusCode == "401") {
+					alert("사용자 정의 운영자료 등록은 로그인 후 저장 가능합니다.");
+				} else {
+					var result = e.responseJSON;
+					if (result.ok) {
+						var menuId = $p.getParameter("tabParam").menu_id.substr(0, 4).toUpperCase();
+						$p.parent().wfSubMenu.getWindow().scwin.mk_sbmSubMenu(menuId, $p.getParameter("tabParam").menu_id);
+						$p.parent().wfSubMenu.getWindow().$p.executeSubmission("getSubList");
+						if ($p.getParameter("tabParam").url.replace("/gios", "") != "/gi/gi050100") {
+							if (Object.keys(reqData[0]).length < 2) {
+								var tabControll = $p.parent().tac1;
+								tabControll.deleteTab(tabControll.getTabIndex($p.getParameter("tabParam").menu_id));
+							}
+						}
+					} else {
+						alert(result.msg);
+					}
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmCustomSave");
+	};
+
+	scwin.sbxRest = function(component) {
+		component.selectedIndex = -1;
+		component.setSelectedIndex(-1);
+		component.removeAll();
+	};
+
+	scwin.sbxList_Gbn_onchange = function() {
+		scwin.sbxRest(sbxListPlant);
+		scwin.sbxRest(sbxListMenu);
+		scwin.sbxRest(sbxListTable);
+		cbxColumnList.removeAll();
+		sbxListMenu.setDisabled(true);
+		sbxListTableLabel.parentControl.addClass("display-none");
+		sbxListTable.parentControl.addClass("display-none");
+		scwin.mk_sbmSbxList(sbxListGbn.getValue());
+	};
+
+	scwin.sbxList_Plant_onchange = function() {
+		scwin.sbxRest(sbxListMenu);
+		scwin.sbxRest(sbxListTable);
+		cbxColumnList.removeAll();
+		sbxList.removeAll();
+		cbxList.removeAll();
+		scwin.mk_sbmSbxList(sbxListGbn.getValue(), sbxListPlant.getValue());
+	};
+
+	scwin.sbxList_Menu_onchange = function() {
+		scwin.sbxRest(sbxListTable);
+		cbxColumnList.removeAll();
+		sbxList.removeAll();
+		cbxList.removeAll();
+		scwin.mk_sbmSbxList(sbxListGbn.getValue(), sbxListPlant.getValue(), sbxListMenu.getValue());
+	};
+
+	scwin.sbxList_Table_onchange = function() {
+		cbxColumnList.removeAll();
+		sbxList.removeAll();
+		cbxList.removeAll();
+		scwin.mk_sbmSbxList(sbxListGbn.getValue(), sbxListPlant.getValue(), sbxListMenu.getValue(), sbxListTable.getValue());
+	};
+
+	scwin.btnSave_onclick = function() {
+		var dataColumnList = [];
+		for (key of Object.keys(scwin.gridColumnObjMap)) {
+			dataColumnList = dataColumnList.concat(scwin.gridColumnObjMap[key]);
+		}
+		dataColumnList.sort((a, b) => {
+			if (a["column_srt_y"] == b["column_srt_y"]) {
+				return a["column_srt_x"] - b["column_srt_x"];
+			}
+			return a["column_srt_y"] - b["column_srt_y"];
+		});
+		scwin.mk_sbmCustomSave(dataColumnList);
+	};
+
+	scwin.btnSearch_onclick = function() {
+		scwin.mk_sbmCustomData();
+	};
+
+	scwin.btnClear_onclick = function() {
+		scwin.gridColumnObjMap = {};
+		cbxColumnList.checkAll(false);
+		scwin.column_srt_x = 1;
+		while (document.querySelector('[id^="grdDynamic_"][id$="' + $p.getParameter("tabParam").menu_id + '"]') != null) {
+			document.querySelector('[id^="grdDynamic_"][id$="' + $p.getParameter("tabParam").menu_id + '"]').remove();
+		}
+	};
+
+	scwin.cbxColumnList_onclick = function(index, checked, value) {
+		var maxSize = 30;
+		var table = sbxListTable.getValue() ? sbxListTable.getValue() : "01";
+		var checkedValue = sbxListGbn.getValue() + "_"
+			+ sbxListPlant.getValue() + "_"
+			+ sbxListMenu.getValue() + "_"
+			+ table + "_"
+			+ value;
+		if (checked) {
+			if (Object.keys(scwin.gridColumnObjMap).size > maxSize) {
+				cbxColumnList.setSelectedIndex(index);
+				alert("최대" + maxSize + "개까지 선택 가능합니다.");
+				return false;
+			}
+			scwin.mk_sbmGridColumnList(sbxListGbn.getValue(),
+				sbxListPlant.getValue(), sbxListMenu.getValue(),
+				table, value, checkedValue);
+		} else {
+			delete scwin.gridColumnObjMap[checkedValue];
+			/* ----- ReIndex ----- */
+			scwin.column_srt_x = 1;
+			for (key of Object.keys(scwin.gridColumnObjMap)) {
+				for (item of scwin.gridColumnObjMap[key]) {
+					if (scwin.gridColumnObjMap[key].length < 2) {
+						item["column_srt_x"] = String(scwin.column_srt_x++);
+					} else {
+						if (item["column_srt_y"] > 0) {
+							item["column_srt_x"] = String(scwin.column_srt_x++);
+						} else {
+							item["column_srt_x"] = String(scwin.column_srt_x);
+						}
+					}
+					item["column_id"] = item["column_id"].trim() ?
+						"gi_" + item["column_srt_y"] + "_" + item["column_srt_x"] :
+						item["column_id"];
+				}
+			}
+			scwin.makeDynamicGrid();
+		}
+		scwin.disabledTrue();
+		setTimeout(function() {
+			scwin.disabledFalse();
+		}, 400);
+	};
+
+	scwin.disabledTrue = function() {
+		btnSearch.setDisabled(true);
+		btnSearch.addClass("btn-search-off");
+		btnSave.setDisabled(true);
+		btnSave.addClass("btn-save-off");
+		btnClear.setDisabled(true);
+		btnClear.addClass("btn-reset-off");
+	};
+
+	scwin.disabledFalse = function() {
+		btnSave.setDisabled(false);
+		btnSave.removeClass("btn-save-off");
+		btnSearch.setDisabled(false);
+		btnSearch.removeClass("btn-search-off");
+		btnClear.setDisabled(false);
+		btnClear.removeClass("btn-reset-off");
+	};
+
+	scwin.icaYmd_onchange = function() {
+		if (!icaYmd.getValue()) {
+			icaYmd.setValue(common_js.parseDateFormat("", "yyyyMMdd"));
+		}
+		var date = icaYmd.getValue();
+		var year = date.substr(0, 4);
+		var month = date.substr(4, 2);
+		var day = date.substr(6, 2);
+		if (year) {
+			globalVariable.gi00SelectedYear = year;
+		}
+		if (month) {
+			globalVariable.gi00SelectedMonth = month;
+		}
+		if (day) {
+			var checkLastDay = new Date(year, month - 1, 0);
+			if (Number(day) > checkLastDay.getDate()) {
+				day = checkLastDay.getDate();
+			}
+			globalVariable.gi00SelectedDay = day;
+		}
+	};
+
+	scwin.column_srt_x = 1;
+	scwin.makeDynamicGrid = function() {
+		while (document.querySelector('[id^="grdDynamic_"][id$="' + $p.getParameter("tabParam").menu_id + '"]') != null) {
+			document.querySelector('[id^="grdDynamic_"][id$="' + $p.getParameter("tabParam").menu_id + '"]').remove();
+		}
+		var frameId = $p.getFrameId();
+		var size = common_js.getContentAbleSize(frameId);
+
+		var dataColumnList = [{
+			"column_id": "gi_0_0", "dsp_name": "&amp;ensp;구분&lt;br/&gt;시간&amp;ensp;",
+			"col_span": "0", "row_span": "3", "column_srt_y": "0",
+			"column_srt_x": "0", "rowheader_yn": "N"
+		}];
+		for (key of Object.keys(scwin.gridColumnObjMap)) {
+			dataColumnList = dataColumnList.concat(scwin.gridColumnObjMap[key]);
+		}
+		dataColumnList.sort((a, b) => {
+			if (a["column_srt_y"] == b["column_srt_y"]) {
+				return a["column_srt_x"] - b["column_srt_x"];
+			}
+			return a["column_srt_y"] - b["column_srt_y"];
+		});
+
+		scwin.grdDynamic = new DynamicGridView({
+			"dataColumnList" : dataColumnList,
+			"dataBodyList" : null,
+			"groupId" : frameId + "_grdDynamicGroup",
+			"tableWidth" : "100%",
+			"tableHeight" : size.height + "px",
+			"columnWidth" : "75px",
+			"dataListId" : "grdDynamicDataList_" + i + "_"
+				+ $p.getParameter("tabParam").menu_id,
+			"gridViewId" : "grdDynamic_" + i + "_"
+				+ $p.getParameter("tabParam").menu_id
+		});
+		scwin.grdDynamic.createGridView();
+		var gridView = $p.getComponentById("grdDynamic_" + i + "_"
+			+ $p.getParameter("tabParam").menu_id);
+		var gridViewWidth = gridView ? gridView.gridWidth : scwin.grdDynamic.autoFitWidth;
+		if (size.frameWidth > gridViewWidth) {
+			var autoFitOption = {
+				type : "allColumn",
+				minWidth : gridViewWidth
+			};
+			if (gridView) {
+				//gridView.setAutoFit(autoFitOption);
+			}
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="구분"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxListGbn" class="sbx" chooseOption="false" submenuSize="auto" allOption="false" disabled="false"
+							direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" visibleRowNum="25" ev:onchange="scwin.sbxList_Gbn_onchange">
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="발전소"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxListPlant" class="sbx" chooseOption="false" submenuSize="auto" allOption="false" disabled="true"
+							direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" visibleRowNum="25" ev:onchange="scwin.sbxList_Plant_onchange">
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="메뉴"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxListMenu" class="sbx" chooseOption="false" submenuSize="auto" allOption="false" disabled="true"
+							direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" visibleRowNum="25" ev:onchange="scwin.sbxList_Menu_onchange">
+						</xf:select1>
+					</xf:group>
+					<xf:group class="display-none" tagname="dt">
+						<w2:span id="sbxListTableLabel" class="sbx" label="테이블"></w2:span>
+					</xf:group>
+					<xf:group class="display-none" tagname="dd">
+						<xf:select1 id="sbxListTable" class="sbx" chooseOption="false" submenuSize="auto" allOption="false" disabled="false"
+							direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" visibleRowNum="25" ev:onchange="scwin.sbxList_Table_onchange">
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="사용자 정의명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxCustomName" class="ibx" placeholder="이름 입력" adjustMaxLength="false" maxlength="15"></xf:input>
+					</xf:group>
+					<xf:group id="dtSearch" tagname="dt">
+						<w2:span label="조회일"></w2:span>
+					</xf:group>
+					<xf:group id="ddSearch" tagname="dd">
+						<w2:inputCalendar id="icaYmd" class="ica" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+							renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" ev:onchange="scwin.icaYmd_onchange">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+							<xf:group class="icon-save-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="저장"></w2:span>
+						</xf:group>
+						<xf:group id="btnClear" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnClear_onclick">
+							<xf:group class="icon-reset-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="초기화"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:select id="cbxColumnList" selectedindex="-1" appearance="full" renderType="checkboxgroup" ev:oncheckboxclick="scwin.cbxColumnList_onclick"
+						ev:onlabelclick="scwin.cbxColumnList_onclick">
+					</xf:select>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group id="grdDynamicGroup"></xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

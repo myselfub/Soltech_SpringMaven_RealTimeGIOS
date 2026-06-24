@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="dataList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="ymd" name="일시" dataType="text"></w2:column>
+						<w2:column id="plant_char" name="댐" dataType="text"></w2:column>
+						<w2:column id="spillway" name="여수로" dataType="text"></w2:column>
+						<w2:column id="rwl" name="저수위" dataType="text"></w2:column>
+						<w2:column id="gate_no_1" name="수문1 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_2" name="수문2 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_3" name="수문3 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_4" name="수문4 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_5" name="수문5 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_6" name="수문6 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_7" name="수문7 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_8" name="수문8 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_9" name="수문9 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_10" name="수문10 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_11" name="수문11 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_12" name="수문12 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_13" name="수문13 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_14" name="수문14 개도" dataType="text"></w2:column>
+						<w2:column id="gate_no_15" name="수문15 개도" dataType="text"></w2:column>
+						<w2:column id="spdqty" name="수문 방류량" dataType="text"></w2:column>
+						<w2:column id="otltdqty" name="비상 방류량" dataType="text"></w2:column>
+						<w2:column id="tdqty" name="총방류량" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="damList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="plant_code_char" name="dam_code_char" dataType="text"></w2:column>
+						<w2:column id="plant_name" name="dam_name" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/su/quickList.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.column = {
+		"ymd" : "일시",
+		"plant_char" : "댐",
+		"spillway" : "여수로/보조여수로",
+		"gate_no_1" : "수문1 개도 (M)",
+		"gate_no_2" : "수문2 개도 (M)",
+		"gate_no_3" : "수문3 개도 (M)",
+		"gate_no_4" : "수문4 개도 (M)",
+		"gate_no_5" : "수문5 개도 (M)",
+		"gate_no_6" : "수문6 개도 (M)",
+		"gate_no_7" : "수문7 개도 (M)",
+		"gate_no_8" : "수문8 개도 (M)",
+		"gate_no_9" : "수문9 개도 (M)",
+		"gate_no_10" : "수문10 개도 (M)",
+		"gate_no_11" : "수문11 개도 (M)",
+		"gate_no_12" : "수문12 개도 (M)",
+		"gate_no_13" : "수문13 개도 (M)",
+		"gate_no_14" : "수문14 개도 (M)",
+		"gate_no_15" : "수문15 개도 (M)",
+		"spdqty" : "수문 방류량 (CMS)",
+		"otltdqty" : "비상 방류량 (CMS)",
+		"tdqty" : "총방류량 (CMS)"
+	};
+	scwin.gbGate = {
+		"gate_no_1" : "수문1 좌측 개도 (M)",
+		"gate_no_2" : "수문1 우측 개도 (M)",
+		"gate_no_3" : "수문2 좌측 개도 (M)",
+		"gate_no_4" : "수문2 우측 개도 (M)",
+		"gate_no_5" : "수문3 좌측 개도 (M)",
+		"gate_no_6" : "수문3 우측 개도 (M)"
+	}
+	//여수로, 보조여수로, 비상방류
+	scwin.damList = {
+		"" : ["6", "6"],
+		"SY" : ["5", "4", "1"],
+		"CJ" : ["6", "", "1"],
+		"AD" : ["4", "4", "2"],
+		"HC" : ["5", "", "1"],
+		"IH" : ["4", "6", "1"],
+		"NK" : ["3", ""],
+		"DC" : ["6", "5", "2"],
+		"YD" : ["5", "1", "1"], //용담은 여수로, 보조여수로, 비상방류가 아닌 여수로, 비상방류, 비상방류 
+		"JA" : ["5", "2", "1"]
+	};
+	scwin.soList = {
+		"" : ["15", "4"],
+		"GB" : ["6", "", "1"], //["6", "3", "1"],
+		"BH" : ["1", "", "1"],
+		"SG" : ["15", "4", "1"],
+		"SD" : ["1", "1", "1"],
+		"GW" : ["3", "", "1"],
+		"YU" : ["5", "1", "1"],
+		"HS" : ["2", "", "1"]
+	};
+
+	scwin.onpageload = function() {
+		scwin.radGbn_onviewchange();
+		observeClassName();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	function observeClassName() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId(), 55, 9 * 2);
+					grdDataList.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_subDamList = function(radGbn) {
+		var submissionObj = {
+			id : "subDamList",
+			target : "data:json,damList",
+			action : "/su/su070000-damList?radGbn=" + radGbn,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			submitDoneHandler : function(e) {
+				sbxDam.removeAll(false);
+				sbxSearchDam.removeAll(false);
+				sbxSearchDam.addItem("","전체");
+				var dam = damList.getAllJSON();
+
+				for (var i=0; i < dam.length; i++) {
+					sbxDam.addItem(dam[i].plant_code_char, dam[i].plant_name);
+					sbxSearchDam.addItem(dam[i].plant_code_char, dam[i].plant_name);
+				}
+				if (radGbn == "06") {
+					sbxDam.addItem("HS", "횡성댐");
+					sbxSearchDam.addItem("HS", "횡성댐");
+				}
+				sbxDam.setSelectedIndex(0);
+				sbxSearchDam.setSelectedIndex(0);
+				scwin.sbxDam_onviewchange();
+				//scwin.btnSearch_onclick();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("subDamList");
+	};
+
+	scwin.mk_resDataList = function(searchFrom, searchTo, searchDam) {
+		var damGbn = radGbn.getValue();
+		var submissionObj = {
+			id : "resDataList",
+			target : "data:json,dataList",
+			action : "/su/su070000?searchFrom=" + searchFrom + "&searchTo=" + searchTo
+						+ "&searchDam=" + searchDam + "&damGbn=" + damGbn,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.setColumnID(dataList.getAllJSON());
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("resDataList");
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		requires("uiplugin.popup");
+		var rowJSON = {
+		};
+
+		var dataObject = {
+			"type" : "json",
+			"name" : "rowJSON",
+			"data" : rowJSON
+		};
+
+		var options = {
+			id : "regist",
+			type : "window",
+			width : "400px",
+			height : "400px",
+			top : "200px",
+			left : "450px",
+			popupName : "regist",
+			modal : false,
+			resizable : true,
+			status : true,
+			menubar : false,
+			scrollbars : false,
+			title : false,
+			dataObject : dataObject
+		};
+
+		WebSquare.util.openPopup("../su/su070100.xml", options);
+	};
+
+	scwin.btnQuickList_onclick = function(e) {
+		requires("uiplugin.popup");
+		var dam_nm = $p.getComponentById("sbxDam").getText();
+		var dam_gb = sbxDam.getValue();
+		var spill_way = sbxGbn.getValue();
+		var rowJSON = {
+			dam_nm : dam_nm,
+			dam_gb : dam_gb,
+			spill_way : spill_way
+		};
+
+		var dataObject = {
+			"type" : "json",
+			"name" : "rowJSON",
+			"data" : rowJSON
+		};
+
+		var options = {
+			id : "quickList",
+			type : "window",
+			width : "1500px",
+			height : "800px",
+			top : "100px",
+			left : "150px",
+			popupName : "조견표",
+			modal : false,
+			resizable : true,
+			status : true,
+			menubar : false,
+			scrollbars : false,
+			title : false,
+			dataObject : dataObject
+		};
+
+		WebSquare.util.openPopup("../su/su070200.xml", options);
+	};
+
+	scwin.btnAmtCal_onclick = function(e) {
+		var amtData;
+		var dam = sbxDam.getValue();
+		var spillway = sbxGbn.getValue();
+		var gate = sbxWaterGate.getValue();
+		var op = ibxOpening.getValue();
+		var lw = ibxLowWater.getValue();
+
+		if(dam == "CJ" && spillway == 2) {
+			amtData = AmtCalCJ(op, lw);
+		} else if (dam == "IH" && spillway == 2) {
+			amtData = AmtCalIH(op, lw);
+		} else if (dam == "DC" && spillway == 2) {
+			amtData = AmtCalDC(lw);
+		} else if (dam == "GB" && spillway == 2) {
+			amtData = AmtCalGB(lw);
+		} else if (dam == "BH" && spillway == 2) {
+			//amtData = AmtCalBH(op, lw);
+			amtData = AmtCal(dam, spillway, op, lw);
+		} else {
+			amtData = AmtCal(dam, spillway, op, lw);
+		}
+		ibxAmt.setValue(amtData * gate);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		var searchFrom = icaReqFromDate.getValue();
+		var searchTo = icaReqToDate.getValue();
+		var searchDam = sbxSearchDam.getValue();
+
+		scwin.mk_resDataList(searchFrom, searchTo, searchDam);
+	};
+
+	scwin.sbxDam_onviewchange = function() {
+		var gbn = radGbn.getValue();
+		var dam = sbxDam.getValue();
+		var way1 = "보조여수로";
+		var way2 = "비상방류관"; 
+
+		if (dam == "SG") way1 = "치수능력증대여수로";
+		if (dam == "YU") way1 = "배사문";
+		if (dam == "SD") way1 = "비상방류관";
+		if (dam == "YD") {
+			way1 = "제1발전소 비상방류";
+			way2 = "제2발전소 비상방류";
+		}
+
+		var obj;
+		if (gbn == "09") {
+			obj = scwin.damList;
+		} else if (gbn == "06") {
+			obj = scwin.soList;
+		}
+
+		sbxGbn.removeAll(false);
+		for (var i = 0; i < obj[dam].length; i++) {
+			if (obj[dam][i] == "") continue;
+			if (i == 0) sbxGbn.addItem(i, "여수로");
+			if (i == 1) {
+				sbxGbn.addItem(i, way1);
+			}
+			if (i == 2) {
+				sbxGbn.addItem(i, way2);
+			}
+		}
+		sbxGbn.setSelectedIndex(0);
+
+		scwin.sbxGbn_onviewchange();
+	};
+
+	//댐별 수문 개수 select box에 채워주기
+	scwin.sbxGbn_onviewchange = function() {
+		var gbn = radGbn.getValue();
+		var dam = sbxDam.getValue();
+		var spillway = sbxGbn.getValue();
+		var gateCnt = 0;
+
+		if (gbn == "09") {
+			gateCnt = scwin.damList[dam][spillway];
+		} else if (gbn == "06") {
+			gateCnt = scwin.soList[dam][spillway]
+		}
+
+		if (gateCnt) {
+			sbxWaterGate.removeAll(false);
+			for (var i = 1; i <= gateCnt; i++) {
+				sbxWaterGate.addItem(i, i);
+			}
+			sbxWaterGate.setSelectedIndex(0);
+		}
+	};
+
+	scwin.radGbn_onviewchange = function(info) {
+		scwin.mk_subDamList(radGbn.getValue());
+	};
+
+	//동적으로 datList 생성
+	scwin.makeDataList = function(id, obj) {
+		if (WebSquare.util.getComponentById(id) != "undefined") {
+			$w.data.remove(id);
+		}
+		$w.data.create({
+			"id" : id,
+			"type" : "dataList",
+			"option" : {
+				"useData" : false
+			},
+			"columnInfo" : obj
+		});
+	};
+
+	scwin.setColumnID = function(data) {
+		var len = 1;
+		if (radGbn.getValue() == "09") { //9개댐
+			for (var i = 0; i < scwin.damList[sbxSearchDam.getValue()].length; i++) {
+				if (Number(scwin.damList[sbxSearchDam.getValue()][i]) > len) {
+					len = scwin.damList[sbxSearchDam.getValue()][i];
+				}
+			}
+		} else {
+			for (var i = 0; i < scwin.soList[sbxSearchDam.getValue()].length; i++) {
+				if (Number(scwin.soList[sbxSearchDam.getValue()][i]) > len) {
+					len = scwin.soList[sbxSearchDam.getValue()][i];
+				}
+			}
+		}
+		var gridHeader ="", gridBody="";
+		//데이터 없을 시 컬럼명 추가
+		if (data == "") {
+			alert("데이터 없음");
+			data.push(scwin.column);
+		} 
+		//그리드뷰 컬럼 추가 생성
+		for (var k in data[0]) {
+			//불필요 컬럼 제거
+			if (k == "rowStatus" || k == "rwl") continue;
+				if (sbxSearchDam.getValue() != "GB") {	
+					//수문 개도 컬럼 추가
+					if (k.split("gate_no_")[0] == "") {
+						if (Number(k.split("gate_no_")[1]) <= len) {
+							gridHeader +='<w2:column id="' + 'h' + k
+								+ '" style="height:20px" inputType="text" width="70" value="' + scwin.column[k]
+								+ '"></w2:column>';
+							gridBody += '<w2:column id="' + k
+								+ '" style="height:20px" inputType="text"></w2:column>'
+						}
+						continue;
+					}
+				} else {
+					if (k.split("gate_no_")[0] == "") {
+						if (Number(k.split("gate_no_")[1]) <= len) {
+							gridHeader +='<w2:column id="' + 'h' + k
+								+ '" style="height:20px" inputType="text" width="70" value="' + scwin.gbGate[k]
+								+ '"></w2:column>';
+							gridBody += '<w2:column id="' + k
+								+ '" style="height:20px" inputType="text"></w2:column>'
+						}
+						continue;
+					}
+				}
+			//gridView의 그 외 컬럼 정보 정의
+			gridHeader +='<w2:column id="' + 'h' + k
+				+ '" style="height:20px" inputType="text" width="70" value="' + scwin.column[k]
+				+ '"></w2:column>';
+			gridBody += '<w2:column id="' + k
+				+ '" style="height:20px" inputType="text"></w2:column>'
+		}
+
+		//그리드 생성
+		var gridStr = '<w2:gridView xmlns:w2="http://www.inswave.com/websquare" xmlns:ev="http://www.w3.org/2001/xml-events" id="grdDataList" dataList="dataList" scrollByColumn="false" style="width: 100%;height: 150px;" autoFit="allColumn" readOnly="true" rowNumVisible="true" rowNumHeaderValue="NO">'
+			+ '<w2:header id="header1">'
+			+ '<w2:row id="row1">'
+			+ gridHeader
+			+ '</w2:row>'
+			+ '</w2:header>'
+			+ '<w2:gBody id="gBody1">'
+			+ '<w2:row id="row2">'
+			+ gridBody
+			+ '</w2:row>'
+			+ '</w2:gBody>'
+			+ '</w2:gridView>';
+
+		grdDataList.setGridStyle(WebSquare.xml.parse(gridStr, true));
+
+		var size = common_js.getContentAbleSize($p.getFrameId());
+		grdDataList.setStyle("height", "700px");
+	};
+
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="구분"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="radGbn" selectedIndex="0" appearance="full" rows="1" renderType="radiogroup" ev:onviewchange="scwin.radGbn_onviewchange">
+						<xf:choices>
+							<xf:item>
+								<xf:label><![CDATA[9개댐]]></xf:label>
+								<xf:value><![CDATA[09]]></xf:value>
+							</xf:item>
+							<!--
+							<xf:item>
+								<xf:label><![CDATA[16개보]]></xf:label>
+								<xf:value><![CDATA[04]]></xf:value>
+							</xf:item>
+							-->
+							<xf:item>
+								<xf:label><![CDATA[중소규모댐]]></xf:label>
+								<xf:value><![CDATA[06]]></xf:value>
+							</xf:item>
+						</xf:choices>
+					</xf:select1>
+					</xf:group>
+					<!--
+					<xf:group tagname="dt">
+						<w2:span label="댐"></w2:span>
+					</xf:group>
+					-->
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxDam" class="sbx" visibleRowNum="25" ev:onviewchange="scwin.sbxDam_onviewchange">
+							<xf:choices>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxGbn" class="sbx" visibleRowNum="25" ev:onviewchange="scwin.sbxGbn_onviewchange">
+							<xf:choices></xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="문수"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxWaterGate" class="sbx" visibleRownum="25" ev:onchange="scwin.sbxWaterGate_onchange">
+							<xf:choices></xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="저수위"></w2:span>
+					</xf:group>
+					<xf:group tagname="dt">
+						<xf:input id="ibxLowWater" class="ibx"></xf:input>
+						<w2:span label="&amp;ensp;"></w2:span>
+						<w2:span label="EL.m"></w2:span>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="개도"></w2:span>
+					</xf:group>
+					<xf:group tagname="dt">
+						<xf:input id="ibxOpening" class="ibx"></xf:input>
+						<w2:span label="&amp;ensp;"></w2:span>
+						<w2:span label="M"></w2:span>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="수문 방류량"></w2:span>
+					</xf:group>
+					<xf:group tagname="dt">
+						<xf:input id="ibxAmt" class="ibx" readOnly="true"></xf:input>
+						<w2:span label="&amp;ensp;"></w2:span>
+						<w2:span label="CMS"></w2:span>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnQuickList" class="btn btn-regist-on width-140" tagname="button" ev:onclick="scwin.btnQuickList_onclick">
+							<xf:group class="icon-regist-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조견표 확인"></w2:span>
+						</xf:group>
+						<xf:group id="btnAmtCal" class="btn btn-search-on btn-border-150 width-140" tagname="button" ev:onclick="scwin.btnAmtCal_onclick">
+							<xf:group class="icon_search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="방류량 계산"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group tagname="h3">
+				<w2:span label="수문조작 내역" class="subH3"></w2:span>
+			</xf:group>
+			<xf:group id="temId" class="contents-box">
+				<xf:group class="sub-search-box">
+					<xf:group tagname="dl">
+						<xf:group tagname="dt">
+							<w2:span label="조회일"></w2:span>
+						</xf:group>
+						<xf:group tagname="dd">
+							<w2:inputCalendar id="icaReqFromDate" calendarValueType="yearMonthDate" placeholder="선택" renderDiv="true" setCurrentDate="true">
+							</w2:inputCalendar>
+							<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+							<w2:inputCalendar id="icaReqToDate" calendarValueType="yearMonthDate" placeholder="선택" renderDiv="true" setCurrentDate="true">
+							</w2:inputCalendar>
+						</xf:group>
+						<xf:group tagname="dt">
+							<w2:span label="댐"></w2:span>
+						</xf:group>
+						<xf:group tagname="dd">
+							<xf:select1 id="sbxSearchDam" class="sbx" visibleRowNum="25">
+								<xf:choices>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+						<xf:group class="btn-wrat float-r" tagname="dd">
+							<xf:group id="btnRegist" class="display-none btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+								<xf:group class="icon-regist-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="등록"></w2:span>
+							</xf:group>
+							<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+								<xf:group class="icon-search-on" tagname="i"></xf:group>
+								<w2:span class="btn-text" label="조회"></w2:span>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+				<w2:gridView id="grdDataList" class="width-100" readOnly="true" dataList="data:dataList" autoFit="allColumn"
+					rowNumVisible="true" rowNumHeaderValue="NO">
+					<w2:header id="header1">
+						<w2:row id="row1">
+							<w2:column id="h_ymd" width="150" inputType="text" value="일시" displayMode="label"></w2:column>
+							<w2:column id="h_plant_char" width="120" inputType="text" value="댐" displayMode="label"></w2:column>
+							<w2:column id="h_spillway" width="120" inputType="text" value="여수로/보조여수로" displayMode="label"></w2:column>
+							<w2:column id="h_gate_no_1" width="70" inputType="text" value="수문1 개도 (M)" displayMode="label"></w2:column>
+							<w2:column id="h_gate_no_2" width="70" inputType="text" value="수문2 개도 (M)" displayMode="label"></w2:column>
+							<w2:column id="h_gate_no_3" width="70" inputType="text" value="수문3 개도 (M)" displayMode="label"></w2:column>
+							<w2:column id="h_gate_no_4" width="70" inputType="text" value="수문4 개도 (M)" displayMode="label"></w2:column>
+							<w2:column id="h_gate_no_5" width="70" inputType="text" value="수문5 개도 (M)" displayMode="label"></w2:column>
+							<w2:column id="h_gate_no_6" width="70" inputType="text" value="수문6 개도 (M)" displayMode="label"></w2:column>
+							<w2:column id="h_spdqty" width="100" inputType="text" value="수문 방류량 (CMS)" displayMode="label"></w2:column>
+							<w2:column id="h_otltdqty" width="100" inputType="text" value="비상 방류량 (CMS)" displayMode="label"></w2:column>
+							<w2:column id="h_tdqty" width="100" inputType="text" value="총방류량 (CMS)" displayMode="label"></w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody>
+						<w2:row>
+							<w2:column id="ymd" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="plant_char" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="spillway" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="gate_no_1" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="gate_no_2" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="gate_no_3" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="gate_no_4" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="gate_no_5" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="gate_no_6" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="spdqty" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="otltdqty" inputType="text" displayMode="label"></w2:column>
+							<w2:column id="tdqty" inputType="text" displayMode="label"></w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

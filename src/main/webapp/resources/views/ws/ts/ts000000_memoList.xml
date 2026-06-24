@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList baseNode="list" repeatNode="map" id="memoList" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="memo_id" name="메모ID" dataType="text"></w2:column>
+						<w2:column id="memo_division" name="메모구분" dataType="text"></w2:column>
+						<w2:column id="memo_contents" name="메모내용" dataType="text"></w2:column>
+						<w2:column id="memo_writer" name="메모작성자" dataType="text"></w2:column>
+						<w2:column id="memo_date" name="메모작성일" dataType="text"></w2:column>
+						<w2:column id="memo_group" name="근무조그룹" dataType="text"></w2:column>
+						<w2:column id="memo_user" name="받는사람" dataType="text"></w2:column>
+						<w2:column id="memo_gb" name="메모구분2" dataType="text"></w2:column>
+						<w2:column id="memo_groupmember" name="근무조멤버" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		scwin.mk_sbmMemoList($p.getParameter("rowJSON").url,$p.getParameter("rowJSON").usr_id);
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_sbmMemoList = function(url, usr_id) {
+		var submissionObj = {
+			id : "sbmMemoList",
+			target : "data:json,memoList",
+			action : url + "-memo?usr_id=" + usr_id,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			//processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmMemoList");
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		requires("uiplugin.popup"); //팝업을 사용하기 위해 반드시 포함되어야 한다.
+
+		var params = {
+			"url" : $p.getParameter("rowJSON").url,
+			"usr_id" : $p.getParameter("rowJSON").usr_id,
+			"date" : $p.getParameter("rowJSON").date
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "memoRegist",
+			type : "window",
+			width : "800px",
+			height : "500px",
+			top : "150px",
+			left : "450px",
+			popupName : "메모 등록",
+			modal : false,
+			resizable : true,
+			status : true,
+			menubar : false,
+			scrollbars : false,
+			title : false,
+			dataObject : dataObj,
+		};
+
+		WebSquare.util.openPopup("../ts/ts000000_memoRegist.xml", options);
+	};
+
+	scwin.grdMemoList_oncellclick = function(row, col, colId) {
+		requires("uiplugin.popup");
+
+		var params = {
+			"url" : $p.getParameter("rowJSON").url,
+			"memoId" : grdMemoList.getCellData(row, "memo_id"),
+			"usrId" : grdMemoList.getCellData(row, "memo_writer"),
+			"date" : grdMemoList.getCellData(row, "memo_date"),
+			"division": grdMemoList.getCellData(row, "memo_division"),
+			"contents": grdMemoList.getCellData(row, "memo_contents"),
+			"group": grdMemoList.getCellData(row, "memo_group"),
+			"user": grdMemoList.getCellData(row, "memo_user"),
+			"gb": grdMemoList.getCellData(row, "memo_gb"),
+			"groupmember": grdMemoList.getCellData(row, "memo_groupmember")
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "memoDetail",
+			type : "window",
+			width : "800px",
+			height : "550px",
+			top : "150px",
+			left : "450px",
+
+			popupName : "메모 상세보기",
+			modal : true,
+			useIFrame : false,
+			dataObject : dataObj,
+		};
+		WebSquare.util.openPopup("../ts/ts000000_memoDetail.xml", options);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="메모함 확인"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group class="search-box padding-b-5p">
+				<xf:group class="btn-wrap float-r">
+					<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+						<xf:group class="icon-regist-on" tagname="i"></xf:group>
+						<w2:span class="btn-text" label="등록"></w2:span>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<w2:gridView autoFit="allColumn" class="width-100" readOnly="true" dataList="data:memoList" defaultCellHeight="20"
+					ev:oncellclick="scwin.grdMemoList_oncellclick" id="grdMemoList" scrollByColumn="false" scrollByColumnAdaptive="false" style="height:300px;">
+					<w2:caption id="caption1" style="" value="this is a grid caption."></w2:caption>
+					<w2:header id="header1" style="">
+						<w2:row id="row1" style="">
+							<w2:column blockSelect="false" displayMode="label" id="column5" inputType="text" removeBorderStyle="false" style="height:20px"
+								value="구분" width="70" disabled="" hidden="true">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" style="height:20px" id="column8" value="구분" blockSelect="false"
+								displayMode="label">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column4" inputType="text" removeBorderStyle="false" style="height:20px"
+								value="일시" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column3" inputType="text" removeBorderStyle="false" style="height:20px"
+								value="작성자" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column2" inputType="text" removeBorderStyle="false" style="height:20px"
+								value="수신조" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="column1" inputType="text" removeBorderStyle="false" style="height:20px"
+								value="수신자" width="70">
+							</w2:column>
+						</w2:row>
+					</w2:header>
+					<w2:gBody id="gBody1" style="">
+						<w2:row id="row2" style="">
+							<w2:column blockSelect="false" displayMode="label" id="memo_id" inputType="text" removeBorderStyle="false" style="height:20px"
+								value="" width="70">
+							</w2:column>
+							<w2:column removeBorderStyle="false" width="70" inputType="text" style="height:20px" id="memo_division" value=""
+								blockSelect="false" displayMode="label">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="memo_date" inputType="text" removeBorderStyle="false" style="height:20px"
+								value="" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="memo_writer" inputType="text" removeBorderStyle="false" style="height:20px"
+								value="" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="memo_group" inputType="text" removeBorderStyle="false" style="height:20px"
+								value="" width="70">
+							</w2:column>
+							<w2:column blockSelect="false" displayMode="label" id="memo_groupmember" inputType="text" removeBorderStyle="false" style="height:20px"
+								value="" width="70">
+							</w2:column>
+						</w2:row>
+					</w2:gBody>
+				</w2:gridView>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap id="userRegist" baseNode="map">
+					<w2:keyInfo>
+						<w2:key id="usr_nm" name="사용자명" dataType="text"></w2:key>
+						<w2:key id="usr_id" name="사용자ID" dataType="text"></w2:key>
+						<w2:key id="usr_pw" name="사용자PW" dataType="text"></w2:key>
+						<w2:key id="emp_no" name="사번" dataType="text"></w2:key>
+						<w2:key id="duty" name="근무지" dataType="text"></w2:key>
+						<w2:key id="roll_grp_id" name="업무권한" dataType="text"></w2:key>
+						<w2:key id="inline_phone" name="사내전화" dataType="text"></w2:key>
+						<w2:key id="mobile_phone" name="핸드폰" dataType="text"></w2:key>
+						<w2:key id="email" name="이메일" dataType="text"></w2:key>
+						<w2:key id="del_yn" name="삭제여부" dataType="text"></w2:key>
+						<w2:key id="faq_alarm_yn" name="기술요청알림여부" dataType="text"></w2:key>
+						<w2:key id="notice_alarm_yn" name="공지사항알림여부" dataType="text"></w2:key>
+						<w2:key id="ilbo_alarm_yn" name="일보승인알림여부" dataType="text"></w2:key>
+						<w2:key id="commute_alarm_yn" name="근태승인알림여부" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList id="sbList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="gbn_code_no" name="code no"></w2:column>
+						<w2:column dataType="text" id="gbn_code" name="value"></w2:column>
+						<w2:column dataType="text" id="gbn_name" name="key"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="sendRegist" ref="data:json,userRegist" action="/sy/sy010100" method="post" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="등록 중입니다." ev:submitdone="scwin.snedRegist_submitdone">
+			</xf:submission>
+			<xf:submission id="selectDuty" target="data:json,sbList" action="/sy/sbDuty" method="get" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="조회 중입니다." ev:submitdone="scwin.selectDuty_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.enteredId = "";
+
+	scwin.onpageload = function() {
+		$p.executeSubmission("selectDuty");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_sbmDuplicateCheck = function(usrId) {
+		var submissionObj = {
+			id : "bmDuplicateCheck",
+			action : "/sy/sy01-dupl-check?usrId=" + usrId,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var idCheck = e.responseJSON["idCheck"];
+				var duplEmt = document.getElementById($p.getFrameId() + "_duplicates");
+				if (idCheck > 0) {
+					duplicates.removeClass("display-none");
+					duplEmt.setAttribute("data-check", "false");
+				} else {
+					duplicates.addClass("display-none");
+					duplEmt.setAttribute("data-check", "true");
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("bmDuplicateCheck");
+	};
+
+	scwin.snedRegist_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert(result.msg);
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.selectDuty_submitdone = function(e) {
+		dutyBox.setNodeSet("data:sbList", "gbn_name", "gbn_code");
+	};
+
+	scwin.btnSave_onclick = function(e) {
+		var duplEmt = document.getElementById($p.getFrameId() + "_duplicates");
+
+		if (no.getValue() == "") {
+			no.focus();
+			alert("사번(ID)을 입력해 주세요.");
+		} else if (name.getValue() == "") {
+			name.focus();
+			alert("사용자명을 입력해주세요.");
+//		} else if (id.getValue() == "") {
+//			id.focus();
+//			alert("사용자 ID를 입력해 주세요.");
+		} else if (duplEmt.getAttribute("data-check") != "true") {
+			no.focus();
+			alert("중복된 사번(ID) 입니다.\n사번을 확인해주세요.");
+		} else if (pw.getValue() == "") {
+			pw.focus();
+			alert("패스워드를 입력해 주세요.");
+		} else if (false === commonSettings.pwRegex.test(pw.getValue())) {
+			pw.focus();
+			alert("비밀번호는 9자 이상이어야 하며, 특수문자를 포함해야 합니다.");
+//		} else if (phone.getValue() == "") {
+//			phone.focus();
+//			alert("사내 번호를 입력해 주세요.");
+//		} else if (mobile.getValue() == "") {
+//			mobile.focus();
+//			alert("핸드폰 번호를 입력해 주세요.");
+//		} else if (email.getValue() == "") {
+//			email.focus();
+//			alert("이메일을 입력해 주세요.");
+		} else {
+			$p.executeSubmission("sendRegist");
+		}
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	scwin.pw_onkeyup = function(e) {
+		if (e.getModifierState("CapsLock")) {
+			$("#" + $p.getFrameId() + "_caps").removeClass("display-none");
+		} else {
+			$("#" + $p.getFrameId() + "_caps").addClass("display-none");
+		}
+	};
+
+//	scwin.id_onblur = function(e) {
+//		if (id.getValue().length != 0) {
+//			var usrId = id.getValue();
+//			if (scwin.enteredId != usrId) {
+//				scwin.enteredId = usrId;
+//				scwin.mk_sbmDuplicateCheck(usrId);
+//			}
+//		} else {
+//			scwin.enteredId = "";
+//			duplicates.addClass("display-none");
+//			var duplEmt = document.getElementById($p.getFrameId() + "_duplicates");
+//			duplEmt.setAttribute("data-check", "false");
+//		}
+//	};
+	
+	scwin.no_onblur = function(e) {
+		if (no.getValue().length != 0) {
+			var usrId = no.getValue();
+			if (scwin.enteredId != usrId) {
+				scwin.enteredId = usrId;
+				scwin.mk_sbmDuplicateCheck(usrId);
+			}
+		} else {
+			scwin.enteredId = "";
+			duplicates.addClass("display-none");
+			var duplEmt = document.getElementById($p.getFrameId() + "_duplicates");
+			duplEmt.setAttribute("data-check", "false");
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:textbox label="사용자 등록" tagname="h4"></w2:textbox>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group tagname="table" class="w2tb">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:35.00%;"></xf:group>
+						<xf:group tagname="col" style="width:65.00%;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사용자ID(사번)
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="id" class="ibx width-100 display-none" adjustMaxLength="false" ref="data:userRegist.usr_id">
+							</xf:input>
+							<xf:input id="no" class="ibx width-100" adjustMaxLength="false" ref="data:userRegist.emp_no"
+								ev:onblur="scwin.no_onblur">
+							</xf:input>
+							<w2:textbox class="text-emphasis-red display-none" id="duplicates" label="중복된 아이디가 존재합니다." style="">
+								<w2:attributes>
+									<w2:data-check>false</w2:data-check>
+								</w2:attributes>
+							</w2:textbox>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사용자명
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="name" class="ibx width-100" adjustMaxLength="false" ref="data:userRegist.usr_nm">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사용자PW
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="pw" class="ibx width-100" type="password" adjustMaxLength="false" ref="data:userRegist.usr_pw" ev:onkeyup="scwin.pw_onkeyup">
+							</xf:input>
+							<w2:textbox id="caps" label="Caps Lock이 켜져 있습니다." class="display-none"></w2:textbox>
+						</xf:group>
+					</xf:group>
+					<!-- <xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사번(ID)
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="no" class="ibx width-100" adjustMaxLength="false" ref="data:userRegist.emp_no"
+								ev:onblur="scwin.no_onblur">
+							</xf:input>
+							<w2:textbox class="text-emphasis-red display-none" id="duplicates" label="중복된 아이디가 존재합니다." style="">
+								<w2:attributes>
+									<w2:data-check>false</w2:data-check>
+								</w2:attributes>
+							</w2:textbox>
+						</xf:group>
+					</xf:group> -->
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							근무지
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="dutyBox" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" visibleRowNum="25" ref="data:userRegist.duty">
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							업무권한
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="work" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" visibleRowNum="25" ref="data:userRegist.roll_grp_id">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[일반]]></xf:label>
+										<xf:value><![CDATA[01]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[운영자]]></xf:label>
+										<xf:value><![CDATA[02]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[관리자]]></xf:label>
+										<xf:value><![CDATA[03]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사내전화
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="phone" adjustMaxLength="false" ref="data:userRegist.inline_phone"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							핸드폰
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="mobile" class="ibx width-100" adjustMaxLength="false" ref="data:userRegist.mobile_phone"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							이메일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="email" class="ibx width-100" adjustMaxLength="false" ref="data:userRegist.email"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							삭제여부
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="gbn_code" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" visibleRowNum="25" ref="data:userRegist.del_yn">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							기술요청알림여부 및 수정권한
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="gbn_code10" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" visibleRowNum="25" ref="data:userRegist.faq_alarm_yn">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							공지사항알림여부
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="gbn_code11" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" visibleRowNum="25" ref="data:userRegist.notice_alarm_yn">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							일보승인알림여부
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="gbn_code12" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" visibleRowNum="25" ref="data:userRegist.ilbo_alarm_yn">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							근태승인알림여부
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group class="w2tb_td" tagname="td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="gbn_code13" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								submenuSize="auto" visibleRowNum="25" ref="data:userRegist.commute_alarm_yn">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap float-r margin-r-grs btn-wrap-bottom">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

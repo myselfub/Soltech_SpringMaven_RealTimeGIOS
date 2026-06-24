@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/rt/rt.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="sbxList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="메뉴 아이디" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="메뉴 이름" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="메뉴 레벨" dataType="text"></w2:column>
+						<w2:column id="url" name="URL" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="표시여부" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="customList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="custom_no" name="커스텀 번호" dataType="text"></w2:column>
+						<w2:column id="custom_name" name="커스텀 이름" dataType="text"></w2:column>
+						<w2:column id="custom_index" name="컴포넌트 순서" dataType="text"></w2:column>
+						<w2:column id="layout_id" name="레이아웃 ID" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/bizrender.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/contextmenu.js"></script>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		var menuNo = $p.getParameter("tabParam").menu_id.substr(5, 1);
+		document.getElementById(ibxCustomName.getID()).setAttribute("data-custom-no", Number(menuNo) - 1);
+		scwin.mk_sbmSbxList();
+		scwin.observeClassName();
+		scwin.menuslide();
+	};
+
+	scwin.onpageunload = function() {
+		scwin.bizRenderCanvasObjMap[bizName].bizRender("clearTimer");
+	};
+
+	scwin.bizRenderCanvasObjMap = {};
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					if (scwin.bizRenderCanvasObjMap && Object.keys(scwin.bizRenderCanvasObjMap).length > 0) {
+						Object.keys(scwin.bizRenderCanvasObjMap).forEach(canvasObjKey => {
+							scwin.bizRenderCanvasObjMap[canvasObjKey].bizRender("setActive", true);
+							scwin.bizRenderCanvasObjMap[canvasObjKey].bizRender("reloadScript");
+						});
+					}
+				} else {
+					if (scwin.bizRenderCanvasObjMap && Object.keys(scwin.bizRenderCanvasObjMap).length > 0) {
+						Object.keys(scwin.bizRenderCanvasObjMap).forEach(canvasObjKey => {
+							scwin.bizRenderCanvasObjMap[canvasObjKey].bizRender("setActive", false);
+						});
+					}
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	/* ----- 메뉴 ----- */
+	scwin.mk_sbmSbxList = function(upperMenuId) {
+		if (!upperMenuId) {
+			upperMenuId = "RT000000";
+		}
+		var url = $p.getParameter("tabParam").url.substr(0, 9) + "1" + $p.getParameter("tabParam").url.substr(10);
+		var submissionObj = {
+			id : "sbmSbxList",
+			target : "data:json,sbxList",
+			action : url + "?upperMenu=" + upperMenuId,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				cbxPlantList.removeAll();
+				var sbxDataList = sbxList.getAllJSON();
+				if (sbxDataList.length) {
+					if (sbxDataList[0].menu_lvl == "2") {
+						sbxDataList.forEach(item => {
+							if (item.dsp_yn == "Y") {
+								sbxListMenu.addItem(item.menu_id, item.menu_name);
+							}
+						});
+						scwin.mk_sbmCustomData();
+					} else if (sbxDataList[0].menu_lvl == "3") {
+						sbxDataList.forEach(item => {
+							if (item.dsp_yn == "Y") {
+								sbxListGbn.addItem(item.menu_id, item.menu_name);
+							}
+						});
+					} else if (sbxDataList[0].menu_lvl == "4") {
+						cbxPlantList.setNodeSet("data:sbxList", "menu_name", "url");
+						scwin.checkedValueList.forEach(valueItem => {
+							cbxPlantList.allItemArr.forEach((item, idx) => {
+								if (valueItem == item["value"] && !cbxPlantList.getSelectedIndex().includes(idx)) {
+									cbxPlantList.setSelectedIndex(idx);
+								}
+							});
+						});
+						if (!sbxListGbn.getValue() || sbxListGbn.getValue() == null) {
+							sbxListGbn.setDisabled(true);
+						}
+					}
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmSbxList");
+	};
+
+	/* ----- 데이터 ----- */
+	scwin.mk_sbmCustomData = function() {
+		var customNo = document.getElementById(ibxCustomName.getID()).getAttribute("data-custom-no");
+		customNo = String(Number(customNo) + 1);
+		//var url = $p.getParameter("tabParam").url.substr(0, 9) + customNo + $p.getParameter("tabParam").url.substr(10);
+		var url = $p.getParameter("tabParam").url;
+		var submissionObj = {
+			id : "sbmCustomData",
+			target : "data:json,customList",
+			action : url,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			//hideProcessMsg : "false",
+			submitDoneHandler : function(e) {
+				if (customList.getAllJSON().length > 0) {
+					menuSlideBtn.click();
+					ibxCustomName.setValue($p.getParameter("tabParam").menu_name);
+					var checkedValueArr = Array.from(scwin.checkedValueList).concat(
+						customList.getAllJSON().map(item => item.layout_id));
+					scwin.checkedValueList = new Set(checkedValueArr);
+					var timer = 0;
+					checkedValueArr.forEach(item => {
+						setTimeout(function() {
+							scwin.renderBiz(item);
+						}, timer);
+						timer += 800;
+					});
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmCustomData");
+	};
+
+	/* ----- 저장 ----- */
+	scwin.mk_sbmCustomSave = function(checkValues) {
+		var reqData = [];
+		var customNo = document.getElementById(ibxCustomName.getID()).getAttribute("data-custom-no");
+		customNo = customNo ? customNo : "0";
+		customNo = String(Number(customNo) + 1);
+		//var url = $p.getParameter("tabParam").url.substr(0, 14) + customNo + $p.getParameter("tabParam").url.substr(15);
+		var url = $p.getParameter("tabParam").url;
+		var checkArr = Array.from(checkValues);
+		if (checkArr && checkArr.length > 0) {
+			checkArr.forEach((value, idx) => {
+				var jsonObj = {
+					"custom_name" : ibxCustomName.getValue().trim() ?
+						ibxCustomName.getValue().trim() : "사용자 정의 실시간 감시",
+					"custom_index" : idx,
+					"layout_id" : value
+				};
+				reqData.push(jsonObj);
+			});
+		} else {
+			var jsonObj = {
+				"custom_no" : customNo
+			};
+			reqData.push(jsonObj);
+		}
+		customList.removeAll();
+		customList.setJSON(reqData);
+		var submissionObj = {
+			id : "sbmCustomSave",
+			ref : "data:json,customList",
+			action : url,
+			method : "post",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (e.responseStatusCode == "202") {
+					alert("사용자 정의 감시 등록은 최대 3개까지 지원합니다.");
+				} else if (e.responseStatusCode == "401") {
+					alert("사용자 정의 감시 등록은 로그인 후 저장 가능합니다.");
+				} else {
+					var menuId = $p.getParameter("tabParam").menu_id.substr(0, 4).toUpperCase();
+					$p.parent().wfSubMenu.getWindow().scwin.mk_sbmSubMenu(menuId, $p.getParameter("tabParam").menu_id);
+					$p.parent().wfSubMenu.getWindow().$p.executeSubmission("getSubList");
+					if (Object.keys(reqData[0]).length < 2) {
+						var tabControll = $p.parent().tac1;
+						tabControll.deleteTab(tabControll.getTabIndex($p.getParameter("tabParam").menu_id));
+					}
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmCustomSave");
+	};
+
+	scwin.renderBiz = function(bizFileName) {
+		var frameId = $p.getFrameId();
+		var size = common_js.getContentAbleSize(frameId);
+		var comWidth = 470; //620; // size.width;
+		var comHeight = 350; //465; //size.height;
+		if (bizFileName.startsWith("rt_rt02") || bizFileName.startsWith("rt_rt03")) {
+			comWidth = 940;
+			comHeight = 445;
+		}
+		if (bizFileName.startsWith(commonSettings.getBizUrlPrefix())) {
+			bizFileName = bizFileName.substr(
+					commonSettings.getBizUrlPrefix().length).replace("/", "_");
+		}
+		var canvas_id = "#" + frameId + "_realtimeGraphics_" + bizFileName;
+		var canvas_id_ = canvas_id.substr("#".length);
+
+		var canvas_box_id = "realtimeGraphics_" + bizFileName + "_box";
+		$p.dynamicCreate(canvas_box_id, "group", {}, $p.getComponentById(frameId + "_realtimeCanvas"));
+		var canvas_box = $p.getComponentById(frameId + "_" + canvas_box_id);
+		canvas_box.addClass("rt05-box");
+		//document.getElementById(frameId + "_" + canvas_box_id).draggable = true;
+		scwin.bizAddEvent(canvas_box);
+
+		var canvas_close_id = canvas_box_id + "_close";
+		$p.dynamicCreate(canvas_close_id, "group", {
+			tagname : "button"
+		}, canvas_box);
+		var canvas_close = $p.getComponentById(frameId + "_" + canvas_close_id);
+		canvas_close.addClass("rt05-box-close");
+		canvas_close.bind("onclick", scwin.btnBoxClose_onclick);
+		canvas_close.setTitle("삭제");
+
+		var canvas_new = document.createElement("canvas");
+		canvas_new.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+		canvas_new.draggable = true;
+		canvas_new.id = canvas_id_;
+		canvas_new.style.width = comWidth + "px";
+		canvas_new.style.height = comHeight + "px";
+
+		var canvas_emt = document.getElementById(canvas_id_);
+		if (canvas_emt) {
+			var canvas_back = document.getElementById(canvas_id_ + "_back");
+			if (canvas_back) {
+				canvas_back.remove();
+			}
+			canvas_emt.replaceWith(canvas_new);
+		} else {
+			realtimeCanvas.appendChild(canvas_box);
+			$("#" + canvas_box.getID()).append(canvas_new);
+		}
+
+		$(canvas_id).bizRender({
+			width : comWidth,
+			height : comHeight,
+			fileName : bizFileName,
+			layoutPath : commonSettings.getBizLayoutPath(),
+			imagesPath : commonSettings.getBizImagesPath(),
+			urlPrefix : commonSettings.getBizUrlPrefix(),
+			interval : commonSettings.BIZ_LONG_INTERVAL,
+
+			onTimeChanged : function(time) {
+				baseTime = time;
+				var strTime = baseTime.format("yyyy-MM-dd HH:mm:ss");
+				$("#timestamp").text(strTime);
+			},
+			onValueChanged : function(tagList) {
+			}
+		});
+		if (scwin.bizRenderCanvasObjMap && scwin.bizRenderCanvasObjMap[bizFileName]) {
+			scwin.bizRenderCanvasObjMap[bizFileName].bizRender("setActive", false);
+		}
+		scwin.bizRenderCanvasObjMap[bizFileName] = $(canvas_id);
+
+		//$(canvas_id).bizRender("addServer", "PHD", "[SERVERIP]");
+		//$(canvas_id).bizRender("addServer", "TiGate", "[SERVERIP]");
+
+		//setInterval(function() {
+		//	$(canvas_id).bizRender("setTag", "PIC", 5);
+		//	$(canvas_id).bizRender("setAttr", "FILLTEXT", "PIC", "OFF");
+		//}, 5000);
+	};
+
+	scwin.sbxRest = function(component) {
+		component.selectedIndex = -1;
+		component.setSelectedIndex(-1);
+		component.removeAll();
+	};
+
+	scwin.sbxList_Menu_onchange = function() {
+		scwin.sbxRest(sbxListGbn);
+		sbxListGbn.setDisabled(false)
+		cbxPlantList.removeAll();
+		scwin.mk_sbmSbxList(sbxListMenu.getValue());
+	};
+
+	scwin.sbxList_Gbn_onchange = function() {
+		cbxPlantList.removeAll();
+		scwin.mk_sbmSbxList(sbxListGbn.getValue());
+	};
+
+	/*
+	scwin.checkedIndexList = new Set();
+	scwin.cbxPlantList_onchange = function() {
+		//ev:onchange="scwin.cbxPlantList_onchange"
+		var splitList = cbxPlantList.getSelectedIndex(",").split(",");
+		var addIndex = [];
+		var deleteIndex = [];
+		var diff = Math.abs(scwin.checkedIndexList.size - splitList.length);
+		splitList.forEach(idx => {
+			if ((!idx || idx.trim() != "") && !scwin.checkedIndexList.has(idx)) {
+				scwin.checkedIndexList.add(idx);
+				addIndex.push(idx);
+				diff--;
+			}
+			if (diff <= 0) {
+				return false;
+			}
+		});
+		scwin.checkedIndexList.forEach(idx => {
+			if ((!idx || idx.trim() != "") && !splitList.includes(idx)) {
+				scwin.checkedIndexList.delete(idx);
+				deleteIndex.push(idx);
+				diff--;
+			}
+			if (diff <= 0) {
+				return false;
+			}
+		});
+		if (scwin.checkedIndexList.size > 9) {
+			addIndex.forEach(idx => {
+				scwin.checkedIndexList.delete(idx);
+				cbxPlantList.setSelectedIndex(idx);
+			});
+			addIndex = [];
+			alert("최대 9개까지 선택 가능합니다.");
+			return false;
+		}
+		addIndex.forEach(idx => {
+			if (idx && idx != "") {
+				scwin.renderBiz(cbxPlantList.allItemArr[idx]["value"]);
+			}
+		});
+		deleteIndex.forEach(idx => {
+			if (idx && idx != "") {
+				var bizName = cbxPlantList.allItemArr[idx]["value"];
+				scwin.bizRenderCanvasObjMap[bizName].bizRender("clearTimer");
+				var bizCanvas = document.querySelectorAll('[id*="' + $p.getFrameId() + '"][id*="' + bizName + '"]:not([id*="' + bizName + '_box"])');
+				bizCanvas.forEach(emt => {
+					var emtId = emt.id;
+					emt.remove();
+					if ($p.getComponentById(emtId + "_box_close")) {
+						$p.getComponentById(emtId + "_box_close").remove();
+					}
+					if ($p.getComponentById(emtId + "_box")) {
+						$p.getComponentById(emtId + "_box").remove();
+					}
+				});
+				delete scwin.bizRenderCanvasObjMap[bizName];
+			}
+		});
+		cbxPlantList.setDisabled(true);
+		setTimeout(function() {
+			cbxPlantList.setDisabled(false);
+		}, 1000);
+	};
+	*/
+
+	scwin.checkedValueList = new Set();
+	scwin.cbxPlantList_onclick = function(index, checked, value) {
+		var maxSize = 9;
+		if (checked) {
+			scwin.checkedValueList.add(value);
+			if (scwin.checkedValueList.size > maxSize) {
+				scwin.checkedValueList.delete(value);
+				cbxPlantList.setSelectedIndex(index);
+				alert("최대 " + maxSize + "개까지 선택 가능합니다.");
+				return false;
+			}
+			scwin.renderBiz(cbxPlantList.allItemArr[index]["value"]);
+		} else {
+			var bizName = cbxPlantList.allItemArr[index]["value"];
+			scwin.bizRenderCanvasObjMap[bizName].bizRender("clearTimer");
+			var bizCanvas = document.querySelectorAll('[id*="' + $p.getFrameId() + '"][id*="' + bizName + '"]:not([id*="' + bizName + '_box"])');
+			bizCanvas.forEach(emt => {
+				var emtId = emt.id;
+				emt.remove();
+				if ($p.getComponentById(emtId + "_box_close")) {
+					$p.getComponentById(emtId + "_box_close").remove();
+				}
+				if ($p.getComponentById(emtId + "_box")) {
+					$p.getComponentById(emtId + "_box").remove();
+				}
+			});
+			scwin.checkedValueList.delete(value);
+			delete scwin.bizRenderCanvasObjMap[bizName];
+		}
+		cbxPlantList.setDisabled(true);
+		sbxListGbn.setDisabled(true);
+		btnSave.setDisabled(true);
+		btnSave.addClass("btn-save-off");
+		setTimeout(function() {
+			cbxPlantList.setDisabled(false);
+			sbxListGbn.setDisabled(false);
+			btnSave.setDisabled(false);
+			btnSave.removeClass("btn-save-off");
+		}, 1000);
+	};
+
+	scwin.btnSave_onclick = function(e) {
+		scwin.mk_sbmCustomSave(scwin.checkedValueList);
+	};
+
+	scwin.btnClear_onclick = function(e) {
+		Object.keys(scwin.bizRenderCanvasObjMap).forEach(key => {
+			if (key && key != "") {
+				scwin.bizRenderCanvasObjMap[key].bizRender("clearTimer");
+				var bizCanvas = document.querySelectorAll('[id*="' + $p.getFrameId() + '"][id*="' + key + '"]:not([id*="' + key + '_box"])');
+				bizCanvas.forEach(emt => {
+					var emtId = emt.id;
+					emt.remove();
+					if ($p.getComponentById(emtId + "_box_close")) {
+						$p.getComponentById(emtId + "_box_close").remove();
+					}
+					if ($p.getComponentById(emtId + "_box")) {
+						$p.getComponentById(emtId + "_box").remove();
+					}
+				});
+				delete scwin.bizRenderCanvasObjMap[key];
+			}
+		});
+		cbxPlantList.checkAll(false);
+		scwin.checkedValueList.clear();
+	};
+
+	scwin.btnBoxClose_onclick = function(e) {
+		var targetId = e.target.id;
+		var frameId = $p.getFrameId();
+		var bizName = targetId.replace(frameId + "_realtimeGraphics_", "");
+		bizName = bizName.replace("_box_close", "");
+		scwin.bizRenderCanvasObjMap[bizName].bizRender("clearTimer");
+		var bizCanvas = document.querySelectorAll('[id*="' + $p.getFrameId() + '"][id*="' + bizName + '"]:not([id*="' + bizName + '_box"])');
+		bizCanvas.forEach(emt => {
+			var emtId = emt.id;
+			emt.remove();
+			if ($p.getComponentById(emtId + "_box_close")) {
+				$p.getComponentById(emtId + "_box_close").remove();
+			}
+			if ($p.getComponentById(emtId + "_box")) {
+				$p.getComponentById(emtId + "_box").remove();
+			}
+		});
+		scwin.checkedValueList.delete(bizName);
+		var itemArrIdx = cbxPlantList.allItemArr.findIndex(item => item["value"] == bizName);
+		if (itemArrIdx > 0) {
+			cbxPlantList.setSelectedIndex(itemArrIdx);
+		}
+		delete scwin.bizRenderCanvasObjMap[bizName];
+	};
+
+	scwin.menuslide = function() {
+		$("#" + $p.getFrameId() + "_menuSlideBtn").on("click", function (e) {
+			var mMenu = e.target;
+			if (mMenu.classList.contains("trigger-active")) {
+				$("#" + $p.getFrameId() + "_searchBox").slideDown("200");
+				mMenu.classList.remove("trigger-active");
+				mMenu.innerText = "▲";
+				mMenu.title = "숨기기";
+			} else {
+				$("#" + $p.getFrameId() + "_searchBox").slideUp("200");
+				mMenu.classList.add("trigger-active");
+				mMenu.innerText = "▼";
+				mMenu.title = "펼치기";
+			}
+		});
+	};
+
+	scwin.currentItem;
+	scwin.currentItemIdx;
+	scwin.bizAddEvent = function(emt) {
+		emt = document.getElementById(emt.id);
+		emt.addEventListener("dragstart", function(e) {
+			scwin.currentEmt = e.target;
+			if (scwin.currentEmt.tagName.toUpperCase() == "CANVAS") {
+				scwin.currentEmt = scwin.currentEmt.parentElement;
+			}
+			var emtSiblingList = [...scwin.currentEmt.parentElement.children];
+			scwin.currentEmtIdx = emtSiblingList.indexOf(scwin.currentEmt);
+		});
+
+		emt.addEventListener("dragover", function(e) {
+			e.preventDefault();
+		});
+
+		emt.addEventListener("drop", function(e) {
+			e.preventDefault();
+			var dropEmt = e.target;
+			if (dropEmt.tagName.toUpperCase() == "CANVAS") {
+				dropEmt = dropEmt.parentElement;
+			}
+			var emtSiblingList = [...dropEmt.parentElement.children];
+			dropEmtIdx = emtSiblingList.indexOf(dropEmt);
+			if (scwin.currentEmtIdx != dropEmtIdx) {
+				var checkedArr = Array.from(scwin.checkedValueList);
+				var fromItem = checkedArr.splice(scwin.currentEmtIdx, 1);
+				var toItems = checkedArr.splice(0, dropEmtIdx);
+				scwin.checkedValueList = new Set(toItems.concat(fromItem).concat(checkedArr));
+				if (scwin.currentEmtIdx < dropEmtIdx) {
+					dropEmt.after(scwin.currentEmt);
+				} else {
+					dropEmt.before(scwin.currentEmt);
+				}
+			}
+		});
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group id="searchBox" class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="메뉴"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxListMenu" class="sbx" chooseOption="false" submenuSize="auto" allOption="false" disabled="false"
+							direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" visibleRowNum="25" ev:onchange="scwin.sbxList_Menu_onchange">
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="구분"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxListGbn" class="sbx" chooseOption="false" submenuSize="auto" allOption="false" disabled="true"
+							direction="auto" appearance="minimal" disabledClass="w2selectbox_disabled" visibleRowNum="25" ev:onchange="scwin.sbxList_Gbn_onchange">
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="사용자 정의명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="ibxCustomName" class="ibx" placeholder="이름 입력" adjustMaxLength="false" maxlength="15"></xf:input>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+							<xf:group class="icon-save-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="저장"></w2:span>
+						</xf:group>
+						<xf:group id="btnClear" class="btn btn-reset-on" tagname="button" ev:onclick="scwin.btnClear_onclick">
+							<xf:group class="icon-reset-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="초기화"></w2:span>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="※드래그앤 드롭으로도 이동 가능합니다."></w2:span>
+					</xf:group>
+				</xf:group>
+				<xf:group tagname="dl">
+					<xf:select id="cbxPlantList" selectedindex="-1" appearance="full" renderType="checkboxgroup" ev:oncheckboxclick="scwin.cbxPlantList_onclick"
+						ev:onlabelclick="scwin.cbxPlantList_onclick">
+					</xf:select>
+				</xf:group>
+			</xf:group>
+			<xf:group class="slide-box">
+				<xf:group id="menuSlideBtn" class="menu-slide-btn " tagname="button">
+					<w2:span class="btn-text" label="▲" id="menuslide"></w2:span>
+					<w2:attributes>
+						<w2:title>숨기기</w2:title>
+					</w2:attributes>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group id="realtimeCanvas" class="width-100 text-center"></xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

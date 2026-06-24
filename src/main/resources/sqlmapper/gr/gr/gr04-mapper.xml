@@ -1,0 +1,1258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.gr.gr04.mapper.Gr04Mapper">
+	<!-- <select id="selectGr040100List" parameterType="gr04DTO" resultType="gr04DTO">
+		SELECT
+			f_equip_no,
+			( SELECT
+				f_site_gubun_nm
+			FROM
+				<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+			WHERE
+				f_site_gubun = <include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi.f_site_gubun
+			GROUP BY
+				f_site_gubun_nm
+			)										AS f_site_gbn,
+			( SELECT
+				f_site_area_nm
+			FROM
+				<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+			WHERE
+				f_site_area = <include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi.f_site_area
+			GROUP BY
+				f_site_area_nm
+			)										AS f_site_area,
+			( SELECT
+				f_site_power_plant_nm
+			FROM
+				<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+			WHERE
+				f_site_power_plant = <include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi.f_site_power_plant
+			GROUP BY
+				f_site_power_plant_nm
+			)										AS f_site_plant_name,
+			( SELECT
+				f_equip_major_category_nm
+			FROM
+				<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+			WHERE
+				f_equip_major_category = <include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi.f_equip_major_category
+			GROUP BY
+				f_equip_major_category_nm
+			)										AS f_equip_major_category_name,
+			( SELECT
+				f_equip_sub_category_nm
+			FROM
+				<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+			WHERE
+				f_equip_sub_category = <include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi.f_equip_sub_category
+			GROUP BY
+				f_equip_sub_category_nm
+			)										AS f_equip_sub_category_name,
+			f_equip_host,
+			f_company,
+			f_os,
+			f_model,
+			f_os_license,
+			f_system_sn,
+			NVL(f_count, 0) AS f_count,
+			f_setup_location,
+			f_setup_date,
+			TO_CHAR(f_setup_date,'YYYY-MM-dd')		AS str_f_setup_date,
+			f_change_date,
+			TO_CHAR(f_change_date,'YYYY-MM-dd')		AS str_f_change_date,
+			f_infrastructure_yn,
+			f_diagnosisl_yn,
+			f_standard,
+			f_sw_01,
+			f_sw_02,
+			f_sw_03,
+			f_sw_04,
+			f_sw_05,
+			f_sw_06,
+			f_photo_01,
+			f_photo_02,
+			f_photo_03,
+			f_photo_04,
+			f_photo_path_01,
+			f_photo_path_02,
+			f_photo_path_03,
+			f_photo_path_04,
+			f_delyn AS f_del_yn
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+		WHERE
+			1 = 1
+		<if test="searchEquipNo != null and searchEquipNo gt 0">
+			AND f_equip_no				= #{searchEquipNo}
+		</if>
+		<if test="searchSiteGbn != null and searchSiteGbn != ''">
+			AND f_site_gubun			= #{searchSiteGbn}
+		</if>
+		<if test="searchSiteArea != null and searchSiteArea != ''">
+			AND f_site_area			= #{searchSiteArea}
+		</if>
+		<if test="searchSitePlant != null and searchSitePlant != ''">
+			AND f_site_power_plant		= #{searchSitePlant}
+		</if>
+		<if test="searchMjCat != null and searchMjCat != ''">
+			AND f_equip_major_category	= #{searchMjCat}
+		</if>
+		<if test="searchSubCat != null and searchSubCat != ''">
+			AND f_equip_sub_category	= #{searchSubCat}
+		</if>
+		<if test="searchEquipHost != null and searchEquipHost != ''">
+			AND f_equip_host			= #{searchEquipHost}
+		</if>
+		<if test="searchDtType != ''">
+			AND TO_CHAR(f_setup_date, 'YYYYMM') BETWEEN #{searchFromDate} AND #{searchToDate}
+		</if>
+		<if test="searchDelYn != null and searchDelYn != ''">
+			AND f_delyn
+			<choose>
+				<when test='"all" eq searchDelYn'>
+				LIKE '%'
+				</when>
+				<otherwise>
+				= #{searchDelYn}
+				</otherwise>
+			</choose>
+		</if>
+		ORDER BY
+			f_equip_no
+	</select> -->
+
+	<select id="selectGr040100List" parameterType="gr04DTO" resultType="gr04DTO">
+		SELECT 
+			b.f_equip_no,
+			b.f_site_gubun AS f_site_gbn,
+			b.f_site_gubun_nm AS f_site_gbn_name,
+			b.f_site_area,
+			b.f_site_area_nm f_site_area_name,
+			b.f_site_power_plant AS f_site_plant,
+			b.f_site_power_plant_nm AS f_site_plant_name,
+			b.f_equip_major_category,
+			b.f_equip_major_category_nm AS f_equip_major_category_name,
+			b.f_equip_sub_category,
+			b.f_equip_sub_category_nm AS f_equip_sub_category_name,
+			b.f_equip_host,
+			f_company,
+			f_os,
+			f_model,
+			f_os_license,
+			f_system_sn,
+			NVL(f_count,0) AS f_count,
+			f_setup_location,
+			TO_CHAR(f_setup_date, 'YYYY-MM-DD') AS str_f_setup_date,
+			TO_CHAR(f_change_date,'YYYY-MM-DD') AS str_f_change_date,
+			f_infrastructure_yn,
+			f_diagnosisl_yn,
+			f_standard,
+			f_sw_01,
+			f_sw_02,
+			f_sw_03,
+			f_sw_04,
+			f_sw_05,
+			f_sw_06,
+			<!-- F_PHOTO_01, F_PHOTO_02, F_PHOTO_03, F_PHOTO_04, F_PHOTO_PATH_01, F_PHOTO_PATH_02, F_PHOTO_PATH_03, F_PHOTO_PATH_04, -->
+			c.f_ip,
+			a.f_delyn AS f_del_yn
+		FROM <include refid="mapper.CommonSQL.common_schema_name"></include>T_GIOS_SULBI A
+			LEFT OUTER JOIN <include refid="mapper.CommonSQL.common_schema_name"></include>T_GIOS_JANGBI B ON(A.F_EQUIP_NO = B.F_EQUIP_NO)
+			LEFT JOIN <include refid="mapper.CommonSQL.common_schema_name"></include>T_GIOS_SULBI_IP C ON(A.F_EQUIP_NO = C.F_EQUIP_NO)
+		WHERE
+			1 = 1
+		<if test="searchEquipNo != null and searchEquipNo gt 0">
+			AND b.f_equip_no				= #{searchEquipNo}
+		</if>
+		<if test="searchSiteGbn != null and searchSiteGbn != ''">
+			AND b.f_site_gubun			= #{searchSiteGbn}
+		</if>
+		<if test="searchSiteArea != null and searchSiteArea != ''">
+			AND b.f_site_area			= #{searchSiteArea}
+		</if>
+		<if test="searchSitePlant != null and searchSitePlant != ''">
+			AND b.f_site_power_plant		= #{searchSitePlant}
+		</if>
+		<if test="searchMjCat != null and searchMjCat != ''">
+			AND b.f_equip_major_category	= #{searchMjCat}
+		</if>
+		<if test="searchSubCat != null and searchSubCat != ''">
+			AND b.f_equip_sub_category	= #{searchSubCat}
+		</if>
+		<if test="searchEquipHost != null and searchEquipHost != ''">
+			AND b.f_equip_host			= #{searchEquipHost}
+		</if>
+		<if test="searchDtType != ''">
+			AND TO_CHAR(f_setup_date, 'YYYYMM') BETWEEN #{searchFromDate} AND #{searchToDate}
+		</if>
+		<if test="searchDelYn != null and searchDelYn != ''">
+			AND a.f_delyn
+			<choose>
+				<when test='"all" eq searchDelYn'>
+				LIKE '%'
+				</when>
+				<otherwise>
+				= #{searchDelYn}
+				</otherwise>
+			</choose>
+		</if>
+		ORDER BY
+			f_equip_no
+	</select>
+
+	<select id="selectGr040100Seq" resultType="Integer">
+		SELECT
+			<include refid="mapper.CommonSQL.common_schema_name"></include>seq_gios_jangbi.NEXTVAL AS f_equip_no
+		FROM
+			dual
+	</select>
+
+	<insert id="insertGr040100ExcelToJangbi" parameterType="gr04DTO">
+		MERGE INTO
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi x
+		USING (
+			SELECT
+				#{f_equip_no}					AS f_equip_no,
+				#{f_site_gbn}					AS f_site_gubun,
+				#{f_site_gbn_name}				AS f_site_gubun_nm,
+				#{f_site_area}					AS f_site_area,
+				#{f_site_area_name}				AS f_site_area_nm,
+				#{f_site_plant}					AS f_site_power_plant,
+				#{f_site_plant_name}			AS f_site_power_plant_nm,
+				#{f_equip_major_category}		AS f_equip_major_category,
+				#{f_equip_major_category_name}	AS f_equip_major_category_nm, 
+				#{f_equip_sub_category}			AS f_equip_sub_category,
+				#{f_equip_sub_category_name}	AS f_equip_sub_category_nm, 
+				#{f_equip_host}					AS f_equip_host,
+				#{f_del_yn}						AS f_delyn
+			FROM
+				dual
+		) y
+		ON (x.f_equip_no = y.f_equip_no)
+		WHEN MATCHED THEN
+			UPDATE SET
+				x.f_site_gubun					= y.f_site_gubun,
+				x.f_site_gubun_nm				= y.f_site_gubun_nm,
+				x.f_site_area					= y.f_site_area,
+				x.f_site_area_nm				= y.f_site_area_nm,
+				x.f_site_power_plant			= y.f_site_power_plant,
+				x.f_site_power_plant_nm			= y.f_site_power_plant_nm,
+				x.f_equip_major_category		= y.f_equip_major_category,
+				x.f_equip_major_category_nm		= y.f_equip_major_category_nm,
+				x.f_equip_sub_category			= y.f_equip_sub_category,
+				x.f_equip_sub_category_nm		= y.f_equip_sub_category_nm,
+				x.f_equip_host					= y.f_equip_host,
+				x.f_delyn						= y.f_delyn
+		WHEN NOT MATCHED THEN
+			INSERT (
+				x.f_equip_no,
+				x.f_site_gubun,
+				x.f_site_gubun_nm,
+				x.f_site_area,
+				x.f_site_area_nm,
+				x.f_site_power_plant,
+				x.f_site_power_plant_nm,
+				x.f_equip_major_category,
+				x.f_equip_major_category_nm,
+				x.f_equip_sub_category,
+				x.f_equip_sub_category_nm,
+				x.f_equip_host,
+				x.f_delyn
+			) VALUES (
+				y.f_equip_no,
+				y.f_site_gubun,
+				y.f_site_gubun_nm,
+				y.f_site_area,
+				y.f_site_area_nm,
+				y.f_site_power_plant,
+				y.f_site_power_plant_nm,
+				y.f_equip_major_category,
+				y.f_equip_major_category_nm,
+				y.f_equip_sub_category,
+				y.f_equip_sub_category_nm,
+				y.f_equip_host,
+				y.f_delyn
+			)
+	</insert>
+
+	<insert id="insertGr040100ExcelToSulbi" parameterType="gr04DTO">
+	<if test='"i".equalsIgnoreCase(dbGbn)'>
+		INSERT INTO
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi (
+				f_equip_no ,
+				f_site_gubun,
+				f_site_area,
+				f_site_power_plant,
+				f_equip_major_category,
+				f_equip_sub_category,
+				f_equip_host,
+				f_company,
+				f_os,
+				f_model,
+				f_os_license,
+				f_system_sn,
+				f_count,
+				f_setup_location,
+				f_setup_date,
+				f_change_date,
+				f_infrastructure_yn,
+				f_diagnosisl_yn,
+				f_standard,
+				f_sw_01,
+				f_sw_02,
+				f_sw_03,
+				f_sw_04,
+				f_sw_05,
+				f_sw_06,
+				f_delyn
+			)
+		VALUES (
+				#{f_equip_no},
+				#{f_site_gbn},
+				#{f_site_area},
+				#{f_site_plant},
+				#{f_equip_major_category},
+				#{f_equip_sub_category},
+				#{f_equip_host},
+				#{f_company},
+				#{f_os},
+				#{f_model},
+				#{f_os_license},
+				#{f_system_sn},
+				#{f_count},
+				#{f_setup_location},
+				#{f_setup_date},
+				#{f_change_date},
+				#{f_infrastructure_yn},
+				#{f_diagnosisl_yn},
+				#{f_standard},
+				#{f_sw_01},
+				#{f_sw_02},
+				#{f_sw_03},
+				#{f_sw_04},
+				#{f_sw_05},
+				#{f_sw_06},
+				'N'
+			)
+	</if>
+	<if test='"u".equalsIgnoreCase(dbGbn)'>
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+		SET
+			f_site_gubun			= #{f_site_gbn},
+			f_site_area				= #{f_site_area},
+			f_site_power_plant		= #{f_site_plant},
+			f_equip_major_category	= #{f_equip_major_category},
+			f_equip_sub_category	= #{f_equip_sub_category},
+			f_equip_host			= #{f_equip_host},
+			f_company				= #{f_company},
+			f_os					= #{f_os},
+			f_model					= #{f_model},
+			f_os_license			= #{f_os_license},
+			f_system_sn				= #{f_system_sn},
+			f_count					= #{f_count},
+			f_setup_location		= #{f_setup_location},
+			f_setup_date			= #{f_setup_date},
+			f_change_date			= #{f_change_date},
+			f_infrastructure_yn		= #{f_infrastructure_yn},
+			f_diagnosisl_yn			= #{f_diagnosisl_yn},
+			f_standard				= #{f_standard},
+			f_sw_01					= #{f_sw_01},
+			f_sw_02					= #{f_sw_02},
+			f_sw_03					= #{f_sw_03},
+			f_sw_04					= #{f_sw_04},
+			f_sw_05					= #{f_sw_05},
+			f_sw_06					= #{f_sw_06},
+			f_delyn					= 'N'
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</if>
+	</insert>
+
+	<insert id="insertGr040100ExcelToSulbiIp" parameterType="gr04DTO">
+		MERGE INTO
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi_ip x
+		USING (
+			SELECT
+				#{f_equip_no}	AS f_equip_no,
+				1				AS f_seq,
+				#{f_ip}			AS f_ip,
+				'N'				AS f_delyn
+			FROM
+				dual
+		) y
+		ON (x.f_equip_no = y.f_equip_no)
+		WHEN MATCHED THEN
+			UPDATE SET
+				x.f_seq		= y.f_seq,
+				x.f_ip		= y.f_ip,
+				x.f_delyn	= y.f_delyn
+		WHEN NOT MATCHED THEN
+			INSERT (
+				x.f_equip_no,
+				x.f_seq,
+				x.f_ip,
+				x.f_delyn
+			)
+			VALUES (
+				y.f_equip_no,
+				y.f_seq,
+				y.f_ip,
+				y.f_delyn
+			)
+	</insert>
+
+	<update id="deleteGr040100ExcelToSulbi" parameterType="gr04DTO">
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+		SET
+			f_delyn = 'Y'
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+
+	<update id="deleteGr040100ExcelToSulbiIp" parameterType="gr04DTO">
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi_ip
+		SET
+			f_delyn = 'Y'
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+
+	<insert id="insertGr040101Sulbi" parameterType="gr04DTO">
+		/* insertGr040101Sulbi */
+		INSERT INTO <include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+			(
+				f_equip_no,
+				f_site_gubun,
+				f_site_area,
+				f_site_power_plant,
+				f_equip_major_category,
+				f_equip_sub_category,
+				f_equip_host,
+				f_company,
+				f_os,
+				f_model,
+				f_os_license,
+				f_system_sn,
+				f_count,
+				f_setup_location,
+				f_setup_date,
+				f_change_date,
+				f_infrastructure_yn,
+				f_diagnosisl_yn,
+				f_standard,
+				f_sw_01,
+				f_sw_02,
+				f_sw_03,
+				f_sw_04,
+				f_sw_05,
+				f_sw_06,
+				f_photo_01,
+				f_photo_02,
+				f_photo_03,
+				f_photo_04,
+				f_photo_path_01,
+				f_photo_path_02,
+				f_photo_path_03,
+				f_photo_path_04,
+				f_delyn,
+				f_last_updt_dt
+			)
+		VALUES (
+			#{f_equip_no},
+			#{f_site_gbn},
+			#{f_site_area},
+			#{f_site_plant},
+			#{f_equip_major_category},
+			#{f_equip_sub_category},
+			#{f_equip_host},
+			#{f_company},
+			#{f_os},
+			#{f_model},
+			#{f_os_license},
+			#{f_system_sn},
+			#{f_count},
+			#{f_setup_location},
+			#{f_setup_date},
+			#{f_change_date},
+			#{f_infrastructure_yn},
+			#{f_diagnosisl_yn},
+			#{f_standard},
+			#{f_sw_01},
+			#{f_sw_02},
+			#{f_sw_03},
+			#{f_sw_04},
+			#{f_sw_05},
+			#{f_sw_06},
+			#{f_photo_01},
+			#{f_photo_02},
+			#{f_photo_03},
+			#{f_photo_04},
+			#{f_photo_path_01},
+			#{f_photo_path_02},
+			#{f_photo_path_03},
+			#{f_photo_path_04},
+			'N',
+			sysdate
+		)
+	</insert>
+
+	<insert id="insertGr040101SulbiIp" parameterType="gr04DTO">
+		INSERT INTO
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi_ip
+		VALUES (
+			#{f_equip_no},
+			1,
+			#{f_ip},
+			'N'
+		)
+	</insert>
+
+	<update id="updateGr040101Sulbi" parameterType="gr04DTO">
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+		SET
+			f_equip_host			= #{f_equip_host},
+			f_equip_major_category  = #{f_equip_major_category},
+			f_equip_sub_category  = #{f_equip_sub_category},
+			f_company				= #{f_company},
+			f_os					= #{f_os},
+			f_model				= #{f_model},
+			f_os_license			= #{f_os_license},
+			f_system_sn			= #{f_system_sn},
+			f_count				= #{f_count},
+			f_setup_location		= #{f_setup_location},
+			f_infrastructure_yn	= #{f_infrastructure_yn},
+			f_diagnosisl_yn		= #{f_diagnosisl_yn},
+			f_standard				= #{f_standard},
+			f_setup_date			= #{f_setup_date},
+			f_change_date			= #{f_change_date},
+		<if test="ischangedimg01 != null and ischangedimg01 != ''">
+			f_photo_01				= #{f_photo_01},
+			f_photo_path_01			= #{f_photo_path_01},
+		</if>
+		<if test="ischangedimg02 != null and ischangedimg02 != ''">
+			f_photo_02				= #{f_photo_02},
+			f_photo_path_02			= #{f_photo_path_02},
+		</if>
+		<if test="ischangedimg03 != null and ischangedimg03 != ''">
+			f_photo_03				= #{f_photo_03},
+			f_photo_path_03			= #{f_photo_path_03},
+		</if>
+		<if test="ischangedimg04 != null and ischangedimg04 != ''">
+			f_photo_04				= #{f_photo_04},
+			f_photo_path_04			= #{f_photo_path_04},
+		</if>
+			f_sw_01				= #{f_sw_01},
+			f_sw_02				= #{f_sw_02},
+			f_sw_03				= #{f_sw_03},
+			f_sw_04				= #{f_sw_04},
+			f_sw_05				= #{f_sw_05},
+			f_sw_06				= #{f_sw_06},
+			f_last_updt_dt		= sysdate
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+
+	<update id="updateGr040101SulbiIp" parameterType="gr04DTO">
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi_ip
+		SET
+			f_ip = #{f_ip}
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+	
+	<update id="deleteGr040101Sulbi" parameterType="gr04DTO">
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+		SET
+			f_delyn = 'Y'
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+	
+	<update id="deleteGr040101SulbiIp" parameterType="gr04DTO">
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi_ip
+		SET
+			f_delyn = 'Y'
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+
+	<update id="restoreGr040101Sulbi" parameterType="gr04DTO">
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+		SET
+			f_delyn = 'N'
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+
+	<update id="restoreGr040101SulbiIp" parameterType="gr04DTO">
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi_ip
+		SET
+			f_delyn = 'N'
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+	
+	<select id="selectGr040101EquipNo" parameterType="gr04DTO" resultType="Integer">
+		SELECT
+			MIN(f_equip_no) AS f_equip_no
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		WHERE
+			f_site_gubun				= #{f_site_gbn}
+			AND f_site_area				= #{f_site_area}
+			AND f_site_power_plant		= #{f_site_plant}
+			AND f_equip_major_category	= #{f_equip_major_category}
+			AND f_equip_sub_category	= #{f_equip_sub_category}
+			AND f_equip_host			= #{f_equip_host}
+	</select>
+	
+	<select id="selectGr040101SulbiDetail" parameterType="gr04DTO" resultType="HashMap">
+		SELECT
+			a.f_equip_no,
+			a.f_site_gubun			AS f_site_gbn,
+			a.f_site_area,
+			a.f_site_power_plant	AS f_site_plant,
+			a.f_equip_major_category,
+			a.f_equip_sub_category,
+			a.f_equip_host,
+			a.f_company,
+			a.f_os,
+			a.f_model,
+			a.f_os_license,
+			a.f_system_sn,
+			NVL(a.f_count, 0) as f_count,
+			a.f_setup_location,
+			TO_CHAR(a.f_setup_date,'YYYY-MM-dd')	AS f_setup_date,
+			TO_CHAR(a.f_change_date,'YYYY-MM-dd')	AS f_change_date,
+			a.f_infrastructure_yn,
+			a.f_diagnosisl_yn,
+			a.f_standard,
+			a.f_sw_01,
+			a.f_sw_02,
+			a.f_sw_03,
+			a.f_sw_04,
+			a.f_sw_05,
+			a.f_sw_06,
+			a.f_photo_01,
+			a.f_photo_02,
+			a.f_photo_03,
+			a.f_photo_04,
+			a.f_photo_path_01,
+			a.f_photo_path_02,
+			a.f_photo_path_03,
+			a.f_photo_path_04,
+			b.f_ip,
+			a.f_delyn
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi	 AS a
+		LEFT OUTER JOIN
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi_ip AS b
+		ON
+			a.f_equip_no = b.f_equip_no
+		WHERE
+			a.f_equip_no = #{searchEquipNo}
+	</select>
+
+	<select id="selectGr040102JangbiList" parameterType="gr04DTO" resultType="gr04DTO">
+		SELECT
+			f_equip_no,
+			f_site_gubun				AS f_site_gbn,
+			f_site_gubun_nm				AS f_site_gbn_name,
+			f_site_area,
+			f_site_area_nm				AS f_site_area_name,
+			f_site_power_plant			AS f_site_plant,
+			f_site_power_plant_nm		AS f_site_plant_name,
+			f_equip_major_category,
+			f_equip_major_category_nm	AS f_equip_major_category_name,
+			f_equip_sub_category,
+			f_equip_sub_category_nm		AS f_equip_sub_category_name,
+			f_equip_host
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		WHERE
+			f_delyn					= 'N'
+		<if test="searchEquipNo gt 0 and searchEquipNo != null">
+			AND f_equip_no				= #{f_equip_no}
+		</if>
+		<if test="searchSiteGbn != null and searchSiteGbn != ''">
+			AND f_site_gubun				= #{searchSiteGbn}
+		</if>
+		<if test="searchSiteArea != null and searchSiteArea != ''">
+			AND f_site_area			= #{searchSiteArea}
+		</if>
+		<if test="searchSitePlant != null and searchSitePlant != ''">
+			AND f_site_power_plant			= #{searchSitePlant}
+		</if>
+		<if test="searchMjCat != null and searchMjCat != ''">
+			AND f_equip_major_category	= #{searchMjCat}
+		</if>
+		<if test="searchSubCat != null and searchSubCat != ''">
+			AND f_equip_sub_category	= #{searchSubCat}
+		</if>
+		<if test="searchEquipHost != null and searchEquipHost != ''">
+			AND f_equip_host			= #{searchEquipHost}
+		</if>
+	</select>
+	
+	<insert id="insertGr040101Jangbi" parameterType="gr04DTO">
+		INSERT INTO
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		VALUES (
+			<include refid="mapper.CommonSQL.common_schema_name"></include>seq_gios_jangbi.NEXTVAL,
+			#{f_site_gbn},
+			#{f_site_gbn_name},
+			#{f_site_area},
+			#{f_site_area_name},
+			#{f_site_plant},
+			#{f_site_plant_name},
+			#{f_equip_major_category},
+			#{f_equip_major_category_name},
+			#{f_equip_sub_category},
+			#{f_equip_sub_category_name},
+			#{f_equip_host},
+			'N'
+		)
+	</insert>
+
+	<update id="updateGr040101JangbiHost" parameterType="gr04DTO">
+		/* updateGr040101JangbiHost */
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		SET
+			f_equip_host = #{f_equip_host}
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+
+	<update id="deleteGr040101Jangbi" parameterType="gr04DTO">
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		SET
+			f_delyn = 'Y'
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+
+	<update id="restoreGr040101Jangbi" parameterType="gr04DTO">
+		UPDATE
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		SET
+			f_delyn = 'N'
+		WHERE
+			f_equip_no = #{f_equip_no}
+	</update>
+
+	<select id="selectGr040101SameJangbi" parameterType="gr04DTO" resultType="Integer">
+		SELECT
+			COUNT(*)
+		FROM
+			<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_jangbi
+		WHERE
+			f_site_gubun				= #{searchSiteGbn}
+			AND f_site_area			= #{searchSiteArea}
+			AND f_site_power_plant		= #{searchSitePlant}
+			AND f_equip_major_category	= #{searchMjCat}
+			AND f_equip_sub_category	= #{searchSubCat}
+			AND f_equip_host			= #{searchEquipHost}
+	</select>
+
+	<select id="selectGr040103GojangHistory" parameterType="gr04DTO" resultType="gr04DTO">
+		SELECT
+			f_equip_no,
+			f_seq,
+			f_requestor,
+			f_subject,
+			TO_CHAR(f_complete_date, 'YYYY-MM-DD')		AS f_complete_date,
+			( SELECT
+				f_worker_nm
+			FROM
+				RGIOS.t_gios_worker
+			WHERE
+				f_worker_no = RGIOS.t_gios_gojang.f_worker_no
+			)											AS f_worker_name,
+			f_work_category,
+			f_fault_state,
+			f_work_photo,
+			f_report_file
+		FROM
+			RGIOS.t_gios_gojang
+		WHERE
+			f_delyn = 'N'
+			AND f_equip_no = #{searchEquipNo}
+		ORDER BY
+			f_seq
+	</select>
+
+	<select id="selectGr040103IlboHistory" parameterType="gr04DTO" resultType="gr04DTO">
+		SELECT
+			f_equip_no,
+			f_seq,
+			f_subject,
+			f_requsetor AS f_requestor,
+			TO_CHAR(f_work_date, 'YYYY-MM-DD')		AS f_work_date,
+			TO_CHAR(f_compelete_date, 'YYYY-MM-DD')	AS f_complete_date,
+			f_work_no,
+			( SELECT
+				f_worker_nm
+			FROM
+				RGIOS.t_gios_worker
+			WHERE
+				f_worker_no = RGIOS.t_gios_ilbo.f_worker_no
+			)										AS f_worker_name,
+			f_report_file
+		FROM
+			RGIOS.t_gios_ilbo
+		WHERE
+			f_delyn			= 'N'
+			AND f_equip_no	= #{searchEquipNo}
+		ORDER BY
+			f_seq
+	</select>
+
+	<!-- <select id="selectGr040103FaqHistory" parameterType="gr04DTO" resultType="gr04DTO">
+		SELECT
+			f_equip_no,
+			f_seq,
+			f_subject,
+			f_requsetor AS f_requestor,
+			TO_CHAR(f_work_date, 'YYYY-MM-DD')		AS f_work_date,
+			TO_CHAR(f_compelete_date, 'YYYY-MM-DD')	AS f_complete_date,
+			f_work_no,
+			( SELECT
+				f_worker_nm
+			FROM
+				RGIOS.t_gios_worker
+			WHERE
+				f_worker_no = RGIOS.t_gios_ilbo.f_worker_no
+			)										AS f_worker_name,
+			f_report_file
+		FROM
+			RGIOS.t_gios_faqs
+		WHERE
+			f_delyn			= 'N'
+			AND f_equip_no	= #{searchEquipNo}
+		ORDER BY
+			f_seq
+	</select> -->
+
+	<select id="selectGr040200GojangList" parameterType="gr04DTO" resultType="gr04DTO">
+		SELECT
+			CONCAT(TO_CHAR(f_equip_no), CONCAT('-', TO_CHAR(f_seq)))	AS str_menu_id,
+			f_equip_no,
+			f_seq,
+			f_requestor,
+			f_requst_date		AS f_request_date,
+			f_work_category,
+			f_subject,
+			f_fault_state,
+			f_fault_contents,
+			( SELECT
+				f_worker_nm
+			FROM
+				RGIOS.t_gios_worker
+			WHERE
+				f_worker_no = RGIOS.t_gios_gojang.f_worker_no
+			GROUP BY
+				f_worker_nm
+			)															AS f_worker_name,
+			TO_CHAR(f_complete_date, 'YYYY-MM-DD')						AS f_complete_date,
+			f_report_file
+		FROM
+			RGIOS.t_gios_gojang
+		WHERE
+			f_delyn					= 'N'
+		<if test="searchSiteGbn != null and searchSiteGbn != ''">
+			AND f_site_gubun			= #{searchSiteGbn}
+		</if>
+		<if test="searchSiteArea != null and searchSiteArea != ''">
+			AND f_site_area			= #{searchSiteArea}
+		</if>
+		<if test="searchSitePlant != null and searchSitePlant != ''">
+			AND f_site_power_plant		= #{searchSitePlant}
+		</if>
+		<if test="searchMjCat != null and searchMjCat != ''">
+			AND f_equip_major_category	= #{searchMjCat}
+		</if>
+		<if test="searchSubCat != null and searchSubCat != ''">
+			AND f_equip_sub_category	= #{searchSubCat}
+		</if>
+		<if test="searchEquipHost != null and searchEquipHost != ''">
+			AND f_equip_host			= #{searchEquipHost}
+		</if>
+		<if test="searchFaultState != null and searchFaultState != ''">
+			AND f_fault_state			= #{searchFaultState}
+		</if>
+		<if test="searchWorkCat != null and searchWorkCat != ''">
+			AND f_work_category		= #{searchWorkCat}
+		</if>
+		<if test="searchDtType != null and searchDtType != ''">
+			AND TO_CHAR(f_requst_date, 'YYYYMM') BETWEEN #{searchFromDate} AND #{searchToDate}
+		</if>
+		ORDER BY
+			f_equip_no,
+			f_seq
+	</select>
+
+	<insert id="insertGr040200Gojang" parameterType="gr04DTO">
+		INSERT INTO
+			RGIOS.t_gios_gojang
+		VALUES (
+			#{f_equip_no},
+			#{f_site_gbn},
+			#{f_site_area},
+			#{f_site_plant},
+			#{f_equip_major_category},
+			#{f_equip_sub_category},
+			#{f_equip_host},
+			#{f_seq},
+			#{f_requestor},
+			#{f_request_date},
+			#{f_work_category},
+			#{f_subject},
+			#{f_fault_state},
+			#{f_fault_contents},
+			#{f_worker_no},
+			#{f_complete_date},
+			#{f_action_result},
+			#{f_work_photo},
+			#{f_work_photo_path},
+			#{f_report_file},
+			#{f_spare_no_01},
+			#{f_spare_no_02},
+			#{f_spare_no_03},
+			#{f_spare_no_04},
+			#{f_spare_no_05},
+			#{f_spare_no_06},
+			#{f_spare_no_07},
+			#{f_spare_no_08},
+			#{f_spare_no_09},
+			#{f_spare_no_10},
+			'N',
+			#{f_report_file_path}
+		)
+	</insert>
+
+	<update id="updateGr040200Gojang" parameterType="gr04DTO">
+		UPDATE
+			RGIOS.t_gios_gojang
+		SET
+			f_requestor			= #{f_requestor},
+			f_requst_date			= #{f_request_date},
+			f_work_category		= #{f_work_category},
+			f_subject				= #{f_subject},
+			f_fault_state			= #{f_fault_state},
+			f_fault_contents		= #{f_fault_contents},
+			f_worker_no			= #{f_worker_no},
+			f_complete_date		= #{f_complete_date},
+			f_action_result		= #{f_action_result},
+		<if test="ischangedreport != null and ischangedreport != ''">
+			f_report_file			= #{f_report_file},
+			f_report_file_path		= #{f_report_file_path},
+		</if>
+		<if test="ischangedimg != null and ischangedimg != ''">
+			f_work_photo			= #{f_work_photo},
+			f_work_photo_path		= #{f_work_photo_path},
+		</if>
+			f_spare_no_01			= #{f_spare_no_01},	 
+			f_spare_no_02			= #{f_spare_no_02},	 
+			f_spare_no_03			= #{f_spare_no_03},	 
+			f_spare_no_04			= #{f_spare_no_04},	 
+			f_spare_no_05			= #{f_spare_no_05},	 
+			f_spare_no_06			= #{f_spare_no_06},	 
+			f_spare_no_07			= #{f_spare_no_07},	 
+			f_spare_no_08			= #{f_spare_no_08},	 
+			f_spare_no_09			= #{f_spare_no_09},	 
+			f_spare_no_10			= #{f_spare_no_10}
+		WHERE
+			1 = 1
+		<if test="f_equip_no != null and f_equip_no != ''">
+			AND f_equip_no		= #{f_equip_no}
+		</if>
+		<if test="f_seq != null and f_seq != ''">
+			AND f_seq			= #{f_seq}
+		</if>
+	</update>
+
+	<update id="deleteGr040200Gojang" parameterType="gr04DTO">
+		UPDATE
+			RGIOS.t_gios_gojang
+		SET
+			f_delyn = 'Y'
+		WHERE
+			f_equip_no	= #{f_equip_no}
+			AND f_seq	= #{f_seq}
+	</update>
+
+	<select id="selectGr040201GojangDetail" parameterType="gr04DTO" resultType="HashMap">
+		SELECT
+			f_equip_no,
+			f_site_gubun			AS f_site_gbn,
+			f_site_area,
+			f_site_power_plant		AS f_site_plant,
+			f_equip_major_category,
+			f_equip_sub_category,
+			f_equip_host,
+			f_seq,
+			f_requestor,
+			TO_CHAR(f_requst_date, 'YYYY-MM-DD')	AS f_request_date,
+			f_work_category,
+			f_subject,
+			f_fault_state,
+			f_fault_contents,
+			f_worker_no,
+			TO_CHAR(f_complete_date, 'YYYY-MM-DD')	AS f_complete_date,
+			f_action_result,
+			f_work_photo,
+			f_work_photo_path,
+			f_report_file,
+			f_report_file_path,
+			f_spare_no_01,
+			f_spare_no_02,
+			f_spare_no_03,
+			f_spare_no_04,
+			f_spare_no_05,
+			f_spare_no_06,
+			f_spare_no_07,
+			f_spare_no_08,
+			f_spare_no_09,
+			f_spare_no_10
+		FROM
+			RGIOS.t_gios_gojang
+		WHERE
+			f_equip_no	= #{searchEquipNo}
+			AND f_seq	= #{searchSeq}
+	</select>
+
+	<select id="selectGr040300List" parameterType="gr04DTO" resultType="gr04DTO">
+		SELECT
+			f_spare_nm		AS f_spare_name,
+			f_product_category,
+			f_model_nm		AS f_model_name,
+			f_standard,
+			TO_CHAR(f_input_date, 'YYYY-MM-DD')		AS f_input_date,
+			TO_CHAR(f_output_date, 'YYYY-MM-DD')	AS f_output_date,
+			f_input_worker,
+			f_output_worker,
+			f_storage_place,
+			f_apply_state
+		FROM
+			RGIOS.t_gios_yeabi
+		WHERE
+			f_delyn					= 'N'
+		<if test="searchSiteGbn != null and searchSiteGbn != ''">
+			AND f_site_gubun				= #{searchSiteGbn}
+		</if>
+		<if test="searchSiteArea != null and searchSiteArea != ''">
+			AND f_site_area			= #{searchSiteArea}
+		</if>
+		<if test="searchSitePlant != null and searchSitePlant != ''">
+			AND f_site_power_plant		= #{searchSitePlant}
+		</if>
+		<if test="searchMjCat != null and searchMjCat != ''">
+			AND f_equip_major_category	= #{searchMjCat}
+		</if>
+		<if test="searchSubCat != null and searchSubCat != ''">
+			AND f_equip_sub_category	= #{searchSubCat}
+		</if>
+		<if test="searchEquipHost != null and searchEquipHost != ''">
+			AND f_equip_host			= #{searchEquipHost}
+		</if>
+		<if test="searchProdCat != null and searchProdCat != ''">
+			AND UPPER(f_product_category) LIKE UPPER(replace(replace(#{searchProdCat}, '*', '%'), '?', '_'))
+		</if>
+		<if test="searchModelName != null and searchModelName != ''">
+			AND UPPER(f_model_nm) LIKE UPPER(replace(replace(#{searchModelName}, '*', '%'), '?', '_'))
+		</if>
+		<if test="searchSpareName gt 0 and searchSpareName != null">
+			AND f_spare_nm				= #{searchSpareName}
+		</if>
+		<if test="searchDtType != null and searchDtType != ''">
+			AND TO_CHAR(f_input_date, 'YYYYMMDD') BETWEEN #{searchFromDate} AND #{searchToDate}
+			OR TO_CHAR(f_output_date, 'YYYYMMDD') BETWEEN #{searchFromDate1} AND #{searchToDate1}
+		</if>
+		ORDER BY
+			f_spare_name
+	</select>
+
+	<select id="selectGr040201LastSeq" parameterType="gr04DTO" resultType="HashMap">
+		SELECT
+			f_equip_no,
+			MAX(f_seq) AS f_seq
+		FROM
+			RGIOS.t_gios_gojang
+		WHERE
+			f_equip_no =
+			( SELECT
+				MIN(f_equip_no) AS f_equip_no
+			FROM
+				<include refid="mapper.CommonSQL.common_schema_name"></include>t_gios_sulbi
+			WHERE
+				f_site_gubun				= #{f_site_gbn}
+				AND f_site_area			= #{f_site_area}
+				AND f_site_power_plant		= #{f_site_plant}
+				AND f_equip_major_category	= #{f_equip_major_category}
+				AND f_equip_sub_category	= #{f_equip_sub_category}
+				AND f_equip_host			= #{f_equip_host})
+		GROUP BY
+			f_equip_no
+	</select>
+
+	<insert id="insertGr040301Yeabi" parameterType="gr04DTO">
+		INSERT INTO
+			RGIOS.t_gios_yeabi
+		VALUES (
+			RGIOS.seq_gios_yeabi.NEXTVAL,
+			#{f_site_gbn},
+			#{f_site_area},
+			#{f_site_plant},
+			#{f_equip_major_category},
+			#{f_equip_sub_category},
+			#{f_equip_host},
+			#{f_product_category},
+			#{f_model_name},
+			#{f_product_company},
+			#{f_product_sn},
+			#{f_input_date},
+			#{f_input_contents},
+			#{f_input_worker},
+			#{f_output_date},
+			#{f_output_contents},
+			#{f_output_worker},
+			#{f_storage_place},
+			#{f_apply_state_no},
+			#{f_apply_state},
+			#{f_standard},
+			#{f_sw_01},
+			#{f_sw_02},
+			#{f_sw_03},
+			#{f_sw_04},
+			#{f_sw_05},
+			#{f_sw_06},
+			#{f_photo_01},
+			#{f_photo_02},
+			#{f_photo_03},
+			#{f_photo_04},
+			'N',
+			#{f_photo_path_01},
+			#{f_photo_path_02},
+			#{f_photo_path_03},
+			#{f_photo_path_04},
+			sysdate
+		)
+	</insert>
+
+	<update id="updateGr040301Yeabi" parameterType="gr04DTO">
+		UPDATE
+			RGIOS.t_gios_yeabi
+		SET
+			f_site_gubun			= #{f_site_gbn}, 
+			f_site_area			= #{f_site_area},
+			f_site_power_plant		= #{f_site_plant},
+			f_equip_major_category	= #{f_equip_major_category},
+			f_equip_sub_category	= #{f_equip_sub_category},
+			f_equip_host			= #{f_equip_host},
+			f_product_category		= #{f_product_category},
+			f_model_nm				= #{f_model_name},
+			f_product_company		= #{f_product_company},
+			f_product_sn			= #{f_product_sn},
+			f_input_contents		= #{f_input_contents},
+			f_input_worker			= #{f_input_worker},
+			f_output_contents		= #{f_output_contents},
+			f_output_worker		= #{f_output_worker},
+			f_input_date			= #{f_input_date},
+			f_output_date			= #{f_output_date},
+			f_storage_place		= #{f_storage_place}, 
+			f_apply_state_no		= #{f_apply_state_no},
+			f_apply_state			= #{f_apply_state},
+			f_standard				= #{f_standard},
+			f_sw_01				= #{f_sw_01},
+			f_sw_02				= #{f_sw_02},
+			f_sw_03				= #{f_sw_03},
+			f_sw_04				= #{f_sw_04},
+			f_sw_05				= #{f_sw_05},
+			f_sw_06				= #{f_sw_06},
+			f_photo_01				= #{f_photo_01},
+			f_photo_path_01			= #{f_photo_path_01},
+			f_photo_02				= #{f_photo_02},
+			f_photo_path_02			= #{f_photo_path_02},
+			f_photo_03				= #{f_photo_03},
+			f_photo_path_03			= #{f_photo_path_03},
+			f_photo_04				= #{f_photo_04},
+			f_photo_path_04			= #{f_photo_path_04},
+			f_last_updt_dt			= sysdate
+		WHERE
+			f_spare_nm				= #{f_spare_name}
+	</update>
+
+	<update id="deleteGr040301Yeabi" parameterType="gr04DTO">
+		UPDATE
+			RGIOS.t_gios_yeabi
+		SET
+			f_delyn = 'Y'
+		WHERE
+			f_spare_nm = #{f_spare_name}
+	</update>
+
+	<select id="selectGr040301YeabiDetail" parameterType="gr04DTO" resultType="HashMap">
+		SELECT
+			f_spare_nm				AS f_spare_name,
+			f_site_gubun			AS f_site_gbn,
+			f_site_area,
+			f_site_power_plant		AS f_site_plant,
+			f_equip_major_category,
+			f_equip_sub_category,
+			f_equip_host,
+			f_product_category,
+			f_model_nm				AS f_model_name, 
+			f_product_company, 
+			f_product_sn,
+			f_input_contents, 
+			f_input_worker, 
+			f_output_contents, 
+			f_output_worker,
+			TO_CHAR(f_input_date,'YYYY-MM-DD')	AS f_input_date,
+			TO_CHAR(f_output_date,'YYYY-MM-DD') AS f_output_date,
+			f_storage_place, 
+			f_apply_state_no, 
+			f_apply_state, 
+			f_standard,
+			f_sw_01,
+			f_sw_02,
+			f_sw_03,
+			f_sw_04,
+			f_sw_05,
+			f_sw_06,
+			f_photo_01,
+			f_photo_02,
+			f_photo_03,
+			f_photo_04,
+			f_photo_path_01,
+			f_photo_path_02,
+			f_photo_path_03,
+			f_photo_path_04
+		FROM
+			RGIOS.t_gios_yeabi
+		WHERE
+			f_spare_nm = #{searchSpareName}
+	</select>
+
+	<select id="selectGr040301HostCnt" parameterType="gr04DTO" resultType="Integer">
+		SELECT
+			COUNT(*) AS cnt
+		FROM
+			RGIOS.t_gios_yeabi
+		WHERE
+			f_equip_host = #{searchEquipHost}
+	</select>
+
+</mapper>

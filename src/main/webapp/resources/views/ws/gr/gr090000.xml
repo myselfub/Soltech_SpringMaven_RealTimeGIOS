@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="workReqList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="f_work_no" name="f_work_no" datatype="text" />
+						<w2:column id="f_work_title" name="f_work_title" datatype="text" />
+						<w2:column id="f_work_content" name="f_work_content" datatype="text" />
+						<w2:column id="f_request_date" name="f_request_date" datatype="text" />
+						<w2:column id="f_work_start" name="f_work_start" datatype="text" />
+						<w2:column id="f_work_end" name="f_work_end" datatype="text" />
+					</w2:columnInfo>
+					<w2:data use="true" />
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection />
+		</xf:model>
+		<script src="/resources/js/gr/grCommon.js" type="module" />
+		<script lazy="false" type="text/javascript"><![CDATA[
+	scwin.onpageload = function() {
+		var now = $p.getCurrentServerDate("yyyyMMdd");
+		var fromDate = common_js.parseDate(now, "yyyyMMdd");
+		fromDate = fromDate.setMonth(fromDate.getMonth() - 3);
+		icaFromDate.setValue(common_js.parseDateFormat(fromDate, "yyyyMMdd"));
+		icaToDate.setValue(now);
+		grdWorkReqList.setDisplayFormatter("f_work_content", common_js.getStringDelHtmlTag);
+		scwin.observeClassName();
+		scwin.btnSearch_onclick();
+	};
+
+	scwin.onpageunload = function() {
+
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId(), 27, 9 * 2);
+					grdWorkReqList.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	/*
+	 ** 작업의뢰 목록 조회 submission 설정 및 생성
+	 * 
+	 * @function scwin.mk_subWorkReqList
+	 * @param {string} searchWorkNo : 작업의뢰 코드
+	 * @param {string} searchCondition : 작업의뢰 제목&내용 검색 구분
+	 * @param {string} searchValue : 작업의뢰 검색할 값
+	 * @param {string} searchFromDate : 작업의뢰 시작일자
+	 * @param {string} searchToDate : 작업의뢰 종료일자
+	 * @param {string} searchDtType : 작업의뢰 일자 검색 타입
+	 * @returns {}
+	 */
+	scwin.mk_subWorkReqList = function(searchWorkNo, searchCondition, searchValue,
+			searchFromDate, searchToDate, searchDtType) {
+		let submissionObj = {
+			id : "subWorkReqList",
+			target : "data:json,workReqList",
+			action : "/gr/gr090000?" + "searchWorkNo=" + searchWorkNo
+				+ "&searchCondition=" + searchCondition
+				+ "&searchValue=" + searchValue
+				+ "&searchFromDate=" + searchFromDate
+				+ "&searchToDate=" + searchToDate
+				 + "&searchDtType="	+ searchDtType,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (workReqList.getRowCount() > 0) {
+					btnExcel.setDisabled(false);
+				} else {
+					btnExcel.setDisabled(true);
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		if (icaFromDate.getValue() > icaToDate.getValue()) {
+			alert("검색 일자를 확인하세요.(※ 시작일 <= 종료일)");
+			return;
+		}
+
+		var searchWorkNo = iptWorkNo.getValue();
+		var searchCondition = sbxCondition.getValue();
+		var searchValue = iptValue.getValue();
+		var searchFromDate = icaFromDate.getValue();
+		var searchToDate = icaToDate.getValue();
+		var searchDtType = sbxDtType.getValue();
+
+		scwin.mk_subWorkReqList(searchWorkNo, searchCondition, searchValue,
+			searchFromDate, searchToDate, searchDtType);
+		$p.executeSubmission("subWorkReqList");
+	};
+
+	scwin.btnRegist_onclick = function(e) {
+		requires("uiplugin.popup");
+
+		var options = {
+			id : "workReqRegist",
+			type : "window",
+			width : "1200px",
+			height : "1000x",
+			top : "10px",
+			left : "400px",
+
+			popupName : "작업의뢰",
+			modal : true,
+			useIFrame : false,
+		};
+		WebSquare.util.openPopup("../gr/gr090001.xml", options);
+	};
+
+	scwin.btnExcel_onclick = function(e) {
+		var excelOptions = {};
+		excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_작업의뢰 관리.xls";
+
+		grdWorkReqList.advancedExcelDownload(excelOptions);
+	};
+
+	scwin.grdWorkReqList_oncellclick = function(row, col, colId) {
+		requires("uiplugin.popup");
+
+		var params = {
+			workNo : grdWorkReqList.getCellData(row, "f_work_no")
+		};
+
+		var dataObj = {
+			"type" : "json",
+			"name" : "paramJson",
+			"data" : params
+		};
+
+		var options = {
+			id : "workReqDetail",
+			type : "window",
+			width : "1200px",
+			height : "1000x",
+			top : "10px",
+			left : "400px",
+
+			popupName : "작업의뢰",
+			modal : true,
+			useIFrame : false,
+
+			dataObject : dataObj
+		};
+		WebSquare.util.openPopup("../gr/gr090002.xml", options);
+	};
+
+	scwin.setFromDate = function() {
+		var d = new Date();
+		d.setFullYear($p.getCurrentServerDate("yyyyMM").substr(0, 4));
+		d.setMonth($p.getCurrentServerDate("yyyyMM").substr(4, 2) - 3);
+		var year = d.getFullYear();
+		var month = d.getMonth();
+		var date = d.getDate();
+		var yd = new Date(year, month - 1, date);
+		var ydYear = yd.getFullYear();
+		var ydMonth = ("0" + (1 + yd.getMonth())).slice(-2);
+		var ydDate = ("0" + yd.getDate()).slice(-2);
+
+		icaFromDate.setValue(ydYear + ydMonth + ydDate);
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="작업번호" />
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptWorkNo" class="ipt" disabled="false" disabledClass="w2selectbox_disabled"></xf:input>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxCondition" class="sbx" allOption="false" appearance="minimal" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" submenuSize="auto" visibleRowNum="25">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[제목]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[내용]]></xf:label>
+									<xf:value><![CDATA[2]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[제목 + 내용]]></xf:label>
+									<xf:value><![CDATA[3]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptValue" class="ipt w523p" disabled="false" disabledClass="w2selectbox_disabled"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxDtType" class="sbx" allOption="false" appearance="minimal" direction="auto" disabled="false"
+							disabledClass="w2selectbox_disabled" submenuSize="auto" visibleRowNum="25">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[작업일자]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[요청일자]]></xf:label>
+									<xf:value><![CDATA[2]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="icaFromDate" calenderValueType="yearMonthDate" displayFormat="yyyy-MM-dd" focusOnDateSelect="false"
+							footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" seetCurrentDate="true" class="w157p">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;" />
+						<w2:inputCalendar id="icaToDate" calenderValueType="yearMonthDate" displayFormat="yyyy-MM-dd" focusOnDateSelect="false"
+							footerDiv="false" renderDiv="true" renderType="component" rightAlign="false" seetCurrentDate="true" class="w157p">
+						</w2:inputCalendar>
+					</xf:group>
+
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnRegist" class="btn btn-regist-on" tagname="button" ev:onclick="scwin.btnRegist_onclick">
+							<xf:group class="icon-regist-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="등록"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group tagname="h3">
+				<w2:span label="작업의뢰 현황" class="subH3"></w2:span>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group>
+					<w2:gridView id="grdWorkReqList" class="width-100" autoFit="allColumn" dataList="data:workReqList" ev:oncellclick="scwin.grdWorkReqList_oncellclick"
+						evenRowBackgroundColor="#F8F8F8" rowMouseOverColor="#FAFCFF" scrollByColumn="false" scrollByColumnAdaptive="false"
+						tooltipDisplayColumn="f_work_no,f_work_title,f_request_date,f_work_start,f_work_end">
+						<w2:caption id="caption1" value="this is a grid caption." />
+						<w2:header>
+							<w2:row>
+								<w2:column blockSelect="false" displayMode="label" hidden="false" id="column5" inputType="text" removeBorderStyle="false"
+									value="작업 번호" width="80">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column1" inputType="text" removeBorderStyle="false" value="제목"
+									width="150">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column1" inputType="text" removeBorderStyle="false" value="작업 내용"
+									width="300">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column15" inputType="text" removeBorderStyle="false" value="요청일자"
+									width="100">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column11" inputType="text" removeBorderStyle="false" value="작업시작일자"
+									width="100">
+								</w2:column>
+								<w2:column blockSelect="false" displayMode="label" id="column9" inputType="text" removeBorderStyle="false" value="작업완료일자"
+									width="100">
+								</w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody>
+							<w2:row>
+								<w2:column id="f_work_no" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" width="50">
+								</w2:column>
+								<w2:column id="f_work_title" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" width="50">
+								</w2:column>
+								<w2:column id="f_work_content" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" width="50">
+								</w2:column>
+								<w2:column id="f_request_date" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" width="50">
+								</w2:column>
+								<w2:column id="f_work_start" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" width="50">
+								</w2:column>
+								<w2:column id="f_work_end" blockSelect="false" displayMode="label" inputType="text" removeBorderStyle="false" width="50">
+								</w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

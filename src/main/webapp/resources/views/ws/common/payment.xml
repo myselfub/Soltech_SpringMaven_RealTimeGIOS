@@ -1,0 +1,718 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/resources/css/popup.css" type="text/css"?>
+<?xml-stylesheet href="/resources/css/payment/payment.css" type="text/css"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="paymentLineList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="lvl" name="부서 레벨" dataType="text"></w2:column>
+						<w2:column id="dept_id" name="부서 아이디" dataType="text"></w2:column>
+						<w2:column id="dept_name" name="부서 이름" dataType="text"></w2:column>
+						<w2:column id="seq" name="부서 순서" dataType="text"></w2:column>
+						<w2:column id="prelvl" name="부서 상위 레벨" dataType="text"></w2:column>
+						<w2:column id="usr_id" name="사용자 ID" dataType="text"></w2:column>
+						<w2:column id="usr_nm" name="사용자 이름" dataType="text"></w2:column>
+						<w2:column id="emp_no" name="사용자 사번" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+				<w2:dataList id="paymentList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="payment_type" name="결재 종류" dataType="text"></w2:column>
+						<w2:column id="payment_receiver" name="결재 수신인" dataType="text"></w2:column>
+						<w2:column id="payment_seq" name="결재 순서" dataType="text"></w2:column>
+						<w2:column id="payment_target_date" name="결재 대상일" dataType="text"></w2:column>
+						<w2:column id="payment_status" name="결재 상태" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.paymentType = "";
+	scwin.paymentTargetDate = "";
+	scwin.url = "";
+	scwin.beforeSearchName = "";
+	scwin.beforeSearchIndex = 0;
+	scwin.isShiftKey = false;
+
+	scwin.onpageload = function() {
+		scwin.url = location.href;
+		scwin.paymentType = $p.getParameter("paramJson").payment_type;
+		var date = $p.getParameter("paramJson").date;
+		var dateParse = date ? common_js.parseDateFormat(
+			common_js.parseDate(date, "yyyyMMdd"), "yyyy-MM-dd") : null;
+		scwin.paymentTargetDate = dateParse || $p.getCurrentServerDate("yyyy-MM-dd");
+
+		var title = $p.getParameter("paramJson").title;
+		var titleText = dateParse ? dateParse + " " : "";
+		titleText += (title ? title + " " : "") + "결재 라인";
+		document.getElementById(tblPaymentLineTitle.id).innerText = titleText;
+
+		var height = Number(window.innerHeight) - ((10 * 2) + 30 + 40);
+		paymentDeptList.setSize("height", height);
+		paymentLineBox.setSize("height", height);
+
+		scwin.mk_sbmGetDeptList();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	/*
+		 ** 부서 리스트 조회 submission
+		 * 
+		 * @function scwin.mk_sbmGetDeptList
+		 * @returns {}
+	 */
+	scwin.mk_sbmGetDeptList = function() {
+		var submissionObj = {
+			id : "sbmDeptList",
+			target : "data:json,paymentLineList",
+			action : "/payment/dept-list",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var dept = paymentLineList.getAllJSON();
+				console.log(dept);
+				dept.forEach(deptItem => {
+					if (deptItem.lvl == "1") {
+						$p.dynamicCreate(deptItem.dept_id + "_root", "group", {
+							tagname : "ul"
+						}, paymentDeptList);
+
+						$p.dynamicCreate(deptItem.dept_id + "_list", "group", {
+							tagname : "li"
+						}, $p.getComponentById(deptItem.dept_id + "_root"));
+
+						$p.dynamicCreate(deptItem.dept_id + "_chk", "input", {
+							type:"checkbox",
+						}, $p.getComponentById(deptItem.dept_id + "_list"));
+						var checkBoxComp = $p.getComponentById(deptItem.dept_id + "_chk");
+						checkBoxComp.addClass("dept-check");
+						checkBoxComp.addClass("display-none");
+						document.getElementById(checkBoxComp.id).checked = true;
+
+						$p.dynamicCreate(deptItem.dept_id + "_lvl1", "image", {
+						}, $p.getComponentById(deptItem.dept_id + "_list"));
+						var imgComp = $p.getComponentById(deptItem.dept_id + "_lvl1");
+						imgComp.addClass("depth-line");
+						imgComp.addClass("icon-depth-open");
+						imgComp.bind("onclick", function(e) {
+							var targetId = e.target.id;
+							var targetIdSplit = targetId.split("_");
+							targetIdSplit.splice(-1);
+							targetId = targetIdSplit.join("_");
+							var targetComp = $p.getComponentById(targetId + "_label");
+							if (targetComp) {
+								targetComp.click();
+							}
+						});
+
+						$p.dynamicCreate(deptItem.dept_id + "_label", "group", {
+							tagname : "label"
+						}, $p.getComponentById(deptItem.dept_id + "_list"));
+						var labelComp = $p.getComponentById(deptItem.dept_id + "_label");
+						var labelEmt = document.getElementById(labelComp.id);
+						labelEmt.innerText = deptItem.dept_name;
+						labelEmt.setAttribute("for", checkBoxComp.id);
+
+						$p.dynamicCreate(deptItem.dept_id + "_sub", "group", {
+							tagname : "ul"
+						}, $p.getComponentById(deptItem.dept_id + "_list"));
+						var ulComp = $p.getComponentById(deptItem.dept_id + "_sub");
+						ulComp.addClass("dept-depth-" + deptItem.lvl);
+					} else {
+						var existSub = false;
+						// 하위 메뉴가 있으면
+						if (dept.find(item => item.prelvl == deptItem.dept_id)) {
+							existSub = true;
+						}
+
+						$p.dynamicCreate(deptItem.dept_id + "_list", "group", {
+							tagname : "li"
+						}, $p.getComponentById(deptItem.prelvl + "_sub"));
+
+						if (existSub) {
+							$p.dynamicCreate(deptItem.dept_id + "_chk", "input", {
+								type:"checkbox",
+							}, $p.getComponentById(deptItem.dept_id + "_list"));
+							var checkBoxComp = $p.getComponentById(deptItem.dept_id + "_chk");
+							checkBoxComp.addClass("dept-check");
+							checkBoxComp.addClass("display-none");
+						}
+
+						var lvl = Number(deptItem.lvl);
+						for (var i = 1; i < lvl; i++) {
+							$p.dynamicCreate(deptItem.dept_id + "_lvl" + i, "image", {
+							}, $p.getComponentById(deptItem.dept_id + "_list"));
+							var imgComp = $p.getComponentById(deptItem.dept_id + "_lvl" + i);
+							imgComp.addClass("depth-line");
+							if (i == (lvl - 1)) {
+								var deptSiblList = dept.filter(deptSrcItem => deptSrcItem.prelvl == deptItem.prelvl);
+								var deptSiblLast = deptSiblList.length > 0 ? deptSiblList.slice(-1)[0] : null;
+								if (existSub) {
+									if (deptSiblLast && deptSiblLast.dept_id == deptItem.dept_id) {
+										imgComp.addClass("icon-depth-line-last-open");
+									} else {
+										imgComp.addClass("icon-depth-line-branch-open");
+									}
+									imgComp.bind("onclick", function(e) {
+										var targetId = e.target.id;
+										var targetIdSplit = targetId.split("_");
+										targetIdSplit.splice(-1);
+										targetId = targetIdSplit.join("_");
+										var targetComp = $p.getComponentById(targetId + "_label");
+										if (targetComp) {
+											targetComp.click();
+										}
+									});
+								} else {
+									if (deptSiblLast && deptSiblLast.dept_id == deptItem.dept_id) {
+										imgComp.addClass("icon-depth-line-last");
+									} else {
+										imgComp.addClass("icon-depth-line-branch");
+									}
+								}
+							} else {
+								var j = lvl - 1;
+								var tempDeptItem = deptItem;
+								var deptTopList = null;
+								var deptTopLast = null;
+								while (j > 1) {
+									var deptTop = dept.find(deptSrcItem => deptSrcItem.dept_id == tempDeptItem.prelvl);
+									if (deptTop) {
+										deptTopList = dept.filter(deptSrcItem => deptSrcItem.prelvl == deptTop.prelvl);
+										deptTopLast = deptTopList.length > 0 ? deptTopList.slice(-1)[0] : null;
+									}
+									if (i == j - 1) {
+										if (deptTopLast && deptTopLast.dept_id == tempDeptItem.prelvl) {
+											imgComp.addClass("icon-depth-line-none");
+										} else {
+											imgComp.addClass("icon-depth-line");
+										}
+										break;
+									}
+									tempDeptItem = deptTop;
+									j--;
+								}
+							}
+						}
+						$p.dynamicCreate(deptItem.dept_id + "_label", "group", {
+							tagname : "label"
+						}, $p.getComponentById(deptItem.dept_id + "_list"));
+						var labelComp = $p.getComponentById(deptItem.dept_id + "_label");
+						var labelEmt = document.getElementById(labelComp.id);
+						labelEmt.innerText = deptItem.dept_name;
+						if (checkBoxComp) {
+							labelEmt.setAttribute("for", checkBoxComp.id);
+						}
+						labelEmt.setAttribute("data-lvl", deptItem.lvl);
+
+						if (existSub) {
+							$p.dynamicCreate(deptItem.dept_id + "_sub", "group", {
+								tagname : "ul"
+							}, $p.getComponentById(deptItem.dept_id + "_list"));
+							var ulComp = $p.getComponentById(deptItem.dept_id + "_sub");
+							ulComp.addClass("dept-depth-" + deptItem.lvl);
+						}
+					}
+				});
+				scwin.mk_sbmGetUserList();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmDeptList");
+	};
+
+	/*
+		 ** 부서 유저 리스트 조회 submission
+		 * 
+		 * @function scwin.mk_sbmGetUserList
+		 * @returns {}
+	 */
+	scwin.mk_sbmGetUserList = function() {
+		var submissionObj = {
+			id : "sbmUserList",
+			target : "data:json,paymentLineList",
+			action : "/payment/user-list",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var user = paymentLineList.getAllJSON();
+				user.forEach(userItem => {
+					var labelEmt = document.getElementById($p.getFrameId() + "_" + userItem.dept_id + "_label");
+					if (labelEmt) {
+						// 부모의 IMG 변경
+						var labelPreEmt = labelEmt.previousElementSibling;
+						while (labelPreEmt) {
+							if (labelPreEmt.tagName.toLowerCase() == "img") {
+								if (labelPreEmt.classList.contains("icon-depth-line-branch")) {
+									labelPreEmt.classList.replace("icon-depth-line-branch", "icon-depth-line-branch-open");
+								} else if (labelPreEmt.classList.contains("icon-depth-line-last")) {
+									labelPreEmt.classList.replace("icon-depth-line-last", "icon-depth-line-last-open");
+								}
+								labelPreEmt.addEventListener("click", function(e) {
+									var targetId = e.target.id;
+									var targetIdSplit = targetId.split("_");
+									targetIdSplit.splice(-1);
+									targetId = targetIdSplit.join("_");
+									var targetComp = $p.getComponentById(targetId + "_label");
+									if (targetComp) {
+										targetComp.click();
+									}
+								});
+								break;
+							}
+						}
+
+						var checkBoxEmt = document.getElementById($p.getFrameId() + "_" + userItem.dept_id + "_chk");
+						if (!checkBoxEmt) {
+							$p.dynamicCreate(userItem.dept_id + "_chk", "input", {
+								type:"checkbox",
+							}, $p.getComponentById(userItem.dept_id + "_list"));
+							var checkBoxComp = $p.getComponentById(userItem.dept_id + "_chk");
+							checkBoxComp.addClass("dept-check");
+							checkBoxComp.addClass("display-none");
+
+							checkBoxEmt = document.getElementById(checkBoxComp.id);
+							var listEmt = document.getElementById($p.getFrameId() + "_" + userItem.dept_id + "_list");
+							listEmt.prepend(checkBoxEmt);
+							labelEmt.setAttribute("for", checkBoxEmt.id);
+
+							checkBoxComp = null;
+						}
+
+						var subEmt = document.getElementById($p.getFrameId() + "_" + userItem.dept_id + "_sub");
+						if (!subEmt) {
+							$p.dynamicCreate(userItem.dept_id + "_sub", "group", {
+								tagname : "ul"
+							}, $p.getComponentById(userItem.dept_id + "_list"));
+						}
+						$p.dynamicCreate(userItem.dept_id + "_list_" + userItem.emp_no, "group", {
+							tagname : "li"
+						}, $p.getComponentById(userItem.dept_id + "_sub"));
+
+						$p.dynamicCreate(userItem.dept_id + "_chk_" + userItem.emp_no, "input", {
+							type:"checkbox",
+						}, $p.getComponentById(userItem.dept_id + "_list_" + userItem.emp_no));
+						var userCheckBoxComp = $p.getComponentById(userItem.dept_id + "_chk_" + userItem.emp_no);
+						userCheckBoxComp.addClass("user-check");
+						userCheckBoxComp.addClass("display-none");
+						var userCheckBoxEmt = document.getElementById(userCheckBoxComp.id);
+						userCheckBoxEmt.setAttribute("data-emp-no", userItem.emp_no);
+						userCheckBoxEmt.setAttribute("data-dept-id", userItem.dept_id);
+						userCheckBoxEmt.addEventListener("change", scwin.userCheck_onchange);
+
+						var parentListEmt = document.getElementById(userCheckBoxComp.id);
+						while (!parentListEmt.id.endsWith("_list")) {
+							parentListEmt = parentListEmt.parentElement;
+						}
+						var childImgNodesList = [...parentListEmt.childNodes].filter(
+							node => node.tagName.toLowerCase() == "img");
+						// 상위 마지막 IMG를 제외한 나머지를 따라감
+						for (var i = 1; i < childImgNodesList.length + 1; i++) {
+							$p.dynamicCreate(userItem.dept_id + "_" + userItem.emp_no + "_lvl" + i, "image", {
+							}, $p.getComponentById(userItem.dept_id + "_list_" + userItem.emp_no));
+							var imgEmt = document.getElementById($p.getFrameId() + "_" + userItem.dept_id + "_" + userItem.emp_no + "_lvl" + i);
+							childImgNodesList[i - 1].classList.forEach(classItem => {
+								if (classItem != "w2image") {
+									if (classItem == "icon-depth-open") {
+										classItem = classItem.replace("icon-depth-open", "icon-depth-line-last");
+										var userListEmt = document.getElementById($p.getFrameId() + "_" + userItem.dept_id + "_list_" + userItem.emp_no);
+										var userListEmtChildImgNodesList = [...userListEmt.previousElementSibling.childNodes].filter(
+											node => node.tagName.toLowerCase() == "img");
+										userListEmtChildImgNodesList.slice(-1)[0].classList.replace("icon-depth-line-last-open", "icon-depth-line-branch-open");
+									} else {
+										classItem = classItem.replace("icon-depth-line-branch-open", "icon-depth-line");
+										classItem = classItem.replace("icon-depth-line-branch", "icon-depth-line");
+										classItem = classItem.replace("icon-depth-line-last-open", "icon-depth-line-none");
+										classItem = classItem.replace("icon-depth-line-last", "icon-depth-line-none");
+									}
+									imgEmt.classList.add(classItem);
+								}
+							});
+						}
+						// 상위 IMG가 line-branch이면 -line으로 변경 처리
+						var dataLvl = Number(labelEmt.getAttribute("data-lvl")) - 1;
+						if (dataLvl) {
+							var subImgEmtList = parentListEmt.querySelectorAll('ul img[id$="_lvl' + dataLvl + '"]');
+							var parentListChildImgNodesList = [...parentListEmt.childNodes].filter(
+								node => node.tagName.toLowerCase() == "img");
+							var dataLvlImgEmt = parentListChildImgNodesList.find(emtItem => emtItem.id.endsWith("_lvl" + dataLvl));
+							if (dataLvlImgEmt) {
+								if (dataLvlImgEmt.classList.contains("icon-depth-line-branch-open")
+									|| dataLvlImgEmt.classList.contains("icon-depth-line-branch")) {
+									var parentImgEmt = parentListEmt.querySelector('img[id$="_lvl' + dataLvl + '"]');
+									subImgEmtList.forEach(subImgEmt => {
+										subImgEmt.classList.replace("icon-depth-line-none", "icon-depth-line");
+									});
+								}
+							}
+						}
+						if (!childImgNodesList[childImgNodesList.length - 1].classList.contains("icon-depth-open")) {
+							// 형제의 IMG 변경
+							var userListComp = $p.getComponentById(userItem.dept_id + "_list_" + userItem.emp_no);
+							var userListPreEmt = document.getElementById(userListComp.id).previousElementSibling;
+							if (userListPreEmt) {
+								var userListPreEmtChildImgNodesList = [...userListPreEmt.childNodes].filter(
+									node => node.tagName.toLowerCase() == "img");
+								userListPreEmtChildImgNodesList.slice(-1)[0].classList.replace("icon-depth-line-last-open", "icon-depth-line-branch-open");
+								userListPreEmtChildImgNodesList.slice(-1)[0].classList.replace("icon-depth-line-last", "icon-depth-line-branch");
+							}
+
+							$p.dynamicCreate(userItem.dept_id + "_" + userItem.emp_no + "_lvl" + i, "image", {
+							}, userListComp);
+							var imgComp = $p.getComponentById(userItem.dept_id + "_" + userItem.emp_no + "_lvl" + i);
+							imgComp.addClass("depth-line");
+							var userSameDeptList = user.filter(userDeptItem => userDeptItem.dept_id == userItem.dept_id);
+							if (userSameDeptList.slice(-1)[0].emp_no == userItem.emp_no) {
+								imgComp.addClass("icon-depth-line-last");
+							} else {
+								imgComp.addClass("icon-depth-line-branch");
+							}
+						}
+
+						$p.dynamicCreate(userItem.dept_id + "_label_" + userItem.emp_no, "group", {
+							tagname : "label"
+						}, $p.getComponentById(userItem.dept_id + "_list_" + userItem.emp_no));
+						var userLabelComp = $p.getComponentById(userItem.dept_id + "_label_" + userItem.emp_no);
+						userLabelComp.addClass("user-label");
+						var userLabelEmt = document.getElementById(userLabelComp.id);
+						userLabelEmt.innerText = userItem.usr_nm;
+						userLabelEmt.setAttribute("for", userCheckBoxComp.id);
+					}
+				});
+				scwin.mk_sbmGetLastPayment();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+			submitHandler : function(e) {
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmUserList");
+	};
+
+	/*
+		 ** 결재 라인 조회 submission
+		 * 
+		 * @function scwin.mk_sbmGetLastPayment
+		 * @returns {}
+	 */
+	scwin.mk_sbmGetLastPayment = function() {
+		var submissionObj = {
+			id : "sbmGetLastPayment",
+			target : "data:json,paymentList",
+			action : "/payment/line"
+				+ "?payment_type=" + scwin.paymentType,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var userList = paymentList.getAllJSON();
+				if (userList.length > 0) {
+					for (var user of userList) {
+						var userEmpNo = user.payment_receiver;
+						var checkBoxEmt = document.querySelector('input.user-check[id$="_chk_' + userEmpNo + '"]');
+						if (!checkBoxEmt.checked) {
+							document.querySelector('input.user-check[id$="_chk_' + userEmpNo + '"]').click();
+						}
+					}
+				}
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmGetLastPayment");
+	};
+
+	/*
+		 ** 결재 등록 submission
+		 * 
+		 * @function scwin.mk_sbmRegistPayment
+		 * @returns {}
+	 */
+	scwin.mk_sbmRegistPayment = function() {
+		var submissionObj = {
+			id : "sbmRegistPayment",
+			ref : "data:json,paymentList",
+			action : "/payment/line",
+			method : "post",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_REGIST_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				alert("등록되었습니다.");
+				$w.closePopup();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			},
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmRegistPayment");
+	};
+
+	scwin.userCheck_onchange = function(e) {
+		var targetEmt = e.target;
+		var deptId = targetEmt.getAttribute("data-dept-id");
+		var empNo = targetEmt.getAttribute("data-emp-no");
+		var paymentUserLines = document.querySelectorAll("td.payment-line-user");
+		var paymentDeptLines = document.querySelectorAll("td.payment-line-dept");
+		if (targetEmt.checked) {
+			var emptyPaymentUserLines = [...paymentUserLines].filter(emt => emt.innerText.trim() == "");
+			if (emptyPaymentUserLines.length < 1) {
+				alert(commonSettings.DEFAULT_PAYMENT_MAX);
+				targetEmt.checked = false;
+				return;
+			}
+			paymentDeptLines[emptyPaymentUserLines[0].cellIndex].innerText = document.querySelector('label[id$="' + deptId + '_label"]').innerText;
+			emptyPaymentUserLines[0].setAttribute("data-emp-no", empNo);
+			emptyPaymentUserLines[0].innerText = document.querySelector('label.user-label[id$="_label_' + empNo + '"]').innerText;
+			emptyPaymentUserLines[0].title = "클릭시 삭제";
+			emptyPaymentUserLines[0].addEventListener("click", function(e) {
+				var targetEmt = e.target;
+				var empNo = targetEmt.getAttribute("data-emp-no");
+				document.querySelector('input.user-check[id$="_chk_' + empNo + '"]').click();
+			});
+		} else {
+			var emptyPaymentUserLines = [...paymentUserLines].find(emt => emt.getAttribute("data-emp-no") == empNo);
+			if (emptyPaymentUserLines) {
+				paymentDeptLines[emptyPaymentUserLines.cellIndex].innerText = "";
+				emptyPaymentUserLines.removeAttribute("data-emp-no");
+				emptyPaymentUserLines.innerText = "";
+				emptyPaymentUserLines.title = "";
+				emptyPaymentUserLines.removeEventListener("click");
+			}
+		}
+	};
+
+	scwin.btnPayment_onclick = function() {
+		var paymentUserLines = document.querySelectorAll("td.payment-line-user");
+		var userLines = [...paymentUserLines].filter(emt => emt.getAttribute("data-emp-no"));
+		if (userLines.length > 0) {
+			var seq = 0;
+			var paymentUserJSONList = [];
+			for (var userLine of userLines) {
+				var paymentUserJSON = {};
+				paymentUserJSON["payment_type"] = scwin.paymentType;
+				paymentUserJSON["payment_receiver"] = userLine.getAttribute("data-emp-no");
+				paymentUserJSON["payment_seq"] = seq++;
+				paymentUserJSON["payment_target_date"] = scwin.paymentTargetDate;
+				paymentUserJSONList.push(paymentUserJSON);
+			}
+			var isEquals = true;
+			if (paymentList.getAllJSON().length == paymentUserJSONList.length) {
+				var length = paymentList.getAllJSON().length;
+				for (var i = 0; i < length; i++) {
+					if (paymentList.getAllJSON()[i]["payment_receiver"] != paymentUserJSONList[i]["payment_receiver"]) {
+						isEquals = false;
+						break;
+					}
+				}
+			} else {
+				isEquals = false;
+			}
+			if (!isEquals) {
+				paymentList.removeAll();
+				paymentList.setJSON(paymentUserJSONList);
+				scwin.mk_sbmRegistPayment();
+			} else {
+				alert(commonSettings.DEFAULT_PAYMENT_EQUALS);
+			}
+		} else {
+			alert(commonSettings.DEFAULT_PAYMENT_EMPTY);
+		}
+	};
+
+	scwin.btnSearch_onclick = function() {
+		var serachedEmtList = document.querySelectorAll("label.user-label.searched");
+		serachedEmtList.forEach(searchedEmt => searchedEmt.classList.remove("searched"));
+		var targetName = ibxNameSearch.getValue();
+		tbxSearchResult.setValue("");
+		if (targetName && targetName.trim() != "") {
+			var reg = /^[0-9]{3,}$/g;
+			var labelEmts = document.querySelectorAll("label.user-label");
+			if (reg.test(targetName)) { // 사번입력
+				var targetNameList = [...labelEmts].filter(labelEmt =>  labelEmt.id.split("_").slice(-1)[0].includes(targetName));
+			} else { // 이름입력
+				var targetNameList = [...labelEmts].filter(labelEmt => labelEmt.innerText.includes(targetName));
+			}
+			if (targetNameList.length > 0) {
+				if (scwin.beforeSearchName == targetName) {
+					if (scwin.isShiftKey) {
+						scwin.beforeSearchIndex--;
+					} else {
+						scwin.beforeSearchIndex++;
+					}
+					if (scwin.beforeSearchIndex > targetNameList.length - 1) {
+						scwin.beforeSearchIndex = 0;
+					} else if (scwin.beforeSearchIndex < 0) {
+						scwin.beforeSearchIndex = targetNameList.length - 1;
+					}
+				} else {
+					scwin.beforeSearchName = targetName;
+					scwin.beforeSearchIndex = 0;
+				}
+				targetNameList.forEach(targetEmt => {
+					targetEmt.classList.add("searched");
+				});
+				var resultMsg = targetNameList.length + "건중 " + (scwin.beforeSearchIndex + 1) + "번째";
+				tbxSearchResult.setValue(resultMsg);
+				var targetEmt = targetNameList[scwin.beforeSearchIndex];
+				var parentEmt = targetEmt.parentElement;
+				while (parentEmt.tagName.toLowerCase() != "div") {
+					if(parentEmt.tagName.toLowerCase() == "li" && !parentEmt.id.includes("_list_")) {
+						var deptCheckBoxEmt = [...parentEmt.childNodes].find(childEmt => childEmt.tagName.toLowerCase() == "input" && childEmt.classList.contains("dept-check"));
+						if (deptCheckBoxEmt) {
+							if (!deptCheckBoxEmt.checked) {
+								deptCheckBoxEmt.click();
+							}
+						}
+						parentEmt = parentEmt.parentElement;
+						if (parentEmt.id.includes("paymentDeptList")) {
+							break;
+						}
+					} else {
+						parentEmt = parentEmt.parentElement;
+					}
+				}
+				if (targetEmt && targetEmt.id) {
+					location.href = scwin.url + "#" + targetEmt.id;
+				}
+				history.pushState(null, null, scwin.url);
+				var listBoxEmt = document.getElementById(paymentDeptList.id);
+				var listBoxScrollTop = listBoxEmt.scrollTop;
+				var listBoxScrollHeight = listBoxEmt.scrollHeight;
+				var listBoxHeight = listBoxEmt.clientHeight;
+				if (listBoxScrollTop + (listBoxScrollHeight / 18) + listBoxHeight < listBoxScrollHeight) {
+					listBoxEmt.scrollTop = listBoxEmt.scrollTop - (listBoxEmt.scrollHeight / 18);
+				}
+				setTimeout(() => ibxNameSearch.focus(), 100);
+			}
+		}
+	};
+
+	scwin.btnCancel_onclick = function() {
+		$w.closePopup();
+	};
+
+	scwin.ibxNameSearch_onkeyup = function(e) {
+		if (e.keyCode == 13) {
+			scwin.btnSearch_onclick();
+		}
+	};
+
+	scwin.ibxNameSearch_onkeydown = function(e) {
+		if (e.keyCode == 16 && !scwin.isShiftKey) {
+			scwin.isShiftKey = true;
+			setTimeout(() => scwin.isShiftKey = false, 800);
+		}
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:span label="결재라인"></w2:span>
+				</xf:group>
+			</xf:group>
+			<xf:group>
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<xf:input id="ibxNameSearch" class="ibx" maxlength="15" placeholder="이름 / 사번" ev:onkeyup="scwin.ibxNameSearch_onkeyup" ev:onkeydown="scwin.ibxNameSearch_onkeydown"></xf:input>
+					</xf:group>
+					<xf:group class="margin-r-grg" tagname="dt">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="검색"></w2:span>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:textbox id="tbxSearchResult"/>
+					</xf:group>
+				</xf:group>
+				<xf:group id="paymentDeptList" class="width-48 payment-dept-list"></xf:group>
+				<xf:group id="paymentLineBox" class="width-48 payment-line-box">
+					<xf:group id="tblPaymentLine" tagname="table" class="w2tb tbl">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="caption"></xf:group>
+						<xf:group tagname="colgroup">
+							<xf:group tagname="col" style="width:7.5%"></xf:group>
+							<xf:group tagname="col" style="width:18.5%"></xf:group>
+							<xf:group tagname="col" style="width:18.5%"></xf:group>
+							<xf:group tagname="col" style="width:18.5%"></xf:group>
+							<xf:group tagname="col" style="width:18.5%"></xf:group>
+							<xf:group tagname="col" style="width:18.5%"></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group id="tblPaymentLineTitle" tagname="th" class="w2tb_th">
+								<w2:attributes>
+									<w2:scope>col</w2:scope>
+									<w2:colspan>6</w2:colspan>
+								</w2:attributes>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td payment-text">
+								<w2:attributes>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+								결 재
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td payment-line-dept"></xf:group>
+							<xf:group tagname="td" class="w2tb_td payment-line-dept"></xf:group>
+							<xf:group tagname="td" class="w2tb_td payment-line-dept"></xf:group>
+							<xf:group tagname="td" class="w2tb_td payment-line-dept"></xf:group>
+							<xf:group tagname="td" class="w2tb_td payment-line-dept"></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td payment-line-user"></xf:group>
+							<xf:group tagname="td" class="w2tb_td payment-line-user"></xf:group>
+							<xf:group tagname="td" class="w2tb_td payment-line-user"></xf:group>
+							<xf:group tagname="td" class="w2tb_td payment-line-user"></xf:group>
+							<xf:group tagname="td" class="w2tb_td payment-line-user"></xf:group>
+						</xf:group>
+					</xf:group>
+					<xf:group class="float-r btn-wrap-bottom">
+						<xf:group id="btnPayment" class="btn btn-border-100" ev:onclick="scwin.btnPayment_onclick" tagname="button">
+							<w2:span class="btn-text" label="결재 지정"></w2:span>
+						</xf:group>
+						<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+							<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="닫기"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

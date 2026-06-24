@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="map" id="lineDetail" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="usr_nm" name="사용자명" dataType="text"></w2:key>
+						<w2:key id="usr_id" name="사용자ID" dataType="text"></w2:key>
+						<w2:key id="usr_pw" name="사용자PW" dataType="text"></w2:key>
+						<w2:key id="emp_no" name="사번" dataType="text"></w2:key>
+						<w2:key id="duty" name="근무지" dataType="text"></w2:key>
+						<w2:key id="roll_grp_id" name="업무권한" dataType="text"></w2:key>
+						<w2:key id="inline_phone" name="사내전화" dataType="text"></w2:key>
+						<w2:key id="mobile_phone" name="핸드폰" dataType="text"></w2:key>
+						<w2:key id="email" name="이메일" dataType="text"></w2:key>
+						<w2:key id="del_yn" name="삭제여부" dataType="text"></w2:key>
+						<w2:key id="faq_alarm_yn" name="기술요청알림여부" dataType="text"></w2:key>
+						<w2:key id="notice_alarm_yn" name="공지사항알림여부" dataType="text"></w2:key>
+						<w2:key id="ilbo_alarm_yn" name="일보승인알림여부" dataType="text"></w2:key>
+						<w2:key id="commute_alarm_yn" name="근태승인알림여부" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+				<w2:dataList baseNode="list" id="sbList" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column dataType="text" id="gbn_code_no" name="code no"></w2:column>
+						<w2:column dataType="text" id="gbn_code" name="value"></w2:column>
+						<w2:column dataType="text" id="gbn_name" name="key"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+			<xf:submission id="Modify" ref="data:json,lineDetail" action="/sy/sy010200" method="put" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="수정 중입니다." ev:submitdone="scwin.Modify_submitdone">
+			</xf:submission>
+			<xf:submission id="Delete" ref="data:json,lineDetail" action="/sy/sy010201" method="delete" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="삭제 중입니다." ev:submitdone="scwin.Delete_submitdone">
+			</xf:submission>
+			<xf:submission id="selectDuty" target="data:json,sbList" action="/sy/sbDuty" method="get" mediatype="application/json"
+				encoding="UTF-8" mode="asynchronous" processMsg="조회 중입니다." ev:submitdone="scwin.selectDuty_submitdone">
+			</xf:submission>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.idx;
+
+	scwin.onpageload = function() {
+		lineDetail.set("usr_id", $p.getParameter("paramJson").id);
+		lineDetail.set("usr_nm", $p.getParameter("paramJson").name);
+		lineDetail.set("emp_no", $p.getParameter("paramJson").empNo);
+		lineDetail.set("duty", $p.getParameter("paramJson").duty);
+		lineDetail.set("roll_grp_id", $p.getParameter("paramJson").roll);
+		lineDetail.set("inline_phone", $p.getParameter("paramJson").inline);
+		lineDetail.set("mobile_phone", $p.getParameter("paramJson").mobile);
+		lineDetail.set("email", $p.getParameter("paramJson").email);
+		lineDetail.set("del_yn", $p.getParameter("paramJson").del);
+		lineDetail.set("faq_alarm_yn", $p.getParameter("paramJson").faqAlarm);
+		lineDetail.set("notice_alarm_yn", $p.getParameter("paramJson").notcAlarm);
+		lineDetail.set("ilbo_alarm_yn", $p.getParameter("paramJson").ilboAlarm);
+		lineDetail.set("commute_alarm_yn", $p.getParameter("paramJson").cmtAlarm);
+
+		var duty = $p.getParameter("paramJson").duty;
+		if (duty == "9개 댐") {
+			scwin.idx = 1;
+		} else if (duty == "16개 보") {
+			scwin.idx = 2;
+		} else if (duty == "중소규모 댐") {
+			scwin.idx = 3;
+		} else if (duty == "시화") {
+			scwin.idx = 4;
+		} else if (duty == "본사") {
+			scwin.idx = 5;
+		} else {
+			scwin.idx = 0;
+		}
+
+		var grp_id = $p.getParameter("paramJson").roll;
+		if (grp_id == "일반") {
+			workBox.setSelectedIndex(0);
+		} else if (grp_id == "운영자") {
+			workBox.setSelectedIndex(1);
+		} else {
+			workBox.setSelectedIndex(2);
+		}
+
+		$p.executeSubmission("selectDuty");
+	};
+
+	scwin.onpageunload = function() {
+		$p.executeSubmission("resUserList");
+	};
+
+	scwin.Modify_submitdone = function(e) {
+		var result = e.responseJSON;
+		if (result.ok) {
+			alert(result.msg);
+			$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+			$w.closePopup();
+		} else {
+			alert(result.msg);
+		}
+	};
+
+	scwin.Delete_submitdone = function(e) {
+		alert("삭제되었습니다.");
+		$p.parent().tac1.getWindow().scwin.btnSearch_onclick();
+		$w.closePopup();
+	};
+
+	scwin.selectDuty_submitdone = function(e) {
+		dutyBox.setNodeSet("data:sbList", "gbn_name", "gbn_code");
+		dutyBox.setSelectedIndex(scwin.idx); //셀렉트박스 셋옵션
+	};
+
+	scwin.btnSave_onclick = function(e) {
+		if (name.getValue() == "") {
+			name.focus();
+			alert("사용자명을 입력해주세요.");
+//		} else if (id.getValue() == "") {
+//			id.focus();
+//			alert("사용자 ID를 입력해 주세요.");
+		} else if (pw.getValue().length != 0) {
+			if (false === commonSettings.pwRegex.test(pw.getValue())) {
+				pw.focus();
+				alert("비밀번호는 9자 이상이어야 하며, 특수문자를 포함해야 합니다.");
+			} else {
+				$p.executeSubmission("Modify");
+			}
+//		} else if (no.getValue() == "") {
+//			no.focus();
+//			alert("사번을 입력해 주세요.");
+//		} else if (phone.getValue() == "") {
+//			phone.focus();
+//			alert("사내 번호를 입력해 주세요.");
+//		} else if (mobile.getValue() == "") {
+//			mobile.focus();
+//			alert("핸드폰 번호를 입력해 주세요.");
+//		} else if (email.getValue() == "") {
+//			email.focus();
+//			alert("이메일을 입력해 주세요.");
+		} else {
+			$p.executeSubmission("Modify");
+		}
+	};
+
+	scwin.btnDelete_onclick = function(e) {
+		$p.executeSubmission("Delete");
+	};
+
+	scwin.btnCancel_onclick = function(e) {
+		$w.closePopup();
+	};
+
+	scwin.pw_onkeyup = function(e) {
+		if (e.getModifierState("CapsLock")) {
+			$("#" + $p.getFrameId() + "_caps").removeClass("display-none");
+		} else {
+			$("#" + $p.getFrameId() + "_caps").addClass("display-none");
+		}
+	};
+]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="popup-contents">
+			<xf:group class="popup-header">
+				<xf:group class="content-top">
+					<w2:textbox label="사용자정보 수정" tagname="h4"></w2:textbox>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group class="w2tb tbl" tagname="table">
+					<w2:attributes>
+						<w2:summary></w2:summary>
+					</w2:attributes>
+					<xf:group tagname="caption"></xf:group>
+					<xf:group tagname="colgroup">
+						<xf:group tagname="col" style="width:35.00%;"></xf:group>
+						<xf:group tagname="col" style="width:65.00%;"></xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사용자ID(사번)
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="id" class="width-100 display-none" adjustMaxLength="false" ref="data:lineDetail.usr_id" readOnly="true">
+							</xf:input>
+							<xf:input id="no" class="width-100" adjustMaxLength="false" ref="data:lineDetail.emp_no" readOnly="true">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사용자명
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes>
+								<w2:colspan>1</w2:colspan>
+								<w2:rowspan>1</w2:rowspan>
+							</w2:attributes>
+							<xf:input id="name" class="width-100" adjustMaxLength="false" ref="data:lineDetail.usr_nm">
+							</xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사용자PW
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="pw" class="width-100" type="password" adjustMaxLength="false" ref="data:lineDetail.usr_pw" ev:onkeyup="scwin.pw_onkeyup">
+							</xf:input>
+							<w2:textbox id="caps" label="Caps Lock이 켜져 있습니다." class="display-none"></w2:textbox>
+						</xf:group>
+					</xf:group>
+<!--					<xf:group tagname="tr">-->
+<!--						<xf:group class="w2tb_th" tagname="th">-->
+<!--							사번(ID)-->
+<!--							<w2:attributes>-->
+<!--								<w2:scope>row</w2:scope>-->
+<!--							</w2:attributes>-->
+<!--						</xf:group>-->
+<!--						<xf:group tagname="td" class="w2tb_td">-->
+<!--							<w2:attributes>-->
+<!--								<w2:colspan>1</w2:colspan>-->
+<!--								<w2:rowspan>1</w2:rowspan>-->
+<!--							</w2:attributes>-->
+<!--							<xf:input id="no" class="width-100" adjustMaxLength="false" ref="data:lineDetail.emp_no">-->
+<!--							</xf:input>-->
+<!--						</xf:group>-->
+<!--					</xf:group>-->
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							근무지
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="dutyBox" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								ref="data:lineDetail.duty" submenuSize="auto" visibleRowNum="25">
+								<xf:choices></xf:choices>
+							</xf:select1>
+
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							업무권한
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="workBox" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								ref="data:lineDetail.roll_grp_id" submenuSize="auto" visibleRowNum="25">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[일반]]></xf:label>
+										<xf:value><![CDATA[01]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[운영자]]></xf:label>
+										<xf:value><![CDATA[02]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[관리자]]></xf:label>
+										<xf:value><![CDATA[03]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							사내전화
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="phone" class="width-100" adjustMaxLength="false" ref="data:lineDetail.inline_phone"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							핸드폰
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="mobile" class="width-100" adjustMaxLength="false" ref="data:lineDetail.mobile_phone"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							이메일
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:input id="email" class="width-100" adjustMaxLength="false" ref="data:lineDetail.email"></xf:input>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							삭제여부
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="gbn_code" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								ref="data:lineDetail.del_yn" submenuSize="auto" visibleRowNum="25">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							기술요청알림여부 및 수정권한
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="gbn_code10" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								ref="data:lineDetail.faq_alarm_yn" submenuSize="auto" visibleRowNum="25">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							공지사항알림여부
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="gbn_code11" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								ref="data:lineDetail.notice_alarm_yn" submenuSize="auto" visibleRowNum="25">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							일보승인알림여부
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="gbn_code12" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								ref="data:lineDetail.ilbo_alarm_yn" submenuSize="auto" visibleRowNum="25">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+					<xf:group tagname="tr">
+						<xf:group class="w2tb_th" tagname="th">
+							근태승인알림여부
+							<w2:attributes>
+								<w2:scope>row</w2:scope>
+							</w2:attributes>
+						</xf:group>
+						<xf:group tagname="td" class="w2tb_td">
+							<w2:attributes></w2:attributes>
+							<xf:select1 id="gbn_code13" class="sbx width-100" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+								ref="data:lineDetail.commute_alarm_yn" submenuSize="auto" visibleRowNum="25">
+								<xf:choices>
+									<xf:item>
+										<xf:label><![CDATA[N]]></xf:label>
+										<xf:value><![CDATA[N]]></xf:value>
+									</xf:item>
+									<xf:item>
+										<xf:label><![CDATA[Y]]></xf:label>
+										<xf:value><![CDATA[Y]]></xf:value>
+									</xf:item>
+								</xf:choices>
+							</xf:select1>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="btn-wrap btn-wrap-bottom float-r margin-r-grs">
+				<xf:group id="btnSave" class="btn btn-save-on" tagname="button" ev:onclick="scwin.btnSave_onclick">
+					<xf:group class="icon-save-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="저장"></w2:span>
+				</xf:group>
+				<xf:group id="btnDelete" class="btn btn-delete-on" tagname="button" ev:onclick="scwin.btnDelete_onclick">
+					<xf:group class="icon-delete-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="삭제"></w2:span>
+				</xf:group>
+				<xf:group id="btnCancel" class="btn btn-cancel-on" tagname="button" ev:onclick="scwin.btnCancel_onclick">
+					<xf:group class="icon-cancel-on" tagname="i"></xf:group>
+					<w2:span class="btn-text" label="취소"></w2:span>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

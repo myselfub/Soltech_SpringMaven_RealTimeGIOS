@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="menuLvl3" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="MENU_ID" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="MENU_NAME" dataType="text"></w2:column>
+						<w2:column id="menu_desc" name="MENU_DESC" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="MENU_LVL" dataType="text"></w2:column>
+						<w2:column id="upp_menu_id" name="UPP_MENU_ID" dataType="text"></w2:column>
+						<w2:column id="url" name="URL" dataType="text"></w2:column>
+						<w2:column id="roll_code" name="ROLL_CODE" dataType="text"></w2:column>
+						<w2:column id="srt_no" name="SRT_NO" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="DSP_YN" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		if (!upperMenu) {
+			var lastUri = common_js.parseLastUri();
+			upperMenu = lastUri ? lastUri.substr(0, 6) + "00" : "";
+		}
+		scwin.mk_sbmMenuLvl3(upperMenu.toLowerCase());
+		$p.executeSubmission("sbmMenuLvl3");
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_sbmMenuLvl3 = function(url) {
+		var submissionObj = {
+			id : "sbmMenuLvl3",
+			target : "data:json,menuLvl3",
+			action : "/m/" + url + "-menu",
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				sbxMenuLvl3.setNodeSet("data:menuLvl3", "menu_name", "url");
+				var itemArr = sbxMenuLvl3.getItemArray();
+				var item = itemArr.find((v) => v["value"] == location.pathname);
+				var sbxIdx = itemArr.indexOf(item);
+				sbxMenuLvl3.selectedIndex = sbxIdx;
+				sbxMenuLvl3.setSelectedIndex(sbxIdx);
+				var sbxValue = sbxMenuLvl3.getValue();
+				var sbxValueSplit = sbxValue.split("/");
+				var value = sbxValueSplit[sbxValueSplit.length - 1];
+				var width = 800, height = 690;
+				if (value.startsWith("mb02")) {
+					menuArr = menuLvl3.getAllJSON();
+					var menuItem = menuArr.find((v) => v["url"].includes(value));
+					var menuItemSplit = menuItem["menu_id"].split("_");
+					value = "rt050000_" + menuItemSplit[menuItemSplit.length - 1].toLowerCase();
+				} else {
+					value = value.replace("mb03", "rt02");
+					width = 1682, height = 800;
+				}
+				value = value.substring(0, 2) + "_" + value;
+				mb_js.renderBiz(value, $p.getFrameId(), width, height);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.sbxMenuLvl3_onchange = function() {
+		location.href = sbxMenuLvl3.getValue().replace("/gios", "");
+	};]]></script>
+		<script type="text/javascript" src="/resources/js/mb/mb.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/bizrender.js"></script>
+		<script type="text/javascript" src="/resources/js/biz/biznexus/contextmenu.js"></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="title-menu mb02-title-menu">
+			<xf:select1 id="sbxMenuLvl3" class="sbx mb02-sbx" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+				submenuSize="auto" visibleRowNum="25" ev:onchange="scwin.sbxMenuLvl3_onchange">
+				<xf:choices></xf:choices>
+			</xf:select1>
+		</xf:group>
+		<xf:group class="content-inner-grp">
+			<xf:group id="realtimeCanvas" style="text-align:center;"></xf:group>
+		</xf:group>
+	</body>
+</html>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.ts.ts08.mapper.Ts08Mapper">
+
+	<select id="selectTs08" parameterType="tsDownloadDTO" resultType="tsDownloadDTO">
+		SELECT
+			files.cd_idx, c_filename, c_filesize, c_send_date, c_down_date AS down_date, c_down_id AS down_id, flg_delete, downCount
+		FROM
+			RGIOS.t_download_files files
+		LEFT JOIN
+			(
+			SELECT 
+				cd_idx, max(down_date) down_date, COUNT(cd_idx) downCount
+			FROM
+				RGIOS.t_download_info
+			GROUP BY
+				cd_idx
+			) info
+		ON
+			files.cd_idx = info.cd_idx
+		WHERE
+			c_send_date BETWEEN #{searchYmd1} AND  #{searchYmd2}
+			<if test='c_filename != "" and c_filename != null'>
+			AND c_filename LIKE replace(replace(#{c_filename}, '*', '%'), '?', '_')
+			</if>
+			AND flg_delete = '0'
+		ORDER BY
+			cd_idx
+	</select>
+
+	<insert id="downloadTs08" parameterType="tsDownloadDTO">
+		INSERT INTO
+			RGIOS.t_download_info 
+			(cd_idx, down_id, down_ip)
+		VALUES
+			(#{cd_idx}, #{down_id}, #{down_ip})
+	</insert>
+
+	<delete id="deleteTs08" parameterType="tsDownloadDTO">
+		UPDATE
+			RGIOS.t_download_files
+		SET
+			flg_delete = '1'
+		WHERE
+			cd_idx = #{cd_idx}
+	</delete>
+
+	<insert id="uploadTs08" parameterType="tsDownloadDTO">
+		INSERT INTO
+			RGIOS.t_download_files
+			(c_filename, c_filesize)
+		VALUES
+			(#{c_filename}, #{c_filesize})
+	</insert>
+	
+	<update id="updateTs08" parameterType="tsDownloadDTO">
+		UPDATE
+			RGIOS.t_download_files
+		SET
+			c_down_id = #{down_id},
+			c_down_date = SYSDATE
+		WHERE
+			cd_idx = #{cd_idx}
+	</update>
+
+	<select id="selectDown08" parameterType="tsDownloadDTO" resultType="tsDownloadDTO">
+		SELECT
+			c_filename
+		FROM
+			RGIOS.t_download_files
+		WHERE
+			cd_idx = #{cd_idx}
+	</select>
+</mapper>

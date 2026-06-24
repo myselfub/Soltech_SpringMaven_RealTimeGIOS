@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataMap baseNode="list" id="statusReport" repeatNode="map" saveRemovedData="true">
+					<w2:keyInfo>
+						<w2:key id="cmd" name="name1" dataType="text"></w2:key>
+						<w2:key id="param" name="name2" dataType="text"></w2:key>
+					</w2:keyInfo>
+				</w2:dataMap>
+			</w2:dataCollection>
+			<w2:workflowCollection>
+			</w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		var today = $p.getCurrentServerDate();
+		today = WebSquare.date.parseDate(today);
+		var y = today.getFullYear();
+		var m = today.getMonth();
+		
+		//set fromDate
+		icaSearchFromDate.setValue(common_js.parseDateFormat(new Date(y, m-1, 1), "yyyyMMdd"));
+		//set toDate
+		icaSearchToDate.setValue(common_js.parseDateFormat(new Date(y, m, 0), "yyyyMMdd"));
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.setTagInfo = function() {
+		scwin.tag = [];
+		tbx_tagData1.setUserData("taginfo", "COUN24,COUN27");
+		tbx_tagData2.setUserData("taginfo", "COUN25,COUN28");
+		tbx_tagData3.setUserData("taginfo", "COUN26,COUN29");
+
+		for (var i = 1; i <= 3; i++) {
+			var strData = $p.getFrameId() + "_tbx_tagData" + i;
+			if ($p.getComponentById(strData).getUserData("taginfo") != undefined) {
+				sbxHo.getValue();
+				scwin.tag.push("ADD1AIPD1" // + sbxHo.getValue()
+					+ $p.getComponentById(strData).getUserData("taginfo").split(",")[sbxHo.getValue() - 1]);
+			}
+		}
+	};
+
+	scwin.validateData = function() {
+		if (sbxHo.getValue() == "") {
+			alert("호기를 선택해주세요.");
+			return;
+		}
+
+		var fromDate = icaSearchFromDate.getValue();
+		var toDate = icaSearchToDate.getValue();
+		var sTime = new Date(new Date(fromDate.substring(0, 4),
+			fromDate.substring(4, 6) - 1, fromDate.substring(6, 8)));
+		var eTime = new Date(new Date(toDate.substring(0, 4), toDate.substring(
+				4, 6) - 1, toDate.substring(6, 8)));
+		if ((eTime - sTime) / (1000 * 3600 * 24) > 90) {
+			alert("조회기간은 3개월 범위만 검색이 가능합니다.");
+			return;
+		}
+		return true;
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		if (scwin.validateData()) {
+			scwin.setTagInfo();
+			scwin.tableDataClean();
+			scwin.mk_subStatusReport();
+		}
+	};
+
+	/*
+	 ** 엑셀 버튼 click 이벤트
+	 * 기존 엑셀 템플릿에 맞게 데이터 삽입하여 엑셀 다운로드
+	 * 
+	 * @function scwin.btnExcel_onclick
+	 * @param {event} event
+	 * @returns {}
+	 */
+	scwin.btnExcel_onclick = function(e) {
+		var dataAList = "";
+		var searchFromDt = icaSearchFromDate.getValue().substr(0, 4)
+			+ "-" + icaSearchFromDate.getValue().substr(4, 2)
+			+ "-" + icaSearchFromDate.getValue().substr(6, 2);
+		var searchToDt = icaSearchToDate.getValue().substr(0, 4)
+			+ "-" + icaSearchToDate.getValue().substr(4, 2)
+			+ "-" + icaSearchToDate.getValue().substr(6, 2);
+		var searchDt = searchFromDt + " ~ " + searchToDt;
+
+		for (var i = 1; i <= 6; i++) {
+			var tbxTags = $p.getComponentById($p.getFrameId() + "_tbx_tagData" + i);
+			if (tbxTags) {
+				dataAList += tbxTags.getLabel();
+			}
+			if (i < 6) {
+				dataAList += ",";
+			}
+		}
+
+		location.href = "/gr/gr-excel-file-down?"
+			+ "unit=" + sbxHo.getValue()
+			+ "&searchDate=" + searchDt
+			+ "&dataAList=" + dataAList
+			+ "&dataBList="
+			+ "&excelFileName=GR070204_ko_KR&downFileName=안동댐 유중가스진단시스템 보고서";
+	};
+
+	scwin.dataStatus = function() {
+		if (tbx_tagData1.getLabel() > 800) {
+			tbx_tagData2.setLabel("이상");
+		} else if (tbx_tagData1.getLabel() <= 800
+				&& tbx_tagData1.getLabel() > 401) {
+			tbx_tagData2.setLabel("요주의||");
+		} else if (tbx_tagData1.getLabel() <= 400
+				&& tbx_tagData1.getLabel() > 201) {
+			tbx_tagData2.setLabel("요주의|");
+		} else {
+			tbx_tagData2.setLabel("정상");
+		}
+
+		if (tbx_tagData3.getLabel() > 50) {
+			tbx_tagData4.setLabel("이상");
+		} else if (tbx_tagData3.getLabel() <= 50
+				&& tbx_tagData3.getLabel() >= 40) {
+			tbx_tagData4.setLabel("요주의");
+		} else {
+			tbx_tagData4.setLabel("정상");
+		}
+
+		if (tbx_tagData5.getLabel() > 500) {
+			tbx_tagData6.setLabel("이상");
+		} else if (tbx_tagData5.getLabel() <= 500
+				&& tbx_tagData5.getLabel() > 200) {
+			tbx_tagData6.setLabel("요주의||");
+		} else if (tbx_tagData5.getLabel() <= 200
+				&& tbx_tagData5.getLabel() > 100) {
+			tbx_tagData6.setLabel("요주의|");
+		} else {
+			tbx_tagData6.setLabel("정상");
+		}
+	};
+
+	scwin.mk_subStatusReport = function() {
+		var tagList = scwin.tag;
+		let submissionObj = {
+			id : "subStatusReport",
+			action : "/gr/gr070202?searchFromDate=" + icaSearchFromDate.getValue() + "000000"
+				+ "&searchToDate=" + icaSearchToDate.getValue() + "235900" + "&tagList=" + tagList,
+			method : "GET",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				//조회된 히스토리안 데이터 Max값 저장
+				var data = e.responseJSON;
+
+				//데이터 Set
+				for (var i = 0; i < data.length; i++) {
+					var str = "tbx_tagData" + ((i + 1) * 2 - 1);
+					$p.getComponentById(str).setLabel(data[i].item_value);
+				}
+				scwin.dataStatus();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("subStatusReport");
+	};
+
+	scwin.tableDataClean = function() {
+		for (var i = 1; i <= 6; i++) {
+			$p.getComponentById("tbx_tagData" + i).setLabel("");
+		}
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="조회일"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<w2:inputCalendar id="icaSearchFromDate" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+							renderDiv="true" renderType="component" rightAlign="false" style="width:150px;" setCurrentDate="true">
+						</w2:inputCalendar>
+						<w2:span label="&amp;ensp;~&amp;ensp;"></w2:span>
+						<w2:inputCalendar id="icaSearchToDate" calendarValueType="yearMonthDate" focusOnDateSelect="false" footerDiv="false"
+							renderDiv="true" renderType="component" rightAlign="false" setCurrentDate="true" style="width:150px;">
+						</w2:inputCalendar>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="호기"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxHo" class="sbx" visibleRowNum="25" appearance="minimal" direction="auto" disabled="false" disabledClass="w2selectbox_disabled"
+							submenuSize="auto">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[선택]]></xf:label>
+									<xf:value><![CDATA[]]>
+									</xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[1호기]]></xf:label>
+									<xf:value><![CDATA[1]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[2호기]]></xf:label>
+									<xf:value><![CDATA[2]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dd" class="btn-wrap float-r">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group style="position: relative;">
+					<xf:group tagname="table" style="width:100%;" class="w2tb">
+						<w2:attributes>
+							<w2:summary></w2:summary>
+						</w2:attributes>
+						<xf:group tagname="caption"></xf:group>
+						<xf:group tagname="colgroup">
+							<xf:group tagname="col" style="width:10.00%;"></xf:group>
+							<xf:group tagname="col" style="width:30.00%;"></xf:group>
+							<xf:group tagname="col" style="width:10.00%;"></xf:group>
+							<xf:group tagname="col" style="width:10.00%;"></xf:group>
+							<xf:group tagname="col" style="width:10.00%;"></xf:group>
+							<xf:group tagname="col" style="width:11.00%;"></xf:group>
+							<xf:group tagname="col" style="width:11.00%;"></xf:group>
+							<xf:group tagname="col" style="width:4.00%;"></xf:group>
+							<xf:group tagname="col" style="width:4.00%;"></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="th" class="w2tb_th">점검&amp;nbsp;항목
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>1</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="th" class="w2tb_th">
+								점검내용
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="th" class="w2tb_th">
+								이상유무
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>1</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="th" class="w2tb_th">점검&amp;nbsp;항목
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>2</w2:colspan>
+									<w2:rowspan>1</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="th" class="w2tb_th">
+								기준
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>2</w2:colspan>
+									<w2:rowspan>1</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="th" class="w2tb_th">현재&amp;nbsp;값
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="th" class="w2tb_th">이상유무</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="th" class="w2tb_th">
+								진단설비
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>6</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" style="text-align: left;" class="w2tb_td">▪&amp;nbsp;전면&amp;nbsp;상태&amp;nbsp;창&amp;nbsp;&amp;nbsp;동작&amp;nbsp;상태&amp;nbsp;확인
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="th" class="w2tb_th">
+								데이터
+								<br></br>
+								점검
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>12</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">수소가스(H2)<br></br>(단위&amp;nbsp;:&amp;nbsp;ppm)<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>4</w2:rowspan>
+								</w2:attributes><xf:group style="width: 100%;height: auto;"></xf:group></xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								이상
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>1</w2:rowspan>
+								</w2:attributes>
+								<xf:group style="width: 100%;height: auto;"></xf:group>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">800초과<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes></xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>4</w2:rowspan>
+								</w2:attributes>
+								<xf:group style="width:100%;height:auto;">
+									<w2:textbox id="tbx_tagData1" style="width: 100%;height: 100%;"></w2:textbox>
+								</xf:group>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>4</w2:rowspan>
+								</w2:attributes>
+								<xf:group style="width:100%;height:auto;">
+									<w2:textbox id="tbx_tagData2" style="width: 100%;height: 100%;"></w2:textbox>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td">
+								요주의Ⅱ
+								<w2:attributes></w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">401~800<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td" style="text-align: left;">▪&amp;nbsp;통신장비&amp;nbsp;이상&amp;nbsp;유무&amp;nbsp;확인
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								요주의Ⅰ
+								<w2:attributes></w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">201~400<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td">
+								정상
+								<w2:attributes></w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">200이하<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td" style="text-align: left;">▪&amp;nbsp;진단장비&amp;nbsp;기구부&amp;nbsp;누유&amp;nbsp;확인
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">수&amp;nbsp;분(H2O)<br></br>(단위&amp;nbsp;:&amp;nbsp;ppm)<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>4</w2:rowspan>
+								</w2:attributes><xf:group style="width: 100%;height: auto;"></xf:group></xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								이상
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>1</w2:rowspan>
+								</w2:attributes>
+								<xf:group style="width: 100%;height: auto;"></xf:group>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">50초과<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes></xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>4</w2:rowspan>
+								</w2:attributes>
+								<xf:group style="width:100%;height:auto;">
+									<w2:textbox id="tbx_tagData3" style="width: 100%;height: 100%;"></w2:textbox>
+								</xf:group>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:scope>row</w2:scope>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>4</w2:rowspan>
+								</w2:attributes>
+								<xf:group style="width:100%;height:auto;">
+									<w2:textbox id="tbx_tagData4" style="width: 100%;height: 100%;"></w2:textbox>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td">요주의<w2:attributes></w2:attributes></xf:group>
+							<xf:group tagname="td" class="w2tb_td">40~50<w2:attributes>
+									<w2:scope>row</w2:scope>
+								</w2:attributes></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="th" class="w2tb_th">
+								감시서버
+								<br></br>(Monitering&amp;nbsp;Program)
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>6</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td" style="text-align: left;">▪&amp;nbsp;측정값&amp;nbsp;이상&amp;nbsp;유·무&amp;nbsp;확인
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">정상<w2:attributes></w2:attributes></xf:group>
+							<xf:group tagname="td" class="w2tb_td">40미만<w2:attributes></w2:attributes></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td"><w2:attributes></w2:attributes></xf:group>
+							<xf:group tagname="td" class="w2tb_td"><w2:attributes></w2:attributes></xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td" style="text-align: left;">▪&amp;nbsp;GIOS와&amp;nbsp;통신&amp;nbsp;상태&amp;nbsp;확인(데이터&amp;nbsp;일치여부)
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>2</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">유&amp;nbsp;온<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>4</w2:rowspan>
+								</w2:attributes></xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								위험
+								<w2:attributes></w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								120초과
+								<w2:attributes></w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>4</w2:rowspan>
+								</w2:attributes>
+								<xf:group style="width:100%;height:auto;">
+									<w2:textbox id="tbx_tagData5" style="width: 100%;height: 100%;"></w2:textbox>
+								</xf:group>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>4</w2:rowspan>
+								</w2:attributes>
+								<xf:group style="width:100%;height:auto;">
+									<w2:textbox id="tbx_tagData6" style="width: 100%;height: 100%;"></w2:textbox>
+								</xf:group>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td">
+								이상
+								<w2:attributes></w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								61~120
+								<w2:attributes></w2:attributes>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td" style="text-align: left;">
+								▪&amp;nbsp;경보&amp;nbsp;메시지&amp;nbsp;및&amp;nbsp;Alarm&amp;nbsp;데이터&amp;nbsp;확인
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>3</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								<w2:attributes>
+									<w2:colspan>1</w2:colspan>
+									<w2:rowspan>3</w2:rowspan>
+								</w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								요주의Ⅱ
+								<w2:attributes></w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								21~60
+								<w2:attributes></w2:attributes>
+							</xf:group>
+						</xf:group>
+						<xf:group tagname="tr">
+							<xf:group tagname="td" class="w2tb_td">
+								요주의Ⅰ
+								<w2:attributes></w2:attributes>
+							</xf:group>
+							<xf:group tagname="td" class="w2tb_td">
+								11~20
+								<w2:attributes></w2:attributes>
+							</xf:group>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+		</xf:group>
+	</body>
+</html>

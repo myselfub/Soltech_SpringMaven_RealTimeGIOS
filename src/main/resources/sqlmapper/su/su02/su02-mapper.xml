@@ -1,0 +1,2445 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="or.kwater.gios.su.su02.mapper.Su02Mapper">
+	<select id="selectGridDataList1" parameterType="su02DTO" resultType="su02DTO">
+		WITH VW_PLANT_CODE AS
+		(
+			SELECT 'CJ' AS plant_code1, '22' AS plant_code2, '1003110' AS plant_code3, '1003611' AS plant_code4, '1004310' AS plant_code5, '9000273' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'AD' AS plant_code1, '23' AS plant_code2, '2001110' AS plant_code3, '2001611' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'IH' AS plant_code1, '24' AS plant_code2, '2002610' AS plant_code3, '2002110' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'HC' AS plant_code1, '25' AS plant_code2, '2015110' AS plant_code3, '2018611' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'DC' AS plant_code1, '27' AS plant_code2, '3008110' AS plant_code3, '3008611' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'JA' AS plant_code1, '29' AS plant_code2, '4104610' AS plant_code3, '4204612' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL
+		)
+		SELECT
+			COALESCE(t1.ymd, t2.ymd) AS ymd,
+			t0.plant_code1,
+			t1.b,
+			t2.c,
+			t2.d
+		FROM
+			VW_PLANT_CODE t0
+		LEFT OUTER
+		JOIN (
+			SELECT
+				ymd,
+				dam,
+				DECODE(COUNT(use), 0, 0, SUM(use)/COUNT(use)) AS b
+			FROM
+				[DBSCHEMA].t_gen_plan
+			WHERE
+				dam IN ('22','23','24','25','27','29')
+				AND ymd = #{searchDate}
+			GROUP BY
+				ymd,
+				dam
+			) t1
+		ON t0.plant_code2 = t1.dam
+		LEFT OUTER
+		JOIN (
+			SELECT
+				t1.dam_cd,
+				t1.ymd,
+				<if test="searchPlantCode != 'CJ'">
+				DECODE(t2.sday_sup, 0, 0, ROUND((ROUND(t1.use_level, 1)*86400)/t2.sday_sup, 2)) AS c,
+				</if>
+				<if test="searchPlantCode == 'CJ'">
+				DECODE(t2.sday_sup, 0, 0, ROUND((ROUND(t1.use_level, 1)*86400)/t2.bday_sup, 2)) AS c,
+				</if>
+				t1.use_level AS d
+			FROM
+				[DBSCHEMA].t_g10004 t1
+			JOIN
+				[DBSCHEMA].t_g10002 t2
+			ON t1.dam_cd = t2.dam_cd
+			AND t1.ymd = t2.ymd
+			AND t1.gubun = t2.gubun
+			WHERE
+				t1.dam_cd IN ('DC','AD','IH','HC','JA','CJ')
+				AND t1.ymd = TO_CHAR(TO_DATE(#{searchDate})-1, 'YYYYMMDD')
+				AND t1.gubun = '1'
+			) t2
+		ON 1=1
+		AND t0.plant_code1 = t2.dam_cd
+		WHERE
+			t2.dam_cd = #{searchPlantCode}
+	</select>
+
+	<select id="selectGridDataList2" parameterType="su02DTO" resultType="su02DTO">
+		SELECT
+			usr_id,
+			dam_cd AS plant_code_char,
+			SGIOS.FN_SET_FM(DECODE(fact_cd, '01', fact_su, '02', fact_su, '03', fact_su, '04', fact_su), 2) AS fact_su
+		FROM
+			RGIOS.t_gios_fact
+		WHERE
+			usr_id = #{searchUsrId}
+			AND dam_cd = #{searchPlantCode}
+			AND fact_cd IN ('01', '02', '03', '04')
+		ORDER BY
+			fact_cd,
+			seq
+	</select>
+
+	<select id="selectGridDataList3" parameterType="su02DTO" resultType="su02DTO">
+		WITH VW_PLANT_CODE AS
+		(
+			SELECT 'CJ' AS plant_code1, '22' AS plant_code2, '1003110' AS plant_code3, '1003611' AS plant_code4, '1004310' AS plant_code5, '9000273' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'AD' AS plant_code1, '23' AS plant_code2, '2001110' AS plant_code3, '2001611' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'IH' AS plant_code1, '24' AS plant_code2, '2002610' AS plant_code3, '2002110' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'HC' AS plant_code1, '25' AS plant_code2, '2015110' AS plant_code3, '2018611' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'DC' AS plant_code1, '27' AS plant_code2, '3008110' AS plant_code3, '3008611' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'JA' AS plant_code1, '29' AS plant_code2, '4104610' AS plant_code3, '4204612' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL
+		),
+		VW_STD_YMD AS
+		(
+			<if test="searchPlantCode != 'CJ'">
+			SELECT
+				TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD') AS st_ymd,
+				'24'										AS st_hh,
+				'-1D'										AS gbn
+			FROM DUAL
+			CONNECT BY LEVEL &lt;= 1
+			</if>
+			<if test="searchPlantCode == 'CJ'">
+			SELECT
+				TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD') AS st_ymd,
+				'23'										AS st_hh,
+				'-1D'										AS gbn
+			FROM DUAL
+			UNION ALL
+			SELECT
+				TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD') AS st_ymd,
+				'24'										AS st_hh,
+				'-1D'										AS gbn
+			FROM DUAL
+			</if>
+			<!--
+			SELECT
+				TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD') AS st_ymd,
+				'24'										AS st_hh,
+				'-1D'										AS gbn
+			FROM DUAL
+			CONNECT BY LEVEL &lt;= 1
+			-->
+			UNION ALL
+			SELECT
+				#{searchDate}		AS st_ymd,
+				LPAD(LEVEL,2,'0')	AS st_hh,
+				'-0D'				AS gbn
+			FROM DUAL
+			CONNECT BY LEVEL &lt;= 24
+			UNION ALL
+			SELECT
+				TO_CHAR(TO_DATE(#{searchDate})+1,'YYYYMMDD') AS st_ymd,
+				LPAD(LEVEL,2,'0')							AS st_hh,
+				'+1D'										AS gbn
+			FROM DUAL
+			CONNECT BY LEVEL &lt;= 24
+		),
+		VW_GEN_WP AS
+		(
+			SELECT
+				dam,
+				ymd,
+				wp_01,
+				wp_02,
+				wp_03,
+				wp_04,
+				wp_05,
+				wp_06,
+				wp_07,
+				wp_08,
+				wp_09,
+				wp_10,
+				wp_11,
+				wp_12,
+				wp_13,
+				wp_14,
+				wp_15,
+				wp_16,
+				wp_17,
+				wp_18,
+				wp_19,
+				wp_20,
+				wp_21,
+				wp_22,
+				wp_23,
+				wp_24
+			FROM
+				SGIOS.t_gen_plan_ems1
+			WHERE 1=1
+				AND dam IN ('AD','IH','HC','DC','JA','CJ')
+				AND ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD') AND TO_CHAR(TO_DATE(#{searchDate})+1,'YYYYMMDD')
+		),
+		VW_GEN_EMS AS
+		(
+			SELECT
+				damcd,
+				SUBSTR(obsdh,1,8) AS ymd,
+				SUBSTR(obsdh,-2) AS hh,
+				edqty,
+				etcedqty,
+				<if test="searchPlantCode != 'CJ'">
+				itqty1,
+				</if>
+				<if test="searchPlantCode == 'CJ'">
+				itqty1 + itqty2 AS itqty1,
+				</if>
+				itqty2,
+				iqty,
+				rwl,
+				spdqty,
+				tdqty,
+				etciqty2,
+				otltdqty
+			FROM
+				SGIOS.DUBHRDAMIF
+			WHERE 1=1
+				<if test="searchPlantCode != 'CJ'">
+				AND obsdh BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate})+1,'YYYYMMDD')||'24'
+				</if>
+				<if test="searchPlantCode == 'CJ'">
+				AND obsdh BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')||'23' AND TO_CHAR(TO_DATE(#{searchDate})+1,'YYYYMMDD')||'24'
+				</if>
+				<!-- AND obsdh BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate})+1,'YYYYMMDD')||'24' -->
+			<if test="searchPlantCode == 'IH'">
+				AND damcd IN ('2002110', '2002610')
+			</if>
+		),
+		<if test="searchPlantCode == 'CJ'">
+		VW_HDAPS_HRWL AS
+		(
+			SELECT
+				wlobs_cd AS damcd,
+				SUBSTR(msmt_tm,1,8) AS ymd,
+				SUBSTR(msmt_tm,-2) AS hh,
+				NVL(mesure_flux ,0) AS flw
+			FROM
+				<!-- 로컬테스트용 -->
+				<!-- SGIOS.TI_HDAPS_HRWL -->
+				<!-- 수자원공사 운영용 -->
+				TI_HDAPS_HRWL@daon_dtb
+			WHERE 1=1
+				<!-- AND msmt_tm BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate})+1,'YYYYMMDD')||'24' -->
+				AND msmt_tm BETWEEN TO_CHAR(TO_DATE(#{searchDate},'YYYYMMDD')-1,'YYYYMMDD')||'23' AND TO_CHAR(TO_DATE(#{searchDate},'YYYYMMDD')+1,'YYYYMMDD')||'24'
+				AND wlobs_cd = '9000273'
+			ORDER BY
+				msmt_tm ASC
+		),
+		</if>
+		VW_USR_FACT AS
+		(
+			SELECT
+				dam_cd,
+				ymd,
+				hh,
+				MAX(D) AS D,
+				MAX(E) AS E,
+				MAX(F) AS F
+			<if test="searchPlantCode == 'DC'">
+				<!-- 2022.11.23 jgs 추가 발전량 사용수량 input-->
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(G) AS G,
+				MAX(S) AS S
+			</if>
+			<if test="searchPlantCode == 'AD'">
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(Q) AS Q
+			</if>
+			<if test="searchPlantCode == 'IH'">
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(Q) AS Q
+			</if>
+			<if test="searchPlantCode == 'HC'">
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(G) AS G,
+				MAX(H) AS H,
+				MAX(S) AS S
+			</if>
+			<if test="searchPlantCode == 'JA'">
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(G) AS G,
+				MAX(R) AS R
+			</if>
+			<if test="searchPlantCode == 'CJ'">
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(G) AS G,
+				MAX(H) AS H,
+				MAX(I) AS I,
+				MAX(J) AS J,
+				MAX(K) AS K,
+				MAX(L) AS L,
+				MAX(M) AS M,
+				MAX(N) AS N,
+				MAX(O) AS O,
+				MAX(P) AS P,
+				MAX(Q) AS Q,
+				MAX(R) AS R,
+				MAX(S) AS S,
+				MAX(T) AS T,
+				MAX(U) AS U,
+				MAX(V) AS V,
+				MAX(W) AS W,
+				MAX(X) AS X,
+				MAX(Y) AS Y,
+				MAX(AB) AS AB,
+				MAX(AC) AS AC
+			</if>
+			FROM
+				(
+				SELECT
+					ymd,
+					DECODE(LPAD(MOD(SEQ,24),2,'0'), '00', '24', LPAD(MOD(SEQ,24),2,'0')) AS hh,
+					dam_cd,
+					NULL AS J5,
+					NULL AS J6,
+					NULL AS J7,
+				<if test="searchPlantCode == 'DC'">
+					<!-- 2022.11.23 jgs 추가 발전량 사용수량 input *추가한 fact_cd 5번대로 시작 ex)'5x'* -->
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS G,
+					DECODE(fact_cd,'08',fact_su) AS S,
+				</if>
+				<if test="searchPlantCode == 'AD'">
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS Q,
+				</if>
+				<if test="searchPlantCode == 'IH'">
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS Q,
+				</if>
+				<if test="searchPlantCode == 'HC'">
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS G,
+					DECODE(fact_cd,'08',fact_su) AS H,
+					DECODE(fact_cd,'09',fact_su) AS S,
+				</if>
+				<if test="searchPlantCode == 'JA'">
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS G,
+					DECODE(fact_cd,'08',fact_su) AS R,
+				</if>
+				<if test="searchPlantCode == 'CJ'">
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'05',fact_su) AS D,
+					DECODE(fact_cd,'06',fact_su) AS E,
+					DECODE(fact_cd,'07',fact_su) AS F,
+					DECODE(fact_cd,'08',fact_su) AS G,
+					DECODE(fact_cd,'09',fact_su) AS H,
+					DECODE(fact_cd,'10',fact_su) AS I,
+					DECODE(fact_cd,'11',fact_su) AS J,
+					DECODE(fact_cd,'12',fact_su) AS K,
+					DECODE(fact_cd,'13',fact_su) AS L,
+					DECODE(fact_cd,'14',fact_su) AS M,
+					DECODE(fact_cd,'15',fact_su) AS N,
+					DECODE(fact_cd,'16',fact_su) AS O,
+					DECODE(fact_cd,'17',fact_su) AS P,
+					DECODE(fact_cd,'18',fact_su) AS Q,
+					DECODE(fact_cd,'19',fact_su) AS R,
+					DECODE(fact_cd,'20',fact_su) AS S,
+					DECODE(fact_cd,'21',fact_su) AS T,
+					DECODE(fact_cd,'22',fact_su) AS U,
+					DECODE(fact_cd,'23',fact_su) AS V,
+					DECODE(fact_cd,'24',fact_su) AS W,
+					DECODE(fact_cd,'25',fact_su) AS X,
+					DECODE(fact_cd,'26',fact_su) AS Y,
+					DECODE(fact_cd,'27',fact_su) AS AB,
+					DECODE(fact_cd,'28',fact_su) AS AC,
+				</if>
+					seq,
+					fact_su
+				FROM
+					(
+					SELECT
+						CASE WHEN seq &lt;= '24' THEN #{searchDate}
+							 ELSE TO_CHAR(TO_DATE(#{searchDate})+1,'YYYYMMDD')
+						END AS ymd,
+						dam_cd,
+						fact_cd,
+						seq,
+						fact_su
+					FROM
+						RGIOS.t_gios_fact
+					WHERE 1=1
+						AND usr_id = #{searchUsrId}
+						AND dam_cd = #{searchPlantCode}
+						<if test="searchPlantCode == 'DC' or searchPlantCode == 'AD' or searchPlantCode == 'IH' or searchPlantCode == 'HC' or searchPlantCode == 'JA'">
+						AND fact_cd NOT IN ('01','02','03')
+						</if>
+						<if test="searchPlantCode == 'CJ'">
+						AND fact_cd NOT IN ('01','02','03','04')
+						</if>
+					)
+				)
+			GROUP BY
+				dam_cd,
+				ymd,
+				hh
+			ORDER BY
+				dam_cd,
+				ymd,
+				hh
+		),
+		VW_STD_DATA AS
+		(
+			SELECT
+				T2.st_ymd,
+				T2.st_hh,
+			<if test="searchPlantCode == 'DC'">
+				T1.plant_code1,
+			</if>
+			<if test="searchPlantCode == 'AD' or searchPlantCode == 'IH' or searchPlantCode == 'HC' or searchPlantCode == 'JA' or searchPlantCode == 'CJ'">
+				T1.plant_code3,
+			</if>
+				T1.plant_code4,
+				T2.gbn,
+				DECODE(T2.st_hh,'01',T3.wp_01,'02',T3.wp_02,'03',T3.wp_03,'04',T3.wp_04,'05',T3.wp_05,'06',T3.wp_06,
+								'07',T3.wp_07,'08',T3.wp_08,'09',T3.wp_09,'10',T3.wp_10,'11',T3.wp_11,'12',T3.wp_12,
+								'13',T3.wp_13,'14',T3.wp_14,'15',T3.wp_15,'16',T3.wp_16,'17',T3.wp_17,'18',T3.wp_18,
+								'19',T3.wp_19,'20',T3.wp_20,'21',T3.wp_21,'22',T3.wp_22,'23',T3.wp_23,'24',T3.wp_24
+				) AS b,
+			<if test="searchPlantCode == 'DC'">
+				<!-- 2022.11.23 jgs 추가 발전량 사용수량 input-->
+				<!-- T4.edqty AS c, -->
+				DECODE(T6.c, null, T4.edqty, '', T4.edqty, T6.c) AS c,
+				NVL(T6.other, 0) AS other,
+				T6.d,
+				T6.e,
+				NVL(T5.edqty, T6.f) AS f,
+				NVL(T5.itqty1 + T5.itqty2, T6.g) AS g,
+				NULL	AS h,
+				T5.rwl	AS i,
+				T5.rwl	AS j,
+				SGIOS.FN_CAL_DCSWATER(T5.rwl) AS k,
+				T5.rwl	AS l,
+				T5.tdqty AS m,
+				T5.spdqty AS n,
+				T5.edqty AS o,
+				T5.itqty1 + T5.itqty2 AS p,
+				T5.iqty AS q,
+				T4.edqty AS r,
+				T6.s
+			</if>
+			<if test="searchPlantCode == 'AD'">
+				<!-- T4.edqty AS c, -->
+				DECODE(T6.c, null, T4.edqty, T6.c) AS c,
+				NVL(T6.other, 0.0) AS other,
+				T6.d,
+				T6.e,
+				NVL(T5.edqty, T6.f) AS f,
+				T4.rwl	AS g,
+				NULL	AS h,
+				T5.rwl	AS i,
+				NULL	AS j,
+				T5.rwl	AS k,
+				T5.tdqty AS l,
+				T5.spdqty AS m,
+				T5.edqty AS n,
+				T5.iqty AS o,
+				T4.tdqty AS p,
+				T6.q
+			</if>
+			<if test="searchPlantCode == 'IH'">
+				<!-- T5.edqty AS c, -->
+				DECODE(T6.c, null, T5.edqty, T6.c) AS c,
+				NVL(T6.other, 0) AS other,
+				T6.d,
+				T6.e,
+				NVL(T4.edqty, T6.f) AS f,
+				NULL	AS g,
+				NULL	AS h,
+				T4.rwl	AS i,
+				NULL	AS j,
+				T4.rwl	AS k,
+				T4.tdqty AS l,
+				T4.spdqty AS m,
+				T4.edqty AS n,
+				T4.iqty AS o,
+				T5.edqty AS p,
+				T6.q
+			</if>
+			<if test="searchPlantCode == 'HC'">
+				<!-- T4.edqty AS c, -->
+				DECODE(T6.c, null, T4.edqty, T6.c) AS c,
+				NVL(T6.other, 0) AS other,
+				T6.d,
+				T6.e,
+				T6.f,
+				T6.g,
+				NVL(T5.edqty, T6.h) AS h,
+				NULL	AS i,
+				NULL	AS j,
+				T4.rwl	AS k,
+				NULL	AS l,
+				T5.rwl	AS m,
+				T5.tdqty AS n,
+				T5.spdqty AS o,
+				T5.edqty AS p,
+				T5.iqty AS q,
+				T4.edqty AS r,
+				T6.s
+			</if>
+			<if test="searchPlantCode == 'JA'">
+				<!-- T4.edqty AS c, -->
+				DECODE(T6.c, null, T4.edqty, T6.c) AS c,
+				NVL(T6.other, 0) AS other,
+				T6.d,
+				T6.e,
+				NVL(T5.itqty1, T6.f) AS f,
+				NVL(T5.EDQTY, T6.g) AS g,
+				NULL	AS i,
+				NULL	AS j,
+				T5.rwl	AS k,
+				T5.spdqty	AS l,
+				T5.iqty	AS m,
+				T5.tdqty AS n,
+				T5.itqty1 AS o,
+				T5.otltdqty AS p,
+				T4.edqty AS q,
+				T6.r
+			</if>
+			<if test="searchPlantCode == 'CJ'">
+				<!-- T5.etciqty2 AS c, -->
+				DECODE(T6.c, null, T5.etciqty2, '', T5.etciqty2, T6.c) AS c,
+				NVL(T6.other, 0) AS other,
+				T6.d,
+				T6.e,
+				T6.f,
+				T6.g,
+				T6.h,
+				T6.i,
+				T6.j,
+				T6.k,
+				T6.l,
+				T6.m,
+				T6.n,
+				T6.o,
+				T6.p,
+				T6.q,
+				T6.r,
+				T6.s,
+				T6.t,
+				T6.u,
+				T6.v,
+				T6.w,
+				NVL((T5.edqty + T5.etcedqty), T6.x) AS x,
+				NVL(T7.tdqty + T8.FLW, T6.y) AS y,
+				T5.tdqty	AS z,
+				NULL		AS aa,
+				NVL(T5.itqty1, T6.ab)	AS ab,
+				T6.ac,
+				T5.rwl		AS ad,
+				SGIOS.FN_CAL_CJSWATER(T5.rwl) AS ae,
+				T5.rwl		AS af,
+				T5.tdqty	AS ag,
+				T5.spdqty	AS ah,
+				(T5.edqty + T5.etcedqty)	AS ai,
+				T5.etciqty2	AS aj,
+				T5.iqty		AS ak,
+				T5.itqty1	AS al,
+				T7.tdqty	AS am,
+				T8.flw		AS an
+			</if>
+			FROM
+				VW_PLANT_CODE T1
+			CROSS
+			JOIN VW_STD_YMD T2
+			LEFT OUTER
+			JOIN VW_GEN_WP T3
+			ON T1.plant_code1 = T3.dam
+			AND T2.st_ymd = T3.ymd
+			LEFT OUTER
+			JOIN VW_GEN_EMS T4
+			ON T1.plant_code3 = T4.damcd
+			AND T2.st_ymd = T4.ymd
+			AND T2.st_hh = T4.hh
+			LEFT OUTER
+			JOIN VW_GEN_EMS T5
+			ON T1.plant_code4 = T5.damcd
+			AND T2.st_ymd = T5.ymd
+			AND T2.st_hh = T5.hh
+			LEFT OUTER
+			JOIN VW_USR_FACT T6
+			ON T1.plant_code1 = T6.dam_cd
+			AND T2.st_ymd = T6.ymd
+			AND T2.st_hh = T6.hh
+			<if test="searchPlantCode == 'CJ'">
+			LEFT OUTER
+			JOIN VW_GEN_EMS T7
+			ON T1.plant_code5 = T7.damcd
+			AND T2.st_ymd = T7.ymd
+			AND T2.st_hh = T7.hh
+			LEFT OUTER
+			JOIN VW_HDAPS_HRWL T8
+			ON T1.plant_code6 = T8.damcd
+			AND T2.st_ymd = T8.ymd
+			AND T2.st_hh = T8.hh
+			</if>
+			WHERE 1=1
+				AND T1.plant_code1 = #{searchPlantCode}
+		), SELECT1 AS (
+		SELECT
+		<if test="searchPlantCode == 'DC'">
+			st_ymd AS ymd,
+			st_hh AS hh,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(b,0)) AS b,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(c,1)) AS c,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(other,1)) AS other,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(d,0)) AS d,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(e,0)) AS e,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(f,1)) AS f,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(g,1)) AS g,
+			NULL AS h,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(i,1)) AS i,
+			DECODE(gbn, '-1D', ROUND(j,2)) AS j,
+			DECODE(gbn, '-1D', ROUND(k,2)) AS k,
+			l AS l,
+			m AS m,
+			n AS n,
+			o AS o,
+			p AS p,
+			q AS q,
+			r AS r,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(s,1)) AS s
+		FROM
+			VW_STD_DATA
+		</if>
+		<if test="searchPlantCode == 'AD'">
+			t1.st_ymd AS ymd,
+			t1.st_hh AS hh,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.b,0)) AS b,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.c,1)) AS c,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(other,1)) AS other,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.d,0)) AS d,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.e,0)) AS e,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.f,1)) AS f,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.g,1)) AS g,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.h,1)) AS h,
+			DECODE(gbn, '-1D', ROUND(t1.i,2))				AS i,
+			DECODE(gbn, '-1D', t2.sfw, NULL)				AS j,
+			t1.k AS k,
+			t1.l AS l,
+			t1.m AS m,
+			t1.n AS n,
+			t1.o AS o,
+			t1.p AS p,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(q,1)) AS q
+		FROM
+			VW_STD_DATA t1
+		LEFT OUTER
+		JOIN RGIOS.t_swl_sfw t2
+		ON t1.plant_code4 = t2.dam_cd
+		AND t1.i = t2.swl
+		</if>
+		<if test="searchPlantCode == 'IH'">
+			t1.st_ymd AS ymd,
+			t1.st_hh AS hh,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.b,0)) AS b,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.c,1)) AS c,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(other,1)) AS other,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.d,0)) AS d,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.e,0)) AS e,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.f,1)) AS f,
+			NULL											AS g,
+			NULL											AS h,
+			DECODE(gbn, '-1D', ROUND(t1.i,2))				AS i,
+			DECODE(gbn, '-1D', t2.sfw*1000000, NULL)		AS j,
+			t1.k AS k,
+			t1.l AS l,
+			t1.m AS m,
+			t1.n AS n,
+			t1.o AS o,
+			t1.p AS p,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(q,1)) AS q
+		FROM
+			VW_STD_DATA t1
+		LEFT OUTER
+		JOIN RGIOS.t_swl_sfw t2
+		ON t1.plant_code4 = t2.dam_cd
+		AND t1.i = t2.swl
+		</if>
+		<if test="searchPlantCode == 'HC'">
+			t1.st_ymd															AS ymd,
+			t1.st_hh															AS hh,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.b,0))					AS b,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.c,1))					AS c,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(other,1))					AS other,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.d,0))					AS d,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.e,0))					AS e,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.f,0))					AS f,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.g,0))					AS g,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.h,1))					AS h,
+			NULL																AS i,
+			NULL																AS j,
+			DECODE(gbn, '-1D', ROUND(t1.m, 2))									AS k,
+			DECODE(gbn, '-1D', ROUND(SGIOS.FN_CAL_HCSWATER(ROUND(t1.m, 2)),2))	AS l,
+			t1.m																AS m,
+			t1.n																AS n,
+			t1.o																AS o,
+			t1.p																AS p,
+			t1.q																AS q,
+			t1.r																AS r,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(s,1))						AS s
+		FROM
+			VW_STD_DATA t1
+		LEFT OUTER
+		JOIN RGIOS.t_swl_sfw t2
+		 ON t1.plant_code4 = t2.dam_cd
+		 AND t1.k+0.01 = t2.swl
+		</if>
+		<if test="searchPlantCode == 'JA'">
+			t1.st_ymd														AS ymd,
+			t1.st_hh														AS hh,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.b,0))				AS b,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.c,1))				AS c,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(other,1))				AS other,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.d,0))				AS d,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.e,0))				AS e,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.f,1))				AS f,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t1.g,1))				AS g,
+			NULL															AS h,
+			DECODE(gbn,'-1D',SGIOS.FN_SET_FM(t1.k,2))						AS i,
+			DECODE(gbn,'-1D',ROUND(SGIOS.FN_CAL_JASWATER(ROUND(t1.k,2)),2))	AS j,
+			t1.k															AS k,
+			t1.l															AS l,
+			t1.m															AS m,
+			t1.n															AS n,
+			t1.o															AS o,
+			t1.p															AS p,
+			t1.q															AS q,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(r,1))					AS r
+		FROM
+			VW_STD_DATA t1
+		LEFT OUTER
+		JOIN RGIOS.t_swl_sfw t2
+		ON t1.plant_code4 = t2.dam_cd
+		AND t1.k+0.01 = t2.swl
+		</if>
+		<if test="searchPlantCode == 'CJ'">
+			st_ymd AS ymd,
+			st_hh AS hh,
+			SGIOS.FN_SET_FM(CASE WHEN TO_NUMBER(b) &lt;= 12 THEN '0' ELSE b END,1) AS b,
+			SGIOS.FN_SET_FM(c,1) AS c,
+			<!--
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(CASE WHEN TO_NUMBER(b) &lt;= 12 THEN '0' ELSE b END,1)) AS b,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(c,1)) AS c,
+			-->
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(other,1)) AS other,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(d,0)) AS d,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(e,0)) AS e,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(f,0)) AS f,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(g,0)) AS g,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(h,0)) AS h,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(i,0)) AS i,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(j,0)) AS j,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(k,0)) AS k,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(l,0)) AS l,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(m,0)) AS m,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(n,0)) AS n,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(o,0)) AS o,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(p,0)) AS p,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(q,0)) AS q,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(r,0)) AS r,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(s,0)) AS s,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(t,0)) AS t,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(u,0)) AS u,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(v,0)) AS v,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(w,0)) AS w,
+			<!-- 
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(x,1)) AS x,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(y,2)) AS y,
+			NULL AS z,
+			NULL AS aa,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(ab,1)) AS ab,
+			DECODE(gbn, '-1D', NULL, SGIOS.FN_SET_FM(ac,1)) AS ac,
+			DECODE(gbn, '-1D', ROUND(ad,2)) AS ad,
+			DECODE(gbn, '-1D', ROUND(ae,2)) AS ae,
+			-->
+			SGIOS.FN_SET_FM(x,1) AS x,
+			SGIOS.FN_SET_FM(y,2) AS y,
+			NULL AS z,
+			NULL AS aa,
+			SGIOS.FN_SET_FM(ab,1) AS ab,
+			SGIOS.FN_SET_FM(ac,1) AS ac,
+			NULL AS ad,
+			ROUND(ae,2) AS ae,	
+			af AS af,
+			ag AS ag,
+			ah AS ah,
+			ai AS ai,
+			aj AS aj,
+			ak AS ak,
+			al AS al,
+			am AS am,
+			SGIOS.FN_SET_FM(an,1) AS an
+		FROM
+			VW_STD_DATA
+		</if>
+		ORDER BY
+			1,2
+		),
+		VW_STD_YMD2 AS
+		(
+			SELECT
+				TO_CHAR(TO_DATE(#{searchDate})-2,'YYYYMMDD') AS st_ymd,
+				'24' AS st_hh,
+				'-2D' AS gbn
+			FROM DUAL
+			CONNECT BY LEVEL &lt;= 1
+			UNION ALL
+			SELECT
+				TO_CHAR(TO_DATE(#{searchDate})-1, 'YYYYMMDD') AS st_ymd,
+				LPAD(LEVEL,2,'0') AS st_hh,
+				'-1D' AS gbn
+			FROM DUAL
+			CONNECT BY LEVEL &lt;= 24
+			UNION ALL
+			SELECT
+				TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD') AS st_ymd,
+				LPAD(LEVEL,2,'0') AS st_hh,
+				'-0D' AS gbn
+			FROM DUAL
+			CONNECT BY LEVEL &lt;= 24
+		),
+		VW_GEN_WP2 AS
+		(
+			SELECT
+				dam,
+				ymd,
+				wp_01,
+				wp_02,
+				wp_03,
+				wp_04,
+				wp_05,
+				wp_06,
+				wp_07,
+				wp_08,
+				wp_09,
+				wp_10,
+				wp_11,
+				wp_12,
+				wp_13,
+				wp_14,
+				wp_15,
+				wp_16,
+				wp_17,
+				wp_18,
+				wp_19,
+				wp_20,
+				wp_21,
+				wp_22,
+				wp_23,
+				wp_24
+			FROM
+				SGIOS.t_gen_plan_ems1
+			WHERE 1=1
+				AND dam IN ('AD','IH','HC','DC','JA','CJ')
+				AND ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-2,'YYYYMMDD') AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')
+		),
+		VW_GEN_EMS2 AS
+		(
+			SELECT
+				damcd,
+				SUBSTR(obsdh,1,8) AS ymd,
+				SUBSTR(obsdh,-2) AS hh,
+				edqty,
+				etcedqty,
+				<if test="searchPlantCode != 'CJ'">
+				itqty1,
+				</if>
+				<if test="searchPlantCode == 'CJ'">
+				itqty1 + itqty2 AS itqty1,
+				</if>
+				itqty2,
+				iqty,
+				rwl,
+				spdqty,
+				tdqty,
+				etciqty2,
+				otltdqty
+			FROM
+				SGIOS.DUBHRDAMIF
+			WHERE 1=1
+				AND obsdh BETWEEN TO_CHAR(TO_DATE(#{searchDate})-2,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')||'24'
+			<if test="searchPlantCode == 'IH'">
+				AND damcd IN ('2002110', '2002610')
+			</if>
+		),
+		<if test="searchPlantCode == 'CJ'">
+		VW_HDAPS_HRWL2 AS
+		(
+			SELECT
+				wlobs_cd AS damcd,
+				SUBSTR(msmt_tm,1,8) AS ymd,
+				SUBSTR(msmt_tm,-2) AS hh,
+				NVL(mesure_flux ,0) AS flw
+			FROM
+				<!-- 로컬테스트용 -->
+				<!-- SGIOS.TI_HDAPS_HRWL -->
+				<!-- 수자원공사 운영용 -->
+				TI_HDAPS_HRWL@daon_dtb
+			WHERE 1=1
+				AND msmt_tm BETWEEN TO_CHAR(TO_DATE(#{searchDate},'YYYYMMDD')-2,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate},'YYYYMMDD'),'YYYYMMDD')||'24'
+				AND wlobs_cd = '9000273'
+			ORDER BY
+				msmt_tm ASC
+		),
+		</if>
+		VW_USR_FACT2 AS
+		(
+			SELECT
+				dam_cd,
+				ymd,
+				hh,
+				MAX(D) AS D,
+				MAX(E) AS E,
+				MAX(F) AS F
+			<if test="searchPlantCode == 'DC'">
+				<!-- 2022.11.23 jgs 추가 발전량 사용수량 input-->
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(G) AS G,
+				MAX(S) AS S
+			</if>
+			<if test="searchPlantCode == 'AD'">
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(Q) AS Q
+			</if>
+			<if test="searchPlantCode == 'IH'">
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(Q) AS Q
+			</if>
+			<if test="searchPlantCode == 'HC'">
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(G) AS G,
+				MAX(H) AS H,
+				MAX(S) AS S
+			</if>
+			<if test="searchPlantCode == 'JA'">
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(G) AS G,
+				MAX(R) AS R
+			</if>
+			<if test="searchPlantCode == 'CJ'">
+				,
+				MAX(C) AS C,
+				MAX(OTHER) AS OTHER,
+				MAX(G) AS G,
+				MAX(H) AS H,
+				MAX(I) AS I,
+				MAX(J) AS J,
+				MAX(K) AS K,
+				MAX(L) AS L,
+				MAX(M) AS M,
+				MAX(N) AS N,
+				MAX(O) AS O,
+				MAX(P) AS P,
+				MAX(Q) AS Q,
+				MAX(R) AS R,
+				MAX(S) AS S,
+				MAX(T) AS T,
+				MAX(U) AS U,
+				MAX(V) AS V,
+				MAX(W) AS W,
+				MAX(X) AS X,
+				MAX(Y) AS Y,
+				MAX(AB) AS AB,
+				MAX(AC) AS AC
+			</if>
+			FROM
+				(
+				SELECT
+					ymd,
+					DECODE(LPAD(MOD(SEQ,24),2,'0'), '00', '24', LPAD(MOD(SEQ,24),2,'0')) AS hh,
+					dam_cd,
+					NULL AS J5,
+					NULL AS J6,
+					NULL AS J7,
+				<if test="searchPlantCode == 'DC'">
+					<!-- 2022.11.23 jgs 추가 발전량 사용수량 input *추가한 fact_cd 5번대로 시작 ex)'5x'* -->
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS G,
+					DECODE(fact_cd,'08',fact_su) AS S,
+				</if>
+				<if test="searchPlantCode == 'AD'">
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS Q,
+				</if>
+				<if test="searchPlantCode == 'IH'">
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS Q,
+				</if>
+				<if test="searchPlantCode == 'HC'">
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS G,
+					DECODE(fact_cd,'08',fact_su) AS H,
+					DECODE(fact_cd,'09',fact_su) AS S,
+				</if>
+				<if test="searchPlantCode == 'JA'">
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS G,
+					DECODE(fact_cd,'08',fact_su) AS R,
+				</if>
+				<if test="searchPlantCode == 'CJ'">
+					DECODE(fact_cd,'53',fact_su) AS C,
+					DECODE(fact_cd,'54',fact_su) AS OTHER,
+					DECODE(fact_cd,'05',fact_su) AS D,
+					DECODE(fact_cd,'06',fact_su) AS E,
+					DECODE(fact_cd,'07',fact_su) AS F,
+					DECODE(fact_cd,'08',fact_su) AS G,
+					DECODE(fact_cd,'09',fact_su) AS H,
+					DECODE(fact_cd,'10',fact_su) AS I,
+					DECODE(fact_cd,'11',fact_su) AS J,
+					DECODE(fact_cd,'12',fact_su) AS K,
+					DECODE(fact_cd,'13',fact_su) AS L,
+					DECODE(fact_cd,'14',fact_su) AS M,
+					DECODE(fact_cd,'15',fact_su) AS N,
+					DECODE(fact_cd,'16',fact_su) AS O,
+					DECODE(fact_cd,'17',fact_su) AS P,
+					DECODE(fact_cd,'18',fact_su) AS Q,
+					DECODE(fact_cd,'19',fact_su) AS R,
+					DECODE(fact_cd,'20',fact_su) AS S,
+					DECODE(fact_cd,'21',fact_su) AS T,
+					DECODE(fact_cd,'22',fact_su) AS U,
+					DECODE(fact_cd,'23',fact_su) AS V,
+					DECODE(fact_cd,'24',fact_su) AS W,
+					DECODE(fact_cd,'25',fact_su) AS X,
+					DECODE(fact_cd,'26',fact_su) AS Y,
+					DECODE(fact_cd,'27',fact_su) AS AB,
+					DECODE(fact_cd,'28',fact_su) AS AC,
+				</if>
+					seq,
+					fact_su
+				FROM
+					(
+					SELECT
+						CASE WHEN seq &lt;= '24' THEN #{searchDate}
+							 <!-- ELSE TO_CHAR(TO_DATE(#{searchDate})+1,'YYYYMMDD') -->
+							 ELSE TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')
+						END AS ymd,
+						dam_cd,
+						fact_cd,
+						seq,
+						fact_su
+					FROM
+						RGIOS.t_gios_fact
+					WHERE 1=1
+						AND usr_id = #{searchUsrId}
+						AND dam_cd = #{searchPlantCode}
+						<if test="searchPlantCode == 'DC' or searchPlantCode == 'AD' or searchPlantCode == 'IH' or searchPlantCode == 'HC' or searchPlantCode == 'JA'">
+						AND fact_cd NOT IN ('01','02','03')
+						</if>
+						<if test="searchPlantCode == 'CJ'">
+						AND fact_cd NOT IN ('01','02','03','04')
+						</if>
+					)
+				)
+			GROUP BY
+				dam_cd,
+				ymd,
+				hh
+			ORDER BY
+				dam_cd,
+				ymd,
+				hh
+		),
+		VW_STD_DATA2 AS
+		(
+			SELECT
+				T2.st_ymd,
+				T2.st_hh,
+			<if test="searchPlantCode == 'DC'">
+				T1.plant_code1,
+			</if>
+			<if test="searchPlantCode == 'AD' or searchPlantCode == 'IH' or searchPlantCode == 'HC' or searchPlantCode == 'JA' or searchPlantCode == 'CJ'">
+				T1.plant_code3,
+			</if>
+				T1.plant_code4,
+				T2.gbn,
+				DECODE(T2.st_hh,'01',T3.wp_01,'02',T3.wp_02,'03',T3.wp_03,'04',T3.wp_04,'05',T3.wp_05,'06',T3.wp_06,
+								'07',T3.wp_07,'08',T3.wp_08,'09',T3.wp_09,'10',T3.wp_10,'11',T3.wp_11,'12',T3.wp_12,
+								'13',T3.wp_13,'14',T3.wp_14,'15',T3.wp_15,'16',T3.wp_16,'17',T3.wp_17,'18',T3.wp_18,
+								'19',T3.wp_19,'20',T3.wp_20,'21',T3.wp_21,'22',T3.wp_22,'23',T3.wp_23,'24',T3.wp_24
+				) AS b,
+			<if test="searchPlantCode == 'DC'">
+				<!-- 2022.11.23 jgs 추가 발전량 사용수량 input-->
+				<!-- T4.edqty AS c, -->
+				DECODE(T6.c, null, T4.edqty, '', T4.edqty, T6.c) AS c,
+				NVL(T6.other, 0) AS other,
+				T6.d,
+				T6.e,
+				NVL(T5.edqty, T6.f) AS f,
+				NVL(T5.itqty1 + T5.itqty2, T6.g) AS g,
+				NULL	AS h,
+				T5.rwl	AS i,
+				T5.rwl	AS j,
+				SGIOS.FN_CAL_DCSWATER(T5.rwl) AS k,
+				T5.rwl	AS l,
+				T5.tdqty AS m,
+				T5.spdqty AS n,
+				T5.edqty AS o,
+				T5.itqty1 + T5.itqty2 AS p,
+				T5.iqty AS q,
+				T4.edqty AS r,
+				T6.s
+			</if>
+			<if test="searchPlantCode == 'AD'">
+				<!-- T4.edqty AS c, -->
+				DECODE(T6.c, null, T4.edqty, T6.c) AS c,
+				NVL(T6.other, 0.0) AS other,
+				T6.d,
+				T6.e,
+				NVL(T5.edqty, T6.f) AS f,
+				T4.rwl	AS g,
+				NULL	AS h,
+				T5.rwl	AS i,
+				NULL	AS j,
+				T5.rwl	AS k,
+				T5.tdqty AS l,
+				T5.spdqty AS m,
+				T5.edqty AS n,
+				T5.iqty AS o,
+				T4.tdqty AS p,
+				T6.q
+			</if>
+			<if test="searchPlantCode == 'IH'">
+				<!-- T5.edqty AS c, -->
+				DECODE(T6.c, null, T5.edqty, T6.c) AS c,
+				NVL(T6.other, 0) AS other,
+				T6.d,
+				T6.e,
+				NVL(T4.edqty, T6.f) AS f,
+				NULL	AS g,
+				NULL	AS h,
+				T4.rwl	AS i,
+				NULL	AS j,
+				T4.rwl	AS k,
+				T4.tdqty AS l,
+				T4.spdqty AS m,
+				T4.edqty AS n,
+				T4.iqty AS o,
+				T5.edqty AS p,
+				T6.q
+			</if>
+			<if test="searchPlantCode == 'HC'">
+				<!-- T4.edqty AS c, -->
+				DECODE(T6.c, null, T4.edqty, T6.c) AS c,
+				NVL(T6.other, 0) AS other,
+				T6.d,
+				T6.e,
+				T6.f,
+				T6.g,
+				NVL(T5.edqty, T6.h) AS h,
+				NULL	AS i,
+				NULL	AS j,
+				T4.rwl	AS k,
+				NULL	AS l,
+				T5.rwl	AS m,
+				T5.tdqty AS n,
+				T5.spdqty AS o,
+				T5.edqty AS p,
+				T5.iqty AS q,
+				T4.edqty AS r,
+				T6.s
+			</if>
+			<if test="searchPlantCode == 'JA'">
+				<!-- T4.edqty AS c, -->
+				DECODE(T6.c, null, T4.edqty, T6.c) AS c,
+				NVL(T6.other, 0) AS other,
+				T6.d,
+				T6.e,
+				NVL(T5.itqty1, T6.f) AS f,
+				NVL(T5.EDQTY, T6.g) AS g,
+				NULL	AS i,
+				NULL	AS j,
+				T5.rwl	AS k,
+				T5.spdqty	AS l,
+				T5.iqty AS m,
+				T5.tdqty AS n,
+				T5.itqty1 AS o,
+				T5.otltdqty AS p,
+				T4.edqty AS q,
+				T6.r
+			</if>
+			<if test="searchPlantCode == 'CJ'">
+				<!-- T5.etciqty2 AS c, -->
+				DECODE(T6.c, null, T5.etciqty2, '', T5.etciqty2, T6.c) AS c,
+				NVL(T6.other, 0) AS other,
+				T6.d,
+				T6.e,
+				T6.f,
+				T6.g,
+				T6.h,
+				T6.i,
+				T6.j,
+				T6.k,
+				T6.l,
+				T6.m,
+				T6.n,
+				T6.o,
+				T6.p,
+				T6.q,
+				T6.r,
+				T6.s,
+				T6.t,
+				T6.u,
+				T6.v,
+				T6.w,
+				NVL((T5.edqty + T5.etcedqty), T6.x) AS x,
+				NVL(T7.tdqty + T8.FLW, T6.y) AS y,
+				T5.tdqty	AS z,
+				NULL		AS aa,
+				NVL(T5.itqty1, T6.ab)	AS ab,
+				T6.ac,
+				T5.rwl		AS ad,
+				SGIOS.FN_CAL_CJSWATER(T5.rwl) AS ae,
+				T5.rwl		AS af,
+				T5.tdqty	AS ag,
+				T5.spdqty	AS ah,
+				(T5.edqty + T5.etcedqty)	AS ai,
+				T5.etciqty2	AS aj,
+				T5.iqty		AS ak,
+				T5.itqty1	AS al,
+				T7.tdqty	AS am,
+				T8.flw		AS an
+			</if>
+			FROM
+				VW_PLANT_CODE T1
+			CROSS
+			JOIN VW_STD_YMD2 T2
+			LEFT OUTER
+			JOIN VW_GEN_WP2 T3
+			ON T1.plant_code1 = T3.dam
+			AND T2.st_ymd = T3.ymd
+			LEFT OUTER
+			JOIN VW_GEN_EMS2 T4
+			ON T1.plant_code3 = T4.damcd
+			AND T2.st_ymd = T4.ymd
+			AND T2.st_hh = T4.hh
+			LEFT OUTER
+			JOIN VW_GEN_EMS2 T5
+			ON T1.plant_code4 = T5.damcd
+			AND T2.st_ymd = T5.ymd
+			AND T2.st_hh = T5.hh
+			LEFT OUTER
+			JOIN VW_USR_FACT2 T6
+			ON T1.plant_code1 = T6.dam_cd
+			AND T2.st_ymd = T6.ymd
+			AND T2.st_hh = T6.hh
+			<if test="searchPlantCode == 'CJ'">
+			LEFT OUTER
+			JOIN VW_GEN_EMS2 T7
+			ON T1.plant_code5 = T7.damcd
+			AND T2.st_ymd = T7.ymd
+			AND T2.st_hh = T7.hh
+			LEFT OUTER
+			JOIN VW_HDAPS_HRWL2 T8
+			ON T1.plant_code6 = T8.damcd
+			AND T2.st_ymd = T8.ymd
+			AND T2.st_hh = T8.hh
+			</if>
+			WHERE 1=1
+				AND T1.plant_code1 = #{searchPlantCode}
+		), SELECT2 AS
+		(
+			SELECT
+			<if test="searchPlantCode == 'DC'">
+				TO_CHAR(TO_DATE(st_ymd)+1,'YYYYMMDD') AS ymd,
+				st_hh AS hh,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(b,0)) AS b,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(c,1)) AS c,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(other,1)) AS other,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(d,0)) AS d,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(e,0)) AS e,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(f,1)) AS f,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(g,1)) AS g,
+				NULL AS h,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(i,1)) AS i,
+				DECODE(gbn, '-2D', ROUND(j,2)) AS j,
+				DECODE(gbn, '-2D', ROUND(k,2)) AS k,
+				l AS l,
+				m AS m,
+				n AS n,
+				o AS o,
+				p AS p,
+				q AS q,
+				r AS r,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(s,1)) AS s
+			FROM
+				VW_STD_DATA2
+			</if>
+			<if test="searchPlantCode == 'AD'">
+				TO_CHAR(TO_DATE(t1.st_ymd)+1,'YYYYMMDD') AS ymd,
+				t1.st_hh AS hh,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.b,0)) AS b,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.c,1)) AS c,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(other,1)) AS other,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.d,0)) AS d,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.e,0)) AS e,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.f,1)) AS f,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.g,1)) AS g,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.h,1)) AS h,
+				DECODE(gbn, '-2D', ROUND(t1.i,2))				AS i,
+				DECODE(gbn, '-2D', t2.sfw, NULL)				AS j,
+				t1.k AS k,
+				t1.l AS l,
+				t1.m AS m,
+				t1.n AS n,
+				t1.o AS o,
+				t1.p AS p,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(q,1)) AS q
+			FROM
+				VW_STD_DATA2 t1
+			LEFT OUTER
+			JOIN RGIOS.t_swl_sfw t2
+			ON t1.plant_code4 = t2.dam_cd
+			AND t1.i = t2.swl
+			</if>
+			<if test="searchPlantCode == 'IH'">
+				TO_CHAR(TO_DATE(t1.st_ymd)+1,'YYYYMMDD') AS ymd,
+				t1.st_hh AS hh,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.b,0)) AS b,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.c,1)) AS c,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(other,1)) AS other,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.d,0)) AS d,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.e,0)) AS e,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.f,1)) AS f,
+				NULL											AS g,
+				NULL											AS h,
+				DECODE(gbn, '-2D', ROUND(t1.i,2))				AS i,
+				DECODE(gbn, '-2D', t2.sfw*1000000, NULL)		AS j,
+				t1.k AS k,
+				t1.l AS l,
+				t1.m AS m,
+				t1.n AS n,
+				t1.o AS o,
+				t1.p AS p,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(q,1)) AS q
+			FROM
+				VW_STD_DATA2 t1
+			LEFT OUTER
+			JOIN RGIOS.t_swl_sfw t2
+			ON t1.plant_code4 = t2.dam_cd
+			AND t1.i = t2.swl
+			</if>
+			<if test="searchPlantCode == 'HC'">
+				TO_CHAR(TO_DATE(t1.st_ymd)+1,'YYYYMMDD') AS ymd,
+				t1.st_hh															AS hh,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.b,0))					AS b,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.c,1))					AS c,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(other,1))				AS other,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.d,0))					AS d,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.e,0))					AS e,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.f,0))					AS f,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.g,0))					AS g,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.h,1))					AS h,
+				NULL																AS i,
+				NULL																AS j,
+				DECODE(gbn, '-2D', ROUND(t1.m, 2))									AS k,
+				DECODE(gbn, '-2D', ROUND(SGIOS.FN_CAL_HCSWATER(ROUND(t1.m, 2)),2))	AS l,
+				t1.m																AS m,
+				t1.n																AS n,
+				t1.o																AS o,
+				t1.p																AS p,
+				t1.q																AS q,
+				t1.r																AS r,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(s,1))						AS s
+			FROM
+				VW_STD_DATA2 t1
+			LEFT OUTER
+			JOIN RGIOS.t_swl_sfw t2
+			ON t1.plant_code4 = t2.dam_cd
+			AND t1.k+0.01 = t2.swl
+			</if>
+			<if test="searchPlantCode == 'JA'">
+				TO_CHAR(TO_DATE(t1.st_ymd)+1,'YYYYMMDD') AS ymd,
+				t1.st_hh														AS hh,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.b,0))				AS b,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.c,1))				AS c,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(other,1))				AS other,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.d,0))				AS d,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.e,0))				AS e,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.f,1))				AS f,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t1.g,1))				AS g,
+				NULL															AS h,
+				DECODE(gbn,'-2D',SGIOS.FN_SET_FM(t1.k,2))						AS i,
+				DECODE(gbn,'-2D',ROUND(SGIOS.FN_CAL_JASWATER(ROUND(t1.k,2)),2))	AS j,
+				t1.k															AS k,
+				t1.l															AS l,
+				t1.m															AS m,
+				t1.n															AS n,
+				t1.o															AS o,
+				t1.p															AS p,
+				t1.q															AS q,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(r,1))					AS r
+			FROM
+				VW_STD_DATA2 t1
+			LEFT OUTER
+			JOIN RGIOS.t_swl_sfw t2
+			ON t1.plant_code4 = t2.dam_cd
+			AND t1.k+0.01 = t2.swl
+			</if>
+			<if test="searchPlantCode == 'CJ'">
+				TO_CHAR(TO_DATE(st_ymd)+1,'YYYYMMDD') AS ymd,
+				st_hh AS hh,
+				DECODE(gbn, '-2D', NULL,
+					SGIOS.FN_SET_FM(CASE WHEN TO_NUMBER(b) &lt;= 12 THEN '0' ELSE b END,1)
+				) AS b,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(c,1)) AS c,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(other,1)) AS other,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(d,0)) AS d,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(e,0)) AS e,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(f,0)) AS f,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(g,0)) AS g,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(h,0)) AS h,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(i,0)) AS i,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(j,0)) AS j,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(k,0)) AS k,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(l,0)) AS l,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(m,0)) AS m,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(n,0)) AS n,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(o,0)) AS o,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(p,0)) AS p,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(q,0)) AS q,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(r,0)) AS r,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(s,0)) AS s,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(t,0)) AS t,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(u,0)) AS u,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(v,0)) AS v,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(w,0)) AS w,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(x,1)) AS x,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(y,2)) AS y,
+				NULL AS z,
+				NULL AS aa,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(ab,1)) AS ab,
+				DECODE(gbn, '-2D', NULL, SGIOS.FN_SET_FM(ac,1)) AS ac,
+				DECODE(gbn, '-2D', ROUND(ad,2)) AS ad,
+				DECODE(gbn, '-2D', ROUND(ae,2)) AS ae,
+				af AS af,
+				ag AS ag,
+				ah AS ah,
+				ai AS ai,
+				aj AS aj,
+				ak AS ak,
+				al AS al,
+				am AS am,
+				SGIOS.FN_SET_FM(an,1) AS an
+			FROM
+				VW_STD_DATA2
+			</if>
+			ORDER BY
+				1,2
+		)
+		SELECT
+			a.ymd,
+			a.hh,
+			a.b,
+			DECODE(a.c, 0, -1, a.c) as c,
+			a.other,
+		<if test="searchPlantCode == 'DC'">
+			CASE WHEN a.l is null THEN b.d ELSE a.d END AS d,
+			CASE WHEN a.l is null THEN b.e ELSE a.e END AS e,
+			CASE WHEN a.l is null THEN b.f ELSE a.f END AS f,
+			CASE WHEN a.l is null THEN b.g ELSE a.g END AS g,
+			a.h,
+			a.i,
+			a.j,
+			a.k,
+			a.l,
+			a.m,
+			a.n,
+			a.o,
+			a.p,
+			a.q,
+			a.r,
+			a.s
+		</if>
+		<if test="searchPlantCode == 'AD'">
+			CASE WHEN a.k is null THEN b.d ELSE a.d END AS d,
+			CASE WHEN a.k is null THEN b.e ELSE a.e END AS e,
+			CASE WHEN a.k is null THEN b.f ELSE a.f END AS f,
+			a.g,
+			a.h,
+			a.i,
+			a.j,
+			a.k,
+			a.l,
+			a.m,
+			a.n,
+			a.o,
+			a.p,
+			a.q
+		</if>
+		<if test="searchPlantCode == 'IH'">
+			CASE WHEN a.k is null THEN b.d ELSE a.d END AS d,
+			CASE WHEN a.k is null THEN b.e ELSE a.e END AS e,
+			CASE WHEN a.k is null THEN b.f ELSE a.f END AS f,
+			a.g,
+			a.h,
+			a.i,
+			a.j,
+			a.k,
+			a.l,
+			a.m,
+			a.n,
+			a.o,
+			a.p,
+			a.q
+		</if>
+		<if test="searchPlantCode == 'HC'">
+			CASE WHEN a.m is null THEN b.d ELSE a.d END AS d,
+			CASE WHEN a.m is null THEN b.e ELSE a.e END AS e,
+			CASE WHEN a.m is null THEN b.f ELSE a.f END AS f,
+			CASE WHEN a.m is null THEN b.g ELSE a.g END AS g,
+			CASE WHEN a.m is null THEN b.h ELSE a.h END AS h,
+			a.i,
+			a.j,
+			a.k,
+			a.l,
+			a.m,
+			a.n,
+			a.o,
+			a.p,
+			a.q,
+			a.r,
+			a.s
+		</if>
+		<if test="searchPlantCode == 'JA'">
+			CASE WHEN a.k is null THEN b.d ELSE a.d END AS d,
+			CASE WHEN a.k is null THEN b.e ELSE a.e END AS e,
+			CASE WHEN a.k is null THEN b.f ELSE a.f END AS f,
+			CASE WHEN a.k is null THEN b.g ELSE a.g END AS g,
+			a.h,
+			a.i,
+			a.j,
+			a.k,
+			a.l,
+			a.m,
+			a.n,
+			a.o,
+			a.p,
+			a.q,
+			a.r
+		</if>
+		<if test="searchPlantCode == 'CJ'">
+			CASE WHEN a.af is null THEN b.d ELSE a.d END AS d,
+			CASE WHEN a.af is null THEN b.e ELSE a.e END AS e,
+			CASE WHEN a.af is null THEN b.f ELSE a.f END AS f,
+			CASE WHEN a.af is null THEN b.g ELSE a.g END AS g,
+			CASE WHEN a.af is null THEN b.h ELSE a.h END AS h,
+			CASE WHEN a.af is null THEN b.i ELSE a.i END AS i,
+			CASE WHEN a.af is null THEN b.j ELSE a.j END AS j,
+			CASE WHEN a.af is null THEN b.k ELSE a.k END AS k,
+			CASE WHEN a.af is null THEN b.l ELSE a.l END AS l,
+			CASE WHEN a.af is null THEN b.m ELSE a.m END AS m,
+			CASE WHEN a.af is null THEN b.n ELSE a.n END AS n,
+			CASE WHEN a.af is null THEN b.o ELSE a.o END AS o,
+			CASE WHEN a.af is null THEN b.p ELSE a.p END AS p,
+			CASE WHEN a.af is null THEN b.q ELSE a.q END AS q,
+			CASE WHEN a.af is null THEN b.r ELSE a.r END AS r,
+			CASE WHEN a.af is null THEN b.s ELSE a.s END AS s,
+			CASE WHEN a.af is null THEN b.t ELSE a.t END AS t,
+			CASE WHEN a.af is null THEN b.u ELSE a.u END AS u,
+			CASE WHEN a.af is null THEN b.v ELSE a.v END AS v,
+			CASE WHEN a.af is null THEN b.w ELSE a.w END AS w,
+			CASE WHEN a.af is null THEN b.x ELSE a.x END AS x,
+			CASE WHEN a.af is null THEN b.y ELSE a.y END AS y,
+			a.z,
+			a.aa,
+			CASE WHEN a.af is null THEN b.ab ELSE a.ab END AS ab,
+			a.ac,
+			a.ad,
+			a.ae,
+			a.af,
+			a.ag,
+			a.ah,
+			a.ai,
+			a.aj,
+			a.ak,
+			a.al,
+			a.am,
+			a.an
+		</if>
+		FROM
+			SELECT1 a LEFT OUTER JOIN SELECT2 b
+		ON a.ymd = b.ymd and a.hh = b.hh;
+	</select>
+
+	<!-- 
+		@param {string} calcCondition : 보정계수 계산일 수
+	 -->
+	<select id="selectGridCalcDataList" parameterType="su02DTO" resultType="su02DTO">
+		WITH VW_PLANT_CODE AS
+		(
+			SELECT 'CJ' AS plant_code1, '22' AS plant_code2, '1003110' AS plant_code3, '1003611' AS plant_code4, '1004310' AS plant_code5, '9000273' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'AD' AS plant_code1, '23' AS plant_code2, '2001110' AS plant_code3, '2001611' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'IH' AS plant_code1, '24' AS plant_code2, '2002610' AS plant_code3, '2002110' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'HC' AS plant_code1, '25' AS plant_code2, '2015110' AS plant_code3, '2018611' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'DC' AS plant_code1, '27' AS plant_code2, '3008110' AS plant_code3, '3008611' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL UNION ALL
+			SELECT 'JA' AS plant_code1, '29' AS plant_code2, '4104610' AS plant_code3, '4204612' AS plant_code4, '' AS plant_code5, '' AS plant_code6 FROM DUAL
+		),
+		VW_STD_YMD AS
+		(
+			<if test="calcCondition == null or calcCondition == '' or calcCondition == 1">
+				SELECT
+					TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD') AS st_ymd,
+					'24'										AS st_hh,
+					'-1D'										AS gbn
+				FROM DUAL
+				CONNECT BY LEVEL &lt;= 1
+				UNION ALL
+				SELECT
+					#{searchDate}		AS st_ymd,
+					LPAD(LEVEL,2,'0')	AS st_hh,
+					'-0D'				AS gbn
+				FROM DUAL
+				CONNECT BY LEVEL &lt;= 24
+			</if>
+			<if test="calcCondition == 2">
+				SELECT
+					TO_CHAR(TO_DATE(#{searchDate})-2,'YYYYMMDD') AS st_ymd,
+					'24'										AS st_hh,
+					'-2D'										AS gbn
+				FROM DUAL
+				CONNECT BY LEVEL &lt;= 1
+				UNION ALL
+				SELECT
+					TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD') AS st_ymd,
+					LPAD(LEVEL,2,'0')							AS st_hh,
+					'-1D'										AS gbn
+				FROM DUAL
+				CONNECT BY LEVEL &lt;= 24
+				UNION ALL
+				SELECT
+					#{searchDate}		AS st_ymd,
+					LPAD(LEVEL,2,'0')	AS st_hh,
+					'-0D'				AS gbn
+				FROM DUAL
+				CONNECT BY LEVEL &lt;= 24
+			</if>
+			<if test="calcCondition == 3">
+				SELECT
+					TO_CHAR(TO_DATE(#{searchDate})-3,'YYYYMMDD') AS st_ymd,
+					'24'										AS st_hh,
+					'-3D'										AS gbn
+				FROM DUAL
+				CONNECT BY LEVEL &lt;= 1
+				UNION ALL
+				SELECT
+					TO_CHAR(TO_DATE(#{searchDate})-2,'YYYYMMDD') AS st_ymd,
+					LPAD(LEVEL,2,'0')							AS st_hh,
+					'-2D'										AS gbn
+				FROM DUAL
+				CONNECT BY LEVEL &lt;= 24
+				UNION ALL
+				SELECT
+					TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD') AS st_ymd,
+					LPAD(LEVEL,2,'0')							AS st_hh,
+					'-1D'										AS gbn
+				FROM DUAL
+				CONNECT BY LEVEL &lt;= 24
+				UNION ALL
+				SELECT
+					#{searchDate}		AS st_ymd,
+					LPAD(LEVEL,2,'0')	AS st_hh,
+					'-0D'				AS gbn
+				FROM DUAL
+				CONNECT BY LEVEL &lt;= 24
+			</if>
+		),
+		VW_GEN_WP AS
+		(
+			SELECT
+				dam,
+				ymd,
+				wp_01,
+				wp_02,
+				wp_03,
+				wp_04,
+				wp_05,
+				wp_06,
+				wp_07,
+				wp_08,
+				wp_09,
+				wp_10,
+				wp_11,
+				wp_12,
+				wp_13,
+				wp_14,
+				wp_15,
+				wp_16,
+				wp_17,
+				wp_18,
+				wp_19,
+				wp_20,
+				wp_21,
+				wp_22,
+				wp_23,
+				wp_24
+			FROM
+				SGIOS.t_gen_plan_ems1
+			WHERE 1=1
+				AND dam IN ('AD','IH','HC','DC','JA','CJ')
+			<if test="calcCondition == null or calcCondition == '' or calcCondition == 1">
+				AND ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD') AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')
+			</if>
+			<if test="calcCondition == 2">
+				AND ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-2,'YYYYMMDD') AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')
+			</if>
+			<if test="calcCondition == 3">
+				AND ymd BETWEEN TO_CHAR(TO_DATE(#{searchDate})-3,'YYYYMMDD') AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')
+			</if>
+		),
+		VW_GEN_EMS AS
+		(
+			SELECT
+				damcd,
+				SUBSTR(obsdh,1,8) AS ymd,
+				SUBSTR(obsdh,-2) AS hh,
+				edqty,
+				etcedqty,
+				<if test="searchPlantCode != 'CJ'">
+				itqty1,
+				</if>
+				<if test="searchPlantCode == 'CJ'">
+				itqty1 + itqty2 AS itqty1,
+				</if>
+				itqty2,
+				iqty,
+				rwl,
+				spdqty,
+				tdqty,
+				etciqty2,
+				otltdqty
+			FROM
+				SGIOS.DUBHRDAMIF
+			WHERE 1=1
+			<if test="calcCondition == null or calcCondition == '' or calcCondition == 1">
+				AND obsdh BETWEEN TO_CHAR(TO_DATE(#{searchDate})-1,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')||'24'
+			</if>
+			<if test="calcCondition == 2">
+				AND obsdh BETWEEN TO_CHAR(TO_DATE(#{searchDate})-2,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')||'24'
+			</if>
+			<if test="calcCondition == 3">
+				AND obsdh BETWEEN TO_CHAR(TO_DATE(#{searchDate})-3,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')||'24'
+			</if>
+			<if test="searchPlantCode == 'IH'">
+				AND damcd IN ('2002110', '2002610')
+			</if>
+		),
+		<if test="searchPlantCode == 'CJ'">
+		VW_HDAPS_HRWL AS
+		(
+			SELECT
+				wlobs_cd AS damcd,
+				SUBSTR(msmt_tm,1,8) AS ymd,
+				SUBSTR(msmt_tm,-2) AS hh,
+				NVL(mesure_flux ,0) AS flw
+			FROM
+				<!-- 로컬테스트용 -->
+				<!-- SGIOS.TI_HDAPS_HRWL -->
+				<!-- 수자원공사 운영용 -->
+				TI_HDAPS_HRWL@daon_dtb
+			WHERE 1=1
+			<if test="calcCondition == null or calcCondition == '' or calcCondition == 1">
+				AND msmt_tm BETWEEN TO_CHAR(TO_DATE(#{searchDate},'YYYYMMDD')-1,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')||'24'
+			</if>
+			<if test="calcCondition == 2">
+				AND msmt_tm BETWEEN TO_CHAR(TO_DATE(#{searchDate},'YYYYMMDD')-2,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')||'24'
+			</if>
+			<if test="calcCondition == 3">
+				AND msmt_tm BETWEEN TO_CHAR(TO_DATE(#{searchDate},'YYYYMMDD')-3,'YYYYMMDD')||'24' AND TO_CHAR(TO_DATE(#{searchDate}),'YYYYMMDD')||'24'
+			</if>
+				AND wlobs_cd = '9000273'
+			ORDER BY
+				msmt_tm ASC
+		),
+		</if>
+		VW_USR_FACT AS
+		(
+			SELECT
+				dam_cd,
+				ymd,
+				hh,
+				MAX(D) AS D,
+				MAX(E) AS E,
+				MAX(F) AS F
+			<if test="searchPlantCode == 'DC'">
+				,
+				MAX(G) AS G,
+				MAX(S) AS S
+			</if>
+			<if test="searchPlantCode == 'AD'">
+				,
+				MAX(Q) AS Q
+			</if>
+			<if test="searchPlantCode == 'IH'">
+				,
+				MAX(Q) AS Q
+			</if>
+			<if test="searchPlantCode == 'HC'">
+				,
+				MAX(G) AS G,
+				MAX(H) AS H,
+				MAX(S) AS S
+			</if>
+			<if test="searchPlantCode == 'JA'">
+				,
+				MAX(G) AS G,
+				MAX(R) AS R
+			</if>
+			<if test="searchPlantCode == 'CJ'">
+				,
+				MAX(G) AS G,
+				MAX(H) AS H,
+				MAX(I) AS I,
+				MAX(J) AS J,
+				MAX(K) AS K,
+				MAX(L) AS L,
+				MAX(M) AS M,
+				MAX(N) AS N,
+				MAX(O) AS O,
+				MAX(P) AS P,
+				MAX(Q) AS Q,
+				MAX(R) AS R,
+				MAX(S) AS S,
+				MAX(T) AS T,
+				MAX(U) AS U,
+				MAX(V) AS V,
+				MAX(W) AS W,
+				MAX(X) AS X,
+				MAX(Y) AS Y,
+				MAX(AB) AS AB,
+				MAX(AC) AS AC
+			</if>
+			FROM
+				(
+				SELECT
+					ymd,
+					DECODE(LPAD(MOD(SEQ,24),2,'0'), '00', '24', LPAD(MOD(SEQ,24),2,'0')) AS hh,
+					dam_cd,
+					NULL AS J5,
+					NULL AS J6,
+					NULL AS J7,
+				<if test="searchPlantCode == 'DC'">
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS G,
+					DECODE(fact_cd,'08',fact_su) AS S,
+				</if>
+				<if test="searchPlantCode == 'AD'">
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS Q,
+				</if>
+				<if test="searchPlantCode == 'IH'">
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS Q,
+				</if>
+				<if test="searchPlantCode == 'HC'">
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS G,
+					DECODE(fact_cd,'08',fact_su) AS H,
+					DECODE(fact_cd,'09',fact_su) AS S,
+				</if>
+				<if test="searchPlantCode == 'JA'">
+					DECODE(fact_cd,'04',fact_su) AS D,
+					DECODE(fact_cd,'05',fact_su) AS E,
+					DECODE(fact_cd,'06',fact_su) AS F,
+					DECODE(fact_cd,'07',fact_su) AS G,
+					DECODE(fact_cd,'08',fact_su) AS R,
+				</if>
+				<if test="searchPlantCode == 'CJ'">
+					DECODE(fact_cd,'05',fact_su) AS D,
+					DECODE(fact_cd,'06',fact_su) AS E,
+					DECODE(fact_cd,'07',fact_su) AS F,
+					DECODE(fact_cd,'08',fact_su) AS G,
+					DECODE(fact_cd,'09',fact_su) AS H,
+					DECODE(fact_cd,'10',fact_su) AS I,
+					DECODE(fact_cd,'11',fact_su) AS J,
+					DECODE(fact_cd,'12',fact_su) AS K,
+					DECODE(fact_cd,'13',fact_su) AS L,
+					DECODE(fact_cd,'14',fact_su) AS M,
+					DECODE(fact_cd,'15',fact_su) AS N,
+					DECODE(fact_cd,'16',fact_su) AS O,
+					DECODE(fact_cd,'17',fact_su) AS P,
+					DECODE(fact_cd,'18',fact_su) AS Q,
+					DECODE(fact_cd,'19',fact_su) AS R,
+					DECODE(fact_cd,'20',fact_su) AS S,
+					DECODE(fact_cd,'21',fact_su) AS T,
+					DECODE(fact_cd,'22',fact_su) AS U,
+					DECODE(fact_cd,'23',fact_su) AS V,
+					DECODE(fact_cd,'24',fact_su) AS W,
+					DECODE(fact_cd,'25',fact_su) AS X,
+					DECODE(fact_cd,'26',fact_su) AS Y,
+					DECODE(fact_cd,'27',fact_su) AS AB,
+					DECODE(fact_cd,'28',fact_su) AS AC,
+				</if>
+					seq,
+					fact_su
+				FROM
+					(
+					SELECT
+						#{searchDate} AS ymd,
+						dam_cd,
+						fact_cd,
+						seq,
+						fact_su
+					FROM
+						RGIOS.t_gios_fact
+					WHERE 1=1
+						AND usr_id = #{searchUsrId}
+						AND dam_cd = #{searchPlantCode}
+						AND seq &lt;= '24'
+						<if test="searchPlantCode == 'DC' or searchPlantCode == 'AD' or searchPlantCode == 'IH' or searchPlantCode == 'HC' or searchPlantCode == 'JA'">
+						AND fact_cd NOT IN ('01','02','03')
+						</if>
+						<if test="searchPlantCode == 'CJ'">
+						AND fact_cd NOT IN ('01','02','03','04')
+						</if>
+					)
+				)
+			GROUP BY
+				dam_cd,
+				ymd,
+				hh
+			ORDER BY
+				dam_cd,
+				ymd,
+				hh
+		),
+		VW_STD_DATA AS
+		(
+			SELECT
+				T2.st_ymd,
+				T2.st_hh,
+			<if test="searchPlantCode == 'DC'">
+				T1.plant_code1,
+			</if>
+			<if test="searchPlantCode == 'AD' or searchPlantCode == 'IH' or searchPlantCode == 'HC' or searchPlantCode == 'JA' or searchPlantCode == 'CJ'">
+				T1.plant_code3,
+			</if>
+				T1.plant_code4,
+				T2.gbn,
+				DECODE(T2.st_hh,'01',T3.wp_01,'02',T3.wp_02,'03',T3.wp_03,'04',T3.wp_04,'05',T3.wp_05,'06',T3.wp_06,
+								'07',T3.wp_07,'08',T3.wp_08,'09',T3.wp_09,'10',T3.wp_10,'11',T3.wp_11,'12',T3.wp_12,
+								'13',T3.wp_13,'14',T3.wp_14,'15',T3.wp_15,'16',T3.wp_16,'17',T3.wp_17,'18',T3.wp_18,
+								'19',T3.wp_19,'20',T3.wp_20,'21',T3.wp_21,'22',T3.wp_22,'23',T3.wp_23,'24',T3.wp_24
+				) AS b,
+			<if test="searchPlantCode == 'DC'">
+				T4.edqty AS c,
+				T6.d,
+				T6.e,
+				NVL(T5.edqty, T6.f) AS f,
+				NVL(T5.itqty1 + T5.itqty2, T6.g) AS g,
+				NULL AS h,
+				T5.rwl AS i,
+				T5.rwl AS j,
+				SGIOS.FN_CAL_DCSWATER(T5.rwl) AS k,
+				T5.rwl AS l,
+				T5.tdqty AS m,
+				T5.spdqty AS n,
+				T5.edqty AS o,
+				T5.itqty1 AS p,
+				T5.iqty AS q,
+				T4.edqty AS r,
+				T6.s
+			</if>
+			<if test="searchPlantCode == 'AD'">
+				T4.edqty AS c,
+				T6.d,
+				T6.e,
+				NVL(T5.edqty, T6.f) AS f,
+				T4.rwl AS g,
+				NULL AS h,
+				T5.rwl AS i,
+				NULL AS j,
+				T5.rwl AS k,
+				T5.tdqty AS l,
+				T5.spdqty AS m,
+				T5.edqty AS n,
+				T5.iqty AS o,
+				T4.tdqty AS p,
+				T6.q
+			</if>
+			<if test="searchPlantCode == 'IH'">
+				T5.edqty AS c,
+				T6.d,
+				T6.e,
+				NVL(T4.edqty, T6.f) AS f,
+				NULL AS g,
+				NULL AS h,
+				T4.rwl AS i,
+				NULL AS j,
+				T4.rwl AS k,
+				T4.tdqty AS l,
+				T4.spdqty AS m,
+				T4.edqty AS n,
+				T4.iqty AS o,
+				T5.edqty AS p,
+				T6.q
+			</if>
+			<if test="searchPlantCode == 'HC'">
+				T4.edqty AS c,
+				T6.d,
+				T6.e,
+				T6.f,
+				T6.g,
+				NVL(T5.edqty, T6.h) AS h,
+				NULL AS i,
+				NULL AS j,
+				T4.rwl AS k,
+				NULL AS l,
+				T5.rwl AS m,
+				T5.tdqty AS n,
+				T5.spdqty AS o,
+				T5.edqty AS p,
+				T5.iqty AS q,
+				T4.edqty AS r,
+				T6.s
+			</if>
+			<if test="searchPlantCode == 'JA'">
+				T4.edqty AS c,
+				T6.d,
+				T6.e,
+				NVL(T5.itqty1, T6.f) AS f,
+				NVL(T5.EDQTY, T6.g) AS g,
+				NULL AS i,
+				NULL AS j,
+				T5.rwl AS k,
+				T5.spdqty AS l,
+				T5.iqty AS m,
+				T5.tdqty AS n,
+				T5.itqty1 AS o,
+				T5.otltdqty AS p,
+				T4.edqty AS q,
+				T6.r
+			</if>
+			<if test="searchPlantCode == 'CJ'">
+				T5.etciqty2 AS c,
+				T6.d,
+				T6.e,
+				T6.f,
+				T6.g,
+				T6.h,
+				T6.i,
+				T6.j,
+				T6.k,
+				T6.l,
+				T6.m,
+				T6.n,
+				T6.o,
+				T6.p,
+				T6.q,
+				T6.r,
+				T6.s,
+				T6.t,
+				T6.u,
+				T6.v,
+				T6.w,
+				NVL((T5.edqty + T5.etcedqty), T6.x) AS x,
+				NVL(T7.tdqty + T8.FLW, T6.y) AS y,
+				T5.tdqty AS z,
+				NULL AS aa,
+				NVL(T5.itqty1, T6.ab) AS ab,
+				T6.ac,
+				T5.rwl AS ad,
+				SGIOS.FN_CAL_CJSWATER(T5.rwl) AS ae,
+				T5.rwl AS af,
+				T5.tdqty AS ag,
+				T5.spdqty AS ah,
+				(T5.edqty + T5.etcedqty) AS ai,
+				T5.etciqty2 AS aj,
+				T5.iqty AS ak,
+				T5.itqty1 AS al,
+				T7.tdqty AS am,
+				T8.flw AS an
+			</if>
+			FROM
+				VW_PLANT_CODE T1
+			CROSS
+			JOIN VW_STD_YMD T2
+			LEFT OUTER
+			JOIN VW_GEN_WP T3
+			ON T1.plant_code1 = T3.dam
+			AND T2.st_ymd = T3.ymd
+			LEFT OUTER
+			JOIN VW_GEN_EMS T4
+			ON T1.plant_code3 = T4.damcd
+			AND T2.st_ymd = T4.ymd
+			AND T2.st_hh = T4.hh
+			LEFT OUTER
+			JOIN VW_GEN_EMS T5
+			ON T1.plant_code4 = T5.damcd
+			AND T2.st_ymd = T5.ymd
+			AND T2.st_hh = T5.hh
+			LEFT OUTER
+			JOIN VW_USR_FACT T6
+			ON T1.plant_code1 = T6.dam_cd
+			AND T2.st_ymd = T6.ymd
+			AND T2.st_hh = T6.hh
+			<if test="searchPlantCode == 'CJ'">
+			LEFT OUTER
+			JOIN VW_GEN_EMS T7
+			ON T1.plant_code5 = T7.damcd
+			AND T2.st_ymd = T7.ymd
+			AND T2.st_hh = T7.hh
+			LEFT OUTER
+			JOIN VW_HDAPS_HRWL T8
+			ON T1.plant_code6 = T8.damcd
+			AND T2.st_ymd = T8.ymd
+			AND T2.st_hh = T8.hh
+			</if>
+			WHERE 1=1
+				AND T1.plant_code1 = #{searchPlantCode}
+		)
+		SELECT
+		<if test="searchPlantCode == 'DC'">
+			st_ymd AS ymd,
+			st_hh AS hh,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(b,0)) AS b,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(c,1)) AS c,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(d,0)) AS d,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(e,0)) AS e,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(f,1)) AS f,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(g,1)) AS g,
+			NULL AS h,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(i,1)) AS i,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', ROUND(j,2)) AS j,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', ROUND(k,2)) AS k,
+			l AS l,
+			m AS m,
+			n AS n,
+			o AS o,
+			p AS p,
+			q AS q,
+			r AS r,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(s,1)) AS s
+		FROM
+			VW_STD_DATA
+		</if>
+		<if test="searchPlantCode == 'AD'">
+			t1.st_ymd AS ymd,
+			t1.st_hh AS hh,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.b,0)) AS b,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.c,1)) AS c,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.d,0)) AS d,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.e,0)) AS e,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.f,1)) AS f,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.g,1)) AS g,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.h,1)) AS h,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', ROUND(t1.i,2))					AS i,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', t2.sfw, NULL)					AS j,
+			t1.k AS k,
+			t1.l AS l,
+			t1.m AS m,
+			t1.n AS n,
+			t1.o AS o,
+			t1.p AS p,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(q,1)) AS q
+		FROM
+			VW_STD_DATA t1
+		LEFT OUTER
+		JOIN RGIOS.t_swl_sfw t2
+		ON t1.plant_code4 = t2.dam_cd
+		AND t1.i = t2.swl
+		</if>
+		<if test="searchPlantCode == 'IH'">
+			t1.st_ymd AS ymd,
+			t1.st_hh AS hh,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.b,0)) AS b,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.c,1)) AS c,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.d,0)) AS d,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.e,0)) AS e,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.f,1)) AS f,
+			NULL											AS g,
+			NULL											AS h,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', ROUND(t1.i,2))				AS i,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', t2.sfw*1000000, NULL)		AS j,
+			t1.k AS k,
+			t1.l AS l,
+			t1.m AS m,
+			t1.n AS n,
+			t1.o AS o,
+			t1.p AS p,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(q,1)) AS q
+		FROM
+			VW_STD_DATA t1
+		LEFT OUTER
+		JOIN RGIOS.t_swl_sfw t2
+		ON t1.plant_code4 = t2.dam_cd
+		AND t1.i = t2.swl
+		</if>
+		<if test="searchPlantCode == 'HC'">
+			t1.st_ymd															AS ymd,
+			t1.st_hh															AS hh,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.b,0))					AS b,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.c,1))					AS c,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.d,0))					AS d,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.e,0))					AS e,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.f,0))					AS f,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.g,0))					AS g,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.h,1))					AS h,
+			NULL																AS i,
+			NULL																AS j,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', ROUND(t1.m, 2))									AS k,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', ROUND(SGIOS.FN_CAL_HCSWATER(ROUND(t1.m, 2)),2))	AS l,
+			t1.m																AS m,
+			t1.n																AS n,
+			t1.o																AS o,
+			t1.p																AS p,
+			t1.q																AS q,
+			t1.r																AS r,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(s,1))						AS s
+		FROM
+			VW_STD_DATA t1
+		LEFT OUTER
+		JOIN RGIOS.t_swl_sfw t2
+		ON t1.plant_code4 = t2.dam_cd
+		AND t1.k+0.01 = t2.swl
+		</if>
+		<if test="searchPlantCode == 'JA'">
+			t1.st_ymd														AS ymd,
+			t1.st_hh														AS hh,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.b,0))				AS b,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.c,1))				AS c,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.d,0))				AS d,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.e,0))				AS e,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.f,1))				AS f,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t1.g,1))				AS g,
+			NULL															AS h,
+			DECODE(gbn,'-' || #{calcCondition} || 'D',SGIOS.FN_SET_FM(t1.k,2))						AS i,
+			DECODE(gbn,'-' || #{calcCondition} || 'D',ROUND(SGIOS.FN_CAL_JASWATER(ROUND(t1.k,2)),2))	AS j,
+			t1.k															AS k,
+			t1.l															AS l,
+			t1.m															AS m,
+			t1.n															AS n,
+			t1.o															AS o,
+			t1.p															AS p,
+			t1.q															AS q,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(r,1))					AS r
+		FROM
+			VW_STD_DATA t1
+		LEFT OUTER
+		JOIN RGIOS.t_swl_sfw t2
+		ON t1.plant_code4 = t2.dam_cd
+		AND t1.k+0.01 = t2.swl
+		</if>
+		<if test="searchPlantCode == 'CJ'">
+			st_ymd AS ymd,
+			st_hh AS hh,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL,
+				SGIOS.FN_SET_FM(CASE WHEN TO_NUMBER(b) &lt;= 12 THEN '0' ELSE b END,1)
+			) AS b,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(c,1)) AS c,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(d,0)) AS d,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(e,0)) AS e,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(f,0)) AS f,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(g,0)) AS g,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(h,0)) AS h,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(i,0)) AS i,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(j,0)) AS j,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(k,0)) AS k,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(l,0)) AS l,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(m,0)) AS m,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(n,0)) AS n,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(o,0)) AS o,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(p,0)) AS p,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(q,0)) AS q,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(r,0)) AS r,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(s,0)) AS s,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(t,0)) AS t,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(u,0)) AS u,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(v,0)) AS v,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(w,0)) AS w,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(x,1)) AS x,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(y,2)) AS y,
+			NULL AS z,
+			NULL AS aa,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(ab,1)) AS ab,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', NULL, SGIOS.FN_SET_FM(ac,1)) AS ac,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', ROUND(ad,2)) AS ad,
+			DECODE(gbn, '-' || #{calcCondition} || 'D', ROUND(ae,2)) AS ae,
+			af AS af,
+			ag AS ag,
+			ah AS ah,
+			ai AS ai,
+			aj AS aj,
+			ak AS ak,
+			al AS al,
+			am AS am,
+			SGIOS.FN_SET_FM(an,1) AS an
+		FROM
+			VW_STD_DATA
+		</if>
+		ORDER BY
+			1,2
+	</select>
+
+	<update id="updateGridDataList3" parameterType="su02DTO">
+		MERGE INTO RGIOS.t_gios_fact x
+		USING (
+			SELECT
+				usr_id,
+				dam_cd,
+				fact_cd,
+				DECODE(loc2_to, 0, REPLACE(SUBSTR(seq, loc1_fr), '^'), REPLACE(SUBSTR(seq, loc1_fr, loc1_to-loc1_fr), '^')) AS seq,
+				DECODE(loc2_to,0,REPLACE(SUBSTR(fact_su,loc2_fr),'^'), REPLACE(SUBSTR(fact_su,loc2_fr,loc2_to-loc2_fr),'^')) AS fact_su,
+				SYSDATE AS upd_dte
+			FROM (
+				SELECT
+					usr_id,
+					dam_cd,
+					fact_cd,
+					seq,
+					fact_su,
+					LAG(loc1,1,0) OVER(ORDER BY loc1) AS loc1_fr,
+					loc1 AS loc1_to,
+					LAG(loc2,1,0) OVER(ORDER BY loc2) AS loc2_fr,
+					loc2 AS loc2_to
+				FROM (
+					SELECT
+						usr_id,
+						dam_cd,
+						fact_cd,
+						seq,
+						fact_su,
+						INSTR(seq, '^', 1, lvl) AS loc1,
+						INSTR(fact_su, '^', 1, lvl) AS loc2,
+						cnt,
+						lvl
+					FROM (
+						SELECT
+							usr_id,
+							dam_cd,
+							fact_cd,
+							seq,
+							fact_su,
+							LENGTH(fact_su) - LENGTH(REPLACE(fact_su,'^')) AS cnt
+						FROM (
+							SELECT
+								#{usr_id} AS usr_id,
+								#{plant_code} AS dam_cd,
+								#{fact_code} AS fact_cd,
+								#{seq} AS seq,
+								#{fact_su} AS fact_su
+							FROM DUAL
+							)
+						) m
+					JOIN (
+						SELECT
+							LEVEL AS lvl
+						FROM
+							DUAL
+						CONNECT BY
+							LEVEL &lt;= 48
+						) n
+					ON m.cnt &gt;= n.lvl
+					)
+				)
+			) y
+			ON (x.usr_id = y.usr_id
+			AND x.dam_cd = y.dam_cd
+			AND x.fact_cd = y.fact_cd
+			AND x.seq = y.seq
+		)
+		WHEN MATCHED THEN
+			UPDATE SET
+				x.fact_su = y.fact_su,
+				x.upd_dte = y.upd_dte
+		WHEN NOT MATCHED THEN
+			INSERT (
+				usr_id,
+				dam_cd,
+				fact_cd,
+				seq,
+				fact_su,
+				upd_dte
+			)
+			VALUES (
+				y.usr_id,
+				y.dam_cd,
+				y.fact_cd,
+				y.seq,
+				y.fact_su,
+				y.upd_dte
+			)
+	</update>
+
+	<delete id="deleteSaveData" parameterType="su02DTO">
+		DELETE
+			RGIOS.t_gios_fact
+		WHERE
+			usr_id = #{usr_id}
+			AND dam_cd = #{plant_code}
+	</delete>
+</mapper>

@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="tagDataList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="업무 코드" dataType="text"></w2:column>
+						<w2:column id="a_tag" name="태그명" dataType="text"></w2:column>
+						<w2:column id="a_name" name="태그타입" dataType="text"></w2:column>
+						<w2:column id="a_next" name="2차 태그명" dataType="text"></w2:column>
+						<w2:column id="a_desc" name="태그설명" dataType="text"></w2:column>
+						<w2:column id="a_iscan" name="초기값 설정" dataType="text"></w2:column>
+						<w2:column id="a_scant" name="SAC 스캔타임" dataType="text"></w2:column>
+						<w2:column id="a_smoth" name="노이즈 필터 사용여부" dataType="text"></w2:column>
+						<w2:column id="a_iodv" name="I/O Driver명" dataType="text"></w2:column>
+						<w2:column id="a_ioht" name="입력데이터 타입 정의" dataType="text"></w2:column>
+						<w2:column id="a_ioad" name="I/O Address 설정" dataType="text"></w2:column>
+						<w2:column id="a_iosc" name="PLC-Fix간 데이터 Range 정의" dataType="text"></w2:column>
+						<w2:column id="a_elo" name="Range 최소값" dataType="text"></w2:column>
+						<w2:column id="a_ehi" name="Range 최대값" dataType="text"></w2:column>
+						<w2:column id="a_egudesc" name="단위표시" dataType="text"></w2:column>
+						<w2:column id="a_iam" name="태그 startup설정" dataType="text"></w2:column>
+						<w2:column id="a_ienab" name="알람 여부 설정" dataType="text"></w2:column>
+						<w2:column id="a_adi" name="the Blocks Alarm Areas" dataType="text"></w2:column>
+						<w2:column id="a_lolo" name="알람 LL 설정" dataType="text"></w2:column>
+						<w2:column id="a_lo" name="알람 l 설정" dataType="text"></w2:column>
+						<w2:column id="a_hi" name="알람 h 설정" dataType="text"></w2:column>
+						<w2:column id="a_hihi" name="알람 HH 설정" dataType="text"></w2:column>
+						<w2:column id="a_roc" name="최대변화치 초과알람" dataType="text"></w2:column>
+						<w2:column id="a_dband" name="알람 범위 이내 변화" dataType="text"></w2:column>
+						<w2:column id="a_pri" name="알람 중요도 설정" dataType="text"></w2:column>
+						<w2:column id="a_eout" name="pdb 값 입력가능정보" dataType="text"></w2:column>
+						<w2:column id="a_sa1" name="계정별 권한 설정 1" dataType="text"></w2:column>
+						<w2:column id="a_sa2" name="계정별 권한 설정 2" dataType="text"></w2:column>
+						<w2:column id="a_sa3" name="계정별 권한 설정 3" dataType="text"></w2:column>
+						<w2:column id="a_area1" name="알람 영역 설정1" dataType="text"></w2:column>
+						<w2:column id="a_area2" name="알람 영역 설정2" dataType="text"></w2:column>
+						<w2:column id="a_area3" name="알람 영역 설정3" dataType="text"></w2:column>
+						<w2:column id="a_area4" name="알람 영역 설정4" dataType="text"></w2:column>
+						<w2:column id="a_area5" name="알람 영역 설정5" dataType="text"></w2:column>
+						<w2:column id="a_area6" name="알람 영역 설정6" dataType="text"></w2:column>
+						<w2:column id="a_area7" name="알람 영역 설정7" dataType="text"></w2:column>
+						<w2:column id="a_area8" name="알람 영역 설정8" dataType="text"></w2:column>
+						<w2:column id="a_area9" name="알람 영역 설정9" dataType="text"></w2:column>
+						<w2:column id="a_area10" name="알람 영역 설정10" dataType="text"></w2:column>
+						<w2:column id="a_area11" name="알람 영역 설정11" dataType="text"></w2:column>
+						<w2:column id="a_area12" name="알람 영역 설정12" dataType="text"></w2:column>
+						<w2:column id="a_area13" name="알람 영역 설정13" dataType="text"></w2:column>
+						<w2:column id="a_area14" name="알람 영역 설정14" dataType="text"></w2:column>
+						<w2:column id="a_area15" name="알람 영역 설정15" dataType="text"></w2:column>
+						<w2:column id="a_almext1" name="알람 확장 영역 설정 1" dataType="text"></w2:column>
+						<w2:column id="a_almext2" name="알람 확장 영역 설정 2" dataType="text"></w2:column>
+						<w2:column id="a_esigtype" name="Electronic Signature영역1" dataType="text"></w2:column>
+						<w2:column id="a_esigcont" name="Electronic Signature영역2" dataType="text"></w2:column>
+						<w2:column id="a_esigack" name="Electronic Signature영역3" dataType="text"></w2:column>
+						<w2:column id="a_esigtrap" name="Electronic Signature영역4" dataType="text"></w2:column>
+						<w2:column id="a_pdr_updaterate" name="Reserved for future use 영역 1" dataType="text"></w2:column>
+						<w2:column id="a_pdr_accesstime" name="Reserved for future use 영역 2" dataType="text"></w2:column>
+						<w2:column id="a_pdr_deadband" name="Reserved for future use 영역 3" dataType="text"></w2:column>
+						<w2:column id="a_pdr_latchdata" name="Reserved for future use 영역 4" dataType="text"></w2:column>
+						<w2:column id="a_pdr_disableout" name="Reserved for future use 영역 5" dataType="text"></w2:column>
+						<w2:column id="a_pdr_arraylengtH" name="Reserved for future use 영역 6" dataType="text"></w2:column>
+						<w2:column id="a_hist_desc" name="Historian 설정 영역 1" dataType="text"></w2:column>
+						<w2:column id="a_hist_collect" name="Historian 설정 영역 2" dataType="text"></w2:column>
+						<w2:column id="a_hist_interval" name="Historian 설정 영역 3" dataType="text"></w2:column>
+						<w2:column id="a_hist_offset" name="Historian 설정 영역 4" dataType="text"></w2:column>
+						<w2:column id="a_hist_timeres" name="Historian 설정 영역 5" dataType="text"></w2:column>
+						<w2:column id="a_hist_compress" name="Historian 설정 영역 6" dataType="text"></w2:column>
+						<w2:column id="a_hist_deadband" name="Historian 설정 영역 7" dataType="text"></w2:column>
+						<w2:column id="a_hist_comptype" name="Historian 설정 영역 8" dataType="text"></w2:column>
+						<w2:column id="a_hist_comptime" name="Historian 설정 영역 9" dataType="text"></w2:column>
+						<w2:column id="a_scale_enabled" name="PLC SCALE조정 설정 1" dataType="text"></w2:column>
+						<w2:column id="a_scale_clamp" name="PLC SCALE조정 설정 2" dataType="text"></w2:column>
+						<w2:column id="a_scale_useegu" name="PLC SCALE조정 설정 3" dataType="text"></w2:column>
+						<w2:column id="a_scale_rawlow" name="PLC SCALE조정 설정 4" dataType="text"></w2:column>
+						<w2:column id="a_scale_rawhigh" name="PLC SCALE조정 설정 5" dataType="text"></w2:column>
+						<w2:column id="a_scale_low" name="PLC SCALE조정 설정 6" dataType="text"></w2:column>
+						<w2:column id="a_scale_high" name="PLC SCALE조정 설정 7" dataType="text"></w2:column>
+						<w2:column id="id" name="아이디" dataType="text"></w2:column>
+						<w2:column id="total_cnt" name="total_cnt" dataType="text"></w2:column>
+						<w2:column id="first_cnt" name="first_cnt" dataType="text"></w2:column>
+						<w2:column id="last_cnt" name="last_cnt" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+				<w2:dataList id="excelDataList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="업무 코드" dataType="text"></w2:column>
+						<w2:column id="a_tag" name="태그명" dataType="text"></w2:column>
+						<w2:column id="a_name" name="태그타입" dataType="text"></w2:column>
+						<w2:column id="a_next" name="2차 태그명" dataType="text"></w2:column>
+						<w2:column id="a_desc" name="태그설명" dataType="text"></w2:column>
+						<w2:column id="a_iscan" name="초기값 설정" dataType="text"></w2:column>
+						<w2:column id="a_scant" name="SAC 스캔타임" dataType="text"></w2:column>
+						<w2:column id="a_smoth" name="노이즈 필터 사용여부" dataType="text"></w2:column>
+						<w2:column id="a_iodv" name="I/O Driver명" dataType="text"></w2:column>
+						<w2:column id="a_ioht" name="입력데이터 타입 정의" dataType="text"></w2:column>
+						<w2:column id="a_ioad" name="I/O Address 설정" dataType="text"></w2:column>
+						<w2:column id="a_iosc" name="PLC-Fix간 데이터 Range 정의" dataType="text"></w2:column>
+						<w2:column id="a_elo" name="Range 최소값" dataType="text"></w2:column>
+						<w2:column id="a_ehi" name="Range 최대값" dataType="text"></w2:column>
+						<w2:column id="a_egudesc" name="단위표시" dataType="text"></w2:column>
+						<w2:column id="a_iam" name="태그 startup설정" dataType="text"></w2:column>
+						<w2:column id="a_ienab" name="알람 여부 설정" dataType="text"></w2:column>
+						<w2:column id="a_adi" name="the Blocks Alarm Areas" dataType="text"></w2:column>
+						<w2:column id="a_lolo" name="알람 LL 설정" dataType="text"></w2:column>
+						<w2:column id="a_lo" name="알람 l 설정" dataType="text"></w2:column>
+						<w2:column id="a_hi" name="알람 h 설정" dataType="text"></w2:column>
+						<w2:column id="a_hihi" name="알람 HH 설정" dataType="text"></w2:column>
+						<w2:column id="a_roc" name="최대변화치 초과알람" dataType="text"></w2:column>
+						<w2:column id="a_dband" name="알람 범위 이내 변화" dataType="text"></w2:column>
+						<w2:column id="a_pri" name="알람 중요도 설정" dataType="text"></w2:column>
+						<w2:column id="a_eout" name="pdb 값 입력가능정보" dataType="text"></w2:column>
+						<w2:column id="a_sa1" name="계정별 권한 설정 1" dataType="text"></w2:column>
+						<w2:column id="a_sa2" name="계정별 권한 설정 2" dataType="text"></w2:column>
+						<w2:column id="a_sa3" name="계정별 권한 설정 3" dataType="text"></w2:column>
+						<w2:column id="a_area1" name="알람 영역 설정1" dataType="text"></w2:column>
+						<w2:column id="a_area2" name="알람 영역 설정2" dataType="text"></w2:column>
+						<w2:column id="a_area3" name="알람 영역 설정3" dataType="text"></w2:column>
+						<w2:column id="a_area4" name="알람 영역 설정4" dataType="text"></w2:column>
+						<w2:column id="a_area5" name="알람 영역 설정5" dataType="text"></w2:column>
+						<w2:column id="a_area6" name="알람 영역 설정6" dataType="text"></w2:column>
+						<w2:column id="a_area7" name="알람 영역 설정7" dataType="text"></w2:column>
+						<w2:column id="a_area8" name="알람 영역 설정8" dataType="text"></w2:column>
+						<w2:column id="a_area9" name="알람 영역 설정9" dataType="text"></w2:column>
+						<w2:column id="a_area10" name="알람 영역 설정10" dataType="text"></w2:column>
+						<w2:column id="a_area11" name="알람 영역 설정11" dataType="text"></w2:column>
+						<w2:column id="a_area12" name="알람 영역 설정12" dataType="text"></w2:column>
+						<w2:column id="a_area13" name="알람 영역 설정13" dataType="text"></w2:column>
+						<w2:column id="a_area14" name="알람 영역 설정14" dataType="text"></w2:column>
+						<w2:column id="a_area15" name="알람 영역 설정15" dataType="text"></w2:column>
+						<w2:column id="a_almext1" name="알람 확장 영역 설정 1" dataType="text"></w2:column>
+						<w2:column id="a_almext2" name="알람 확장 영역 설정 2" dataType="text"></w2:column>
+						<w2:column id="a_esigtype" name="Electronic Signature영역1" dataType="text"></w2:column>
+						<w2:column id="a_esigcont" name="Electronic Signature영역2" dataType="text"></w2:column>
+						<w2:column id="a_esigack" name="Electronic Signature영역3" dataType="text"></w2:column>
+						<w2:column id="a_esigtrap" name="Electronic Signature영역4" dataType="text"></w2:column>
+						<w2:column id="a_pdr_updaterate" name="Reserved for future use 영역 1" dataType="text"></w2:column>
+						<w2:column id="a_pdr_accesstime" name="Reserved for future use 영역 2" dataType="text"></w2:column>
+						<w2:column id="a_pdr_deadband" name="Reserved for future use 영역 3" dataType="text"></w2:column>
+						<w2:column id="a_pdr_latchdata" name="Reserved for future use 영역 4" dataType="text"></w2:column>
+						<w2:column id="a_pdr_disableout" name="Reserved for future use 영역 5" dataType="text"></w2:column>
+						<w2:column id="a_pdr_arraylengtH" name="Reserved for future use 영역 6" dataType="text"></w2:column>
+						<w2:column id="a_hist_desc" name="Historian 설정 영역 1" dataType="text"></w2:column>
+						<w2:column id="a_hist_collect" name="Historian 설정 영역 2" dataType="text"></w2:column>
+						<w2:column id="a_hist_interval" name="Historian 설정 영역 3" dataType="text"></w2:column>
+						<w2:column id="a_hist_offset" name="Historian 설정 영역 4" dataType="text"></w2:column>
+						<w2:column id="a_hist_timeres" name="Historian 설정 영역 5" dataType="text"></w2:column>
+						<w2:column id="a_hist_compress" name="Historian 설정 영역 6" dataType="text"></w2:column>
+						<w2:column id="a_hist_deadband" name="Historian 설정 영역 7" dataType="text"></w2:column>
+						<w2:column id="a_hist_comptype" name="Historian 설정 영역 8" dataType="text"></w2:column>
+						<w2:column id="a_hist_comptime" name="Historian 설정 영역 9" dataType="text"></w2:column>
+						<w2:column id="a_scale_enabled" name="PLC SCALE조정 설정 1" dataType="text"></w2:column>
+						<w2:column id="a_scale_clamp" name="PLC SCALE조정 설정 2" dataType="text"></w2:column>
+						<w2:column id="a_scale_useegu" name="PLC SCALE조정 설정 3" dataType="text"></w2:column>
+						<w2:column id="a_scale_rawlow" name="PLC SCALE조정 설정 4" dataType="text"></w2:column>
+						<w2:column id="a_scale_rawhigh" name="PLC SCALE조정 설정 5" dataType="text"></w2:column>
+						<w2:column id="a_scale_low" name="PLC SCALE조정 설정 6" dataType="text"></w2:column>
+						<w2:column id="a_scale_high" name="PLC SCALE조정 설정 7" dataType="text"></w2:column>
+						<w2:column id="id" name="아이디" dataType="text"></w2:column>
+						<w2:column id="total_cnt" name="total_cnt" dataType="text"></w2:column>
+						<w2:column id="first_cnt" name="first_cnt" dataType="text"></w2:column>
+						<w2:column id="last_cnt" name="last_cnt" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+				<w2:dataList id="plantList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="gbn_code" name="구분코드" dataType="text"></w2:column>
+						<w2:column id="gbn_name" name="구분이름" dataType="text"></w2:column>
+						<w2:column id="plant_code" name="발전소코드" dataType="text"></w2:column>
+						<w2:column id="plant_name" name="발전소이름" dataType="text"></w2:column>
+						<w2:column id="plant_code_char" name="발전소약자코드" dataType="text"></w2:column>
+					</w2:columnInfo>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		radTagType.setSelectedIndex(0);
+		radGbnCode.setSelectedIndex(0);
+		scwin.mk_sbmPlantList(radGbnCode.getValue());
+		scwin.observeClassName();
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.observeClassName = function() {
+		var frameId = $("#" + $p.getFrameId());
+		var observer = new MutationObserver(function(mutations) {
+			mutations.forEach(function(mutation) {
+				var attributeValue = $(mutation.target).prop(mutation.attributeName);
+				if ($(mutation.target).hasClass("w2tabcontrol_contents_wrapper_selected")) {
+					var size = common_js.getContentAbleSize($p.getFrameId(), 20, 9 * 2);
+					grdTagList.setStyle("height", size.height + "px");
+				}
+			});
+		});
+
+		observer.observe(frameId[0], {
+			attributes : true,
+			attributeFilter : ["class"]
+		});
+	};
+
+	scwin.mk_sbmPlantList = function(gbnCode) {
+		let submissionObj = {
+			id : "sbmPlantList",
+			target : "data:json,plantList",
+			action : "/sr/sr020000-plantList?gbnCode=" + gbnCode,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				scwin.btnSearch_onclick();
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+		$p.executeSubmission("sbmPlantList");
+	};
+
+	scwin.mk_sbmTagList = function(tagType, damList, gbnCode, tagName,
+			description, page) {
+		tagName = encodeURIComponent(tagName);
+		description = encodeURIComponent(description);
+		let submissionObj = {
+			id : "sbmTagList",
+			target : "data:json,tagDataList",
+			action : "/sr/sr020000?tagType=" + tagType
+				+ "&damList=" + damList + "&gbnCode=" + gbnCode + "&tagName=" + tagName
+				+ "&description=" + description + "&page=" + page,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				if (grdTagList.getRowCount() > 0) {
+					btnExcel.setDisabled(false);
+				} else {
+					btnExcel.setDisabled(true);
+				}
+				var count = tagDataList.getAllJSON();
+				pgTagList.setCount(Math.ceil(count[0].total_cnt / 30), true);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.mk_excelDown = function(tagType, damList, gbnCode, tagName, description, page) {
+		tagName = encodeURIComponent(tagName);
+		description = encodeURIComponent(description);
+		let submissionObj = {
+			id : "excelDown",
+			target : "data:json,excelDataList",
+			action : "/sr/sr020000-excelTag?tagType=" + tagType
+				+ "&damList=" + damList + "&gbnCode=" + gbnCode
+				+ "&tagName=" + tagName + "&description=" + description,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitDoneHandler : function(e) {
+				var excelcount = excelDataList.getAllJSON();
+				var excelOptions = {};
+				excelOptions.fileName = $p.getCurrentServerDate("yyyyMMdd") + "_태그정보조회.xls";
+				excelOptions.removeColumns = "18"; //hidden column 삭제
+				excelGridList.advancedExcelDownload(excelOptions);
+			},
+			submitErrorHandler : function(e) {
+				com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.btnSearch_onclick = function(e) {
+		scwin.mk_sbmTagList(radTagType.getValue(), sbxDamList.getValue(),
+			radGbnCode.getValue(), iptTagName.getValue(), iptDescription.getValue(), "1");
+		pgTagList.setSelectedIndex(1);
+		$p.executeSubmission("sbmTagList");
+	};
+
+	scwin.btnExcel_onclick = function(e) {
+		scwin.mk_excelDown(radTagType.getValue(), sbxDamList.getValue(),
+		radGbnCode.getValue(), iptTagName.getValue(), iptDescription.getValue());
+		$p.executeSubmission("excelDown");
+	};
+
+	scwin.radDam_onchange = function() {
+		scwin.mk_sbmPlantList(radGbnCode.getValue());
+	};
+
+	scwin.pgTagList_onchange = function(current, before) {
+		scwin.mk_sbmTagList(radTagType.getValue(), sbxDamList.getValue(), radGbnCode.getValue(),
+			iptTagName.getValue(), iptDescription.getValue(), pgTagList.getSelectedIndex());
+		$p.executeSubmission("sbmTagList");
+	};]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group>
+			<xf:group class="search-box">
+				<xf:group tagname="dl">
+					<xf:group tagname="dt">
+						<w2:span label="TAG 종류"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="radTagType" class="sbx" selectedIndex="-1" appearance="full" rows="1" renderType="radiogroup">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[AI]]></xf:label>
+									<xf:value><![CDATA[AI]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[AO]]></xf:label>
+									<xf:value><![CDATA[AO]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[DI]]></xf:label>
+									<xf:value><![CDATA[DI]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[DO]]></xf:label>
+									<xf:value><![CDATA[DO]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[CA]]></xf:label>
+									<xf:value><![CDATA[CA]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="댐/보 선택"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="radGbnCode" appearance="full" renderType="radiogroup" rows="1" selectedIndex="-1" ev:onchange="scwin.radDam_onchange">
+							<xf:choices>
+								<xf:item>
+									<xf:label><![CDATA[댐]]></xf:label>
+									<xf:value><![CDATA[09]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[보]]></xf:label>
+									<xf:value><![CDATA[04]]></xf:value>
+								</xf:item>
+								<xf:item>
+									<xf:label><![CDATA[중소규모댐]]></xf:label>
+									<xf:value><![CDATA[06]]></xf:value>
+								</xf:item>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:select1 id="sbxDamList" class="sbx" submenuSize="auto" disabledClass="w2selectbox_disabled" visibleRowNum="25">
+							<xf:choices>
+								<xf:itemset nodeset="data:plantList">
+									<xf:label ref="plant_name"></xf:label>
+									<xf:value ref="plant_code_char"></xf:value>
+								</xf:itemset>
+							</xf:choices>
+						</xf:select1>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="TAG명"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptTagName" class="ibx" adjustMaxLength="false"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group tagname="dt">
+						<w2:span label="DESCRIPTION"></w2:span>
+					</xf:group>
+					<xf:group tagname="dd">
+						<xf:input id="iptDescription" class="ibx w352p" adjustMaxLength="false"></xf:input>
+						<xf:group class="fa-question-circle" tagname="dd" ev:onmouseover="mouseOverViewTooltip" ev:onmouseout="mouseOutViewTooltip">?</xf:group>
+					</xf:group>
+					<xf:group class="btn-wrap float-r" tagname="dd">
+						<xf:group id="btnSearch" class="btn btn-search-on" tagname="button" ev:onclick="scwin.btnSearch_onclick">
+							<xf:group class="icon-search-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="조회"></w2:span>
+						</xf:group>
+						<xf:group id="btnExcel" class="btn btn-excel-on" tagname="button" ev:onclick="scwin.btnExcel_onclick" disabled="true">
+							<xf:group class="icon-excel-on" tagname="i"></xf:group>
+							<w2:span class="btn-text" label="엑셀"></w2:span>
+						</xf:group>
+					</xf:group>
+				</xf:group>
+			</xf:group>
+			<xf:group class="contents-box">
+				<xf:group>
+					<w2:gridView id="grdTagList" class="width-100 h730p" readOnly="true" defaultCellHeight="20" dataList="data:tagDataList" autoFit="allColumn">
+						<w2:caption id="caption3" value="this is a grid caption."></w2:caption>
+						<w2:header>
+							<w2:row>
+								<w2:column id="id_h" width="40" inputType="text" style="height:23px" value="NO" displayMode="label"></w2:column>
+								<w2:column id="a_name_h" width="40" inputType="text" style="height:23px" value="태그종류" displayMode="label"></w2:column>
+								<w2:column id="a_tag_h" width="140" inputType="text" style="height:23px" value="태그명" displayMode="label"></w2:column>
+								<w2:column id="a_desc_h" width="190" inputType="text" style="height:23px" value="태그설명" displayMode="label"></w2:column>
+								<w2:column id="a_iodv_h" width="70" inputType="text" style="height:23px" value="I/O Driver명" displayMode="label"></w2:column>
+								<w2:column id="a_ioad_h" width="120" inputType="text" style="height:23px" value="I/O Address 설정" displayMode="label"></w2:column>
+								<w2:column id="a_elo_h" width="70" inputType="text" style="height:23px" value="Range 최소값" displayMode="label"></w2:column>
+								<w2:column id="a_ehi_h" width="70" inputType="text" style="height:23px" value="Range 최대값" displayMode="label"></w2:column>
+								<w2:column id="a_egudesc_h" width="40" inputType="text" style="height:23px" value="단위표시" displayMode="label"></w2:column>
+								<w2:column id="a_ienab" width="60" inputType="text" style="height:23px" value="알람설정" displayMode="label"></w2:column>
+								<w2:column id="a_lolo_h" width="60" inputType="text" style="height:23px" value="알람 LL 설정" displayMode="label"></w2:column>
+								<w2:column id="a_lo_h" width="60" inputType="text" style="height:23px" value="알람 L 설정" displayMode="label"></w2:column>
+								<w2:column id="a_hi_h" width="60" inputType="text" style="height:23px" value="알람 H 설정" displayMode="label"></w2:column>
+								<w2:column id="a_hihi_h" width="60" inputType="text" style="height:23px" value="알람 HH 설정" displayMode="label"></w2:column>
+								<w2:column id="a_pri_h" width="80" inputType="text" style="height:23px" value="알람 중요도 설정" displayMode="label"></w2:column>
+								<w2:column id="a_area1_h" width="70" inputType="text" style="height:23px" value="알람 영역 설정1" displayMode="label"></w2:column>
+								<w2:column id="a_area2_h" width="70" inputType="text" style="height:23px" value="알람 영역 설정2" displayMode="label"></w2:column>
+								<w2:column id="a_area3_h" width="70" inputType="text" style="height:23px" value="알람 영역 설정3" displayMode="label"></w2:column>
+							</w2:row>
+						</w2:header>
+						<w2:gBody>
+							<w2:row>
+								<w2:column id="id" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_name" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_tag" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_desc" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_iodv" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_ioad" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_elo" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_ehi" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_egudesc" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_ienab" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_lolo" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_lo" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_hi" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_hihi" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_pri" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_area1" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_area2" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+								<w2:column id="a_area3" width="70" inputType="text" displayMode="label" style="height:22px"></w2:column>
+							</w2:row>
+						</w2:gBody>
+					</w2:gridView>
+					<w2:pageList id="pgTagList" displayButtonType="display" displayFormat="#" displaySearchbox="true" pageSize="10" renderType="list"
+						ev:onchange="scwin.pgTagList_onchange">
+					</w2:pageList>
+				</xf:group>
+			</xf:group>
+			<w2:gridView id="excelGridList" class="display-none" autoFit="allColumn" dataList="data:excelDataList" defaultCellHeight="20" readOnly="true">
+				<w2:caption id="caption3" value="this is a grid caption."></w2:caption>
+				<w2:header>
+					<w2:row>
+						<w2:column id="id_h" displayMode="label" inputType="text" value="NO" width="40" style="height:23px"></w2:column>
+						<w2:column id="a_name_h" displayMode="label" inputType="text" value="태그종류" width="40" style="height:23px"></w2:column>
+						<w2:column id="a_tag_h" displayMode="label" inputType="text" value="태그명" width="140" style="height:23px"></w2:column>
+						<w2:column id="a_desc_h" displayMode="label" inputType="text" value="태그설명" width="190" style="height:23px"></w2:column>
+						<w2:column id="a_iodv_h" displayMode="label" inputType="text" value="I/O Driver명" width="70" style="height:23px"></w2:column>
+						<w2:column id="a_ioad_h" displayMode="label" inputType="text" value="I/O Address 설정" width="120" style="height:23px"></w2:column>
+						<w2:column id="a_elo_h" displayMode="label" inputType="text" value="Range 최소값" width="70" style="height:23px"></w2:column>
+						<w2:column id="a_ehi_h" displayMode="label" inputType="text" value="Range 최대값" width="70" style="height:23px"></w2:column>
+						<w2:column id="a_egudesc_h" displayMode="label" inputType="text" value="단위표시" width="40" style="height:23px"></w2:column>
+						<w2:column id="a_ienab" displayMode="label" inputType="text" value="알람설정" width="60" style="height:23px"></w2:column>
+						<w2:column id="a_lolo_h" displayMode="label" inputType="text" value="알람 LL 설정" width="60" style="height:23px"></w2:column>
+						<w2:column id="a_lo_h" displayMode="label" inputType="text" value="알람 L 설정" width="60" style="height:23px"></w2:column>
+						<w2:column id="a_hi_h" displayMode="label" inputType="text" value="알람 H 설정" width="60" style="height:23px"></w2:column>
+						<w2:column id="a_hihi_h" displayMode="label" inputType="text" value="알람 HH 설정" width="60" style="height:23px"></w2:column>
+						<w2:column id="a_pri_h" displayMode="label" inputType="text" value="알람 중요도 설정" width="80" style="height:23px"></w2:column>
+						<w2:column id="a_area1_h" displayMode="label" inputType="text" value="알람 영역 설정1" width="70" style="height:23px"></w2:column>
+						<w2:column id="a_area2_h" displayMode="label" inputType="text" value="알람 영역 설정2" width="70" style="height:23px"></w2:column>
+						<w2:column id="a_area3_h" displayMode="label" inputType="text" value="알람 영역 설정3" width="70" style="height:23px"></w2:column>
+					</w2:row>
+				</w2:header>
+				<w2:gBody>
+					<w2:row>
+						<w2:column id="id" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_name" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_tag" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_desc" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_iodv" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_ioad" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_elo" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_ehi" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_egudesc" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_ienab" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_lolo" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_lo" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_hi" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_hihi" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_pri" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_area1" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_area2" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+						<w2:column id="a_area3" displayMode="label" inputType="text" width="70" style="height:22px"></w2:column>
+					</w2:row>
+				</w2:gBody>
+			</w2:gridView>
+		</xf:group>
+	</body>
+</html>

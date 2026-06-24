@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:w2="http://www.inswave.com/websquare"
+	xmlns:xf="http://www.w3.org/2002/xforms">
+	<head>
+		<w2:type>DEFAULT</w2:type>
+		<w2:buildDate />
+		<xf:model>
+			<xf:instance>
+				<data xmlns="" />
+			</xf:instance>
+			<w2:dataCollection baseNode="map">
+				<w2:dataList id="subList" baseNode="list" repeatNode="map" saveRemovedData="true">
+					<w2:columnInfo>
+						<w2:column id="menu_id" name="메뉴ID" dataType="text"></w2:column>
+						<w2:column id="menu_name" name="메뉴명" dataType="text"></w2:column>
+						<w2:column id="menu_desc" name="메뉴상세" dataType="text"></w2:column>
+						<w2:column id="menu_lvl" name="메뉴레벨" dataType="text"></w2:column>
+						<w2:column id="upp_menu_id" name="상위메뉴" dataType="text"></w2:column>
+						<w2:column id="url" name="메뉴URL" dataType="text"></w2:column>
+						<w2:column id="view_name" name="View 파일 이름" dataType="text"></w2:column>
+						<w2:column id="roll_code" name="메뉴 권한코드" dataType="text"></w2:column>
+						<w2:column id="srt_no" name="메뉴 순서" dataType="text"></w2:column>
+						<w2:column id="dsp_yn" name="메뉴 표시 여부" dataType="text"></w2:column>
+						<w2:column id="isLast" name="마지막 여부" dataType="text"></w2:column>
+					</w2:columnInfo>
+					<w2:data use="true"></w2:data>
+				</w2:dataList>
+			</w2:dataCollection>
+			<w2:workflowCollection></w2:workflowCollection>
+		</xf:model>
+		<script type="text/javascript" lazy="false"><![CDATA[
+	scwin.onpageload = function() {
+		if (!upperMenu) {
+			var lastUri = common_js.parseLastUri();
+			upperMenu = lastUri ? lastUri.substr(0, 4).toUpperCase() + "0000" : "MB010101";
+			scwin.mk_sbmSubMenu(upperMenu);
+			$p.executeSubmission("getSubList");
+		} else if (upperMenu == " ") {
+			document.querySelectorAll(".m-sub-menu")[0].style.display = "none";
+		} else {
+			scwin.mk_sbmSubMenu(upperMenu);
+			$p.executeSubmission("getSubList");
+		}
+	};
+
+	scwin.onpageunload = function() {
+	};
+
+	scwin.mk_sbmSubMenu = function(reqMenuId, tabID) {
+		var submissionObj = {
+			id : "getSubList",
+			target : "data:json,subList",
+			action : "/m/sub-menu?menuId=" + reqMenuId,
+			method : "get",
+			mediatype : commonSettings.DEFAULT_OPTIONS_MEDIATYPE,
+			encoding : commonSettings.DEFAULT_ENCODING,
+			mode : commonSettings.DEFAULT_OPTIONS_MODE,
+			processMsg : commonSettings.DEFAULT_PROCESSMSG,
+			submitHandler : function(e) {
+			},
+			submitDoneHandler : function(e) {
+				if (0 < e.responseJSON.subList.length) {
+					scwin.fn_setSub("subList");
+				}
+			},
+			submitErrorHandler : function(e) {
+				scwin.mk_sbmSubMenu(reqMenuId);
+				//com.win.alert(WebSquare.WebSquareLang["MSG_ERR_00" + e.responseStatusCode] || WebSquare.WebSquareLang["MSG_ERR_00000"]);
+			}
+		};
+		$p.createSubmission(submissionObj);
+	};
+
+	scwin.fn_setSub = function(dataListId) {
+		var menuList = $p.getComponentById(dataListId).getAllJSON();
+		$(".m-menu-sub-1depth").empty();
+		for (i = 0; i < menuList.length; i++) {
+			var subMenu = menuList[i];
+			if (subMenu.dsp_yn == "Y") {
+				if (subMenu.menu_lvl == "2") {
+					var html = "";
+					html += '<li><a id="' + subMenu.menu_id
+						+ '" name="' + subMenu.menu_name
+						+ '" href="' + subMenu.url
+						+ '" data-view="' + subMenu.view_name
+						+ '" data-desc="' + subMenu.menu_desc + '">'
+						+ subMenu.menu_name + '</a></li>';
+					$(".m-menu-sub-1depth").append(html);
+				}
+			}
+
+			var lastUri = common_js.parseLastUri();
+			if (!lastUri) {
+				lastUri = "mb010210";
+			}
+			lastUri = lastUri.substring(0, 6);
+			$("div.m-sub-menu ul.m-menu-sub li.sub-btn-on").removeClass("sub-btn-on");
+			$('div.m-sub-menu ul.m-menu-sub li a[href^="/m/' + lastUri + '"]').parent().addClass("sub-btn-on");
+		}
+		scwin.clickMenu();
+	};
+
+//	scwin.getSubList_submitdone = function(e) {
+//		scwin.fn_setSub("subList");
+//	};
+
+	scwin.clickMenu = function() {
+		$(".m-sub-menu ul.m-menu-sub > li > a").click(function(e) {
+			e.preventDefault();
+			var targetEmt = e.target;
+			if (targetEmt && targetEmt.getAttribute("href")) {
+				WebSquare.layer.showProcessMessage(commonSettings["DEFAULT_MOVE_PROCESSMSG"]);
+				location.href = targetEmt.getAttribute("href");
+			}
+		});
+	};
+	]]></script>
+	</head>
+	<body ev:onpageload="scwin.onpageload" ev:onpageunload="scwin.onpageunload">
+		<xf:group class="m-menu-sub m-menu-sub-1depth" tagname="ul"></xf:group>
+	</body>
+</html>
